@@ -1,11 +1,14 @@
 using System.Net;
-using BusinessSquare.Api.Errors;
 using BusinessSquare.BuildingBlocks.Application;
+using BusinessSquare.BuildingBlocks.Application.Errors;
 using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 
 namespace BusinessSquare.Api.Middleware;
 
-/// <summary>Answers every failure with the response envelope, including the framework's empty responses such as 401 and 404.</summary>
+/// <summary>
+/// Failures outside the application layer: requests that never reach a handler, and the framework's empty responses such as 401 and 404.
+/// Failures inside it are answered by ErrorHandlingBehavior.
+/// </summary>
 internal sealed class ErrorHandlingMiddleware(RequestDelegate next, ErrorDescriber errors)
 {
     public async Task InvokeAsync(HttpContext context)
@@ -20,7 +23,7 @@ internal sealed class ErrorHandlingMiddleware(RequestDelegate next, ErrorDescrib
         }
         catch (Exception exception) when (!context.Response.HasStarted)
         {
-            await WriteAsync(context, errors.Describe(exception, context));
+            await WriteAsync(context, errors.Describe(exception, $"{context.Request.Method} {context.Request.Path}"));
             return;
         }
 

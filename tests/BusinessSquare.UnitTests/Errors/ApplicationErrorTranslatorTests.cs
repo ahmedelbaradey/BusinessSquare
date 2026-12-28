@@ -1,4 +1,4 @@
-using BusinessSquare.Api.Errors;
+using BusinessSquare.BuildingBlocks.Application.Errors;
 using BusinessSquare.BuildingBlocks.Domain;
 using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using Xunit;

@@ -6,8 +6,11 @@
     <PackageReference Include="MediatR" />
     <PackageReference Include="FluentValidation" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Microsoft.Extensions.Localization.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../BuildingBlocks/BusinessSquare.BuildingBlocks.Domain/BusinessSquare.BuildingBlocks.Domain.csproj" />
+    <ProjectReference Include="../../Shared/BusinessSquare.Shared.Resources/BusinessSquare.Shared.Resources.csproj" />
   </ItemGroup>
 </Project>

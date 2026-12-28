@@ -1,4 +1,5 @@
 using System.Net;
+using BusinessSquare.BuildingBlocks.Application.Errors;
 using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 
 namespace BusinessSquare.Api.Errors;

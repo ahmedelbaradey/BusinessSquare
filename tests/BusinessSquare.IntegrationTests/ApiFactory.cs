@@ -9,7 +9,7 @@ namespace BusinessSquare.IntegrationTests;
 /// <summary>The real API on a real PostgreSQL. One container for the run, one migrated database per test class.</summary>
 public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    public const string AdminEmail = "admin@test.local", Password = "Test-Passw0rd!";
+    public const string AdminEmail = "admin@test.local", Password = "Test-Passw0rd!", JwtSecret = "integration-tests-signing-key-0123456789-abcdef";
 
     private static readonly Lazy<Task<PostgreSqlContainer>> Container = new(async () =>
     {
@@ -42,7 +42,7 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseEnvironment("Testing");
         builder.UseSetting("ConnectionStrings:Default", ConnectionString);
         builder.UseSetting("Database:MigrateOnStartup", "true");
-        builder.UseSetting("Jwt:Secret", "integration-tests-signing-key-0123456789-abcdef");
+        builder.UseSetting("Jwt:Secret", JwtSecret);
         builder.UseSetting("AdminSeed:Email", AdminEmail);
         builder.UseSetting("AdminSeed:Password", Password);
         builder.UseSetting("RateLimits:AuthPerMinute", AuthRequestsPerMinute.ToString());

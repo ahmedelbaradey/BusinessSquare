@@ -18,7 +18,7 @@ internal sealed class OwnerReader(OwnershipDbContext db) : IOwnerReader
         if (!string.IsNullOrWhiteSpace(query.Search))
         {
             var pattern = query.Search.ToLikePattern();
-            source = source.Where(x => EF.Functions.ILike(x.NameAr, pattern) || EF.Functions.ILike(x.NameEn, pattern));
+            source = source.Where(x => EF.Functions.ILike(x.NameAr, pattern, QueryExtensions.LikeEscape) || EF.Functions.ILike(x.NameEn, pattern, QueryExtensions.LikeEscape));
         }
         return Project(source.OrderBy(x => x.NameEn).ThenBy(x => x.Id)).ToPageAsync(query, ct);
     }

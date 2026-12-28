@@ -1,5 +1,5 @@
 using System.Net;
-using BusinessSquare.Api.Errors;
+using BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -18,6 +18,8 @@ public class DatabaseErrorTranslatorTests
     [InlineData("40001", 409, CommonErrorCodes.TryAgain)]
     [InlineData("55P03", 409, CommonErrorCodes.TryAgain)]
     [InlineData("23514", 422, CommonErrorCodes.InvalidData)]
+    [InlineData("22021", 422, CommonErrorCodes.InvalidCharacters)]
+    [InlineData("22P05", 422, CommonErrorCodes.InvalidCharacters)]
     [InlineData("22001", 422, CommonErrorCodes.InvalidData)]
     [InlineData("57P01", 503, CommonErrorCodes.ServiceUnavailable)]
     [InlineData("53300", 503, CommonErrorCodes.ServiceUnavailable)]

@@ -15,23 +15,25 @@ Every error answer has a stable code for programs and a message for people, in A
   code is written as text elsewhere.
 - **Validators** state rules only. Messages come from the same resources: built-in rules use `validation.*`, and
   `.WithErrorCode(...)` picks a more specific one. Each entry in `errors` names the field, the code and the message.
-- **Every expected failure is caught in one place.** `ErrorHandlingMiddleware` hands the exception to the translators. Each
-  `IErrorTranslator` knows one kind of failure:
+- **The try/catch is in the application layer, once, around every command and query.** `ErrorHandlingBehavior` is the outermost
+  step of the MediatR pipeline. It catches whatever validation, the handler or saving throws, and answers with a failed
+  `BaseResponse` whose message is in the caller's language. The kinds of failure are told apart by translators, one class each:
 
-| Translator | Handles | Status |
-|---|---|---|
-| `ApplicationErrorTranslator` | business rules, not found, conflicts, access, storage unavailable | 422, 404, 409, 403, 503 |
-| `FailedResponseTranslator` | failures a handler returned as a response | that response's |
-| `ValidationErrorTranslator` | refused input | 422 |
-| `RequestErrorTranslator` | unreadable or oversized requests | 400, 413 |
-| `DatabaseErrorTranslator` | duplicates, records in use, simultaneous edits, values the database refuses, database down | 409, 422, 503 |
+| Translator | Layer | Handles | Status |
+|---|---|---|---|
+| `ApplicationErrorTranslator` | Application | business rules, not found, conflicts, access, storage unavailable | 422, 404, 409, 403, 503 |
+| `ValidationErrorTranslator` | Application | refused input | 422 |
+| `DatabaseErrorTranslator` | Infrastructure | duplicates, records in use, simultaneous edits, values the database refuses, database down | 409, 422, 503 |
+| `RequestErrorTranslator` | API | unreadable or oversized requests | 400, 413 |
 
 Anything else is a defect: it is logged with its details and answered with 500 and a general message.
+`ErrorHandlingMiddleware` does the same for what never reaches the application layer, such as an unreadable request or a missing token.
 
-## Why handlers have no try/catch
+## Why not a try/catch in each handler
 
-A handler that catches an error and returns normally tells the unit of work that all went well, so half-finished work would
-be saved. It would also repeat the same code in every handler. Catch in a handler only to do something about the error, and
+The behavior sits outside the unit of work, so an error has already undone everything when it is caught. A handler that caught
+the error itself and returned normally would tell the unit of work that all went well, and half-finished work would be saved.
+It would also repeat the same code about sixty times. Catch in a handler or service only to do something about the error, and
 then throw a typed exception, as `LocalFileStorage` does.
 
 ## Adding an error

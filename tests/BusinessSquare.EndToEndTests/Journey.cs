@@ -1,0 +1,67 @@
+using System.Text.Json;
+using BusinessSquare.IntegrationTests;
+using Xunit;
+using Xunit.Abstractions;
+
+namespace BusinessSquare.EndToEndTests;
+
+/// <summary>A story told in steps. The steps appear in the test's output, so a failure shows how far it got.</summary>
+[Collection(EndToEndCollection.Name)]
+public abstract class Journey(TestedSystem system, ITestOutputHelper output)
+{
+    private int _step;
+
+    /// <summary>Keeps this run's records apart from everything already on the server.</summary>
+    protected string Run { get; } = Guid.NewGuid().ToString("N")[..8].ToUpperInvariant();
+    protected TestedSystem System => system;
+    protected ApiClient Admin => system.Admin;
+
+    protected void Step(string what) => output.WriteLine($"{++_step}. {what}");
+
+    protected static void Is(int status, ApiResult result) => Assert.True(result.Status == status, $"expected {status}, got {result.Status}: {result.Body}");
+
+    protected static void Refused(string code, ApiResult result)
+    {
+        Assert.True(result.Code == code, $"expected {code}, got {result.Status}: {result.Body}");
+        Assert.False(string.IsNullOrWhiteSpace(result.Message));
+    }
+
+    protected Task<Guid> OpenCompanyAsync(string code = "CO") =>
+        Admin.CreateAsync("organizations", new { code = $"{code}-{Run}", nameAr = "بيزنس سكوير", nameEn = $"Business Square {Run}" });
+
+    protected Task<Guid> OpenBranchAsync(Guid company, string code) =>
+        Admin.CreateAsync("organizations", new { code = $"{code}-{Run}", nameAr = "فرع", nameEn = $"{code} branch", parentOrganizationId = company });
+
+    protected async Task<Employee> HireAsync(string role, params Guid[] organizations)
+    {
+        var (email, password) = ($"{role}.{Guid.NewGuid():N}@e2e.local".ToLowerInvariant(), $"Aa1!{Guid.NewGuid():N}");
+        var id = await Admin.CreateAsync("users", new { fullName = $"{role} {Run}", email, preferredLanguage = "ar", password, roles = new[] { role }, organizationIds = organizations });
+        return new Employee(await system.SignInAsync(email, password), id, email, password);
+    }
+
+    protected static Task<Guid> AddPropertyAsync(ApiClient api, Guid operatedBy, string code, string model = "MasterLease") => api.CreateAsync("properties", new
+    {
+        operatorOrganizationId = operatedBy, code, operatingModel = model,
+        details = new { nameAr = "برج النيل", nameEn = "Nile Tower", governorate = "Giza", city = "Giza", addressAr = "كورنيش النيل", addressEn = "Nile Corniche" }
+    });
+
+    protected static async Task<Guid> AddFloorAsync(ApiClient api, Guid property)
+    {
+        var building = await api.CreateAsync($"properties/{property}/buildings", new { code = "B1", nameAr = "المبنى الرئيسي", nameEn = "Main building" });
+        return await api.CreateAsync($"properties/{property}/buildings/{building}/floors", new { number = 3, grossAreaSqm = 850.5 });
+    }
+
+    protected static Task<Guid> AddUnitAsync(ApiClient api, Guid floor, string code, decimal area = 45.5m) =>
+        api.CreateAsync("units", new { floorId = floor, code, details = new { type = "PrivateOffice", areaSqm = area, capacity = 6, nameAr = "مكتب", nameEn = "Office" } });
+
+    protected static async Task<JsonElement> UnitAsync(ApiClient api, Guid unit) => (await api.GetAsync($"units/{unit}")).Data;
+
+    /// <summary>Changes one status of a unit, or publishes it when no status is given.</summary>
+    protected static async Task<ApiResult> TryMoveAsync(ApiClient api, Guid unit, string what, string? status = null)
+    {
+        var version = (await api.GetAsync($"units/{unit}")).Version;
+        return status is null ? await api.PostAsync($"units/{unit}/{what}", new { version }) : await api.PutAsync($"units/{unit}/{what}", new { status, version });
+    }
+
+    protected static async Task MoveAsync(ApiClient api, Guid unit, string what, string? status = null) => Is(200, await TryMoveAsync(api, unit, what, status));
+}

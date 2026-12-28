@@ -35,6 +35,7 @@ The first administrator's email and password are in `src/Hosts/BusinessSquare.Ap
 ```powershell
 dotnet test tests/BusinessSquare.UnitTests          # every endpoint, handler and validator; domain and architecture rules
 dotnet test tests/BusinessSquare.IntegrationTests   # every endpoint of the real API on a disposable PostgreSQL (needs Docker)
+dotnet test tests/BusinessSquare.EndToEndTests      # business journeys against the running API, over HTTP (needs Docker)
 
 cd frontend
 pnpm type-check
@@ -44,6 +45,23 @@ pnpm test:e2e                                        # real browser, API and dat
 
 The browser tests use Microsoft Edge. Set `E2E_BROWSER=chrome` to use Chrome. They create a database of their own on the
 development server and drop it afterwards.
+
+### Security and edge cases
+
+`tests/BusinessSquare.IntegrationTests/Security` tries every role against every endpoint, forged tokens, other companies' records
+and bad values in every field of every request. `EdgeCases` covers limits, dates, searching, languages and simultaneous requests.
+A new endpoint that takes JSON needs a sample body in `Samples/RequestSamples.cs`; all of these tests then include it.
+
+### End to end
+
+`tests/BusinessSquare.EndToEndTests` starts the built API as a separate program with an empty database and follows whole
+stories, such as leasing an office from an empty company to an occupied unit. To run it against a server that is already
+running, set its address. It leaves its records behind, so use a test server:
+
+```powershell
+$env:E2E_BASE_URL = "https://staging.example.com"; $env:E2E_ADMIN_EMAIL = "..."; $env:E2E_ADMIN_PASSWORD = "..."
+dotnet test tests/BusinessSquare.EndToEndTests --filter "Needs!=OwnServer"
+```
 
 ### Postman
 
@@ -63,7 +81,8 @@ development server and drop it afterwards.
 ### GitHub Actions
 
 `.github/workflows/ci.yml` runs all of the above on every push to `main`, or on demand with
-**Actions → CI → Run workflow**. Each run keeps the Postman report, the API description and the test results as downloads.
+**Actions → CI → Run workflow**. `api-end-to-end.yml` does the same for the end-to-end journeys, and can also run them against
+a server you name (add `E2E_ADMIN_EMAIL` and `E2E_ADMIN_PASSWORD` as repository secrets). Each run keeps the Postman report, the API description and the test results as downloads.
 
 ## Layout
 

@@ -25,6 +25,9 @@ public class ValidationMessageTests
             foreach (var component in validator.CreateDescriptor().Rules.SelectMany(x => x.Components).Where(x => !x.Validator.Name.StartsWith("Child")))
             {
                 Assert.True(component.ErrorCode is not null || BuiltInRuleCodes.Knows(component.Validator.Name), $"{type.Name}: {component.Validator.Name}");
+                var code = component.ErrorCode ?? BuiltInRuleCodes.CodeOf(component.Validator.Name);
+                Assert.Contains(Messages.GetString(code, new CultureInfo("ar")), x => x is >= '\u0600' and <= '\u06ff');
+                Assert.Contains(Messages.GetString(code, new CultureInfo("en")), char.IsAsciiLetter);
                 checkedRules++;
             }
         }

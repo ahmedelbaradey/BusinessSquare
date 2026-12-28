@@ -1,12 +1,13 @@
 using System.Net;
+using BusinessSquare.BuildingBlocks.Application.Errors;
 using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
-namespace BusinessSquare.Api.Errors;
+namespace BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 
 /// <summary>Failures reported by PostgreSQL. EF Core wraps them, so the cause is looked for inside.</summary>
-internal sealed class DatabaseErrorTranslator : IErrorTranslator
+public sealed class DatabaseErrorTranslator : IErrorTranslator
 {
     public ErrorDescription? Translate(Exception exception)
     {
@@ -32,6 +33,10 @@ internal sealed class DatabaseErrorTranslator : IErrorTranslator
         PostgresErrorCodes.ForeignKeyViolation => new(HttpStatusCode.Conflict, CommonErrorCodes.InUse),
         PostgresErrorCodes.DeadlockDetected or PostgresErrorCodes.SerializationFailure or PostgresErrorCodes.LockNotAvailable =>
             new(HttpStatusCode.Conflict, CommonErrorCodes.TryAgain),
+
+        // Text PostgreSQL cannot store, such as a hidden null character.
+        PostgresErrorCodes.CharacterNotInRepertoire or PostgresErrorCodes.UntranslatableCharacter =>
+            new(HttpStatusCode.UnprocessableEntity, CommonErrorCodes.InvalidCharacters),
 
         // The domain should have refused these first, so someone has to look.
         PostgresErrorCodes.CheckViolation or PostgresErrorCodes.NotNullViolation

@@ -17,7 +17,7 @@ internal sealed class TenantReader(TenancyDbContext db) : ITenantReader
         if (!string.IsNullOrWhiteSpace(query.Search))
         {
             var pattern = query.Search.ToLikePattern();
-            source = source.Where(x => EF.Functions.ILike(x.NameAr, pattern) || EF.Functions.ILike(x.NameEn, pattern));
+            source = source.Where(x => EF.Functions.ILike(x.NameAr, pattern, QueryExtensions.LikeEscape) || EF.Functions.ILike(x.NameEn, pattern, QueryExtensions.LikeEscape));
         }
         return source.OrderBy(x => x.NameEn).ThenBy(x => x.Id)
             .Select(x => new TenantDto(x.Id, x.NameAr, x.NameEn, x.Status, x.ServicingOrganizationId, x.ContactEmail, x.ContactPhone))

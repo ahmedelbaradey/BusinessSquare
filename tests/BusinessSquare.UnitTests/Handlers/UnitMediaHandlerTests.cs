@@ -46,7 +46,7 @@ public class UnitMediaHandlerTests
     {
         var (reader, content) = (Substitute.For<IUnitMediaReader>(), new MediaContent(Stream.Null, "image/png", "photo.png"));
         reader.OpenAsync(Id, OtherId, Ct).Returns(content);
-        Assert.Same(content, await new DownloadUnitMediaQueryHandler(reader).Handle(new DownloadUnitMediaQuery(Id, OtherId), Ct));
+        Assert.Same(content, (await new DownloadUnitMediaQueryHandler(reader).Handle(new DownloadUnitMediaQuery(Id, OtherId), Ct)).Data);
     }
 
     [Fact]

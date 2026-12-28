@@ -1,3 +1,4 @@
+using System.Net;
 using BusinessSquare.BuildingBlocks.Application;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -13,7 +14,8 @@ public abstract class ApiControllerBase : ControllerBase
     {
         var mediator = HttpContext.RequestServices.GetRequiredService<ISender>();
         var response = await mediator.Send(request, HttpContext.RequestAborted);
-        if (!response.Succeeded) throw new FailedResponseException(response.StatusCode, response.Code!);
+        // As an object, so that "data" is null instead of false or an empty id.
+        if (!response.Succeeded) return StatusCode(response.StatusCode, Application.Response.Failure<object>((HttpStatusCode)response.StatusCode, response.Code!, response.Message, response.Errors));
         return StatusCode(response.StatusCode, response);
     }
 }

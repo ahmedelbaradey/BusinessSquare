@@ -41,7 +41,7 @@ internal sealed class ErrorResponsesTransformer : IOpenApiOperationTransformer
         yield return (401, "Not signed in, or the credentials or token are not valid.");
         if (metadata.OfType<IAuthorizeData>().Any(x => x.Policy is not null)) yield return (403, "Your roles do not allow this.");
         if (hasId || hasBody) yield return (404, "It does not exist, or is outside your organizations.");
-        if (hasBody) yield return (409, "It was changed by someone else, or the code is already in use.");
+        if (hasBody || (changesData && hasId)) yield return (409, "It was changed by someone else, or the code is already in use.");
         if (hasBody) yield return (415, "The content type is not supported.");
         if (operation.RequestBody?.Content?.ContainsKey("multipart/form-data") == true) yield return (413, "The file is too large.");
         if (hasBody || hasFilters || (changesData && hasId)) yield return (422, "A field is not valid, or a business rule forbids it.");

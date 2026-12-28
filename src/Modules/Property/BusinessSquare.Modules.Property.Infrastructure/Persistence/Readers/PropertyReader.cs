@@ -21,8 +21,8 @@ internal sealed class PropertyReader(PropertyDbContext db) : IPropertyReader
         if (!string.IsNullOrWhiteSpace(query.Search))
         {
             var pattern = query.Search.ToLikePattern();
-            source = source.Where(x => EF.Functions.ILike(x.NameAr, pattern) || EF.Functions.ILike(x.NameEn, pattern)
-                || EF.Functions.ILike(x.Code, pattern) || EF.Functions.ILike(x.City, pattern));
+            source = source.Where(x => EF.Functions.ILike(x.NameAr, pattern, QueryExtensions.LikeEscape) || EF.Functions.ILike(x.NameEn, pattern, QueryExtensions.LikeEscape)
+                || EF.Functions.ILike(x.Code, pattern, QueryExtensions.LikeEscape) || EF.Functions.ILike(x.City, pattern, QueryExtensions.LikeEscape));
         }
         return source.OrderByDescending(x => x.CreatedAt).ThenBy(x => x.Id)
             .Select(x => new PropertyListItemDto(x.Id, x.Code, x.NameAr, x.NameEn, x.OperatingModel, x.OperatorOrganizationId,

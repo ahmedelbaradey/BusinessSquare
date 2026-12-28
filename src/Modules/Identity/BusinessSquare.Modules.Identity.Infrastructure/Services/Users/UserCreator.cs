@@ -24,6 +24,8 @@ internal sealed class UserCreator(UserManager<User> users, IUserRoleAssigner rol
             PreferredLanguage = command.PreferredLanguage
         };
         var result = await users.CreateAsync(user, command.Password);
+        // Someone else may have taken the email since it was looked up above.
+        if (result.Errors.Any(x => x.Code.StartsWith("Duplicate", StringComparison.Ordinal))) throw new ConflictException(UserErrorCodes.DuplicateEmail);
         if (!result.Succeeded)
             throw new BusinessRuleException(result.Errors.Any(x => x.Code.StartsWith("Password", StringComparison.Ordinal)) ? AuthErrorCodes.WeakPassword : UserErrorCodes.Invalid);
 

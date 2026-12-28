@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>BusinessSquare.EndToEndTests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="GitHubActionsTestLogger" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Built, but not referenced: these tests know the API only through HTTP. -->
+    <ProjectReference Include="../../src/Hosts/BusinessSquare.Api/BusinessSquare.Api.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../BusinessSquare.IntegrationTests/ApiClient.cs" Link="Shared/ApiClient.cs" />
+    <Compile Include="../BusinessSquare.IntegrationTests/ApiResult.cs" Link="Shared/ApiResult.cs" />
+    <Compile Include="../BusinessSquare.IntegrationTests/ApiDescription.cs" Link="Shared/ApiDescription.cs" />
+    <Compile Include="../BusinessSquare.IntegrationTests/CallLog.cs" Link="Shared/CallLog.cs" />
+  </ItemGroup>
+</Project>

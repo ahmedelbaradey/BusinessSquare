@@ -19,7 +19,7 @@ internal sealed class UserReader(IdentityModuleDbContext db) : IUserReader
         if (!string.IsNullOrWhiteSpace(query.Search))
         {
             var pattern = query.Search.ToLikePattern();
-            source = source.Where(x => EF.Functions.ILike(x.FullName, pattern) || EF.Functions.ILike(x.Email!, pattern));
+            source = source.Where(x => EF.Functions.ILike(x.FullName, pattern, QueryExtensions.LikeEscape) || EF.Functions.ILike(x.Email!, pattern, QueryExtensions.LikeEscape));
         }
         return await Project(source.OrderBy(x => x.FullName).ThenBy(x => x.Id)).ToPageAsync(query, ct);
     }
