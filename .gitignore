@@ -6,7 +6,6 @@ obj/
 TestResults/
 node_modules/
 .next/
-.turbo/
 dist/
 *.tsbuildinfo
 test-results/
