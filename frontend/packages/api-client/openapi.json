@@ -1407,7 +1407,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BaseResponseOfUserDto"
+                  "$ref": "#/components/schemas/BaseResponseOfUserDetailsDto"
                 }
               }
             }
@@ -1434,6 +1434,151 @@
           },
           "404": {
             "description": "It does not exist, or is outside your organizations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The database or file storage is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Edit a user's name, phone and language",
+        "operationId": "Users_Update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponseOfboolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request cannot be read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the credentials or token are not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Your roles do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "It does not exist, or is outside your organizations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "It was changed by someone else, or the code is already in use.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The content type is not supported.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is not valid, or a business rule forbids it.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7618,14 +7763,13 @@
       },
       "AddTenantMemberRequest": {
         "required": [
-          "userId",
+          "email",
           "role"
         ],
         "type": "object",
         "properties": {
-          "userId": {
-            "type": "string",
-            "format": "uuid"
+          "email": {
+            "type": "string"
           },
           "role": {
             "$ref": "#/components/schemas/TenantMemberRole"
@@ -8572,7 +8716,7 @@
           }
         }
       },
-      "BaseResponseOfUserDto": {
+      "BaseResponseOfUserDetailsDto": {
         "required": [
           "statusCode",
           "succeeded"
@@ -8604,7 +8748,7 @@
                 "type": "null"
               },
               {
-                "$ref": "#/components/schemas/UserDto"
+                "$ref": "#/components/schemas/UserDetailsDto"
               }
             ]
           },
@@ -10116,6 +10260,7 @@
           "nameEn",
           "status",
           "servicingOrganizationId",
+          "servicingOrganizationName",
           "commercialRegistrationNumber",
           "taxNumber",
           "contactEmail",
@@ -10141,6 +10286,16 @@
           "servicingOrganizationId": {
             "type": "string",
             "format": "uuid"
+          },
+          "servicingOrganizationName": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/LocalizedName"
+              }
+            ]
           },
           "commercialRegistrationNumber": {
             "type": [
@@ -10224,7 +10379,8 @@
       "TenantMemberDto": {
         "required": [
           "userId",
-          "role"
+          "role",
+          "profile"
         ],
         "type": "object",
         "properties": {
@@ -10234,6 +10390,16 @@
           },
           "role": {
             "$ref": "#/components/schemas/TenantMemberRole"
+          },
+          "profile": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/UserProfile"
+              }
+            ]
           }
         }
       },
@@ -10768,6 +10934,89 @@
           }
         }
       },
+      "UpdateUserRequest": {
+        "required": [
+          "fullName",
+          "phoneNumber",
+          "preferredLanguage"
+        ],
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "phoneNumber": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "preferredLanguage": {
+            "type": "string"
+          }
+        }
+      },
+      "UserDetailsDto": {
+        "required": [
+          "id",
+          "fullName",
+          "email",
+          "phoneNumber",
+          "preferredLanguage",
+          "accountStatus",
+          "lastStatusReason",
+          "roles",
+          "organizations",
+          "createdAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phoneNumber": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "preferredLanguage": {
+            "type": "string"
+          },
+          "accountStatus": {
+            "$ref": "#/components/schemas/AccountStatus"
+          },
+          "lastStatusReason": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "organizations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserOrganizationDto"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "UserDto": {
         "required": [
           "id",
@@ -10820,6 +11069,44 @@
           "createdAt": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "UserOrganizationDto": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/LocalizedName"
+              }
+            ]
+          }
+        }
+      },
+      "UserProfile": {
+        "required": [
+          "fullName",
+          "email"
+        ],
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
           }
         }
       }

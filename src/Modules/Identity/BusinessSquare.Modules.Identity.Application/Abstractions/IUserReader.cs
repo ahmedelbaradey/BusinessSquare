@@ -7,5 +7,5 @@ namespace BusinessSquare.Modules.Identity.Application.Abstractions;
 public interface IUserReader
 {
     Task<PaginatedResult<UserDto>> ListAsync(ListUsersQuery query, CancellationToken ct);
-    Task<UserDto> GetAsync(Guid id, CancellationToken ct);
+    Task<UserDetailsDto> GetAsync(Guid id, CancellationToken ct);
 }

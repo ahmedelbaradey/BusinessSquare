@@ -57,6 +57,7 @@ public static class DependencyInjection
         services.AddScoped<IUserRoleAssigner, UserRoleAssigner>();
         services.AddScoped<IUserMembershipAssigner, UserMembershipAssigner>();
         services.AddScoped<IUserStatusChanger, UserStatusChanger>();
+        services.AddScoped<IUserProfileEditor, UserProfileEditor>();
         services.AddScoped<IUserDirectory, UserDirectory>();
 
         services.AddScoped<IRoleReader, RoleReader>();

@@ -2536,6 +2536,47 @@
           "response": []
         },
         {
+          "name": "Edit the user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Edit a user's name, phone and language",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Postman User\",\n  \"phoneNumber\": \"0100\",\n  \"preferredLanguage\": \"ar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Change their roles",
           "event": [
             {
@@ -3052,7 +3093,7 @@
             "description": "Give a user access to a tenant",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"role\": \"Administrator\"\n}",
+              "raw": "{\n  \"email\": \"user-{{run}}@example.com\",\n  \"role\": \"Administrator\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3073,7 +3114,8 @@
                   "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
                   "const result = pm.response.json().data;",
                   "pm.collectionVariables.set(\"tenantVersion\", result.version);",
-                  "pm.test(\"has the member\", () => pm.expect(result.members.map(x => x.userId)).to.include(pm.collectionVariables.get(\"userId\")));"
+                  "pm.test(\"has the member\", () => pm.expect(result.members.map(x => x.userId)).to.include(pm.collectionVariables.get(\"userId\")));",
+                  "pm.test(\"names the member\", () => pm.expect(result.members[0].profile.email).to.eql(\"user-\" + pm.collectionVariables.get(\"run\") + \"@example.com\"));"
                 ]
               }
             }

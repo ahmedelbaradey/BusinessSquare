@@ -52,9 +52,9 @@ public class OrganizationAndTenantValidatorTests
     }
 
     [Fact]
-    public void AddTenantMemberCommandValidator_needs_a_user_and_a_known_role()
+    public void AddTenantMemberCommandValidator_needs_an_email_and_a_known_role()
     {
-        Check.Accepts(new AddTenantMemberCommandValidator(), new AddTenantMemberCommand(Guid.NewGuid(), Guid.NewGuid(), TenantMemberRole.Employee));
-        Check.Refuses(new AddTenantMemberCommandValidator(), new AddTenantMemberCommand(Guid.NewGuid(), Guid.Empty, (TenantMemberRole)99), "UserId", "Role");
+        Check.Accepts(new AddTenantMemberCommandValidator(), new AddTenantMemberCommand(Guid.NewGuid(), "sara@example.com", TenantMemberRole.Employee));
+        Check.Refuses(new AddTenantMemberCommandValidator(), new AddTenantMemberCommand(Guid.NewGuid(), "sara", (TenantMemberRole)99), "Email", "Role");
     }
 }

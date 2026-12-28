@@ -4,6 +4,7 @@ using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.Create
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserMemberships;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserRoles;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserStatus;
+using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.UpdateUser;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Dtos;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Queries.GetUser;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Queries.ListUsers;
@@ -32,10 +33,20 @@ public class UserHandlerTests
     }
 
     [Fact]
-    public async Task GetUserQueryHandler_returns_the_user()
+    public async Task GetUserQueryHandler_names_the_organizations()
     {
-        _reader.GetAsync(Id, Ct).Returns(User);
-        Assert.Same(User, (await new GetUserQueryHandler(_reader).Handle(new GetUserQuery(Id), Ct)).Data);
+        _reader.GetAsync(Id, Ct).Returns(new UserDetailsDto(Id, "Sara", "sara@example.com", null, "ar", AccountStatus.Active, null, [], [new UserOrganizationDto(OtherId, null)], default));
+        _organizations.GetNamesAsync(default!, default).ReturnsForAnyArgs(new Dictionary<Guid, LocalizedName> { [OtherId] = new("شركة", "Company") });
+        var user = (await new GetUserQueryHandler(_reader, _organizations).Handle(new GetUserQuery(Id), Ct)).Data!;
+        Assert.Equal("Company", Assert.Single(user.Organizations).Name!.En);
+    }
+
+    [Fact]
+    public async Task UpdateUserCommandHandler_saves_the_profile()
+    {
+        var (editor, command) = (Substitute.For<IUserProfileEditor>(), new UpdateUserCommand(Id, "Sara", null, "ar"));
+        Answer.IsDone(await new UpdateUserCommandHandler(editor).Handle(command, Ct));
+        await editor.Received(1).UpdateAsync(command, Ct);
     }
 
     [Fact]

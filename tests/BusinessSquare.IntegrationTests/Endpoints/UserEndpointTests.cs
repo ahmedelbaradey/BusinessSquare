@@ -21,6 +21,26 @@ public class UserEndpointTests(ApiFactory api)
         Assert.Equal(email, (await api.Admin.GetAsync($"users/{id}")).Data.GetProperty("email").GetString());
     }
 
+    [Fact]
+    public async Task Get_names_the_organizations_the_user_works_for()
+    {
+        var company = await api.NewCompanyAsync();
+        var (_, id, _) = await api.NewUserAsync("Finance", company);
+        var organization = Assert.Single((await api.Admin.GetAsync($"users/{id}")).Data.GetProperty("organizations").EnumerateArray());
+        Assert.Equal((company, "Company"), (organization.GetProperty("id").GetGuid(), organization.GetProperty("name").GetProperty("en").GetString()));
+    }
+
+    [Fact, Covers("PUT users/{id}")]
+    public async Task Update_changes_the_profile_and_nothing_else()
+    {
+        var (user, id, email) = await api.NewUserAsync("Finance");
+        Assert.Equal(200, (await api.Admin.PutAsync($"users/{id}", new { fullName = " Sara Adel ", phoneNumber = "0100", preferredLanguage = "ar", email = "other@test.local" })).Status);
+        var after = (await api.Admin.GetAsync($"users/{id}")).Data;
+        Assert.Equal(("Sara Adel", "0100", "ar", email), (after.GetProperty("fullName").GetString(), after.GetProperty("phoneNumber").GetString(),
+            after.GetProperty("preferredLanguage").GetString(), after.GetProperty("email").GetString()));
+        Assert.Equal(200, (await user.GetAsync("auth/me")).Status);
+    }
+
     [Fact, Covers("POST users")]
     public async Task Create_refuses_an_email_already_in_use()
     {

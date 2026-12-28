@@ -8,6 +8,8 @@ namespace BusinessSquare.Modules.Tenancy.Infrastructure.Services;
 
 internal sealed class TenantMembershipWriter(TenantRepository tenants, TenantMembershipRepository memberships) : ITenantMembershipWriter
 {
+    public async Task EnsureTenantExistsAsync(Guid tenantId, CancellationToken ct) => await FindAsync(tenantId, ct);
+
     public async Task AddAsync(Guid tenantId, Guid userId, TenantMemberRole role, CancellationToken ct) =>
         memberships.Add((await FindAsync(tenantId, ct)).AddMember(userId, role));
 

@@ -16,10 +16,10 @@ public class ServingATenantTests(TestedSystem system, ITestOutputHelper output) 
 
         Step("Its administrator and an employee get accounts and are added once each");
         var (administrator, employee) = (await HireAsync("TenantAdministrator"), await HireAsync("TenantEmployee"));
-        Is(200, await leasing.Api.PostAsync($"tenants/{tenant}/members", new { userId = administrator.Id, role = "Administrator" }));
-        Is(200, await leasing.Api.PostAsync($"tenants/{tenant}/members", new { userId = employee.Id, role = "Employee" }));
-        Refused("tenant.already_member", await leasing.Api.PostAsync($"tenants/{tenant}/members", new { userId = employee.Id, role = "Employee" }));
-        Refused("user.not_found", await leasing.Api.PostAsync($"tenants/{tenant}/members", new { userId = Guid.NewGuid(), role = "Employee" }));
+        Is(200, await leasing.Api.PostAsync($"tenants/{tenant}/members", new { email = administrator.Email, role = "Administrator" }));
+        Is(200, await leasing.Api.PostAsync($"tenants/{tenant}/members", new { email = employee.Email, role = "Employee" }));
+        Refused("tenant.already_member", await leasing.Api.PostAsync($"tenants/{tenant}/members", new { email = employee.Email, role = "Employee" }));
+        Refused("user.not_found", await leasing.Api.PostAsync($"tenants/{tenant}/members", new { email = "nobody@e2e.local", role = "Employee" }));
 
         Step("They can sign in, but see nothing meant for staff");
         Is(200, await administrator.Api.GetAsync("auth/me"));

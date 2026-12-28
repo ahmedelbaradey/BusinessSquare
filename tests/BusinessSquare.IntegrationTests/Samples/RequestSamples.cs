@@ -42,6 +42,7 @@ public static class RequestSamples
                 fullName = "Sara", email = $"{code}@test.local", phoneNumber = "0100", preferredLanguage = "ar", password = ApiFactory.Password,
                 roles = new[] { "Finance" }, organizationIds = new[] { w.Company }
             },
+            ["PUT users/{id}"] = new { fullName = "Sara", phoneNumber = "0100", preferredLanguage = "ar" },
             ["PUT users/{id}/roles"] = new { roles = new[] { "Finance" } },
             ["PUT users/{id}/memberships"] = new { organizationIds = new[] { w.Company } },
             ["PUT users/{id}/status"] = new { status = "Active", reason = "Back from leave" },
@@ -59,7 +60,7 @@ public static class RequestSamples
                 nameAr = "مستأجر", nameEn = "Tenant", commercialRegistrationNumber = "1", taxNumber = "2", contactEmail = "tenant@test.local",
                 contactPhone = "0100", status = "Active", version
             },
-            ["POST tenants/{id}/members"] = new { userId = w.User, role = "Employee" },
+            ["POST tenants/{id}/members"] = new { email = w.UserEmail, role = "Employee" },
             ["POST properties"] = new { operatorOrganizationId = w.Company, code, operatingModel = "MasterLease", details = property },
             ["PUT properties/{id}"] = new { details = property, isActive = true, version },
             ["POST properties/{id}/buildings"] = new { code, nameAr = "مبنى", nameEn = "Building" },

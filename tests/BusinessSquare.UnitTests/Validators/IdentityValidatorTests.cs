@@ -8,6 +8,7 @@ using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.Create
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserMemberships;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserRoles;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserStatus;
+using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.UpdateUser;
 using BusinessSquare.Modules.Identity.Domain;
 using BusinessSquare.Shared.Contracts;
 using Xunit;
@@ -61,6 +62,13 @@ public class IdentityValidatorTests
         Check.Refuses(new CreateUserCommandValidator(),
             Samples.User with { FullName = "", Email = "nope", PreferredLanguage = "fr", Password = "", Roles = [] },
             "FullName", "Email", "PreferredLanguage", "Password", "Roles");
+    }
+
+    [Fact]
+    public void UpdateUserCommandValidator_needs_a_name_and_a_known_language()
+    {
+        Check.Accepts(new UpdateUserCommandValidator(), new UpdateUserCommand(Guid.NewGuid(), "Sara", null, "ar"));
+        Check.Refuses(new UpdateUserCommandValidator(), new UpdateUserCommand(Guid.NewGuid(), "", new string('0', 31), "fr"), "FullName", "PhoneNumber", "PreferredLanguage");
     }
 
     [Fact]

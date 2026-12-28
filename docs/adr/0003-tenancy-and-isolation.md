@@ -24,6 +24,9 @@ scope sees nothing. A record outside the scope answers 404, the same as one that
 
 Super admins see everything, and only they manage users and roles.
 
+Staff who manage a tenant add its members by email, because only super admins can list users. Access to the tenant is checked
+before the email is looked up, so nobody else can use this to find out who has an account.
+
 ## Consequences
 
 - Moving one large customer to its own database stays possible, since access goes through one scope object.
