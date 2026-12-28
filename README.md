@@ -62,7 +62,7 @@ development server and drop it afterwards.
 
 ### GitHub Actions
 
-`.github/workflows/ci.yml` runs all of the above for every pull request and every push to `main`, or on demand with
+`.github/workflows/ci.yml` runs all of the above on every push to `main`, or on demand with
 **Actions → CI → Run workflow**. Each run keeps the Postman report, the API description and the test results as downloads.
 
 ## Layout
