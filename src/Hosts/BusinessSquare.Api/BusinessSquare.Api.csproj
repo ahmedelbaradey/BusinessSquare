@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>BusinessSquare.Api</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" />
+    <PackageReference Include="AspNetCore.HealthChecks.NpgSql" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Shared/BusinessSquare.Shared.Resources/BusinessSquare.Shared.Resources.csproj" />
+    <ProjectReference Include="../../Modules/Identity/BusinessSquare.Modules.Identity.Api/BusinessSquare.Modules.Identity.Api.csproj" />
+    <ProjectReference Include="../../Modules/Organizations/BusinessSquare.Modules.Organizations.Api/BusinessSquare.Modules.Organizations.Api.csproj" />
+    <ProjectReference Include="../../Modules/Tenancy/BusinessSquare.Modules.Tenancy.Api/BusinessSquare.Modules.Tenancy.Api.csproj" />
+    <ProjectReference Include="../../Modules/Property/BusinessSquare.Modules.Property.Api/BusinessSquare.Modules.Property.Api.csproj" />
+    <ProjectReference Include="../../Modules/Inventory/BusinessSquare.Modules.Inventory.Api/BusinessSquare.Modules.Inventory.Api.csproj" />
+    <ProjectReference Include="../../Modules/Ownership/BusinessSquare.Modules.Ownership.Api/BusinessSquare.Modules.Ownership.Api.csproj" />
+  </ItemGroup>
+</Project>

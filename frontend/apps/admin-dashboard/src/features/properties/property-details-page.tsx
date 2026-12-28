@@ -1,0 +1,62 @@
+"use client";
+
+import { usePermission } from "@bs/auth/client";
+import { useLocale } from "@bs/localization";
+import { PageHeader } from "@bs/ui";
+import { useRouter } from "next/navigation";
+import { AgreementsCard } from "@/features/ownership/agreements-card";
+import { OwnershipsCard } from "@/features/ownership/ownerships-card";
+import { ConfirmButton } from "@/shared/confirm-button";
+import { LinkButton } from "@/shared/link-button";
+import { permissions } from "@/shared/permissions";
+import { QueryView } from "@/shared/query-view";
+import { useText } from "@/shared/use-text";
+import { PropertySummaryCard } from "./property-summary-card";
+import { StructureCard } from "./structure/structure-card";
+import { useDeleteProperty } from "./use-delete-property";
+import { useProperty } from "./use-property";
+
+export function PropertyDetailsPage({ id }: { id: string }) {
+  const t = useText();
+  const { format } = useLocale();
+  const router = useRouter();
+  const remove = useDeleteProperty(id);
+  const canEdit = usePermission(permissions.properties.edit);
+  const canDelete = usePermission(permissions.properties.delete);
+  const canSeeOwners = usePermission(permissions.owners.view);
+  const canSeeAgreements = usePermission(permissions.agreements.view);
+  return (
+    <QueryView query={useProperty(id)}>
+      {(property) => (
+        <>
+          <PageHeader
+            title={format.text({ ar: property.nameAr, en: property.nameEn })}
+            subtitle={<bdi>{property.code}</bdi>}
+            actions={
+              <>
+                <LinkButton variant="secondary" href={`/units?property=${id}`}>
+                  {t("properties.viewUnits")}
+                </LinkButton>
+                {canEdit && <LinkButton href={`/properties/${id}/edit`}>{t("common.edit")}</LinkButton>}
+                {canDelete && (
+                  <ConfirmButton
+                    label={t("common.delete")}
+                    question={t("properties.confirmDelete")}
+                    onConfirm={async () => {
+                      await remove.mutateAsync();
+                      router.push("/properties");
+                    }}
+                  />
+                )}
+              </>
+            }
+          />
+          <PropertySummaryCard property={property} />
+          <StructureCard property={property} />
+          {canSeeOwners && <OwnershipsCard propertyId={id} />}
+          {canSeeAgreements && <AgreementsCard property={property} />}
+        </>
+      )}
+    </QueryView>
+  );
+}

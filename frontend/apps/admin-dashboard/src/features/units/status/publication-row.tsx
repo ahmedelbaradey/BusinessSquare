@@ -1,0 +1,35 @@
+import type { Schemas } from "@bs/api-client";
+import { usePermission } from "@bs/auth/client";
+import { Alert, Badge, Button } from "@bs/ui";
+import { permissions } from "@/shared/permissions";
+import { useErrorText } from "@/shared/use-error-text";
+import { useText } from "@/shared/use-text";
+import { publicationTone } from "../unit-status-tones";
+import { usePublishUnit } from "./use-publish-unit";
+import { useUnpublishUnit } from "./use-unpublish-unit";
+
+export function PublicationRow({ unit }: { unit: Schemas["UnitDto"] }) {
+  const t = useText();
+  const errorText = useErrorText();
+  const canPublish = usePermission(permissions.units.publish);
+  const publish = usePublishUnit(unit.id);
+  const unpublish = useUnpublishUnit(unit.id);
+  const isPublished = unit.publicationStatus === "Published";
+  const isMarketable = unit.availabilityStatus === "Available" && unit.commercialStatus === "Offered";
+  const action = isPublished ? unpublish : publish;
+  return (
+    <div className="status-row" role="group" aria-label={t("units.publicationStatus")}>
+      <div>
+        <span>{t("units.publicationStatus")}</span>
+        <Badge tone={publicationTone[unit.publicationStatus]}>{t(`publicationStatus.${unit.publicationStatus}`)}</Badge>
+        {!isPublished && !isMarketable && <span className="field-hint">{t("units.publishHint")}</span>}
+      </div>
+      {canPublish && (
+        <Button disabled={!isPublished && !isMarketable} busy={action.isPending} onClick={() => action.mutate({ version: unit.version })}>
+          {t(isPublished ? "units.unpublish" : "units.publish")}
+        </Button>
+      )}
+      {action.isError && <Alert>{errorText(action.error)}</Alert>}
+    </div>
+  );
+}

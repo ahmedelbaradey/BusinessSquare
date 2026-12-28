@@ -1,0 +1,86 @@
+import { expect, test } from "@playwright/test";
+import { create, signIn, unique } from "./session";
+
+async function newFloor(page: import("@playwright/test").Page) {
+  const organization = await create(page, "organizations", { code: unique("ORG"), nameAr: "شركة", nameEn: unique("Company") });
+  const nameEn = unique("Plaza");
+  const nameAr = `ساحة ${nameEn}`;
+  const details = { nameAr, nameEn, governorate: "Giza", city: "Giza", addressAr: "شارع", addressEn: "Street" };
+  const property = await create(page, "properties", { operatorOrganizationId: organization, code: unique("P"), operatingModel: "CompanyOwned", details });
+  const building = await create(page, `properties/${property}/buildings`, { code: "B1", nameAr: "مبنى", nameEn: "Building" });
+  const floor = await create(page, `properties/${property}/buildings/${building}/floors`, { number: 1 });
+  return { property, floor, nameEn, nameAr };
+}
+
+test("units are searched, filtered and paged by the server, and the address remembers it", async ({ page }) => {
+  await signIn(page);
+  const { property, floor } = await newFloor(page);
+  const prefix = unique("PG");
+  for (let i = 0; i < 21; i++)
+    await create(page, "units", { floorId: floor, code: `${prefix}-${i}`, details: { type: i === 0 ? "MeetingRoom" : "DayOffice", areaSqm: 20 } });
+
+  await page.goto(`/units?property=${property}`);
+  await expect(page.getByText("Page 1 of 2, 21 in total")).toBeVisible();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page.locator("tbody tr")).toHaveCount(1);
+  await page.reload();
+  await expect(page.getByText("Page 2 of 2, 21 in total")).toBeVisible();
+
+  await page.getByLabel("Type").selectOption("MeetingRoom");
+  await expect(page.getByText("Page 1 of 1, 1 in total")).toBeVisible();
+  await page.getByLabel("Type").selectOption("");
+  await page.getByLabel("Search", { exact: true }).fill(`${prefix}-20`);
+  await expect(page.locator("tbody tr")).toHaveCount(1);
+  await page.getByLabel("Search", { exact: true }).fill("no-such-unit");
+  await expect(page.getByText("Nothing found")).toBeVisible();
+});
+
+test("a stale edit and a refused delete are explained", async ({ page }) => {
+  await signIn(page);
+  const { property, nameEn } = await newFloor(page);
+  await page.goto(`/properties/${property}/edit`);
+  await page.getByLabel("City").fill("Dokki");
+
+  const current = (await (await page.request.get(`/api/v1/properties/${property}`)).json()).data;
+  const { nameAr, governorate, addressAr, addressEn, version } = current;
+  const details = { nameAr, nameEn, governorate, city: "Haram", addressAr, addressEn };
+  const saved = await page.request.put(`/api/v1/properties/${property}`, { data: { details, isActive: true, version }, headers: { origin: new URL(page.url()).origin } });
+  expect(saved.status()).toBe(200);
+
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.locator("form [role=alert]")).toBeVisible();
+  await expect(page.getByLabel("City")).toHaveValue("Dokki");
+
+  await page.goto(`/properties/${property}`);
+  await expect(page.getByText("Haram")).toBeVisible();
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(page.getByRole("dialog").getByRole("alert")).toBeVisible();
+});
+
+test("the portal works in Arabic, right to left, and switches language in place", async ({ page }) => {
+  await signIn(page, "ar");
+  const { property, nameAr, nameEn } = await newFloor(page);
+  await page.goto(`/properties/${property}`);
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { name: nameAr })).toBeVisible();
+  const sidebar = (await page.locator(".sidebar").boundingBox())!;
+  expect(sidebar.x).toBeGreaterThan(600);
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.getByRole("heading", { name: nameEn, exact: true })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+});
+
+test("no page scrolls sideways on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await signIn(page, "ar");
+  const { property, floor } = await newFloor(page);
+  const unit = await create(page, "units", { floorId: floor, code: unique("M"), details: { type: "DayOffice", areaSqm: 20 } });
+  for (const path of ["/", "/properties", "/units", "/owners", "/organizations", `/properties/${property}`, `/units/${unit}`, `/units/${unit}/edit`, "/properties/new"]) {
+    await page.goto(path);
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator(".spinner")).toHaveCount(0);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, path).toBeLessThanOrEqual(0);
+  }
+});

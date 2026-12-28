@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="common.validation_failed" xml:space="preserve"><value>بعض الحقول غير صحيحة.</value></data>
+  <data name="common.invalid_request" xml:space="preserve"><value>تعذر قراءة الطلب.</value></data>
+  <data name="common.server_error" xml:space="preserve"><value>حدث خطأ ما. حاول مرة أخرى.</value></data>
+  <data name="common.forbidden" xml:space="preserve"><value>ليس لديك صلاحية لتنفيذ هذا الإجراء.</value></data>
+  <data name="common.not_found" xml:space="preserve"><value>غير موجود.</value></data>
+  <data name="common.too_many_requests" xml:space="preserve"><value>محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.</value></data>
+  <data name="common.concurrency_conflict" xml:space="preserve"><value>قام شخص آخر بتعديل هذا السجل. أعد تحميله ثم حاول مرة أخرى.</value></data>
+  <data name="common.duplicate" xml:space="preserve"><value>يوجد سجل آخر بنفس الكود أو الرقم المرجعي.</value></data>
+  <data name="auth.required" xml:space="preserve"><value>يرجى تسجيل الدخول.</value></data>
+  <data name="auth.invalid_credentials" xml:space="preserve"><value>البريد الإلكتروني أو كلمة المرور غير صحيحة، أو الحساب مغلق.</value></data>
+  <data name="auth.invalid_refresh_token" xml:space="preserve"><value>انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.</value></data>
+  <data name="auth.wrong_password" xml:space="preserve"><value>كلمة المرور الحالية غير صحيحة.</value></data>
+  <data name="auth.weak_password" xml:space="preserve"><value>استخدم 10 أحرف على الأقل تتضمن حروفًا كبيرة وصغيرة ورقمًا ورمزًا.</value></data>
+  <data name="user.not_found" xml:space="preserve"><value>المستخدم غير موجود.</value></data>
+  <data name="user.duplicate_email" xml:space="preserve"><value>يوجد مستخدم بهذا البريد الإلكتروني.</value></data>
+  <data name="user.invalid" xml:space="preserve"><value>بيانات المستخدم غير صحيحة.</value></data>
+  <data name="user.cannot_change_own_status" xml:space="preserve"><value>لا يمكنك تغيير حالة حسابك.</value></data>
+  <data name="user.last_super_admin" xml:space="preserve"><value>يجب أن يبقى مدير عام نشط واحد على الأقل.</value></data>
+  <data name="role.not_found" xml:space="preserve"><value>الدور غير موجود.</value></data>
+  <data name="role.duplicate_name" xml:space="preserve"><value>يوجد دور بهذا الاسم.</value></data>
+  <data name="role.super_admin_is_fixed" xml:space="preserve"><value>دور المدير العام يملك جميع الصلاحيات دائمًا.</value></data>
+  <data name="role.system_role" xml:space="preserve"><value>لا يمكن حذف أدوار النظام.</value></data>
+  <data name="role.in_use" xml:space="preserve"><value>هذا الدور مسند إلى مستخدمين.</value></data>
+  <data name="organization.not_found" xml:space="preserve"><value>المؤسسة غير موجودة.</value></data>
+  <data name="organization.branch_parent_must_be_company" xml:space="preserve"><value>يجب أن يتبع الفرع شركة تشغيل.</value></data>
+  <data name="organization.only_super_admin_creates_companies" xml:space="preserve"><value>يمكن للمدير العام فقط إنشاء شركة تشغيل.</value></data>
+  <data name="tenant.not_found" xml:space="preserve"><value>المستأجر غير موجود.</value></data>
+  <data name="tenant.already_member" xml:space="preserve"><value>هذا المستخدم عضو بالفعل لدى المستأجر.</value></data>
+  <data name="tenant.member_not_found" xml:space="preserve"><value>العضو غير موجود.</value></data>
+  <data name="property.not_found" xml:space="preserve"><value>العقار غير موجود.</value></data>
+  <data name="property.not_empty" xml:space="preserve"><value>احذف مباني العقار ووحداته أولًا.</value></data>
+  <data name="building.not_found" xml:space="preserve"><value>المبنى غير موجود.</value></data>
+  <data name="building.not_empty" xml:space="preserve"><value>احذف طوابق المبنى ووحداته أولًا.</value></data>
+  <data name="floor.not_found" xml:space="preserve"><value>الطابق غير موجود.</value></data>
+  <data name="floor.not_empty" xml:space="preserve"><value>احذف وحدات الطابق أو انقلها أولًا.</value></data>
+  <data name="unit.not_found" xml:space="preserve"><value>الوحدة غير موجودة.</value></data>
+  <data name="unit.cannot_change_property" xml:space="preserve"><value>يمكن نقل الوحدة إلى طابق في العقار نفسه فقط.</value></data>
+  <data name="unit.invalid_physical_transition" xml:space="preserve"><value>لا يمكن تغيير حالة التجهيز بهذا الشكل.</value></data>
+  <data name="unit.invalid_availability_transition" xml:space="preserve"><value>لا يمكن تغيير حالة الإتاحة بهذا الشكل.</value></data>
+  <data name="unit.invalid_commercial_transition" xml:space="preserve"><value>لا يمكن تغيير الحالة التجارية بهذا الشكل.</value></data>
+  <data name="unit.must_be_unavailable_first" xml:space="preserve"><value>اجعل الوحدة غير متاحة أولًا.</value></data>
+  <data name="unit.must_be_ready_first" xml:space="preserve"><value>يجب أن يكون تجهيز الوحدة مكتملًا أولًا.</value></data>
+  <data name="unit.must_be_leased_first" xml:space="preserve"><value>يجب تأجير الوحدة قبل إشغالها.</value></data>
+  <data name="unit.must_be_reserved_first" xml:space="preserve"><value>احجز الوحدة قبل تسجيلها كمؤجرة.</value></data>
+  <data name="unit.lease_must_end_first" xml:space="preserve"><value>الوحدة ما زالت مؤجرة. غيّر حالتها التجارية أولًا.</value></data>
+  <data name="unit.must_be_vacated_first" xml:space="preserve"><value>الوحدة مشغولة. يجب إخلاؤها أولًا.</value></data>
+  <data name="unit.not_marketable" xml:space="preserve"><value>يمكن نشر الوحدات المتاحة والمعروضة فقط.</value></data>
+  <data name="unit.not_published" xml:space="preserve"><value>الوحدة غير منشورة.</value></data>
+  <data name="unit.in_use" xml:space="preserve"><value>لا يمكن حذف وحدة محجوزة أو مؤجرة أو مشغولة.</value></data>
+  <data name="unit.too_many_files" xml:space="preserve"><value>الحد الأقصى لملفات الوحدة هو {0}.</value></data>
+  <data name="unit.unsupported_file" xml:space="preserve"><value>يجب أن تكون الصور بصيغة JPEG أو PNG أو WebP. ويمكن أن يكون المخطط بصيغة PDF.</value></data>
+  <data name="unit.file_not_found" xml:space="preserve"><value>الملف غير موجود.</value></data>
+  <data name="owner.not_found" xml:space="preserve"><value>المالك غير موجود.</value></data>
+  <data name="ownership.not_found" xml:space="preserve"><value>سجل الملكية غير موجود.</value></data>
+  <data name="ownership.invalid_share" xml:space="preserve"><value>يجب أن تكون الحصة أكبر من 0 ولا تتجاوز 100.</value></data>
+  <data name="ownership.invalid_period" xml:space="preserve"><value>تواريخ الملكية غير صحيحة.</value></data>
+  <data name="ownership.owner_already_assigned" xml:space="preserve"><value>لهذا المالك حصة بالفعل في هذه الفترة.</value></data>
+  <data name="ownership.exceeds_100" xml:space="preserve"><value>ستتجاوز الحصص 100%. المتبقي في هذه الفترة {0:0.####}% كحد أقصى.</value></data>
+  <data name="agreement.not_found" xml:space="preserve"><value>الاتفاقية غير موجودة.</value></data>
+  <data name="agreement.invalid_period" xml:space="preserve"><value>تواريخ الاتفاقية غير صحيحة.</value></data>
+  <data name="agreement.type_does_not_match_property" xml:space="preserve"><value>يجب أن يطابق نوع الاتفاقية نموذج تشغيل العقار.</value></data>
+  <data name="agreement.party_is_not_owner" xml:space="preserve"><value>المالك المحدد لا يملك العقار في تاريخ البداية.</value></data>
+  <data name="agreement.invalid_transition" xml:space="preserve"><value>لا يمكن تغيير حالة الاتفاقية بهذا الشكل.</value></data>
+</root>

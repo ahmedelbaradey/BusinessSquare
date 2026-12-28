@@ -1,0 +1,10 @@
+{
+  "name": "@bs/api-client",
+  "version": "0.0.0",
+  "private": true,
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "type-check": "tsc --noEmit", "generate": "openapi-typescript openapi.json -o src/schema.ts" },
+  "dependencies": { "openapi-fetch": "^0.17.0" },
+  "peerDependencies": { "react": "^19.0.0" },
+  "devDependencies": { "openapi-typescript": "^7.13.0", "@types/react": "^19.0.0", "typescript": "^5.9.3" }
+}

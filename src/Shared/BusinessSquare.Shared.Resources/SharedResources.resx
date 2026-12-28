@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="common.validation_failed" xml:space="preserve"><value>Some fields are not valid.</value></data>
+  <data name="common.invalid_request" xml:space="preserve"><value>The request could not be read.</value></data>
+  <data name="common.server_error" xml:space="preserve"><value>Something went wrong. Please try again.</value></data>
+  <data name="common.forbidden" xml:space="preserve"><value>You do not have permission to do this.</value></data>
+  <data name="common.not_found" xml:space="preserve"><value>Not found.</value></data>
+  <data name="common.too_many_requests" xml:space="preserve"><value>Too many attempts. Please wait a minute and try again.</value></data>
+  <data name="common.concurrency_conflict" xml:space="preserve"><value>Someone else changed this record. Reload it and try again.</value></data>
+  <data name="common.duplicate" xml:space="preserve"><value>A record with this code or reference already exists.</value></data>
+  <data name="auth.required" xml:space="preserve"><value>Please sign in.</value></data>
+  <data name="auth.invalid_credentials" xml:space="preserve"><value>The email or password is incorrect, or the account is locked.</value></data>
+  <data name="auth.invalid_refresh_token" xml:space="preserve"><value>Your session has ended. Please sign in again.</value></data>
+  <data name="auth.wrong_password" xml:space="preserve"><value>The current password is incorrect.</value></data>
+  <data name="auth.weak_password" xml:space="preserve"><value>Use at least 10 characters with upper and lower case letters, a digit and a symbol.</value></data>
+  <data name="user.not_found" xml:space="preserve"><value>User not found.</value></data>
+  <data name="user.duplicate_email" xml:space="preserve"><value>A user with this email already exists.</value></data>
+  <data name="user.invalid" xml:space="preserve"><value>The user details are not valid.</value></data>
+  <data name="user.cannot_change_own_status" xml:space="preserve"><value>You cannot change the status of your own account.</value></data>
+  <data name="user.last_super_admin" xml:space="preserve"><value>At least one active super admin must remain.</value></data>
+  <data name="role.not_found" xml:space="preserve"><value>Role not found.</value></data>
+  <data name="role.duplicate_name" xml:space="preserve"><value>A role with this name already exists.</value></data>
+  <data name="role.super_admin_is_fixed" xml:space="preserve"><value>The super admin role always has every permission.</value></data>
+  <data name="role.system_role" xml:space="preserve"><value>System roles cannot be deleted.</value></data>
+  <data name="role.in_use" xml:space="preserve"><value>This role is assigned to users.</value></data>
+  <data name="organization.not_found" xml:space="preserve"><value>Organization not found.</value></data>
+  <data name="organization.branch_parent_must_be_company" xml:space="preserve"><value>A branch can only belong to an operating company.</value></data>
+  <data name="organization.only_super_admin_creates_companies" xml:space="preserve"><value>Only a super admin can create an operating company.</value></data>
+  <data name="tenant.not_found" xml:space="preserve"><value>Tenant not found.</value></data>
+  <data name="tenant.already_member" xml:space="preserve"><value>This user is already a member of the tenant.</value></data>
+  <data name="tenant.member_not_found" xml:space="preserve"><value>Member not found.</value></data>
+  <data name="property.not_found" xml:space="preserve"><value>Property not found.</value></data>
+  <data name="property.not_empty" xml:space="preserve"><value>Delete the property's buildings and units first.</value></data>
+  <data name="building.not_found" xml:space="preserve"><value>Building not found.</value></data>
+  <data name="building.not_empty" xml:space="preserve"><value>Delete the building's floors and units first.</value></data>
+  <data name="floor.not_found" xml:space="preserve"><value>Floor not found.</value></data>
+  <data name="floor.not_empty" xml:space="preserve"><value>Delete or move the floor's units first.</value></data>
+  <data name="unit.not_found" xml:space="preserve"><value>Unit not found.</value></data>
+  <data name="unit.cannot_change_property" xml:space="preserve"><value>A unit can only move to a floor of the same property.</value></data>
+  <data name="unit.invalid_physical_transition" xml:space="preserve"><value>The fit-out status cannot change this way.</value></data>
+  <data name="unit.invalid_availability_transition" xml:space="preserve"><value>The availability cannot change this way.</value></data>
+  <data name="unit.invalid_commercial_transition" xml:space="preserve"><value>The commercial status cannot change this way.</value></data>
+  <data name="unit.must_be_unavailable_first" xml:space="preserve"><value>Set the unit to unavailable first.</value></data>
+  <data name="unit.must_be_ready_first" xml:space="preserve"><value>The unit's fit-out must be ready first.</value></data>
+  <data name="unit.must_be_leased_first" xml:space="preserve"><value>The unit must be leased before it is occupied.</value></data>
+  <data name="unit.must_be_reserved_first" xml:space="preserve"><value>Reserve the unit before marking it leased.</value></data>
+  <data name="unit.lease_must_end_first" xml:space="preserve"><value>The unit is still leased. Change its commercial status first.</value></data>
+  <data name="unit.must_be_vacated_first" xml:space="preserve"><value>The unit is occupied. It must be vacated first.</value></data>
+  <data name="unit.not_marketable" xml:space="preserve"><value>Only units that are available and offered can be published.</value></data>
+  <data name="unit.not_published" xml:space="preserve"><value>The unit is not published.</value></data>
+  <data name="unit.in_use" xml:space="preserve"><value>A reserved, leased or occupied unit cannot be deleted.</value></data>
+  <data name="unit.too_many_files" xml:space="preserve"><value>A unit can have at most {0} files.</value></data>
+  <data name="unit.unsupported_file" xml:space="preserve"><value>Images must be JPEG, PNG or WebP. Floor plans may also be PDF.</value></data>
+  <data name="unit.file_not_found" xml:space="preserve"><value>File not found.</value></data>
+  <data name="owner.not_found" xml:space="preserve"><value>Owner not found.</value></data>
+  <data name="ownership.not_found" xml:space="preserve"><value>Ownership record not found.</value></data>
+  <data name="ownership.invalid_share" xml:space="preserve"><value>The share must be more than 0 and at most 100.</value></data>
+  <data name="ownership.invalid_period" xml:space="preserve"><value>The ownership dates are not valid.</value></data>
+  <data name="ownership.owner_already_assigned" xml:space="preserve"><value>This owner already has a share in that period.</value></data>
+  <data name="ownership.exceeds_100" xml:space="preserve"><value>Shares would exceed 100%. At most {0:0.####}% is left in that period.</value></data>
+  <data name="agreement.not_found" xml:space="preserve"><value>Agreement not found.</value></data>
+  <data name="agreement.invalid_period" xml:space="preserve"><value>The agreement dates are not valid.</value></data>
+  <data name="agreement.type_does_not_match_property" xml:space="preserve"><value>The agreement type must match how the property is operated.</value></data>
+  <data name="agreement.party_is_not_owner" xml:space="preserve"><value>The selected owner does not own the property on the start date.</value></data>
+  <data name="agreement.invalid_transition" xml:space="preserve"><value>The agreement status cannot change this way.</value></data>
+</root>

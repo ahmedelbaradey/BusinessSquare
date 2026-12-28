@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>BusinessSquare.Shared.Contracts</RootNamespace>
+  </PropertyGroup>
+</Project>

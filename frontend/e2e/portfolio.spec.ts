@@ -1,0 +1,116 @@
+import { expect, test } from "@playwright/test";
+import { signIn, unique } from "./session";
+
+const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
+
+/** One long journey on purpose: it is the order in which a new customer sets up their portfolio. */
+test("from an empty system to an occupied, owned unit", async ({ page }) => {
+  await signIn(page);
+  const save = () => page.getByRole("button", { name: "Save" }).click();
+
+  const company = unique("Company");
+  await page.getByRole("link", { name: "Organizations" }).click();
+  await page.getByRole("link", { name: "Add organization" }).click();
+  await save();
+  await expect(page.getByText("This field is required.").first()).toBeVisible();
+  await page.getByLabel("Code").fill("bad code");
+  await page.getByLabel("Name in Arabic").fill("شركة");
+  await page.getByLabel("Name in English").fill(company);
+  await save();
+  await expect(page.getByText("Use letters, digits and hyphens only.")).toBeVisible();
+  await page.getByLabel("Code").fill(unique("ORG"));
+  await save();
+  await expect(page.getByRole("link", { name: company })).toBeVisible();
+
+  const owner = unique("Owner");
+  await page.getByRole("link", { name: "Owners" }).click();
+  await page.getByRole("link", { name: "Add owner" }).click();
+  await page.getByLabel("Registered with").selectOption({ label: company });
+  await page.getByLabel("Name in Arabic").fill("مالك");
+  await page.getByLabel("Name in English").fill(owner);
+  await save();
+  await expect(page.getByRole("link", { name: owner })).toBeVisible();
+
+  const property = unique("Tower");
+  await page.getByRole("link", { name: "Properties" }).click();
+  await page.getByRole("link", { name: "Add property" }).click();
+  await page.getByLabel("Operator").selectOption({ label: company });
+  await page.getByLabel("Code").fill(unique("P"));
+  await page.getByLabel("Operating model").selectOption("MasterLease");
+  await page.getByLabel("Name in Arabic").fill("برج");
+  await page.getByLabel("Name in English").fill(property);
+  await page.getByLabel("Governorate").fill("Cairo");
+  await page.getByLabel("City").fill("New Cairo");
+  await page.getByLabel("Address in Arabic").fill("شارع التسعين");
+  await page.getByLabel("Address in English").fill("90th Street");
+  await save();
+  await expect(page.getByRole("heading", { name: property })).toBeVisible();
+
+  const dialog = page.getByRole("dialog");
+  const confirm = () => dialog.getByRole("button", { name: "Save" }).click();
+  await page.getByRole("button", { name: "Add building" }).click();
+  await dialog.getByLabel("Code").fill("B1");
+  await dialog.getByLabel("Name in Arabic").fill("المبنى أ");
+  await dialog.getByLabel("Name in English").fill("Block A");
+  await confirm();
+  const building = page.getByRole("region", { name: "Block A" });
+  await building.getByRole("button", { name: "Add floor" }).click();
+  await dialog.getByLabel("Floor number").fill("3");
+  await dialog.getByLabel("Gross area").fill("420.5");
+  await confirm();
+  await expect(building.getByRole("cell", { name: "420.5" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Assign owner" }).click();
+  await dialog.getByLabel("Owner").selectOption({ label: owner });
+  await dialog.getByLabel("Share").fill("60");
+  await dialog.getByLabel("From").fill("2026-01-01");
+  await confirm();
+  await expect(page.getByRole("cell", { name: "60%" })).toBeVisible();
+  await page.getByRole("button", { name: "Draft agreement" }).click();
+  await dialog.getByLabel("Owner").selectOption({ label: owner });
+  await dialog.getByLabel("Reference number").fill("AG-1");
+  await dialog.getByLabel("Start date").fill("2026-02-01");
+  await confirm();
+  await page.getByRole("button", { name: "Activate" }).click();
+  await dialog.getByRole("button", { name: "Activate" }).click();
+  await expect(page.getByRole("row", { name: /AG-1/ }).getByText("Active", { exact: true })).toBeVisible();
+
+  await building.getByRole("link", { name: "Add unit" }).click();
+  const unit = unique("U");
+  await page.getByLabel("Code").fill(unit);
+  await page.getByLabel("Area").fill("75");
+  await page.getByLabel("Capacity").fill("8");
+  await save();
+  await expect(page.getByRole("heading", { name: `Unit ${unit}` })).toBeVisible();
+  await expect(page.getByText("Block A")).toBeVisible();
+
+  // Rules come from the server and are shown as it worded them.
+  const set = (status: string) => page.getByRole("button", { name: `Set to ${status}` }).click();
+  await set("Available");
+  await expect(page.locator(".card [role=alert]")).toBeVisible();
+  await set("Under fit-out");
+  await set("Ready");
+  await set("Available");
+  await expect(page.getByRole("button", { name: "Publish", exact: true })).toBeDisabled();
+  await set("Offered");
+  await page.getByRole("button", { name: "Publish", exact: true }).click();
+  await expect(page.getByText("Published", { exact: true })).toBeVisible();
+
+  const chooser = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "Add image" }).click();
+  await (await chooser).setFiles({ name: "room.png", mimeType: "image/png", buffer: png });
+  const image = page.getByRole("img", { name: "room.png" });
+  await expect(image).toBeVisible();
+  expect(await image.evaluate((x: HTMLImageElement) => x.decode().then(() => x.naturalWidth))).toBe(1);
+
+  for (const status of ["Under negotiation", "Reserved", "Leased", "Occupied"]) await set(status);
+  await expect(page.getByRole("group", { name: "Availability" }).getByText("Occupied", { exact: true })).toBeVisible();
+  await expect(page.getByText("Unpublished", { exact: true })).toBeVisible();
+
+  await page.getByRole("link", { name: "Dashboard" }).click();
+  await expect(page.getByTestId("occupancy-rate")).toBeVisible();
+  const actual = (await (await page.request.get("/api/v1/dashboard/summary")).json()).data;
+  expect(actual.occupiedUnits).toBeGreaterThanOrEqual(1);
+  // Other tests add records meanwhile, so compare what only this test changes.
+  await expect(page.locator(".stat", { hasText: "Occupied units" }).locator("dd")).toHaveText(String(actual.occupiedUnits));
+});

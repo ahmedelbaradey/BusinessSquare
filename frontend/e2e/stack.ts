@@ -1,0 +1,36 @@
+import { randomBytes } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+const host = path.resolve(__dirname, "../../src/Hosts/BusinessSquare.Api");
+const local = JSON.parse(readFileSync(path.join(host, "appsettings.Development.local.json"), "utf8").replace(/^\uFEFF/, ""));
+
+// Playwright's workers load this file again; the first process decides and the rest inherit.
+process.env.E2E_DATABASE ??= `businesssquare_e2e_${Date.now()}`;
+process.env.E2E_PASSWORD ??= `${randomBytes(12).toString("hex")}-Aa1!`;
+
+const apiPort = 5190;
+const portalPort = 3190;
+const adminEmail = "admin@e2e.local";
+const adminPassword = process.env.E2E_PASSWORD;
+const database = process.env.E2E_DATABASE;
+
+export const stack = {
+  database,
+  portalPort,
+  portalUrl: `http://localhost:${portalPort}`,
+  apiUrl: `http://localhost:${apiPort}`,
+  apiDll: path.join(host, "bin/Debug/net10.0/BusinessSquare.Api.dll"),
+  admin: { email: adminEmail, password: adminPassword },
+  apiEnvironment: {
+    ASPNETCORE_ENVIRONMENT: "E2E",
+    ASPNETCORE_URLS: `http://localhost:${apiPort}`,
+    ConnectionStrings__Default: String(local.ConnectionStrings.Default).replace(/Database=[^;]+/i, `Database=${database}`),
+    Database__MigrateOnStartup: "true",
+    Jwt__Secret: randomBytes(48).toString("base64"),
+    AdminSeed__Email: adminEmail,
+    AdminSeed__Password: adminPassword,
+    RateLimits__AuthPerMinute: "1000",
+    Storage__LocalPath: path.join(process.env.TEMP ?? "/tmp", database),
+  },
+};

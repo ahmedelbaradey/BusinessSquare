@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>BusinessSquare.Modules.Identity.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BusinessSquare.Modules.Identity.Application/BusinessSquare.Modules.Identity.Application.csproj" />
+    <ProjectReference Include="../../../BuildingBlocks/BusinessSquare.BuildingBlocks.Infrastructure/BusinessSquare.BuildingBlocks.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

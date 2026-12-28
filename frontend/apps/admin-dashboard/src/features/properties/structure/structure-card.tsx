@@ -1,0 +1,24 @@
+import type { Schemas } from "@bs/api-client";
+import { usePermission } from "@bs/auth/client";
+import { Card, EmptyState } from "@bs/ui";
+import { DialogButton } from "@/shared/dialog-button";
+import { permissions } from "@/shared/permissions";
+import { useText } from "@/shared/use-text";
+import { AddBuildingForm } from "./add-building-form";
+import { BuildingSection } from "./building-section";
+
+export function StructureCard({ property }: { property: Schemas["PropertyDto"] }) {
+  const t = useText();
+  const canEdit = usePermission(permissions.properties.edit);
+  return (
+    <Card
+      title={t("structure.title")}
+      actions={canEdit && <DialogButton label={t("structure.addBuilding")}>{(close) => <AddBuildingForm propertyId={property.id} close={close} />}</DialogButton>}
+    >
+      {property.buildings.length === 0 && <EmptyState title={t("structure.noBuildings")} />}
+      {property.buildings.map((x) => (
+        <BuildingSection key={x.id} propertyId={property.id} building={x} />
+      ))}
+    </Card>
+  );
+}

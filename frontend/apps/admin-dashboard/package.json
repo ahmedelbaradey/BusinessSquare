@@ -1,0 +1,28 @@
+{
+  "name": "@bs/admin-dashboard",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start -p 3001",
+    "type-check": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@bs/api-client": "workspace:*",
+    "@bs/auth": "workspace:*",
+    "@bs/localization": "workspace:*",
+    "@bs/ui": "workspace:*",
+    "@tanstack/react-query": "^5.109.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.3"
+  }
+}

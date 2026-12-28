@@ -1,0 +1,10 @@
+{
+  "name": "@bs/localization",
+  "version": "0.0.0",
+  "private": true,
+  "exports": { ".": "./src/index.tsx" },
+  "scripts": { "type-check": "tsc --noEmit" },
+  "dependencies": {},
+  "peerDependencies": { "react": "^19.0.0" },
+  "devDependencies": { "@types/react": "^19.0.0", "typescript": "^5.9.3" }
+}

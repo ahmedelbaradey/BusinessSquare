@@ -1,0 +1,22 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+TestResults/
+node_modules/
+.next/
+.turbo/
+dist/
+*.tsbuildinfo
+test-results/
+playwright-report/
+next-env.d.ts
+# secrets and local configuration
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+# uploaded files (local storage provider)
+storage/
+logs/

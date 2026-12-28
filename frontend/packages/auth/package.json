@@ -1,0 +1,10 @@
+{
+  "name": "@bs/auth",
+  "version": "0.0.0",
+  "private": true,
+  "exports": { "./server": "./src/server.ts", "./client": "./src/client.tsx", "./middleware": "./src/middleware.ts" },
+  "scripts": { "type-check": "tsc --noEmit" },
+  "dependencies": { "@bs/api-client": "workspace:*", "@tanstack/react-query": "^5.109.0", "next": "^16.5.3" },
+  "peerDependencies": { "react": "^19.0.0" },
+  "devDependencies": { "@types/node": "^24.0.0", "@types/react": "^19.0.0", "typescript": "^5.9.3" }
+}

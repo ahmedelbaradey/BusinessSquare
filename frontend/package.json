@@ -1,0 +1,21 @@
+{
+  "name": "business-square",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "type-check": "turbo run type-check",
+    "test:e2e": "playwright test",
+    "generate:api": "pnpm --filter @bs/api-client generate"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24",
+    "turbo": "^2.11.17",
+    "typescript": "^5.9.3"
+  }
+}
