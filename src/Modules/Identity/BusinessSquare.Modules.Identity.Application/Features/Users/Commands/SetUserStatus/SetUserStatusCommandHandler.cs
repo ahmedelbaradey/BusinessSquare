@@ -1,5 +1,6 @@
 using BusinessSquare.BuildingBlocks.Application;
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.Modules.Identity.Application.Abstractions;
 using BusinessSquare.Modules.Identity.Domain;
 
@@ -11,7 +12,7 @@ internal sealed class SetUserStatusCommandHandler(IUserStatusChanger statuses, I
     public async Task<BaseResponse<bool>> Handle(SetUserStatusCommand request, CancellationToken ct)
     {
         if (request.Id == currentUser.UserId)
-            throw new BusinessRuleException("user.cannot_change_own_status");
+            throw new BusinessRuleException(UserErrorCodes.CannotChangeOwnStatus);
 
         await statuses.ChangeAsync(request.Id, request.Status, request.Reason, ct);
         if (request.Status == AccountStatus.Suspended)

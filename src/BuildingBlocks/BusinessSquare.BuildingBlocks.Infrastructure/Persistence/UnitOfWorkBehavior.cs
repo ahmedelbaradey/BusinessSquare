@@ -1,9 +1,7 @@
 using System.Reflection;
 using BusinessSquare.BuildingBlocks.Application;
-using BusinessSquare.BuildingBlocks.Domain;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Npgsql;
 
 namespace BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 
@@ -22,20 +20,9 @@ public abstract class UnitOfWorkBehavior<TRequest, TResponse>(DbContext db, Asse
             return await next();
 
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        try
-        {
-            var response = await next();
-            await db.SaveChangesAsync(ct);
-            await transaction.CommitAsync(ct);
-            return response;
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            throw new ConflictException("common.concurrency_conflict");
-        }
-        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
-        {
-            throw new ConflictException("common.duplicate");
-        }
+        var response = await next();
+        await db.SaveChangesAsync(ct);
+        await transaction.CommitAsync(ct);
+        return response;
     }
 }

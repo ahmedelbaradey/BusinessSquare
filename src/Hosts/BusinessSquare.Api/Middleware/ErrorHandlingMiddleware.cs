@@ -1,9 +1,11 @@
 using System.Net;
+using BusinessSquare.Api.Errors;
 using BusinessSquare.BuildingBlocks.Application;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 
 namespace BusinessSquare.Api.Middleware;
 
-/// <summary>Answers every failure with the response envelope, including the framework's empty 401, 403 and 404 responses.</summary>
+/// <summary>Answers every failure with the response envelope, including the framework's empty responses such as 401 and 404.</summary>
 internal sealed class ErrorHandlingMiddleware(RequestDelegate next, ErrorDescriber errors)
 {
     public async Task InvokeAsync(HttpContext context)
@@ -26,9 +28,12 @@ internal sealed class ErrorHandlingMiddleware(RequestDelegate next, ErrorDescrib
         {
             BaseResponse<object>? response = context.Response.StatusCode switch
             {
-                401 => errors.Fail(HttpStatusCode.Unauthorized, "auth.required"),
-                403 => errors.Fail(HttpStatusCode.Forbidden, "common.forbidden"),
-                404 => errors.Fail(HttpStatusCode.NotFound, "common.not_found"),
+                401 => errors.Fail(HttpStatusCode.Unauthorized, AuthErrorCodes.Required),
+                403 => errors.Fail(HttpStatusCode.Forbidden, CommonErrorCodes.Forbidden),
+                404 => errors.Fail(HttpStatusCode.NotFound, CommonErrorCodes.NotFound),
+                405 => errors.Fail(HttpStatusCode.MethodNotAllowed, CommonErrorCodes.MethodNotAllowed),
+                413 => errors.Fail(HttpStatusCode.RequestEntityTooLarge, CommonErrorCodes.RequestTooLarge),
+                415 => errors.Fail(HttpStatusCode.UnsupportedMediaType, CommonErrorCodes.UnsupportedMediaType),
                 _ => null
             };
             if (response is not null) await WriteAsync(context, response);

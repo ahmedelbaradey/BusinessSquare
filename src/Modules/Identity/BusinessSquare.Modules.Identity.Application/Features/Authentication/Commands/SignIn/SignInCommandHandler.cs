@@ -1,5 +1,6 @@
 using System.Net;
 using BusinessSquare.BuildingBlocks.Application;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.Modules.Identity.Application.Abstractions;
 using BusinessSquare.Modules.Identity.Application.Features.Authentication.Dtos;
 
@@ -11,5 +12,5 @@ internal sealed class SignInCommandHandler(ISignInService signIn) : ICommandHand
     public async Task<BaseResponse<AuthTokens>> Handle(SignInCommand request, CancellationToken ct) =>
         await signIn.SignInAsync(request.Email, request.Password, request.Client, ct) is { } tokens
             ? Response.Success(tokens)
-            : Response.Failure<AuthTokens>(HttpStatusCode.Unauthorized, "auth.invalid_credentials");
+            : Response.Failure<AuthTokens>(HttpStatusCode.Unauthorized, AuthErrorCodes.InvalidCredentials);
 }

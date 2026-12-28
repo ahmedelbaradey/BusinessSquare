@@ -1,5 +1,6 @@
 using BusinessSquare.BuildingBlocks.Application;
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 using BusinessSquare.Modules.Inventory.Application.Abstractions;
 using BusinessSquare.Modules.Inventory.Application.Features.Units.Dtos;
@@ -38,5 +39,5 @@ internal sealed class UnitReader(InventoryDbContext db) : IUnitReader
             x.PhysicalStatus, x.AvailabilityStatus, x.CommercialStatus, x.PublicationStatus, null,
             x.Media.OrderBy(m => m.CreatedAt).Select(m => new UnitMediaDto(m.Id, m.Kind, m.FileName, m.ContentType, m.SizeBytes)).ToList(),
             x.CreatedAt, x.UpdatedAt, x.Version)).SingleOrDefaultAsync(ct)
-            ?? throw new NotFoundException("unit.not_found");
+            ?? throw new NotFoundException(UnitErrorCodes.NotFound);
 }

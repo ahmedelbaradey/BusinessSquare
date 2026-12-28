@@ -1,3 +1,4 @@
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.Modules.Properties.Domain;
 using FluentValidation;
 
@@ -17,7 +18,7 @@ internal sealed class PropertyDetailsValidator : AbstractValidator<PropertyDetai
         RuleFor(x => x.AddressEn).NotEmpty().MaximumLength(500);
         RuleFor(x => x.Latitude).InclusiveBetween(-90, 90);
         RuleFor(x => x.Longitude).InclusiveBetween(-180, 180);
-        RuleFor(x => x.Longitude).NotNull().When(x => x.Latitude is not null);
-        RuleFor(x => x.Latitude).NotNull().When(x => x.Longitude is not null);
+        RuleFor(x => x.Longitude).NotNull().WithErrorCode(ValidationErrorCodes.BothCoordinates).When(x => x.Latitude is not null);
+        RuleFor(x => x.Latitude).NotNull().WithErrorCode(ValidationErrorCodes.BothCoordinates).When(x => x.Longitude is not null);
     }
 }

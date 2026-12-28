@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.BuildingBlocks.Infrastructure;
 using BusinessSquare.Modules.Identity.Application.Abstractions;
 using BusinessSquare.Modules.Identity.Domain;
@@ -16,7 +17,7 @@ internal sealed class RoleWriter(IdentityModuleDbContext db, RoleManager<Role> r
     {
         var role = new Role { Name = name };
         var result = await roles.CreateAsync(role);
-        if (!result.Succeeded) throw new ConflictException("role.duplicate_name");
+        if (!result.Succeeded) throw new ConflictException(RoleErrorCodes.DuplicateName);
         await ApplyAsync(role, permissions);
         return role.Id;
     }
@@ -24,21 +25,21 @@ internal sealed class RoleWriter(IdentityModuleDbContext db, RoleManager<Role> r
     public async Task SetPermissionsAsync(Guid id, IReadOnlyCollection<string> permissions, CancellationToken ct)
     {
         var role = await FindAsync(id);
-        if (role.Name == SystemRoles.SuperAdmin) throw new BusinessRuleException("role.super_admin_is_fixed");
+        if (role.Name == SystemRoles.SuperAdmin) throw new BusinessRuleException(RoleErrorCodes.SuperAdminIsFixed);
         await ApplyAsync(role, permissions);
     }
 
     public async Task DeleteAsync(Guid id, CancellationToken ct)
     {
         var role = await FindAsync(id);
-        if (role.IsSystem) throw new BusinessRuleException("role.system_role");
-        if (await db.UserRoles.AnyAsync(x => x.RoleId == id, ct)) throw new BusinessRuleException("role.in_use");
+        if (role.IsSystem) throw new BusinessRuleException(RoleErrorCodes.SystemRole);
+        if (await db.UserRoles.AnyAsync(x => x.RoleId == id, ct)) throw new BusinessRuleException(RoleErrorCodes.InUse);
         await roles.DeleteAsync(role);
         audit.RecordAdministration(null, "RoleDeleted", role.Name!);
     }
 
     private async Task<Role> FindAsync(Guid id) =>
-        await roles.FindByIdAsync(id.ToString()) ?? throw new NotFoundException("role.not_found");
+        await roles.FindByIdAsync(id.ToString()) ?? throw new NotFoundException(RoleErrorCodes.NotFound);
 
     private async Task ApplyAsync(Role role, IReadOnlyCollection<string> permissions)
     {

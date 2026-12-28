@@ -1,3 +1,4 @@
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.Modules.Identity.Domain;
 using FluentValidation;
 
@@ -9,6 +10,6 @@ internal sealed class SetUserStatusCommandValidator : AbstractValidator<SetUserS
     {
         RuleFor(x => x.Status).IsInEnum();
         RuleFor(x => x.Reason).MaximumLength(500);
-        RuleFor(x => x.Reason).NotEmpty().When(x => x.Status == AccountStatus.Suspended);
+        RuleFor(x => x.Reason).NotEmpty().WithErrorCode(ValidationErrorCodes.SuspensionReasonRequired).When(x => x.Status == AccountStatus.Suspended);
     }
 }

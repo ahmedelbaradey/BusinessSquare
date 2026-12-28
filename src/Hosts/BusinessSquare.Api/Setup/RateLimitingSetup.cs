@@ -1,6 +1,7 @@
 using System.Net;
 using System.Threading.RateLimiting;
 using BusinessSquare.BuildingBlocks.Application;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.Modules.Identity.Api.Controllers;
 using BusinessSquare.Shared.Resources;
 using Microsoft.Extensions.Localization;
@@ -25,7 +26,7 @@ internal static class RateLimitingSetup
             {
                 var localizer = context.HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResources>>();
                 await context.HttpContext.Response.WriteAsJsonAsync(BuildingBlocks.Application.Response.Failure<object>(
-                    HttpStatusCode.TooManyRequests, "common.too_many_requests", localizer["common.too_many_requests"]), ct);
+                    HttpStatusCode.TooManyRequests, CommonErrorCodes.TooManyRequests, localizer[CommonErrorCodes.TooManyRequests]), ct);
             };
         });
         return services;

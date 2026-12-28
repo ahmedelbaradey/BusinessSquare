@@ -1,4 +1,5 @@
-import { NextResponse, type NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
+import { refuse } from "./refusal";
 
 /** Cookies are sent automatically, so a request that changes something must prove it came from this site. */
 export function isSameOrigin(request: NextRequest) {
@@ -6,5 +7,4 @@ export function isSameOrigin(request: NextRequest) {
   return origin !== null && URL.canParse(origin) && new URL(origin).host === request.headers.get("host");
 }
 
-export const crossOriginRefusal = () =>
-  NextResponse.json({ statusCode: 403, succeeded: false, code: "common.forbidden", message: null }, { status: 403 });
+export const crossOriginRefusal = () => refuse(403, "common.forbidden");

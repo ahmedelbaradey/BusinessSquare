@@ -3,7 +3,14 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 const host = path.resolve(__dirname, "../../src/Hosts/BusinessSquare.Api");
-const local = JSON.parse(readFileSync(path.join(host, "appsettings.Development.local.json"), "utf8").replace(/^\uFEFF/, ""));
+
+/** From the environment in CI, otherwise from this machine's development settings. */
+function serverConnection(): string {
+  const fromEnvironment = process.env.ConnectionStrings__Default;
+  if (fromEnvironment) return fromEnvironment;
+  const file = readFileSync(path.join(host, "appsettings.Development.local.json"), "utf8");
+  return JSON.parse(file.replace(/^\uFEFF/, "")).ConnectionStrings.Default;
+}
 
 // Playwright's workers load this file again; the first process decides and the rest inherit.
 process.env.E2E_DATABASE ??= `businesssquare_e2e_${Date.now()}`;
@@ -25,7 +32,7 @@ export const stack = {
   apiEnvironment: {
     ASPNETCORE_ENVIRONMENT: "E2E",
     ASPNETCORE_URLS: `http://localhost:${apiPort}`,
-    ConnectionStrings__Default: String(local.ConnectionStrings.Default).replace(/Database=[^;]+/i, `Database=${database}`),
+    ConnectionStrings__Default: serverConnection().replace(/Database=[^;]+/i, `Database=${database}`),
     Database__MigrateOnStartup: "true",
     Jwt__Secret: randomBytes(48).toString("base64"),
     AdminSeed__Email: adminEmail,

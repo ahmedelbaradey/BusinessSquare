@@ -1,3 +1,4 @@
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using FluentValidation;
 
 namespace BusinessSquare.Modules.Inventory.Application.Features.Media.Commands.UploadUnitMedia;
@@ -10,6 +11,6 @@ internal sealed class UploadUnitMediaCommandValidator : AbstractValidator<Upload
     {
         RuleFor(x => x.Kind).IsInEnum();
         RuleFor(x => x.FileName).NotEmpty().MaximumLength(200);
-        RuleFor(x => x.Content.Length).InclusiveBetween(1, MaxBytes).OverridePropertyName("File");
+        RuleFor(x => x.Content.Length).InclusiveBetween(1, MaxBytes).WithErrorCode(ValidationErrorCodes.FileSize).OverridePropertyName("File");
     }
 }

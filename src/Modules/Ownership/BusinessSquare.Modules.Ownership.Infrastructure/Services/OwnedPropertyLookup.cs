@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.Shared.Contracts;
 
 namespace BusinessSquare.Modules.Ownership.Infrastructure.Services;
@@ -7,5 +8,5 @@ namespace BusinessSquare.Modules.Ownership.Infrastructure.Services;
 internal sealed class OwnedPropertyLookup(IPropertyDirectory properties)
 {
     public async Task<PropertySummary> FindAsync(Guid id, CancellationToken ct) =>
-        await properties.FindPropertyAsync(id, ct) ?? throw new NotFoundException("property.not_found");
+        await properties.FindPropertyAsync(id, ct) ?? throw new NotFoundException(PropertyErrorCodes.NotFound);
 }

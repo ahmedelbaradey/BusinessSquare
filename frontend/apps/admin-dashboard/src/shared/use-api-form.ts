@@ -16,7 +16,7 @@ export function useApiForm<T extends FieldValues>(defaultValues: DefaultValues<T
     const fields = error instanceof ApiError ? error.fields : [];
     const known = fields.filter((x) => get(values, x.field) !== undefined);
     for (const x of known) form.setError(x.field as Path<T>, { message: x.message });
-    const others = fields.filter((x) => !known.includes(x)).map((x) => x.message);
+    const others = fields.filter((x) => !known.includes(x)).map((x) => `${x.field}: ${x.message}`);
     if (known.length === 0 || others.length > 0) setFormError(others.join(" ") || errorText(error));
   };
 

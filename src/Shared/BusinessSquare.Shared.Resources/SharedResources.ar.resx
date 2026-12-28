@@ -67,4 +67,32 @@
   <data name="agreement.type_does_not_match_property" xml:space="preserve"><value>يجب أن يطابق نوع الاتفاقية نموذج تشغيل العقار.</value></data>
   <data name="agreement.party_is_not_owner" xml:space="preserve"><value>المالك المحدد لا يملك العقار في تاريخ البداية.</value></data>
   <data name="agreement.invalid_transition" xml:space="preserve"><value>لا يمكن تغيير حالة الاتفاقية بهذا الشكل.</value></data>
+  <data name="common.in_use" xml:space="preserve"><value>ما زالت سجلات أخرى مرتبطة بهذا السجل.</value></data>
+  <data name="common.invalid_data" xml:space="preserve"><value>البيانات تخالف إحدى القواعد ولم يتم حفظها.</value></data>
+  <data name="common.try_again" xml:space="preserve"><value>يقوم شخص آخر بتعديل البيانات نفسها. حاول مرة أخرى.</value></data>
+  <data name="common.service_unavailable" xml:space="preserve"><value>الخدمة غير متاحة مؤقتًا. حاول مرة أخرى بعد قليل.</value></data>
+  <data name="common.storage_unavailable" xml:space="preserve"><value>لا يمكن حفظ الملفات أو فتحها الآن. حاول مرة أخرى بعد قليل.</value></data>
+  <data name="common.request_too_large" xml:space="preserve"><value>حجم الطلب أكبر من المسموح.</value></data>
+  <data name="common.unsupported_media_type" xml:space="preserve"><value>نوع المحتوى غير مدعوم.</value></data>
+  <data name="common.method_not_allowed" xml:space="preserve"><value>هذا العنوان لا يدعم هذه العملية.</value></data>
+  <data name="validation.required" xml:space="preserve"><value>هذا الحقل مطلوب.</value></data>
+  <data name="validation.too_long" xml:space="preserve"><value>الحد الأقصى {MaxLength} حرفًا.</value></data>
+  <data name="validation.invalid_format" xml:space="preserve"><value>الصيغة غير صحيحة.</value></data>
+  <data name="validation.invalid_email" xml:space="preserve"><value>أدخل بريدًا إلكترونيًا صحيحًا.</value></data>
+  <data name="validation.not_an_option" xml:space="preserve"><value>اختر أحد الخيارات المتاحة.</value></data>
+  <data name="validation.out_of_range" xml:space="preserve"><value>أدخل قيمة من {From} إلى {To}.</value></data>
+  <data name="validation.too_small" xml:space="preserve"><value>أدخل قيمة أكبر من {ComparisonValue}.</value></data>
+  <data name="validation.below_minimum" xml:space="preserve"><value>أدخل {ComparisonValue} أو أكثر.</value></data>
+  <data name="validation.too_large" xml:space="preserve"><value>أدخل قيمة أقل من {ComparisonValue}.</value></data>
+  <data name="validation.above_maximum" xml:space="preserve"><value>أدخل {ComparisonValue} أو أقل.</value></data>
+  <data name="validation.too_many_decimals" xml:space="preserve"><value>الحد الأقصى للخانات العشرية هو {ExpectedScale}.</value></data>
+  <data name="validation.invalid_value" xml:space="preserve"><value>هذه القيمة غير صحيحة.</value></data>
+  <data name="validation.code_format" xml:space="preserve"><value>استخدم حروفًا إنجليزية وأرقامًا وشرطات فقط.</value></data>
+  <data name="validation.password_unchanged" xml:space="preserve"><value>يجب أن تختلف كلمة المرور الجديدة عن الحالية.</value></data>
+  <data name="validation.unknown_permission" xml:space="preserve"><value>هذه الصلاحية غير موجودة.</value></data>
+  <data name="validation.unsupported_language" xml:space="preserve"><value>اختر العربية (ar) أو الإنجليزية (en).</value></data>
+  <data name="validation.suspension_reason_required" xml:space="preserve"><value>اذكر سبب إيقاف المستخدم.</value></data>
+  <data name="validation.file_size" xml:space="preserve"><value>يجب ألا يكون الملف فارغًا أو أكبر من 10 ميجابايت.</value></data>
+  <data name="validation.ends_before_start" xml:space="preserve"><value>لا يمكن أن يسبق تاريخ النهاية تاريخ البداية.</value></data>
+  <data name="validation.both_coordinates" xml:space="preserve"><value>أدخل خط العرض وخط الطول معًا، أو اتركهما فارغين.</value></data>
 </root>

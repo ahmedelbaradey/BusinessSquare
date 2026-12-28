@@ -1,5 +1,6 @@
 using BusinessSquare.BuildingBlocks.Application;
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 using BusinessSquare.Modules.Organizations.Application.Abstractions;
 using BusinessSquare.Modules.Organizations.Application.Features.Organizations.Commands.CreateOrganization;
@@ -16,12 +17,12 @@ internal sealed class OrganizationWriter(OrganizationRepository repository, IAcc
         Organization organization;
         if (command.ParentOrganizationId is { } parentId)
         {
-            var parent = await repository.FindAsync(parentId, ct) ?? throw new NotFoundException("organization.not_found");
+            var parent = await repository.FindAsync(parentId, ct) ?? throw new NotFoundException(OrganizationErrorCodes.NotFound);
             organization = Organization.CreateBranch(parent, command.Code, command.NameAr, command.NameEn);
         }
         else
         {
-            if (!scope.IsUnrestricted) throw new ForbiddenException("organization.only_super_admin_creates_companies");
+            if (!scope.IsUnrestricted) throw new ForbiddenException(OrganizationErrorCodes.OnlySuperAdminCreatesCompanies);
             organization = Organization.CreateCompany(command.Code, command.NameAr, command.NameEn, command.CommercialRegistrationNumber, command.TaxNumber);
         }
         repository.Add(organization);
@@ -30,7 +31,7 @@ internal sealed class OrganizationWriter(OrganizationRepository repository, IAcc
 
     public async Task UpdateAsync(UpdateOrganizationCommand command, CancellationToken ct)
     {
-        var organization = await repository.FindAsync(command.Id, ct) ?? throw new NotFoundException("organization.not_found");
+        var organization = await repository.FindAsync(command.Id, ct) ?? throw new NotFoundException(OrganizationErrorCodes.NotFound);
         repository.ExpectVersion(organization, command.Version);
         organization.Update(command.NameAr, command.NameEn, command.CommercialRegistrationNumber, command.TaxNumber, command.IsActive);
     }

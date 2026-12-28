@@ -1,5 +1,6 @@
 using BusinessSquare.BuildingBlocks.Application;
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.Modules.Tenancy.Application.Abstractions;
 using BusinessSquare.Shared.Contracts;
 
@@ -9,7 +10,7 @@ internal sealed class AddTenantMemberCommandHandler(ITenantMembershipWriter memb
 {
     public async Task<BaseResponse<bool>> Handle(AddTenantMemberCommand request, CancellationToken ct)
     {
-        if (!await users.ExistsAsync(request.UserId, ct)) throw new NotFoundException("user.not_found");
+        if (!await users.ExistsAsync(request.UserId, ct)) throw new NotFoundException(UserErrorCodes.NotFound);
         await memberships.AddAsync(request.TenantId, request.UserId, request.Role, ct);
         return Response.Success(true);
     }

@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.Modules.Identity.Application.Abstractions;
 using BusinessSquare.Modules.Identity.Domain;
 using BusinessSquare.Modules.Identity.Infrastructure.Persistence;
@@ -10,7 +11,7 @@ internal sealed class UserMembershipAssigner(IdentityModuleDbContext db, UserAud
 {
     public async Task SetAsync(Guid userId, IReadOnlyCollection<Guid> organizationIds, CancellationToken ct)
     {
-        if (!await db.Users.AnyAsync(x => x.Id == userId, ct)) throw new NotFoundException("user.not_found");
+        if (!await db.Users.AnyAsync(x => x.Id == userId, ct)) throw new NotFoundException(UserErrorCodes.NotFound);
 
         var current = await db.OrganizationMemberships.Where(x => x.UserId == userId).ToListAsync(ct);
         db.OrganizationMemberships.RemoveRange(current.Where(x => !organizationIds.Contains(x.OrganizationId)));

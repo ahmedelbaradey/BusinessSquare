@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 
 namespace BusinessSquare.Modules.Ownership.Domain;
 
@@ -8,7 +9,7 @@ namespace BusinessSquare.Modules.Ownership.Domain;
 /// </summary>
 public sealed class OwnershipAgreement : AuditedEntity
 {
-    private static readonly StateMachine<AgreementStatus> Transitions = new("agreement.invalid_transition", new Dictionary<AgreementStatus, AgreementStatus[]>
+    private static readonly StateMachine<AgreementStatus> Transitions = new(AgreementErrorCodes.InvalidTransition, new Dictionary<AgreementStatus, AgreementStatus[]>
     {
         [AgreementStatus.Draft] = [AgreementStatus.Active, AgreementStatus.Terminated],
         [AgreementStatus.Active] = [AgreementStatus.Terminated]
@@ -32,9 +33,9 @@ public sealed class OwnershipAgreement : AuditedEntity
         Guid propertyId, Guid operatorOrganizationId, Guid ownerId, AgreementType type, string referenceNumber, DateOnly start, DateOnly? end,
         string operatingModel, IReadOnlyCollection<PropertyOwnership> ownerships)
     {
-        if (end < start) throw new BusinessRuleException("agreement.invalid_period");
-        if (type.ToString() != operatingModel) throw new BusinessRuleException("agreement.type_does_not_match_property");
-        if (!ownerships.Any(x => x.OwnerId == ownerId && x.Covers(start))) throw new BusinessRuleException("agreement.party_is_not_owner");
+        if (end < start) throw new BusinessRuleException(AgreementErrorCodes.InvalidPeriod);
+        if (type.ToString() != operatingModel) throw new BusinessRuleException(AgreementErrorCodes.TypeDoesNotMatchProperty);
+        if (!ownerships.Any(x => x.OwnerId == ownerId && x.Covers(start))) throw new BusinessRuleException(AgreementErrorCodes.PartyIsNotOwner);
         return new OwnershipAgreement
         {
             PropertyId = propertyId, OperatorOrganizationId = operatorOrganizationId, OwnerId = ownerId, Type = type,

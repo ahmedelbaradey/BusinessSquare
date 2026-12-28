@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 
 namespace BusinessSquare.Modules.Inventory.Domain;
 
@@ -48,7 +49,7 @@ public sealed class Unit : AuditedEntity
 
     public void Update(UnitLocation location, UnitDetails details)
     {
-        if (location.PropertyId != PropertyId) throw new BusinessRuleException("unit.cannot_change_property");
+        if (location.PropertyId != PropertyId) throw new BusinessRuleException(UnitErrorCodes.CannotChangeProperty);
         BuildingId = location.BuildingId;
         FloorId = location.FloorId;
         ChangeDetails(details);
@@ -58,7 +59,7 @@ public sealed class Unit : AuditedEntity
     {
         UnitTransitions.Physical.EnsureCanMove(PhysicalStatus, next);
         if (next != PhysicalStatus.Ready && AvailabilityStatus != AvailabilityStatus.Unavailable)
-            throw new BusinessRuleException("unit.must_be_unavailable_first");
+            throw new BusinessRuleException(UnitErrorCodes.MustBeUnavailableFirst);
         PhysicalStatus = next;
     }
 
@@ -66,11 +67,11 @@ public sealed class Unit : AuditedEntity
     {
         UnitTransitions.Availability.EnsureCanMove(AvailabilityStatus, next);
         if (next != AvailabilityStatus.Unavailable && PhysicalStatus != PhysicalStatus.Ready)
-            throw new BusinessRuleException("unit.must_be_ready_first");
+            throw new BusinessRuleException(UnitErrorCodes.MustBeReadyFirst);
         if (next == AvailabilityStatus.Occupied && CommercialStatus != CommercialStatus.Leased)
-            throw new BusinessRuleException("unit.must_be_leased_first");
+            throw new BusinessRuleException(UnitErrorCodes.MustBeLeasedFirst);
         if (next == AvailabilityStatus.Available && CommercialStatus == CommercialStatus.Leased)
-            throw new BusinessRuleException("unit.lease_must_end_first");
+            throw new BusinessRuleException(UnitErrorCodes.LeaseMustEndFirst);
         AvailabilityStatus = next;
         WithdrawIfNotMarketable();
     }
@@ -79,34 +80,34 @@ public sealed class Unit : AuditedEntity
     {
         UnitTransitions.Commercial.EnsureCanMove(CommercialStatus, next);
         if (AvailabilityStatus == AvailabilityStatus.Occupied)
-            throw new BusinessRuleException("unit.must_be_vacated_first");
+            throw new BusinessRuleException(UnitErrorCodes.MustBeVacatedFirst);
         if (next == CommercialStatus.Leased && AvailabilityStatus == AvailabilityStatus.Available)
-            throw new BusinessRuleException("unit.must_be_reserved_first");
+            throw new BusinessRuleException(UnitErrorCodes.MustBeReservedFirst);
         CommercialStatus = next;
         WithdrawIfNotMarketable();
     }
 
     public void Publish()
     {
-        if (!IsMarketable) throw new BusinessRuleException("unit.not_marketable");
+        if (!IsMarketable) throw new BusinessRuleException(UnitErrorCodes.NotMarketable);
         PublicationStatus = PublicationStatus.Published;
     }
 
     public void Unpublish()
     {
-        if (PublicationStatus != PublicationStatus.Published) throw new BusinessRuleException("unit.not_published");
+        if (PublicationStatus != PublicationStatus.Published) throw new BusinessRuleException(UnitErrorCodes.NotPublished);
         PublicationStatus = PublicationStatus.Unpublished;
     }
 
     public void EnsureCanBeDeleted()
     {
         if (AvailabilityStatus is AvailabilityStatus.Occupied or AvailabilityStatus.Reserved || CommercialStatus == CommercialStatus.Leased)
-            throw new BusinessRuleException("unit.in_use");
+            throw new BusinessRuleException(UnitErrorCodes.InUse);
     }
 
     public UnitMedia AddMedia(UnitMediaKind kind, string storageKey, string fileName, string contentType, long sizeBytes)
     {
-        if (_media.Count >= MaxMedia) throw new BusinessRuleException("unit.too_many_files", MaxMedia);
+        if (_media.Count >= MaxMedia) throw new BusinessRuleException(UnitErrorCodes.TooManyFiles, MaxMedia);
         var media = new UnitMedia(Id, kind, storageKey, fileName, contentType, sizeBytes);
         _media.Add(media);
         return media;

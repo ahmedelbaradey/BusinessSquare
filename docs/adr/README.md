@@ -8,3 +8,4 @@
 6. [Unit statuses and occupancy](0006-unit-statuses.md)
 7. [File storage](0007-file-storage.md)
 8. [Admin dashboard and API access](0008-admin-dashboard.md)
+9. [Errors and messages](0009-errors-and-messages.md)

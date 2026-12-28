@@ -17,6 +17,8 @@ export const ar: Record<MessageKey, string> = {
   "common.loading": "جارٍ التحميل…",
   "common.retry": "إعادة المحاولة",
   "common.unexpectedError": "حدث خطأ ما. تحقق من الاتصال وحاول مرة أخرى.",
+  "common.serviceUnavailable": "الخدمة غير متاحة مؤقتًا. حاول مرة أخرى بعد قليل.",
+  "common.requestTooLarge": "حجم الملف أكبر من المسموح.",
   "common.save": "حفظ",
   "common.cancel": "إلغاء",
   "common.edit": "تعديل",
