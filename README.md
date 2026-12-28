@@ -6,7 +6,7 @@ organizations, tenants, properties, units, ownership, and the staff admin dashbo
 | Part | Technology |
 |---|---|
 | API | .NET 10, ASP.NET Core, modular monolith, CQRS with MediatR, EF Core, PostgreSQL 17 |
-| Admin dashboard | Next.js, React, TypeScript, TanStack Query (pnpm workspace, Turborepo) |
+| Admin dashboard | Next.js, React, TypeScript, TanStack Query (pnpm workspace) |
 
 ## Run it locally
 
