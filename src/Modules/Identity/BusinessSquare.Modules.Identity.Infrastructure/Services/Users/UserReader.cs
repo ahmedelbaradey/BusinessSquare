@@ -1,5 +1,6 @@
 using BusinessSquare.BuildingBlocks.Application;
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 using BusinessSquare.Modules.Identity.Application.Abstractions;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Dtos;
@@ -24,7 +25,7 @@ internal sealed class UserReader(IdentityModuleDbContext db) : IUserReader
     }
 
     public async Task<UserDto> GetAsync(Guid id, CancellationToken ct) =>
-        await Project(db.Users.AsNoTracking().Where(x => x.Id == id)).SingleOrDefaultAsync(ct) ?? throw new NotFoundException("user.not_found");
+        await Project(db.Users.AsNoTracking().Where(x => x.Id == id)).SingleOrDefaultAsync(ct) ?? throw new NotFoundException(UserErrorCodes.NotFound);
 
     private static IQueryable<UserDto> Project(IQueryable<User> source) => source.Select(x => new UserDto(
         x.Id, x.FullName, x.Email!, x.PhoneNumber, x.PreferredLanguage, x.AccountStatus,

@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 using BusinessSquare.Modules.Properties.Application.Abstractions;
 using BusinessSquare.Modules.Properties.Application.Features.Properties.Commands.CreateProperty;
@@ -16,7 +17,7 @@ internal sealed class PropertyWriter(
     public async Task<Guid> CreateAsync(CreatePropertyCommand command, CancellationToken ct)
     {
         // The directory only knows organizations inside the caller's scope, so this is the access check too.
-        if (!await organizations.IsActiveAsync(command.OperatorOrganizationId, ct)) throw new NotFoundException("organization.not_found");
+        if (!await organizations.IsActiveAsync(command.OperatorOrganizationId, ct)) throw new NotFoundException(OrganizationErrorCodes.NotFound);
         var property = Property.Create(command.OperatorOrganizationId, command.Code, command.OperatingModel, command.Details);
         repository.Add(property);
         return property.Id;
@@ -33,10 +34,10 @@ internal sealed class PropertyWriter(
     {
         var property = await FindAsync(id, ct);
         await structureLock.AcquireAsync(id, ct);
-        if (await repository.HasBuildingsAsync(id, ct) || await units.AnyInPropertyAsync(id, ct)) throw new BusinessRuleException("property.not_empty");
+        if (await repository.HasBuildingsAsync(id, ct) || await units.AnyInPropertyAsync(id, ct)) throw new BusinessRuleException(PropertyErrorCodes.NotEmpty);
         repository.Remove(property);
     }
 
     private async Task<Property> FindAsync(Guid id, CancellationToken ct) =>
-        await repository.FindAsync(id, ct) ?? throw new NotFoundException("property.not_found");
+        await repository.FindAsync(id, ct) ?? throw new NotFoundException(PropertyErrorCodes.NotFound);
 }

@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 
 namespace BusinessSquare.Modules.Tenancy.Domain;
 
@@ -42,12 +43,12 @@ public sealed class Tenant : AuditedEntity
     public TenantMembership AddMember(Guid userId, TenantMemberRole role)
     {
         if (_memberships.Any(x => x.UserId == userId))
-            throw new ConflictException("tenant.already_member");
+            throw new ConflictException(TenantErrorCodes.AlreadyMember);
         var membership = new TenantMembership(Id, userId, role);
         _memberships.Add(membership);
         return membership;
     }
 
     public void RemoveMember(Guid userId) =>
-        _memberships.Remove(_memberships.SingleOrDefault(x => x.UserId == userId) ?? throw new NotFoundException("tenant.member_not_found"));
+        _memberships.Remove(_memberships.SingleOrDefault(x => x.UserId == userId) ?? throw new NotFoundException(TenantErrorCodes.MemberNotFound));
 }

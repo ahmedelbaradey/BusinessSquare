@@ -26,9 +26,9 @@ builder.Services.AddPropertyModule();
 builder.Services.AddInventoryModule();
 builder.Services.AddOwnershipModule();
 builder.Services.AddMediatR(options => options.RegisterServicesFromAssemblyContaining<DashboardController>());
-builder.Services.AddSingleton<ErrorDescriber>();
+builder.Services.AddErrorHandling().AddLocalizedValidation();
 builder.Services.AddApiJson().AddMalformedRequestResponses().AddApiLocalization().AddAuthRateLimiting().AddTrustedProxies(builder.Configuration);
-builder.Services.AddOpenApi();
+builder.Services.AddApiDescription();
 builder.Services.AddHealthChecks().AddNpgSql(provider => provider.GetRequiredService<IConfiguration>().GetConnectionString("Default")!);
 
 var app = builder.Build();
@@ -39,7 +39,11 @@ app.UseMiddleware<ErrorHandlingMiddleware>();
 if (!app.Environment.IsDevelopment()) app.UseHsts();
 // Before authorization, which would otherwise refuse the page's own files.
 if (app.Environment.IsDevelopment())
-    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Business Square API v1"));
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "Business Square API v1");
+        options.EnablePersistAuthorization();
+    });
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseMiddleware<AccessScopeMiddleware>();

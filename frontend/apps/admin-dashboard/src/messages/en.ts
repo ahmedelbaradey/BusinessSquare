@@ -15,6 +15,8 @@ export const en = {
   "common.loading": "Loading…",
   "common.retry": "Try again",
   "common.unexpectedError": "Something went wrong. Check your connection and try again.",
+  "common.serviceUnavailable": "The service is temporarily unavailable. Please try again shortly.",
+  "common.requestTooLarge": "The file is too large.",
   "common.save": "Save",
   "common.cancel": "Cancel",
   "common.edit": "Edit",

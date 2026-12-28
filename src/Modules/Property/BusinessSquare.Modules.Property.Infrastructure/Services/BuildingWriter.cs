@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 using BusinessSquare.Modules.Properties.Application.Abstractions;
 using BusinessSquare.Modules.Properties.Application.Features.Buildings.Commands.AddBuilding;
@@ -16,7 +17,7 @@ internal sealed class BuildingWriter(
     public async Task<Guid> AddAsync(AddBuildingCommand command, CancellationToken ct)
     {
         await structureLock.AcquireAsync(command.PropertyId, ct);
-        var property = await properties.FindAsync(command.PropertyId, ct) ?? throw new NotFoundException("property.not_found");
+        var property = await properties.FindAsync(command.PropertyId, ct) ?? throw new NotFoundException(PropertyErrorCodes.NotFound);
         var building = new Building(property.Id, command.Code, command.NameAr, command.NameEn);
         repository.Add(building);
         return building.Id;
@@ -33,10 +34,10 @@ internal sealed class BuildingWriter(
     {
         await structureLock.AcquireAsync(propertyId, ct);
         var building = await FindAsync(propertyId, buildingId, ct);
-        if (await repository.HasFloorsAsync(buildingId, ct) || await units.AnyInBuildingAsync(buildingId, ct)) throw new BusinessRuleException("building.not_empty");
+        if (await repository.HasFloorsAsync(buildingId, ct) || await units.AnyInBuildingAsync(buildingId, ct)) throw new BusinessRuleException(BuildingErrorCodes.NotEmpty);
         repository.Remove(building);
     }
 
     private async Task<Building> FindAsync(Guid propertyId, Guid buildingId, CancellationToken ct) =>
-        await repository.FindAsync(propertyId, buildingId, ct) ?? throw new NotFoundException("building.not_found");
+        await repository.FindAsync(propertyId, buildingId, ct) ?? throw new NotFoundException(BuildingErrorCodes.NotFound);
 }

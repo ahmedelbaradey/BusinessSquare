@@ -4,9 +4,10 @@ import { forwardedHeaders } from "./forwarded-headers";
 import { crossOriginRefusal, isSameOrigin } from "./same-origin";
 import { writeTokens } from "./token-cookies";
 import type { AuthTokens } from "./tokens";
+import { orUnavailable } from "./unavailable";
 
 /** Signs in with the API and keeps the tokens in cookies. The browser only learns whether it worked. */
-export async function signInRoute(request: NextRequest) {
+export const signInRoute = orUnavailable(async (request: NextRequest) => {
   if (!isSameOrigin(request)) return crossOriginRefusal();
   const response = await fetch(`${apiBaseUrl()}/api/v1/auth/sign-in`, {
     method: "POST",
@@ -20,4 +21,4 @@ export async function signInRoute(request: NextRequest) {
   const result = NextResponse.json({ ...envelope, data: true });
   writeTokens(result, envelope.data);
   return result;
-}
+});

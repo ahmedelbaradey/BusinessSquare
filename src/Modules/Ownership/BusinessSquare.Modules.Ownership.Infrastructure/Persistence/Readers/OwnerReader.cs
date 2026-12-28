@@ -1,5 +1,6 @@
 using BusinessSquare.BuildingBlocks.Application;
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 using BusinessSquare.Modules.Ownership.Application.Abstractions;
 using BusinessSquare.Modules.Ownership.Application.Features.Owners.Dtos;
@@ -24,7 +25,7 @@ internal sealed class OwnerReader(OwnershipDbContext db) : IOwnerReader
 
     public async Task<OwnerDto> GetAsync(Guid id, CancellationToken ct) =>
         await Project(db.Owners.AsNoTracking().Where(x => x.Id == id)).SingleOrDefaultAsync(ct)
-            ?? throw new NotFoundException("owner.not_found");
+            ?? throw new NotFoundException(OwnerErrorCodes.NotFound);
 
     private static IQueryable<OwnerDto> Project(IQueryable<Owner> source) => source.Select(x =>
         new OwnerDto(x.Id, x.Type, x.NameAr, x.NameEn, x.IdentificationNumber, x.Email, x.Phone, x.RegisteredByOrganizationId, x.Version));

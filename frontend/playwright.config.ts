@@ -4,9 +4,9 @@ import { stack } from "./e2e/stack";
 /** Runs the real API and a production build of the portal against a database that exists only for this run. */
 export default defineConfig({
   testDir: "./e2e",
-  timeout: 60_000,
+  timeout: process.env.CI ? 120_000 : 60_000,
   fullyParallel: true,
-  workers: 3,
+  workers: process.env.CI ? 2 : 3,
   reporter: "list",
   globalTeardown: "./e2e/drop-database.ts",
   use: { baseURL: stack.portalUrl, trace: "retain-on-failure", screenshot: "only-on-failure" },

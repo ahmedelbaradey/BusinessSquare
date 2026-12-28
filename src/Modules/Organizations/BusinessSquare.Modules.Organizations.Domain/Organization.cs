@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 
 namespace BusinessSquare.Modules.Organizations.Domain;
 
@@ -28,7 +29,7 @@ public sealed class Organization : AuditedEntity
     public static Organization CreateBranch(Organization parent, string code, string nameAr, string nameEn)
     {
         if (parent.Type != OrganizationType.OperatingCompany)
-            throw new BusinessRuleException("organization.branch_parent_must_be_company");
+            throw new BusinessRuleException(OrganizationErrorCodes.BranchParentMustBeCompany);
         return new() { Code = code, NameAr = nameAr, NameEn = nameEn, Type = OrganizationType.Branch, ParentOrganizationId = parent.Id };
     }
 

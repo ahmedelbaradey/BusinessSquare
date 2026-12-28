@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 
 namespace BusinessSquare.Modules.Ownership.Domain;
 
@@ -23,8 +24,8 @@ public sealed class PropertyOwnership : AuditedEntity
     public static PropertyOwnership Assign(
         Guid propertyId, Guid operatorOrganizationId, Guid ownerId, decimal share, DateOnly from, DateOnly? to, IReadOnlyCollection<PropertyOwnership> existing)
     {
-        if (share is <= 0 or > 100) throw new BusinessRuleException("ownership.invalid_share");
-        if (to < from) throw new BusinessRuleException("ownership.invalid_period");
+        if (share is <= 0 or > 100) throw new BusinessRuleException(OwnershipErrorCodes.InvalidShare);
+        if (to < from) throw new BusinessRuleException(OwnershipErrorCodes.InvalidPeriod);
 
         var ownership = new PropertyOwnership
         {
@@ -32,19 +33,19 @@ public sealed class PropertyOwnership : AuditedEntity
             SharePercentage = share, EffectiveFrom = from, EffectiveTo = to
         };
         var overlapping = existing.Where(ownership.Overlaps).ToList();
-        if (overlapping.Any(x => x.OwnerId == ownerId)) throw new BusinessRuleException("ownership.owner_already_assigned");
+        if (overlapping.Any(x => x.OwnerId == ownerId)) throw new BusinessRuleException(OwnershipErrorCodes.OwnerAlreadyAssigned);
 
         // The total can only peak on a day when some share begins.
         var peak = overlapping.Select(x => x.EffectiveFrom).Append(from)
             .Where(ownership.Covers)
             .Max(day => overlapping.Where(x => x.Covers(day)).Sum(x => x.SharePercentage));
-        if (peak + share > 100) throw new BusinessRuleException("ownership.exceeds_100", 100 - peak);
+        if (peak + share > 100) throw new BusinessRuleException(OwnershipErrorCodes.Exceeds100, 100 - peak);
         return ownership;
     }
 
     public void End(DateOnly lastDay)
     {
-        if (lastDay < EffectiveFrom || lastDay > EffectiveTo) throw new BusinessRuleException("ownership.invalid_period");
+        if (lastDay < EffectiveFrom || lastDay > EffectiveTo) throw new BusinessRuleException(OwnershipErrorCodes.InvalidPeriod);
         EffectiveTo = lastDay;
     }
 

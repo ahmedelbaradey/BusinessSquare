@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 using BusinessSquare.Modules.Ownership.Application.Abstractions;
 using BusinessSquare.Modules.Ownership.Application.Features.Agreements.Commands.ChangeAgreementStatus;
@@ -22,7 +23,7 @@ internal sealed class AgreementWriter(
 
     public async Task ChangeStatusAsync(ChangeAgreementStatusCommand command, CancellationToken ct)
     {
-        var agreement = await repository.FindAsync(command.PropertyId, command.AgreementId, ct) ?? throw new NotFoundException("agreement.not_found");
+        var agreement = await repository.FindAsync(command.PropertyId, command.AgreementId, ct) ?? throw new NotFoundException(AgreementErrorCodes.NotFound);
         repository.ExpectVersion(agreement, command.Version);
         agreement.MoveTo(command.Status);
     }

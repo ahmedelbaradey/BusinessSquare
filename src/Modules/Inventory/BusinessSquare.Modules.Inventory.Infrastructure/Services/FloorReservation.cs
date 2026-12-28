@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 using BusinessSquare.Modules.Inventory.Domain;
 using BusinessSquare.Modules.Inventory.Infrastructure.Persistence;
@@ -22,5 +23,5 @@ internal sealed class FloorReservation(InventoryDbContext db, IPropertyDirectory
     }
 
     private async Task<FloorLocation> FindAsync(Guid floorId, CancellationToken ct) =>
-        await properties.FindFloorAsync(floorId, ct) ?? throw new NotFoundException("floor.not_found");
+        await properties.FindFloorAsync(floorId, ct) ?? throw new NotFoundException(FloorErrorCodes.NotFound);
 }

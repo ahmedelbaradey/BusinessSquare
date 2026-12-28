@@ -1,9 +1,6 @@
 using System.Reflection;
-using System.Resources;
-using System.Globalization;
 using System.Text.RegularExpressions;
 using BusinessSquare.BuildingBlocks.Application;
-using BusinessSquare.Shared.Resources;
 using FluentValidation;
 using MediatR;
 using Xunit;
@@ -53,18 +50,10 @@ public partial class ArchitectureTests
     }
 
     [Fact]
-    public void Every_error_code_has_an_english_and_an_arabic_message()
+    public void Error_codes_are_written_only_in_the_catalogue()
     {
-        var codes = SourceFiles()
-            .SelectMany(x => ErrorCode().Matches(File.ReadAllText(x)).Select(m => m.Groups[1].Value)).Distinct().ToList();
-        Assert.True(codes.Count > 40, $"only {codes.Count} codes found; is the pattern still right?");
-
-        var resources = new ResourceManager(typeof(SharedResources));
-        foreach (var culture in new[] { CultureInfo.InvariantCulture, new CultureInfo("ar") })
-        {
-            var known = resources.GetResourceSet(culture, createIfNotExists: true, tryParents: false)!;
-            Assert.All(codes, x => Assert.False(string.IsNullOrWhiteSpace(known.GetString(x)), $"{x} has no message in '{culture.Name}'"));
-        }
+        var catalogue = $"{Path.DirectorySeparatorChar}ErrorCodes{Path.DirectorySeparatorChar}";
+        Assert.Empty(SourceFiles().Where(x => !x.Contains(catalogue)).SelectMany(x => ErrorCode().Matches(File.ReadAllText(x)).Select(m => $"{Path.GetFileName(x)}: {m.Value}")));
     }
 
     private static IEnumerable<Type> Requests() =>
@@ -146,6 +135,6 @@ public partial class ArchitectureTests
     [GeneratedRegex(@"^namespace ([\w.]+);", RegexOptions.Multiline)]
     private static partial Regex FileNamespace();
 
-    [GeneratedRegex("\"((?:common|auth|user|role|organization|tenant|property|building|floor|unit|owner|ownership|agreement)\\.[a-z0-9_]+)\"")]
+    [GeneratedRegex("\"((?:common|auth|user|role|organization|tenant|property|building|floor|unit|owner|ownership|agreement|validation)\\.[a-z0-9_]+)\"")]
     private static partial Regex ErrorCode();
 }

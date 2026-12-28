@@ -17,3 +17,5 @@ Features/<Aggregate>/Common    rules shared by validators
 Writing and reading are separate classes (`...Writer`, `...Reader`), as are repositories, one per entity.
 
 `ArchitectureTests` checks rules 1, 2 and 4, the module boundaries and the dependency direction. Rule 3 is for review.
+`CompletenessTests` fails when a controller action, handler or validator has no unit test, and `EveryEndpointTests` when an
+endpoint has no integration test.

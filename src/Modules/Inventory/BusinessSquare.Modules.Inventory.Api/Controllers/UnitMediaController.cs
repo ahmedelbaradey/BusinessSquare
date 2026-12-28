@@ -15,6 +15,8 @@ namespace BusinessSquare.Modules.Inventory.Api.Controllers;
 [Route("api/v1/units")]
 public sealed class UnitMediaController(ISender sender) : ApiControllerBase
 {
+    [EndpointSummary("Upload an image or floor plan, up to 10 MB")]
+    [ProducesResponseType<BaseResponse<Guid>>(StatusCodes.Status201Created)]
     [HttpPost("{id:guid}/media"), Authorize(Permissions.Units.Edit), RequestSizeLimit(11 * 1024 * 1024)]
     public async Task<ActionResult<BaseResponse<Guid>>> UploadMedia(Guid id, [FromForm] UnitMediaKind kind, IFormFile file)
     {
@@ -22,6 +24,7 @@ public sealed class UnitMediaController(ISender sender) : ApiControllerBase
         return await Send(new UploadUnitMediaCommand(id, kind, file.FileName, content));
     }
 
+    [EndpointSummary("Download an image or floor plan")]
     [HttpGet("{id:guid}/media/{mediaId:guid}"), Authorize(Permissions.Units.View), Produces("application/octet-stream")]
     public async Task<FileStreamResult> DownloadMedia(Guid id, Guid mediaId)
     {
@@ -30,6 +33,7 @@ public sealed class UnitMediaController(ISender sender) : ApiControllerBase
         return File(media.Content, media.ContentType, media.FileName);
     }
 
+    [EndpointSummary("Delete an image or floor plan")]
     [HttpDelete("{id:guid}/media/{mediaId:guid}"), Authorize(Permissions.Units.Edit)]
     public Task<ActionResult<BaseResponse<bool>>> DeleteMedia(Guid id, Guid mediaId) => Send(new DeleteUnitMediaCommand(id, mediaId));
 }

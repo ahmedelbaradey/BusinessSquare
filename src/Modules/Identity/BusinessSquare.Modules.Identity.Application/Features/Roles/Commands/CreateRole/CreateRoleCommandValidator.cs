@@ -1,3 +1,4 @@
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.Shared.Contracts;
 using FluentValidation;
 
@@ -8,6 +9,6 @@ internal sealed class CreateRoleCommandValidator : AbstractValidator<CreateRoleC
     public CreateRoleCommandValidator()
     {
         RuleFor(x => x.Name).NotEmpty().MaximumLength(100);
-        RuleFor(x => x.Permissions).NotNull().ForEach(x => x.Must(Permissions.All.Contains));
+        RuleFor(x => x.Permissions).NotNull().ForEach(x => x.Must(Permissions.All.Contains).WithErrorCode(ValidationErrorCodes.UnknownPermission));
     }
 }

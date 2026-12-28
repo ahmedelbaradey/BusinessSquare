@@ -1,5 +1,6 @@
 using BusinessSquare.BuildingBlocks.Application;
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 using BusinessSquare.Modules.Tenancy.Application.Abstractions;
 using BusinessSquare.Modules.Tenancy.Application.Features.Tenants.Dtos;
@@ -27,5 +28,5 @@ internal sealed class TenantReader(TenancyDbContext db) : ITenantReader
         await db.Tenants.AsNoTracking().Where(x => x.Id == id).Select(x => new TenantDetailsDto(
             x.Id, x.NameAr, x.NameEn, x.Status, x.ServicingOrganizationId, x.CommercialRegistrationNumber, x.TaxNumber, x.ContactEmail, x.ContactPhone,
             x.Memberships.Select(m => new TenantMemberDto(m.UserId, m.Role)).ToList(), x.Version)).SingleOrDefaultAsync(ct)
-            ?? throw new NotFoundException("tenant.not_found");
+            ?? throw new NotFoundException(TenantErrorCodes.NotFound);
 }

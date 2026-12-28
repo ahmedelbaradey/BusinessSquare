@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 using BusinessSquare.Modules.Inventory.Application.Abstractions;
 using BusinessSquare.Modules.Inventory.Application.Features.Units.Commands.CreateUnit;
@@ -32,5 +33,5 @@ internal sealed class UnitWriter(UnitRepository repository, FloorReservation flo
     }
 
     private async Task<Unit> FindAsync(Guid id, CancellationToken ct) =>
-        await repository.FindAsync(id, ct) ?? throw new NotFoundException("unit.not_found");
+        await repository.FindAsync(id, ct) ?? throw new NotFoundException(UnitErrorCodes.NotFound);
 }

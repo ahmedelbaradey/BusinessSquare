@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.Modules.Identity.Application.Abstractions;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.CreateUser;
 using BusinessSquare.Modules.Identity.Domain;
@@ -12,7 +13,7 @@ internal sealed class UserCreator(UserManager<User> users, IUserRoleAssigner rol
     {
         var email = command.Email.Trim();
         if (await users.FindByEmailAsync(email) is not null)
-            throw new ConflictException("user.duplicate_email");
+            throw new ConflictException(UserErrorCodes.DuplicateEmail);
 
         var user = new User
         {
@@ -24,7 +25,7 @@ internal sealed class UserCreator(UserManager<User> users, IUserRoleAssigner rol
         };
         var result = await users.CreateAsync(user, command.Password);
         if (!result.Succeeded)
-            throw new BusinessRuleException(result.Errors.Any(x => x.Code.StartsWith("Password", StringComparison.Ordinal)) ? "auth.weak_password" : "user.invalid");
+            throw new BusinessRuleException(result.Errors.Any(x => x.Code.StartsWith("Password", StringComparison.Ordinal)) ? AuthErrorCodes.WeakPassword : UserErrorCodes.Invalid);
 
         await roles.SetAsync(user.Id, command.Roles, ct);
         await memberships.SetAsync(user.Id, command.OrganizationIds, ct);

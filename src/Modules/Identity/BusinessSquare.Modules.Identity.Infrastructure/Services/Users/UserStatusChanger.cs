@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.Modules.Identity.Application.Abstractions;
 using BusinessSquare.Modules.Identity.Domain;
 using BusinessSquare.Modules.Identity.Infrastructure.Persistence;
@@ -10,7 +11,7 @@ internal sealed class UserStatusChanger(IdentityModuleDbContext db, UserAuditTra
 {
     public async Task ChangeAsync(Guid userId, AccountStatus status, string? reason, CancellationToken ct)
     {
-        var user = await db.Users.SingleOrDefaultAsync(x => x.Id == userId, ct) ?? throw new NotFoundException("user.not_found");
+        var user = await db.Users.SingleOrDefaultAsync(x => x.Id == userId, ct) ?? throw new NotFoundException(UserErrorCodes.NotFound);
         user.AccountStatus = status;
         user.LastStatusReason = reason;
         audit.RecordAdministration(userId, status == AccountStatus.Suspended ? "Suspended" : "Reactivated", reason);

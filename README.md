@@ -18,7 +18,8 @@ docker compose up -d --wait             # PostgreSQL on localhost:5434
 dotnet run --project src/Hosts/BusinessSquare.Api --urls http://localhost:5080
 ```
 
-In development the API applies its migrations at startup. API reference: http://localhost:5080/swagger
+In development the API applies its migrations at startup. API reference: http://localhost:5080/swagger. To try protected
+endpoints there, call `POST /api/v1/auth/sign-in`, copy `accessToken` from the answer and paste it under **Authorize**.
 
 ```powershell
 cd frontend
@@ -32,8 +33,8 @@ The first administrator's email and password are in `src/Hosts/BusinessSquare.Ap
 ## Test it
 
 ```powershell
-dotnet test tests/BusinessSquare.UnitTests          # domain rules, architecture rules
-dotnet test tests/BusinessSquare.IntegrationTests   # the real API on a disposable PostgreSQL (needs Docker)
+dotnet test tests/BusinessSquare.UnitTests          # every endpoint, handler and validator; domain and architecture rules
+dotnet test tests/BusinessSquare.IntegrationTests   # every endpoint of the real API on a disposable PostgreSQL (needs Docker)
 
 cd frontend
 pnpm type-check
@@ -43,6 +44,26 @@ pnpm test:e2e                                        # real browser, API and dat
 
 The browser tests use Microsoft Edge. Set `E2E_BROWSER=chrome` to use Chrome. They create a database of their own on the
 development server and drop it afterwards.
+
+### Postman
+
+`tests/postman` holds a collection that calls every endpoint and checks the answers.
+
+- **In Postman:** import `BusinessSquare.postman_collection.json` and `Local.postman_environment.json`, fill in
+  `adminPassword`, start the API and run the collection from top to bottom. It adds records to that database.
+- **From the command line**, against an API and database of its own that are removed afterwards:
+
+  ```powershell
+  dotnet build src/Hosts/BusinessSquare.Api
+  cd tests/postman
+  pnpm install
+  node run.mjs                          # report: reports/postman.html
+  ```
+
+### GitHub Actions
+
+`.github/workflows/ci.yml` runs all of the above for every pull request and every push to `main`, or on demand with
+**Actions → CI → Run workflow**. Each run keeps the Postman report, the API description and the test results as downloads.
 
 ## Layout
 
@@ -71,10 +92,15 @@ Features/Units/Commands/CreateUnit/
 The architecture tests fail the build when this, the module boundaries, or the dependency direction is broken.
 See [ADR 2](docs/adr/0002-code-structure.md).
 
-After changing an endpoint, export the API description from the running API and regenerate the client:
+A new endpoint, handler or validator also needs a unit test, and an endpoint needs an integration test and a Postman
+request. Tests fail until they exist. For a new error, add its code and two messages ([ADR 9](docs/adr/0009-errors-and-messages.md)).
+
+After changing an endpoint, save the new API description and regenerate the client:
 
 ```powershell
-curl.exe http://localhost:5080/openapi/v1.json -o frontend/packages/api-client/openapi.json
+$env:UPDATE_API_DESCRIPTION = "true"
+dotnet test tests/BusinessSquare.IntegrationTests --filter "FullyQualifiedName~Is_in_the_saved"
+Remove-Item Env:UPDATE_API_DESCRIPTION
 cd frontend; pnpm generate:api
 ```
 

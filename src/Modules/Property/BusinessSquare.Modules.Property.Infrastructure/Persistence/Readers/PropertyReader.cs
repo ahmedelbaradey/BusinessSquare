@@ -1,5 +1,6 @@
 using BusinessSquare.BuildingBlocks.Application;
 using BusinessSquare.BuildingBlocks.Domain;
+using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 using BusinessSquare.Modules.Properties.Application.Abstractions;
 using BusinessSquare.Modules.Properties.Application.Features.Properties.Dtos;
@@ -36,5 +37,5 @@ internal sealed class PropertyReader(PropertyDbContext db) : IPropertyReader
             x.Buildings.OrderBy(b => b.Code).Select(b => new BuildingDto(b.Id, b.Code, b.NameAr, b.NameEn,
                 b.Floors.OrderBy(f => f.Number).Select(f => new FloorDto(f.Id, f.Number, f.GrossAreaSqm, f.Version)).ToList(), b.Version)).ToList(),
             x.CreatedAt, x.UpdatedAt, x.Version)).SingleOrDefaultAsync(ct)
-            ?? throw new NotFoundException("property.not_found");
+            ?? throw new NotFoundException(PropertyErrorCodes.NotFound);
 }

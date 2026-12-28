@@ -1,0 +1,9 @@
+{
+  "name": "business-square-postman",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.4",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node run.mjs" },
+  "devDependencies": { "newman": "6.2.3", "newman-reporter-htmlextra": "1.23.1" }
+}

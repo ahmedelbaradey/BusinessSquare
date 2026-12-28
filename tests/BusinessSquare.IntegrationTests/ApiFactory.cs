@@ -1,6 +1,3 @@
-using System.Net.Http.Headers;
-using System.Net.Http.Json;
-using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Npgsql;
@@ -57,6 +54,7 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     {
         await base.DisposeAsync();
         if (Directory.Exists(_storage)) Directory.Delete(_storage, recursive: true);
+        if (File.Exists(_storage)) File.Delete(_storage);
     }
 
     public ApiClient Anonymous() => new(CreateClient());
@@ -137,48 +135,26 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         return (T)(await new NpgsqlCommand(sql, connection).ExecuteScalarAsync())!;
     }
 
+    /// <summary>Puts a file where the storage folder should be.</summary>
+    public void BreakStorage()
+    {
+        if (Directory.Exists(_storage)) Directory.Delete(_storage, recursive: true);
+        Directory.CreateDirectory(Path.GetDirectoryName(_storage)!);
+        File.WriteAllText(_storage, "");
+    }
+
+    public async Task DropDatabaseAsync()
+    {
+        await using var connection = new NpgsqlConnection((await Container.Value).GetConnectionString());
+        await connection.OpenAsync();
+        var name = new NpgsqlConnectionStringBuilder(ConnectionString).Database;
+        await new NpgsqlCommand($"DROP DATABASE {name} WITH (FORCE)", connection).ExecuteNonQueryAsync();
+    }
+
     public async Task<int> ExecuteAsync(string sql)
     {
         await using var connection = new NpgsqlConnection(ConnectionString);
         await connection.OpenAsync();
         return await new NpgsqlCommand(sql, connection).ExecuteNonQueryAsync();
-    }
-}
-
-public sealed record ApiResult(int Status, JsonElement Body)
-{
-    public JsonElement Data => Body.GetProperty("data");
-    public string? Code => Body.GetProperty("code").GetString();
-    public string? Message => Body.GetProperty("message").GetString();
-    public int Total => Data.GetProperty("totalCount").GetInt32();
-}
-
-public sealed class ApiClient(HttpClient http)
-{
-    public HttpClient Http => http;
-    public string RefreshToken { get; set; } = "";
-
-    public void UseToken(string token) => http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-
-    public Task<ApiResult> GetAsync(string path) => SendAsync(HttpMethod.Get, path, null);
-    public Task<ApiResult> PostAsync(string path, object? body = null) => SendAsync(HttpMethod.Post, path, body);
-    public Task<ApiResult> PutAsync(string path, object body) => SendAsync(HttpMethod.Put, path, body);
-    public Task<ApiResult> DeleteAsync(string path) => SendAsync(HttpMethod.Delete, path, null);
-
-    public async Task<Guid> CreateAsync(string path, object body)
-    {
-        var result = await PostAsync(path, body);
-        Assert.True(result.Status == 201, $"POST {path}: {result.Status} {result.Body}");
-        return result.Data.GetGuid();
-    }
-
-    public async Task<ApiResult> SendAsync(HttpMethod method, string path, object? body)
-    {
-        using var request = new HttpRequestMessage(method, $"/api/v1/{path}");
-        if (body is not null) request.Content = body as HttpContent ?? JsonContent.Create(body);
-        using var response = await http.SendAsync(request);
-        var text = await response.Content.ReadAsStringAsync();
-        Assert.True(text.StartsWith('{'), $"{method} {path}: {(int)response.StatusCode} without an envelope: {text}");
-        return new ApiResult((int)response.StatusCode, JsonDocument.Parse(text).RootElement);
     }
 }

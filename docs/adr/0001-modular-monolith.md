@@ -19,7 +19,7 @@ One deployable API made of six modules: Identity, Organizations, Tenancy, Proper
 | AutoMapper | explicit mapping and EF projections | AutoMapper needs a commercial licence from version 15 |
 | NLog | `ILogger`, JSON to the console outside development | no extra dependency; hosts collect console output |
 | Reads go through repositories | reads go through `Reader` classes that project straight to DTOs | lists load only what they show |
-| Expected failures returned as results | thrown as typed exceptions, turned into responses in one place | the unit of work rolls back without extra code |
+| Expected failures returned as results | thrown as typed exceptions, turned into responses in one place | the unit of work rolls back without extra code ([ADR 9](0009-errors-and-messages.md)) |
 | Validation for commands | validation for commands and queries | bad paging and filters are refused the same way |
 
 ## Consequences

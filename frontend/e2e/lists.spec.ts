@@ -16,8 +16,9 @@ test("units are searched, filtered and paged by the server, and the address reme
   await signIn(page);
   const { property, floor } = await newFloor(page);
   const prefix = unique("PG");
-  for (let i = 0; i < 21; i++)
-    await create(page, "units", { floorId: floor, code: `${prefix}-${i}`, details: { type: i === 0 ? "MeetingRoom" : "DayOffice", areaSqm: 20 } });
+  const newUnit = (i: number) =>
+    create(page, "units", { floorId: floor, code: `${prefix}-${i}`, details: { type: i === 0 ? "MeetingRoom" : "DayOffice", areaSqm: 20 } });
+  for (let first = 0; first < 21; first += 7) await Promise.all(Array.from({ length: 7 }, (_, i) => newUnit(first + i)));
 
   await page.goto(`/units?property=${property}`);
   await expect(page.getByText("Page 1 of 2, 21 in total")).toBeVisible();
