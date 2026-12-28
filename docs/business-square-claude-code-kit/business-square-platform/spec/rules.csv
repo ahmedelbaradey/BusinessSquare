@@ -1,0 +1,79 @@
+﻿id,area,rule,status
+R01,Publishing,"A unit appears on the website only when it is physically ready, open, vacant (or has a known free date), has at least one photo and an area, has a price choice, and an employee has published it.",Accepted
+R02,Publishing,Each unit shows either a starting price or “Price on request”. A filter by price must not reveal a hidden price.,Accepted
+R03,Publishing,A direct link to a unit that is taken keeps working. It says the office is no longer available and shows similar units.,Accepted
+R04,Forms,"Only name and phone are required. Accept Egyptian mobiles (11 digits starting 010, 011, 012 or 015) and international numbers with + or 00. Accept Arabic-Indic digits and store Western digits.",Accepted
+R05,Forms,The unit code travels into the form and the WhatsApp message by itself.,Confirmed
+R06,Leads,"Save the request in Business Square first, then send it to HubSpot. A HubSpot outage never loses a request.",Accepted
+R07,Leads,"Match on normalized phone, then email. The same phone or email updates the same HubSpot contact at once and adds a new activity. An employee decides only when the phone and the email point to different contacts.",Confirmed
+R08,Units,"Store four separate statuses: physical, availability, commercial and website. Derive the label shown to people from them.",Accepted
+R09,Units,"A submitted offer reserves its unit for 7 days. An extension needs a manager’s approval. The unit then releases by itself, with a warning the day before.",Accepted
+R10,Units,Blocking a unit needs a reason and an end date.,Accepted
+R11,Approval,The Leasing Manager approves offers and contracts inside the unit’s price range. An offer outside the range is blocked and cannot be submitted.,Confirmed
+R12,Approval,"An approved offer or contract is locked. A change creates a new version and restarts approval. Returning needs a comment. Nobody approves their own submission: when a Leasing Manager prepares an offer or contract, Management approves it.",Accepted
+R13,Viewings,"After a viewing, one outcome is required: interested, not suitable or did not attend. Business Square reports it, and the HubSpot deal stage moves: New, Qualified, Visit, Proposal, Won or Lost.",Confirmed
+R14,Contracts,A contract starts from an approved offer and copies its terms. It cannot be approved before the offer.,Accepted
+R15,Contracts,"A unit becomes Occupied when the handover is signed by both sides, not on the start date or on approval.",Accepted
+R16,Contracts,Two contracts cannot cover the same unit on the same day.,Accepted
+R17,Owner visibility,"What an owner receives depends on the agreement type. Restricted fields are left out of the response, never sent and hidden.",Confirmed
+R18,Agreements,"The ownership model belongs to a dated agreement that covers a property, building, floor or unit. It does not belong to the property.",Accepted
+R19,Settlements,Business Square collects the rent in managed properties. Due to the owner = rent collected − management fee − approved maintenance.,Confirmed
+R20,Settlements,Finance prepares and checks a settlement. Management publishes it. The owner sees nothing before that.,Accepted
+R21,Settlements,"A published statement never changes. Finance chooses the correction: a clear line in the next period for a small mistake, or a corrected statement for a large one, with the old one kept.",Accepted
+R22,Maintenance,"The tenant says whether work is stopped. Operations sets the priority. Completion needs a note and a photo, and then the tenant confirms or reopens. Without an answer, it closes after 3 working days.",Accepted
+R23,Bookings,"Show only rooms that fit the group. Check availability again at the moment of confirming, so two people can never hold the same time. Show the hourly price before confirming. Cancelling is free until 24 hours before, and then the full price is charged.",Accepted
+R24,Services,"Each service is switched on per branch. A service that is off does not appear in any product. Business Square runs the buffet, sets its prices and bills it through Zoho Books.",Accepted
+R25,Connections,"A failed record shows a readable reason, the field to fix and a retry. Repeated failure alerts the integration owner.",Accepted
+R26,Connections,"Values owned by HubSpot or Zoho Books are read only everywhere, and show their source and update time.",Confirmed
+R27,Access,"Role, scope and agreement must all allow an action. The API checks this on every request. A record that is not allowed answers as “not found”.",Accepted
+R28,Access,"Portal accounts are by invitation. Employees sign in only with their Business Square Google account, which also handles their second step. Owners confirm with a second step. Revoking access ends open sessions at once. The last company administrator cannot be removed.",Accepted
+R29,Documents,"Contracts, statements and invoices open through links that expire. Each download is logged.",Accepted
+R30,Figures,Occupancy is occupied area divided by lettable area. Every total can be opened down to its records.,Accepted
+R31,Access,"Owners cannot change bank details online. An employee calls the number on file to confirm, then changes them.",Accepted
+R32,Photos,"Every photo shows the real space it is attached to. The first photo is the cover. Each needs alt text in Arabic and English. The prototype uses sample photos of other buildings, and none of them may go live.",Accepted
+R33,Prices,"Every unit has a lowest and a highest price. Only Management changes them, and the listed price stays inside them. The range is never sent to the website, a portal or a broker.",Confirmed
+R34,Leads,"Every lead has one source: website, WhatsApp, campaign, broker, referral or walk-in. A broker lead names a broker record. The first source stays on the lead when duplicates are joined.",Confirmed
+R35,Commissions,"Each signed contract records the broker’s commission and the employee’s commission: amount, approval and payment status. The system never assumes a rate.",Confirmed
+R36,WhatsApp,"Each branch or mall has its own number and assistant, set in a table in Admin. The assistant says it is automatic, asks for a name, a need and a unit, creates the lead in HubSpot with branch, unit and source, then hands over. It stops when an employee takes over.",Confirmed
+R37,Leads,"Every request reaches the Leasing Manager, who assigns it. The assignment is saved in HubSpot and shown here after HubSpot confirms it. The branch manager receives the client at the viewing.",Confirmed
+R38,Tax,"Every contract states its type of use before approval. The type sets the tax rate from Settings: unit used to practise the activity 1%, independent administrative office 14%. Rates are never fixed in the code. An approved contract keeps its rate.",Confirmed
+R39,Services,A virtual office is a service with a contract and a renewal date. It takes no unit and does not change occupancy.,Confirmed
+R40,Units,"Each unit has one delivery level: fully finished, furnished or serviced. It is a property of the unit, not a status, and visitors can filter by it.",Confirmed
+R41,Hospitality,"Each branch sets what it offers, what is included and what is charged. An item that is not offered is not sent to the tenant.",Confirmed
+R42,Fill,"In a Fill agreement the owner collects the rent. The owner receives unit status, enquiries, viewings, offers, signed contracts and the commission due. Never sent: collections, settlements, internal notes, the price range, broker and employee commissions.",Confirmed
+R43,Fill,"Register the client before the offer goes to the owner. Until then the owner receives only “Interested company” and the area. A registration keeps client, property, unit, employee, date and time. It cannot be edited or deleted, and a correction is a new entry.",Confirmed
+R44,Fill,"After the internal approval, the Fill owner accepts or refuses the offer in the Owner Portal. The answer is saved with date and time.",Confirmed
+R45,Fill,A Fill owner can mark a unit as leased or paused. It leaves the website at once and Sales is alerted. A reopened unit is hidden until an employee publishes it. A price change needs Management’s approval.,Confirmed
+R46,Fill,Commission terms and the client protection period are stored in each Fill agreement. The commission is calculated from them.,Confirmed
+R47,Listings,"A landlord can list a unit. It goes live only after the landlord signs the listing terms and an employee approves it. Management sets the price range before that. Units run by Business Square show as Premium, and units listed by landlords show as Standard.",Confirmed
+R48,Tracking,"Keep the UTM values of the first visit through the session and send them with the lead. Send four events to GA4 and to Meta, through the Pixel and the Conversions API: unit view, WhatsApp click, form submit, visit request. Never send a name, phone or email to GA4.",Confirmed
+R49,Statistics,"Count views, clicks, WhatsApp clicks and enquiries for each unit and day. A landlord sees only their own units, as numbers without names.",Confirmed
+R50,Units API,"A read-only API returns published units, prices and availability. It needs a key and refuses without one. It never returns the price range, a hidden unit or the amount behind “Price on request”.",Confirmed
+R51,Dashboard,"Units, availability and events are exported every day for Looker Studio. The export is documented and holds no personal data.",Confirmed
+R52,Ownership,"The code repository, hosting, domain, analytics and API accounts are in Business Square’s name. Back up daily and keep access logs.",Confirmed
+R53,Requests,Tenants pay no fee to Business Square for finding a space. A visitor can ask for a space that is not listed.,Confirmed
+R54,Website,"Large spaces come first on the homepage and in search results, from the largest down. Small private offices have their own section. The limit between them is a setting. It starts at 100 m²: from 100 m² a space is large.",Confirmed
+R55,Website,"The space request asks for area, location, number of employees, delivery level, move-in date, name, phone and company, and creates a lead in HubSpot. Only name and phone are required.",Confirmed
+R56,Buildings,"The “Managed by Business Square” badge is switched on per building and shows on the building card, its page and its units. A service icon shows only while the badge is on and that service exists there. Neither ever appears on a Fill building. “Request a viewing” stays on every unit.",Confirmed
+R57,Content,"Places for the number of locations, total area and client logos stay hidden until Business Square approves the content. Never fill them with a sample.",Confirmed
+R58,Fill,"After the owner accepts, Business Square or the owner uploads the signed contract. The unit then becomes Leased, and the commission is created in Admin and in the owner’s Commissions page in the same step.",Confirmed
+R59,Fill,"Each Fill agreement stores two commission rules: contracts longer than a year, and contracts of a year or less. Twelve months counts as a year or less. They start at one month’s rent and half a month’s rent, due 30 days after signing. A signed contract keeps its amount when a rule changes later.",Confirmed
+R60,Owner approvals,"A management or revenue sharing owner approves or rejects repairs above the cost set in the agreement, fit-out changes, signage and early termination. Each answer keeps its date and time and cannot be edited. The limit starts at EGP 10,000. Work above it cannot start before the answer.",Confirmed
+R61,Owner visibility,"A management or revenue sharing owner sees maintenance, contract dates, deposits and handover reports for own units, with an alert 90 days before a contract ends. Tenant names are left out of every answer and every downloaded report. Owners who lease their building to us receive none of this.",Confirmed
+R62,Statistics,"Management, revenue sharing and Fill owners see views, clicks, enquiries and viewings for each unit over time. Lease owners do not.",Confirmed
+R63,Dashboard,"Alerts: leads not contacted within 2 hours, overdue rent, late maintenance, contracts ending in 90 days, waiting approvals. Each opens its list, and each role sees only the alerts it can act on.",Confirmed
+R64,Dashboard,"Cost per lead is campaign cost divided by its leads. Cost per signed deal is campaign cost divided by its signed deals. Without a signed deal, say so and show no number.",Confirmed
+R65,Access,"A Sales Employee receives only their own leads, viewings, offers and commissions. Branch Managers work inside their own branch. What each role opens was confirmed on 28 December 2026 and is in the access table. The API applies all of this, not only the menu.",Confirmed
+R66,Approval,"Discounts, fee waivers and contract exceptions go to one role each. Discounts go to the Leasing Manager, the other two to Management. Which role is a setting. A discount can never pass the price range.",Confirmed
+R67,Contracts,"For each building we lease and re-let, compare end date, yearly increase and termination terms of the owner’s contract with each tenant’s contract, and flag every difference. Only Management, the Leasing Manager and Finance see the comparison.",Confirmed
+R68,Deposits,"Every deposit has a tenant, unit, amount and the date it is due back, 30 days after the contract ends unless the contract says otherwise. The money itself is recorded in Zoho Books.",Confirmed
+R69,Services,"A tenant service appears only when it is switched on for that building. A direct link to a service that is off says so, and the API refuses the request.",Confirmed
+R70,Visitors,"A registered visitor gets a QR code or a message, and reception is told at once. The code works for one visit.",Confirmed
+R71,Contracts,"A tenant can ask for a renewal, a larger or smaller space or a move, and is reminded 90 days before the end. A request never changes the contract. The Leasing Manager answers it.",Confirmed
+R72,Access,"The company administrator chooses who can book, order, send requests or see invoices. A new person starts without invoices.",Confirmed
+R73,Maintenance,The tenant rates the work from 1 to 5 when a request closes. The rating is kept on the work order.,Confirmed
+R74,Operations,The shared calendar shows bookings and use of every room. A supplier’s average response comes from its own work orders.,Confirmed
+R75,Growth,"A building under negotiation has a stage, area, proposed agreement, next step and responsible person. A fit-out project compares budget with actual cost and flags an overrun.",Confirmed
+R76,Settlements,"In a revenue sharing agreement, repairs are paid from the shared revenue. They are deducted from collected revenue before the owner’s share is calculated, and the statement shows them on their own line. Repairs above the agreement’s limit still need the owner’s approval first.",Confirmed
+R77,Dashboard,"Campaign costs are typed in once a month, one amount for each campaign. A month enters the figures only when every campaign has an amount, and 0 is a valid amount. Until then the page and the alerts say which month is missing. A correction keeps the old amount in the audit log. There is no connection to Meta, Google or LinkedIn for costs. Management and Finance type them. The Leasing Manager can view them.",Confirmed
+R78,Listings,"Wherever a unit is listed, priced or offered, on the website, in Admin and in the Owner Portal, it carries two labels: its class (Premium or Standard, see R47) and its availability (Available, From a date, Reserved, Occupied or Leased). One component draws both, so they never differ between pages. Available shows only while the unit is really free. The stored status “vacant” reads Available on screen.",Confirmed

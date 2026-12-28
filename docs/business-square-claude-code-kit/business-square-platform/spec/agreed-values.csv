@@ -1,0 +1,28 @@
+﻿value,setting,meaning,rule
+Roles in Admin,As in the access table,Management opens everything. The other roles open their own lists,R65
+Large space,100 m² or more,Decides the order and the sections on the website,R54
+Space request,Only name and phone are required,The other six fields are optional,R55
+Discounts,Leasing Manager,Decides every discount inside the price range,R66
+Fee waivers and contract exceptions,Management,Decides both kinds,R66
+Owner approval for repairs,"Above EGP 10,000",Start value. Each agreement stores its own,R60
+"Fill commission, longer than a year",One month’s rent,Start value. Each agreement stores its own,R59
+"Fill commission, a year or less",Half a month’s rent,Includes contracts of exactly 12 months,R59
+Fill commission due,30 days after signing,Start value,R59
+Deposit due back,30 days after the contract ends,Start value. Each contract stores its own date,R68
+Campaign costs,Typed in once a month,Management and Finance type them. The Leasing Manager views them,R77
+Price limits,Lowest and highest price for each unit,Set by Management. An offer outside them is blocked. This replaces the earlier 5% discount limit,R11 R33
+"Tax, unit used to practise the activity",1%,To be confirmed by the accountant and lawyer,R38
+"Tax, independent administrative office",14%,To be confirmed by the accountant and lawyer,R38
+WhatsApp at launch,Simple assistant,"Asks for name, need and unit, creates the lead, hands over. The AI assistant comes later",R36
+Phase 1,Website and leasing together,"The website brief plus offers, contracts, brokers and commissions",R47
+Same phone number,Joins automatically,"One contact, and each request is an activity",R07
+Price on the website,Starting price or “Price on request”,Chosen for each unit,R02
+Lead reaches HubSpot,Within 1 minute,"Contact and deal, with unit, branch and campaign",R06
+Fill offer,The owner answers online,After the internal approval,R44
+Reservation after an offer is submitted,7 calendar days,Warning the day before. An extension needs approval,R09
+Response when work is stopped,1 working hour,A person has replied and assigned the work,R22
+Response to other problems,1 working day,A person has replied and planned the work,R22
+Completed repair without an answer,3 working days,The tenant is reminded before it closes,R22
+Meeting room price,"Per hour, set for each room",Shown before confirming,R23
+Free cancellation of a room,Until 24 hours before,"Later, the full price is charged",R23
+Buffet operator,Business Square,"Receives orders, sets prices, bills through Zoho Books",R24

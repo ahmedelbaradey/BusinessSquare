@@ -1,0 +1,15 @@
+﻿information,management,lease from owner,revenue sharing,fill
+Approval requests,Sent,Not sent,Sent,Not sent
+"Maintenance, contract dates, deposits, handover reports","Sent, without tenant names",Not sent,"Sent, without tenant names",Not sent
+Property and units,Sent,Leased premises only,Sent,"Sent, with unit status"
+Occupancy,Sent,Not sent,Sent,Unit status only
+Rent per unit,Sent,Not sent,"Totals, unless agreed",In offers and signed contracts
+Collections,Sent,Not sent,Totals used in the calculation,Not sent
+"Listing results: views, clicks, enquiries, viewings","Sent, for own units",Not sent,"Sent, for own units","Sent, for own units"
+Tenant company name,Not sent,Not sent,Only if agreed,After registration
+Tenant contacts and contracts,"Not sent, unless agreed",Not sent,Only if agreed,Contracts sent. Contacts not sent
+Management fee,Sent,Not sent,Only if the agreement has one,Not sent
+Deductions,Itemized,Only those in the lease,Itemized,Not sent
+"Price range, internal notes, broker and employee commissions",Not sent,Not sent,Not sent,Not sent
+Amount due,Net settlement,Lease payment,Share for the period,Commission due to Business Square
+That a tenant record exists,Not hinted,Not hinted,Not hinted,“Interested company” and area before registration

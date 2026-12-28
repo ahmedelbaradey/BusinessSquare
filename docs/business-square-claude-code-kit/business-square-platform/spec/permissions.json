@@ -1,0 +1,372 @@
+{
+ "Properties and units": {
+  "Super Admin": "Manage",
+  "Management": "View",
+  "Branch Manager": "Edit",
+  "Leasing Manager": "Edit",
+  "Sales": "None",
+  "Operations Manager": "Edit",
+  "Finance": "None",
+  "Customer Service": "View"
+ },
+ "Listing approvals": {
+  "Super Admin": "View",
+  "Management": "Approve",
+  "Branch Manager": "None",
+  "Leasing Manager": "Approve",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "None"
+ },
+ "Price range": {
+  "Super Admin": "View",
+  "Management": "Manage",
+  "Branch Manager": "None",
+  "Leasing Manager": "View",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "None"
+ },
+ "Listed price, inside the range": {
+  "Super Admin": "View",
+  "Management": "Approve",
+  "Branch Manager": "None",
+  "Leasing Manager": "Edit",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "None"
+ },
+ "Leads and distribution": {
+  "Super Admin": "View",
+  "Management": "View",
+  "Branch Manager": "None",
+  "Leasing Manager": "Manage",
+  "Sales": "Own",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "View"
+ },
+ "Viewings": {
+  "Super Admin": "View",
+  "Management": "View",
+  "Branch Manager": "Edit",
+  "Leasing Manager": "Edit",
+  "Sales": "Own",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "Edit"
+ },
+ "Client registrations": {
+  "Super Admin": "View",
+  "Management": "View",
+  "Branch Manager": "None",
+  "Leasing Manager": "Edit",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "None"
+ },
+ "Offers": {
+  "Super Admin": "View",
+  "Management": "Approve",
+  "Branch Manager": "None",
+  "Leasing Manager": "Approve",
+  "Sales": "Own",
+  "Operations Manager": "None",
+  "Finance": "View",
+  "Customer Service": "None"
+ },
+ "Tenant contracts": {
+  "Super Admin": "View",
+  "Management": "Approve",
+  "Branch Manager": "None",
+  "Leasing Manager": "Approve",
+  "Sales": "None",
+  "Operations Manager": "View",
+  "Finance": "View",
+  "Customer Service": "None"
+ },
+ "Brokers": {
+  "Super Admin": "View",
+  "Management": "View",
+  "Branch Manager": "None",
+  "Leasing Manager": "Manage",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "View"
+ },
+ "Commissions": {
+  "Super Admin": "None",
+  "Management": "Approve",
+  "Branch Manager": "None",
+  "Leasing Manager": "View",
+  "Sales": "Own",
+  "Operations Manager": "None",
+  "Finance": "Edit",
+  "Customer Service": "None"
+ },
+ "Owner agreements": {
+  "Super Admin": "View",
+  "Management": "Approve",
+  "Branch Manager": "None",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "Edit",
+  "Customer Service": "None"
+ },
+ "Fill owner requests": {
+  "Super Admin": "View",
+  "Management": "Approve",
+  "Branch Manager": "None",
+  "Leasing Manager": "Edit",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "None"
+ },
+ "Occupancy and handover": {
+  "Super Admin": "View",
+  "Management": "View",
+  "Branch Manager": "Edit",
+  "Leasing Manager": "Edit",
+  "Sales": "None",
+  "Operations Manager": "Edit",
+  "Finance": "None",
+  "Customer Service": "View"
+ },
+ "Maintenance": {
+  "Super Admin": "View",
+  "Management": "View",
+  "Branch Manager": "Edit",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "Manage",
+  "Finance": "None",
+  "Customer Service": "Edit"
+ },
+ "Bookings and services": {
+  "Super Admin": "View",
+  "Management": "View",
+  "Branch Manager": "Edit",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "Manage",
+  "Finance": "None",
+  "Customer Service": "Edit"
+ },
+ "Hospitality by branch": {
+  "Super Admin": "Manage",
+  "Management": "View",
+  "Branch Manager": "Edit",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "Edit",
+  "Finance": "None",
+  "Customer Service": "View"
+ },
+ "Tax rates": {
+  "Super Admin": "View",
+  "Management": "Approve",
+  "Branch Manager": "None",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "Edit",
+  "Customer Service": "None"
+ },
+ "Rent and collections": {
+  "Super Admin": "None",
+  "Management": "View",
+  "Branch Manager": "None",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "View",
+  "Customer Service": "None"
+ },
+ "Owner settlements": {
+  "Super Admin": "None",
+  "Management": "Approve",
+  "Branch Manager": "None",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "Edit",
+  "Customer Service": "None"
+ },
+ "Tenant and owner records": {
+  "Super Admin": "View",
+  "Management": "View",
+  "Branch Manager": "View",
+  "Leasing Manager": "Edit",
+  "Sales": "None",
+  "Operations Manager": "View",
+  "Finance": "Edit",
+  "Customer Service": "Edit"
+ },
+ "Portal users": {
+  "Super Admin": "Manage",
+  "Management": "View",
+  "Branch Manager": "Edit",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "Edit"
+ },
+ "Website content": {
+  "Super Admin": "Manage",
+  "Management": "Approve",
+  "Branch Manager": "None",
+  "Leasing Manager": "Edit",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "None"
+ },
+ "Reports": {
+  "Super Admin": "View",
+  "Management": "View",
+  "Branch Manager": "None",
+  "Leasing Manager": "View",
+  "Sales": "None",
+  "Operations Manager": "View",
+  "Finance": "View",
+  "Customer Service": "None"
+ },
+ "Employees and roles": {
+  "Super Admin": "Manage",
+  "Management": "View",
+  "Branch Manager": "None",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "None"
+ },
+ "Integrations": {
+  "Super Admin": "Manage",
+  "Management": "View",
+  "Branch Manager": "None",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "None"
+ },
+ "Audit log": {
+  "Super Admin": "View",
+  "Management": "View",
+  "Branch Manager": "None",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "None"
+ },
+ "Building services": {
+  "Super Admin": "Manage",
+  "Management": "Manage",
+  "Branch Manager": "None",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "View",
+  "Finance": "None",
+  "Customer Service": "View"
+ },
+ "Internal approvals": {
+  "Super Admin": "None",
+  "Management": "Approve",
+  "Branch Manager": "Approve",
+  "Leasing Manager": "Approve",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "None"
+ },
+ "Cost by source": {
+  "Super Admin": "None",
+  "Management": "Edit",
+  "Branch Manager": "None",
+  "Leasing Manager": "View",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "Edit",
+  "Customer Service": "None"
+ },
+ "Back-to-back check": {
+  "Super Admin": "None",
+  "Management": "View",
+  "Branch Manager": "None",
+  "Leasing Manager": "View",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "View",
+  "Customer Service": "None"
+ },
+ "Security deposits": {
+  "Super Admin": "None",
+  "Management": "View",
+  "Branch Manager": "None",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "Edit",
+  "Customer Service": "None"
+ },
+ "Tenant requests": {
+  "Super Admin": "None",
+  "Management": "View",
+  "Branch Manager": "Edit",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "Manage",
+  "Finance": "None",
+  "Customer Service": "Edit"
+ },
+ "Shared spaces calendar": {
+  "Super Admin": "None",
+  "Management": "View",
+  "Branch Manager": "View",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "Manage",
+  "Finance": "None",
+  "Customer Service": "View"
+ },
+ "Suppliers": {
+  "Super Admin": "None",
+  "Management": "View",
+  "Branch Manager": "Edit",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "Manage",
+  "Finance": "View",
+  "Customer Service": "None"
+ },
+ "New buildings pipeline": {
+  "Super Admin": "None",
+  "Management": "Manage",
+  "Branch Manager": "None",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "None",
+  "Finance": "None",
+  "Customer Service": "None"
+ },
+ "Fit-out projects": {
+  "Super Admin": "None",
+  "Management": "Manage",
+  "Branch Manager": "None",
+  "Leasing Manager": "None",
+  "Sales": "None",
+  "Operations Manager": "Edit",
+  "Finance": "View",
+  "Customer Service": "None"
+ }
+}

@@ -1,0 +1,445 @@
+﻿table,module,phase,holds,field,type,links to,allowed values,may be empty
+building,Portfolio,1,A building or mall,code,text,,,no
+building,Portfolio,1,A building or mall,name_ar,text,,,no
+building,Portfolio,1,A building or mall,name_en,text,,,no
+building,Portfolio,1,A building or mall,city,text,,,no
+building,Portfolio,1,A building or mall,address_ar,text,,,yes
+building,Portfolio,1,A building or mall,address_en,text,,,yes
+building,Portfolio,1,A building or mall,is_managed,boolean,,,no
+building_service,Portfolio,1,Each service switched on or off for a building,building_id,uuid,building,,no
+building_service,Portfolio,1,Each service switched on or off for a building,service,text,,"business_centre, concierge, meeting_rooms, hospitality, visitors, access, community",no
+building_service,Portfolio,1,Each service switched on or off for a building,is_on,boolean,,,no
+floor,Portfolio,1,A floor of a building,building_id,uuid,building,,no
+floor,Portfolio,1,A floor of a building,number,integer,,,no
+unit,Portfolio,1,A space that can be let,code,text,,,no
+unit,Portfolio,1,A space that can be let,floor_id,uuid,floor,,no
+unit,Portfolio,1,A space that can be let,area_m2,"numeric(12,2)",,,no
+unit,Portfolio,1,A space that can be let,delivery_level,text,,"fully_finished, furnished, serviced",no
+unit,Portfolio,1,A space that can be let,physical_status,text,,"ready, maintenance, awaiting_inspection",no
+unit,Portfolio,1,A space that can be let,availability,text,,"open, blocked, off_market, leased_by_owner, paused_by_owner",no
+unit,Portfolio,1,A space that can be let,commercial_status,text,,"vacant, reserved, signed, occupied, leased",no
+unit,Portfolio,1,A space that can be let,is_published,boolean,,,no
+unit,Portfolio,1,A space that can be let,price_display,text,,"starting_price, on_request",no
+unit,Portfolio,1,A space that can be let,listed_price,"numeric(14,2)",,,yes
+unit,Portfolio,1,A space that can be let,free_from,date,,,yes
+unit_photo,Portfolio,1,A real photo of a unit or building,unit_id,uuid,unit,,yes
+unit_photo,Portfolio,1,A real photo of a unit or building,building_id,uuid,building,,yes
+unit_photo,Portfolio,1,A real photo of a unit or building,file_id,uuid,file,,no
+unit_photo,Portfolio,1,A real photo of a unit or building,alt_ar,text,,,no
+unit_photo,Portfolio,1,A real photo of a unit or building,alt_en,text,,,no
+unit_photo,Portfolio,1,A real photo of a unit or building,position,integer,,,no
+price_range,Portfolio,1,"Lowest and highest price, with history",unit_id,uuid,unit,,no
+price_range,Portfolio,1,"Lowest and highest price, with history",lowest,"numeric(14,2)",,,no
+price_range,Portfolio,1,"Lowest and highest price, with history",highest,"numeric(14,2)",,,no
+price_range,Portfolio,1,"Lowest and highest price, with history",valid_from,timestamptz,,,no
+price_range,Portfolio,1,"Lowest and highest price, with history",changed_by,uuid,app_user,,no
+listing_request,Portfolio,2,A unit sent by a landlord,unit_id,uuid,unit,,no
+listing_request,Portfolio,2,A unit sent by a landlord,owner_id,uuid,owner,,no
+listing_request,Portfolio,2,A unit sent by a landlord,terms_signed_at,timestamptz,,,yes
+listing_request,Portfolio,2,A unit sent by a landlord,status,text,,"draft, waiting, published, returned",no
+listing_request,Portfolio,2,A unit sent by a landlord,comment,text,,,yes
+lead,Leasing,1,"A request from any source, saved before HubSpot",reference,text,,,no
+lead,Leasing,1,"A request from any source, saved before HubSpot",name,text,,,no
+lead,Leasing,1,"A request from any source, saved before HubSpot",phone,text,,,no
+lead,Leasing,1,"A request from any source, saved before HubSpot",email,text,,,yes
+lead,Leasing,1,"A request from any source, saved before HubSpot",company,text,,,yes
+lead,Leasing,1,"A request from any source, saved before HubSpot",kind,text,,"viewing, space, virtual_office, meeting_room, contact",no
+lead,Leasing,1,"A request from any source, saved before HubSpot",unit_id,uuid,unit,,yes
+lead,Leasing,1,"A request from any source, saved before HubSpot",building_id,uuid,building,,yes
+lead,Leasing,1,"A request from any source, saved before HubSpot",area_m2,"numeric(12,2)",,,yes
+lead,Leasing,1,"A request from any source, saved before HubSpot",employees,integer,,,yes
+lead,Leasing,1,"A request from any source, saved before HubSpot",delivery_level,text,,,yes
+lead,Leasing,1,"A request from any source, saved before HubSpot",move_in,date,,,yes
+lead,Leasing,1,"A request from any source, saved before HubSpot",source,text,,"website, whatsapp, campaign, broker, referral, walk_in",no
+lead,Leasing,1,"A request from any source, saved before HubSpot",broker_id,uuid,broker,,yes
+lead,Leasing,1,"A request from any source, saved before HubSpot",campaign_id,uuid,campaign,,yes
+lead,Leasing,1,"A request from any source, saved before HubSpot",assigned_to,uuid,app_user,,yes
+lead,Leasing,1,"A request from any source, saved before HubSpot",first_contact_at,timestamptz,,,yes
+lead,Leasing,1,"A request from any source, saved before HubSpot",hubspot_contact_id,text,,,yes
+lead,Leasing,1,"A request from any source, saved before HubSpot",hubspot_deal_id,text,,,yes
+campaign,Leasing,1,An advertising campaign,name,text,,,no
+campaign,Leasing,1,An advertising campaign,channel,text,,,no
+campaign,Leasing,1,An advertising campaign,external_id,text,,,yes
+campaign_cost,Leasing,1,Cost of a campaign in a month,campaign_id,uuid,campaign,,no
+campaign_cost,Leasing,1,Cost of a campaign in a month,month,date,,,no
+campaign_cost,Leasing,1,Cost of a campaign in a month,amount,"numeric(14,2)",,,no
+campaign_cost,Leasing,1,Cost of a campaign in a month,entered_by,uuid,app_user,,no
+broker,Leasing,1,A broker record. No sign-in,name,text,,,no
+broker,Leasing,1,A broker record. No sign-in,phone,text,,,no
+broker,Leasing,1,A broker record. No sign-in,code,text,,,no
+viewing,Leasing,1,A visit to a unit,lead_id,uuid,lead,,no
+viewing,Leasing,1,A visit to a unit,unit_id,uuid,unit,,no
+viewing,Leasing,1,A visit to a unit,starts_at,timestamptz,,,no
+viewing,Leasing,1,A visit to a unit,employee_id,uuid,app_user,,no
+viewing,Leasing,1,A visit to a unit,status,text,,"requested, confirmed, cancelled, done",no
+viewing,Leasing,1,A visit to a unit,outcome,text,,"interested, not_suitable, did_not_attend",yes
+offer,Leasing,1,"An offer, one row for each version",code,text,,,no
+offer,Leasing,1,"An offer, one row for each version",version,integer,,,no
+offer,Leasing,1,"An offer, one row for each version",lead_id,uuid,lead,,no
+offer,Leasing,1,"An offer, one row for each version",unit_id,uuid,unit,,no
+offer,Leasing,1,"An offer, one row for each version",monthly_price,"numeric(14,2)",,,no
+offer,Leasing,1,"An offer, one row for each version",term_months,integer,,,no
+offer,Leasing,1,"An offer, one row for each version",deposit,"numeric(14,2)",,,no
+offer,Leasing,1,"An offer, one row for each version",valid_until,date,,,no
+offer,Leasing,1,"An offer, one row for each version",status,text,,"draft, waiting, approved, returned, accepted, refused, expired",no
+offer,Leasing,1,"An offer, one row for each version",submitted_by,uuid,app_user,,no
+offer,Leasing,1,"An offer, one row for each version",decided_by,uuid,app_user,,yes
+offer,Leasing,1,"An offer, one row for each version",decided_at,timestamptz,,,yes
+reservation,Leasing,1,A unit held for an offer,unit_id,uuid,unit,,no
+reservation,Leasing,1,A unit held for an offer,offer_id,uuid,offer,,no
+reservation,Leasing,1,A unit held for an offer,ends_at,timestamptz,,,no
+reservation,Leasing,1,A unit held for an offer,released_at,timestamptz,,,yes
+tenant_company,Leasing,1,A company that rents space,name,text,,,no
+tenant_company,Leasing,1,A company that rents space,commercial_register,text,,,yes
+tenant_company,Leasing,1,A company that rents space,hubspot_company_id,text,,,yes
+tenant_company,Leasing,1,A company that rents space,books_customer_id,text,,,yes
+customer_contract,Leasing,1,The contract between Business Square and a tenant,code,text,,,no
+customer_contract,Leasing,1,The contract between Business Square and a tenant,offer_id,uuid,offer,,yes
+customer_contract,Leasing,1,The contract between Business Square and a tenant,tenant_company_id,uuid,tenant_company,,no
+customer_contract,Leasing,1,The contract between Business Square and a tenant,unit_id,uuid,unit,,no
+customer_contract,Leasing,1,The contract between Business Square and a tenant,starts_on,date,,,no
+customer_contract,Leasing,1,The contract between Business Square and a tenant,ends_on,date,,,no
+customer_contract,Leasing,1,The contract between Business Square and a tenant,monthly_rent,"numeric(14,2)",,,no
+customer_contract,Leasing,1,The contract between Business Square and a tenant,yearly_increase_pct,"numeric(5,2)",,,yes
+customer_contract,Leasing,1,The contract between Business Square and a tenant,notice_months,integer,,,yes
+customer_contract,Leasing,1,The contract between Business Square and a tenant,use_type_id,uuid,tax_rate,,yes
+customer_contract,Leasing,1,The contract between Business Square and a tenant,tax_rate_pct,"numeric(5,2)",,,yes
+customer_contract,Leasing,1,The contract between Business Square and a tenant,status,text,,"draft, waiting, approved, signed, active, ended, terminated",no
+customer_contract,Leasing,1,The contract between Business Square and a tenant,signed_file_id,uuid,file,,yes
+commission,Leasing,1,A commission to pay or to receive,direction,text,,"to_pay, to_receive",no
+commission,Leasing,1,A commission to pay or to receive,customer_contract_id,uuid,customer_contract,,yes
+commission,Leasing,1,A commission to pay or to receive,fill_contract_id,uuid,fill_contract,,yes
+commission,Leasing,1,A commission to pay or to receive,broker_id,uuid,broker,,yes
+commission,Leasing,1,A commission to pay or to receive,employee_id,uuid,app_user,,yes
+commission,Leasing,1,A commission to pay or to receive,owner_id,uuid,owner,,yes
+commission,Leasing,1,A commission to pay or to receive,amount,"numeric(14,2)",,,no
+commission,Leasing,1,A commission to pay or to receive,due_on,date,,,yes
+commission,Leasing,1,A commission to pay or to receive,status,text,,"recorded, approved, paid",no
+commission,Leasing,1,A commission to pay or to receive,books_id,text,,,yes
+client_registration,Leasing,2,A client registered for a Fill owner. Never edited,lead_id,uuid,lead,,no
+client_registration,Leasing,2,A client registered for a Fill owner. Never edited,unit_id,uuid,unit,,no
+client_registration,Leasing,2,A client registered for a Fill owner. Never edited,registered_by,uuid,app_user,,no
+client_registration,Leasing,2,A client registered for a Fill owner. Never edited,registered_at,timestamptz,,,no
+client_registration,Leasing,2,A client registered for a Fill owner. Never edited,protected_until,date,,,no
+internal_approval,Leasing,1,"A discount, fee waiver or contract exception",kind,text,,"discount, fee_waiver, contract_exception",no
+internal_approval,Leasing,1,"A discount, fee waiver or contract exception",offer_id,uuid,offer,,yes
+internal_approval,Leasing,1,"A discount, fee waiver or contract exception",contract_id,uuid,customer_contract,,yes
+internal_approval,Leasing,1,"A discount, fee waiver or contract exception",details,text,,,no
+internal_approval,Leasing,1,"A discount, fee waiver or contract exception",amount,"numeric(14,2)",,,yes
+internal_approval,Leasing,1,"A discount, fee waiver or contract exception",approver_role,text,,,no
+internal_approval,Leasing,1,"A discount, fee waiver or contract exception",requested_by,uuid,app_user,,no
+internal_approval,Leasing,1,"A discount, fee waiver or contract exception",status,text,,"waiting, approved, returned",no
+internal_approval,Leasing,1,"A discount, fee waiver or contract exception",decided_by,uuid,app_user,,yes
+internal_approval,Leasing,1,"A discount, fee waiver or contract exception",decided_at,timestamptz,,,yes
+internal_approval,Leasing,1,"A discount, fee waiver or contract exception",comment,text,,,yes
+approval_route,Leasing,1,Which role decides which kind,kind,text,,"discount, fee_waiver, contract_exception",no
+approval_route,Leasing,1,Which role decides which kind,approver_role,text,,,no
+owner,Ownership,2,A person or company that owns property,name,text,,,no
+owner,Ownership,2,A person or company that owns property,phone,text,,,no
+owner,Ownership,2,A person or company that owns property,email,text,,,yes
+owner,Ownership,2,A person or company that owns property,books_contact_id,text,,,yes
+owner_agreement,Ownership,2,A dated agreement. Its type decides what the owner sees,code,text,,,no
+owner_agreement,Ownership,2,A dated agreement. Its type decides what the owner sees,owner_id,uuid,owner,,no
+owner_agreement,Ownership,2,A dated agreement. Its type decides what the owner sees,building_id,uuid,building,,no
+owner_agreement,Ownership,2,A dated agreement. Its type decides what the owner sees,type,text,,"management, lease, revenue_sharing, fill",no
+owner_agreement,Ownership,2,A dated agreement. Its type decides what the owner sees,starts_on,date,,,no
+owner_agreement,Ownership,2,A dated agreement. Its type decides what the owner sees,ends_on,date,,,no
+owner_agreement,Ownership,2,A dated agreement. Its type decides what the owner sees,fee_pct,"numeric(5,2)",,,yes
+owner_agreement,Ownership,2,A dated agreement. Its type decides what the owner sees,share_pct,"numeric(5,2)",,,yes
+owner_agreement,Ownership,2,A dated agreement. Its type decides what the owner sees,monthly_rent,"numeric(14,2)",,,yes
+owner_agreement,Ownership,2,A dated agreement. Its type decides what the owner sees,yearly_increase_pct,"numeric(5,2)",,,yes
+owner_agreement,Ownership,2,A dated agreement. Its type decides what the owner sees,notice_months,integer,,,yes
+owner_agreement,Ownership,2,A dated agreement. Its type decides what the owner sees,repair_approval_limit,"numeric(14,2)",,,yes
+owner_agreement,Ownership,2,A dated agreement. Its type decides what the owner sees,client_protection_months,integer,,,yes
+owner_agreement,Ownership,2,A dated agreement. Its type decides what the owner sees,signed_file_id,uuid,file,,yes
+commission_rule,Ownership,2,The two commission rules of a Fill agreement,agreement_id,uuid,owner_agreement,,no
+commission_rule,Ownership,2,The two commission rules of a Fill agreement,applies_to,text,,"over_one_year, one_year_or_less",no
+commission_rule,Ownership,2,The two commission rules of a Fill agreement,months_of_rent,"numeric(12,2)",,,no
+commission_rule,Ownership,2,The two commission rules of a Fill agreement,due_days,integer,,,no
+fill_contract,Ownership,2,The signed contract of a Fill owner. It has no link to customer contracts,registration_id,uuid,client_registration,,no
+fill_contract,Ownership,2,The signed contract of a Fill owner. It has no link to customer contracts,agreement_id,uuid,owner_agreement,,no
+fill_contract,Ownership,2,The signed contract of a Fill owner. It has no link to customer contracts,unit_id,uuid,unit,,no
+fill_contract,Ownership,2,The signed contract of a Fill owner. It has no link to customer contracts,starts_on,date,,,no
+fill_contract,Ownership,2,The signed contract of a Fill owner. It has no link to customer contracts,term_months,integer,,,no
+fill_contract,Ownership,2,The signed contract of a Fill owner. It has no link to customer contracts,monthly_rent,"numeric(14,2)",,,no
+fill_contract,Ownership,2,The signed contract of a Fill owner. It has no link to customer contracts,signed_file_id,uuid,file,,no
+fill_contract,Ownership,2,The signed contract of a Fill owner. It has no link to customer contracts,uploaded_by,uuid,app_user,,no
+fill_contract,Ownership,2,The signed contract of a Fill owner. It has no link to customer contracts,uploaded_at,timestamptz,,,no
+fill_contract,Ownership,2,The signed contract of a Fill owner. It has no link to customer contracts,rule_id,uuid,commission_rule,,no
+fill_offer,Ownership,2,An offer sent to a Fill owner,registration_id,uuid,client_registration,,no
+fill_offer,Ownership,2,An offer sent to a Fill owner,offer_id,uuid,offer,,no
+fill_offer,Ownership,2,An offer sent to a Fill owner,status,text,,"sent, accepted, refused",no
+fill_offer,Ownership,2,An offer sent to a Fill owner,answered_by,uuid,app_user,,yes
+fill_offer,Ownership,2,An offer sent to a Fill owner,answered_at,timestamptz,,,yes
+fill_offer,Ownership,2,An offer sent to a Fill owner,reason,text,,,yes
+price_change_request,Ownership,2,A new price asked by a Fill owner,unit_id,uuid,unit,,no
+price_change_request,Ownership,2,A new price asked by a Fill owner,requested_price,"numeric(14,2)",,,no
+price_change_request,Ownership,2,A new price asked by a Fill owner,status,text,,"waiting, approved, declined",no
+price_change_request,Ownership,2,A new price asked by a Fill owner,decided_by,uuid,app_user,,yes
+price_change_request,Ownership,2,A new price asked by a Fill owner,decided_at,timestamptz,,,yes
+owner_approval,Ownership,2,A request the owner answers once,agreement_id,uuid,owner_agreement,,no
+owner_approval,Ownership,2,A request the owner answers once,kind,text,,"repair, fit_out, signage, early_termination",no
+owner_approval,Ownership,2,A request the owner answers once,unit_id,uuid,unit,,yes
+owner_approval,Ownership,2,A request the owner answers once,details_ar,text,,,no
+owner_approval,Ownership,2,A request the owner answers once,details_en,text,,,no
+owner_approval,Ownership,2,A request the owner answers once,cost,"numeric(14,2)",,,yes
+owner_approval,Ownership,2,A request the owner answers once,status,text,,"waiting, approved, rejected",no
+owner_approval,Ownership,2,A request the owner answers once,answered_by,uuid,app_user,,yes
+owner_approval,Ownership,2,A request the owner answers once,answered_at,timestamptz,,,yes
+owner_approval,Ownership,2,A request the owner answers once,reason,text,,,yes
+settlement,Ownership,2,A month closed for an owner,agreement_id,uuid,owner_agreement,,no
+settlement,Ownership,2,A month closed for an owner,period,date,,,no
+settlement,Ownership,2,A month closed for an owner,status,text,,"open, prepared, returned, published",no
+settlement,Ownership,2,A month closed for an owner,total_due,"numeric(14,2)",,,no
+settlement,Ownership,2,A month closed for an owner,prepared_by,uuid,app_user,,yes
+settlement,Ownership,2,A month closed for an owner,published_by,uuid,app_user,,yes
+settlement,Ownership,2,A month closed for an owner,published_at,timestamptz,,,yes
+settlement_line,Ownership,2,One line of a settlement and its source,settlement_id,uuid,settlement,,no
+settlement_line,Ownership,2,One line of a settlement and its source,kind,text,,"rent, fee, maintenance, deduction, share, correction",no
+settlement_line,Ownership,2,One line of a settlement and its source,amount,"numeric(14,2)",,,no
+settlement_line,Ownership,2,One line of a settlement and its source,source,text,,,no
+settlement_line,Ownership,2,One line of a settlement and its source,work_order_id,uuid,work_order,,yes
+security_deposit,Financial view,2,A deposit held for a unit,contract_id,uuid,customer_contract,,no
+security_deposit,Financial view,2,A deposit held for a unit,amount,"numeric(14,2)",,,no
+security_deposit,Financial view,2,A deposit held for a unit,received_on,date,,,yes
+security_deposit,Financial view,2,A deposit held for a unit,due_back_on,date,,,no
+security_deposit,Financial view,2,A deposit held for a unit,status,text,,"waiting, held, returned, partly_returned",no
+security_deposit,Financial view,2,A deposit held for a unit,returned_amount,"numeric(14,2)",,,yes
+security_deposit,Financial view,2,A deposit held for a unit,books_id,text,,,yes
+handover_report,Operations,2,Move-in or move-out report,contract_id,uuid,customer_contract,,no
+handover_report,Operations,2,Move-in or move-out report,kind,text,,"move_in, move_out",no
+handover_report,Operations,2,Move-in or move-out report,done_on,date,,,no
+handover_report,Operations,2,Move-in or move-out report,meter_readings,jsonb,,,no
+handover_report,Operations,2,Move-in or move-out report,keys_count,integer,,,yes
+handover_report,Operations,2,Move-in or move-out report,tenant_signed_at,timestamptz,,,yes
+handover_report,Operations,2,Move-in or move-out report,company_signed_at,timestamptz,,,yes
+handover_report,Operations,2,Move-in or move-out report,owner_file_id,uuid,file,,yes
+handover_report,Operations,2,Move-in or move-out report,full_file_id,uuid,file,,yes
+handover_photo,Operations,2,A photo inside a handover report,report_id,uuid,handover_report,,no
+handover_photo,Operations,2,A photo inside a handover report,file_id,uuid,file,,no
+handover_photo,Operations,2,A photo inside a handover report,note,text,,,yes
+work_order,Operations,2,A repair or inspection,code,text,,,no
+work_order,Operations,2,A repair or inspection,unit_id,uuid,unit,,yes
+work_order,Operations,2,A repair or inspection,building_id,uuid,building,,no
+work_order,Operations,2,A repair or inspection,type,text,,,no
+work_order,Operations,2,A repair or inspection,details,text,,,no
+work_order,Operations,2,A repair or inspection,priority,text,,"high, normal",no
+work_order,Operations,2,A repair or inspection,work_stopped,boolean,,,no
+work_order,Operations,2,A repair or inspection,status,text,,"new, assigned, in_progress, waiting_tenant, closed",no
+work_order,Operations,2,A repair or inspection,due_at,timestamptz,,,yes
+work_order,Operations,2,A repair or inspection,supplier_id,uuid,supplier,,yes
+work_order,Operations,2,A repair or inspection,assigned_to,uuid,app_user,,yes
+work_order,Operations,2,A repair or inspection,cost,"numeric(14,2)",,,yes
+work_order,Operations,2,A repair or inspection,paid_by,text,,"owner, tenant, business_square, shared_revenue",yes
+work_order,Operations,2,A repair or inspection,owner_approval_id,uuid,owner_approval,,yes
+work_order,Operations,2,A repair or inspection,rating,smallint,,,yes
+work_order,Operations,2,A repair or inspection,reported_by,uuid,app_user,,yes
+work_order,Operations,2,A repair or inspection,first_reply_at,timestamptz,,,yes
+work_order,Operations,2,A repair or inspection,closed_at,timestamptz,,,yes
+supplier,Operations,2,A supplier company,name,text,,,no
+supplier,Operations,2,A supplier company,service,text,,"cleaning, security, maintenance, it",no
+supplier,Operations,2,A supplier company,phone,text,,,yes
+supplier,Operations,2,A supplier company,agreed_response_hours,integer,,,no
+supplier_contract,Operations,2,A contract with a supplier,supplier_id,uuid,supplier,,no
+supplier_contract,Operations,2,A contract with a supplier,building_id,uuid,building,,yes
+supplier_contract,Operations,2,A contract with a supplier,starts_on,date,,,no
+supplier_contract,Operations,2,A contract with a supplier,ends_on,date,,,no
+supplier_contract,Operations,2,A contract with a supplier,file_id,uuid,file,,yes
+room,Operations,2,A meeting room,building_id,uuid,building,,no
+room,Operations,2,A meeting room,name,text,,,no
+room,Operations,2,A meeting room,capacity,integer,,,no
+room,Operations,2,A meeting room,hourly_price,"numeric(14,2)",,,no
+booking,Operations,2,A room booking. Two can never overlap,room_id,uuid,room,,no
+booking,Operations,2,A room booking. Two can never overlap,tenant_company_id,uuid,tenant_company,,no
+booking,Operations,2,A room booking. Two can never overlap,booked_by,uuid,app_user,,no
+booking,Operations,2,A room booking. Two can never overlap,starts_at,timestamptz,,,no
+booking,Operations,2,A room booking. Two can never overlap,ends_at,timestamptz,,,no
+booking,Operations,2,A room booking. Two can never overlap,price,"numeric(14,2)",,,no
+booking,Operations,2,A room booking. Two can never overlap,status,text,,"booked, cancelled",no
+booking,Operations,2,A room booking. Two can never overlap,cancelled_at,timestamptz,,,yes
+hospitality_item,Operations,2,An item and how each building offers it,building_id,uuid,building,,no
+hospitality_item,Operations,2,An item and how each building offers it,name_ar,text,,,no
+hospitality_item,Operations,2,An item and how each building offers it,name_en,text,,,no
+hospitality_item,Operations,2,An item and how each building offers it,mode,text,,"included, charged, not_offered",no
+hospitality_item,Operations,2,An item and how each building offers it,price,"numeric(14,2)",,,yes
+buffet_order,Operations,2,An order from the buffet,tenant_company_id,uuid,tenant_company,,no
+buffet_order,Operations,2,An order from the buffet,ordered_by,uuid,app_user,,no
+buffet_order,Operations,2,An order from the buffet,deliver_to,text,,,no
+buffet_order,Operations,2,An order from the buffet,status,text,,"received, delivered, cancelled",no
+buffet_order,Operations,2,An order from the buffet,total,"numeric(14,2)",,,no
+buffet_order_line,Operations,2,One item of an order,order_id,uuid,buffet_order,,no
+buffet_order_line,Operations,2,One item of an order,item_id,uuid,hospitality_item,,no
+buffet_order_line,Operations,2,One item of an order,quantity,integer,,,no
+buffet_order_line,Operations,2,One item of an order,price,"numeric(14,2)",,,no
+visitor,Operations,2,A visitor registered in advance,tenant_company_id,uuid,tenant_company,,no
+visitor,Operations,2,A visitor registered in advance,building_id,uuid,building,,no
+visitor,Operations,2,A visitor registered in advance,name,text,,,no
+visitor,Operations,2,A visitor registered in advance,phone,text,,,no
+visitor,Operations,2,A visitor registered in advance,expected_at,timestamptz,,,no
+visitor,Operations,2,A visitor registered in advance,pass_type,text,,"qr, message",no
+visitor,Operations,2,A visitor registered in advance,pass_code,text,,,no
+visitor,Operations,2,A visitor registered in advance,status,text,,"expected, arrived, cancelled",no
+visitor,Operations,2,A visitor registered in advance,arrived_at,timestamptz,,,yes
+visitor,Operations,2,A visitor registered in advance,registered_by,uuid,app_user,,no
+access_request,Operations,2,"Cards, parking and after-hours requests",tenant_company_id,uuid,tenant_company,,no
+access_request,Operations,2,"Cards, parking and after-hours requests",kind,text,,"new_card, replace_card, cancel_card, visitor_parking, after_hours_access, after_hours_ac",no
+access_request,Operations,2,"Cards, parking and after-hours requests",details,text,,,no
+access_request,Operations,2,"Cards, parking and after-hours requests",for_date,date,,,yes
+access_request,Operations,2,"Cards, parking and after-hours requests",status,text,,"received, in_progress, done, not_possible",no
+access_request,Operations,2,"Cards, parking and after-hours requests",requested_by,uuid,app_user,,no
+concierge_request,Operations,2,A request to the concierge,tenant_company_id,uuid,tenant_company,,no
+concierge_request,Operations,2,A request to the concierge,building_id,uuid,building,,no
+concierge_request,Operations,2,A request to the concierge,details,text,,,no
+concierge_request,Operations,2,A request to the concierge,status,text,,"received, in_progress, done, not_possible",no
+concierge_request,Operations,2,A request to the concierge,requested_by,uuid,app_user,,no
+contract_request,Leasing,2,"Renewal, other size or another location",contract_id,uuid,customer_contract,,no
+contract_request,Leasing,2,"Renewal, other size or another location",kind,text,,"renewal, larger, smaller, move",no
+contract_request,Leasing,2,"Renewal, other size or another location",building_id,uuid,building,,yes
+contract_request,Leasing,2,"Renewal, other size or another location",notes,text,,,yes
+contract_request,Leasing,2,"Renewal, other size or another location",status,text,,"received, in_progress, answered",no
+contract_request,Leasing,2,"Renewal, other size or another location",requested_by,uuid,app_user,,no
+building_info,Content,2,"Hours, rules, emergency numbers and Wi-Fi of a building",building_id,uuid,building,,no
+building_info,Content,2,"Hours, rules, emergency numbers and Wi-Fi of a building",opening_hours,jsonb,,,no
+building_info,Content,2,"Hours, rules, emergency numbers and Wi-Fi of a building",rules_ar,text,,,yes
+building_info,Content,2,"Hours, rules, emergency numbers and Wi-Fi of a building",rules_en,text,,,yes
+building_info,Content,2,"Hours, rules, emergency numbers and Wi-Fi of a building",emergency_numbers,jsonb,,,no
+building_info,Content,2,"Hours, rules, emergency numbers and Wi-Fi of a building",wifi_network,text,,,yes
+building_info,Content,2,"Hours, rules, emergency numbers and Wi-Fi of a building",wifi_secret_ref,text,,,yes
+announcement,Content,2,A message to the tenants of a building,building_id,uuid,building,,no
+announcement,Content,2,A message to the tenants of a building,text_ar,text,,,no
+announcement,Content,2,A message to the tenants of a building,text_en,text,,,no
+announcement,Content,2,A message to the tenants of a building,visible_from,timestamptz,,,no
+announcement,Content,2,A message to the tenants of a building,visible_until,timestamptz,,,yes
+site_proof,Content,1,"Number of locations, area and client logos. Hidden until approved",kind,text,,"locations, area, client_logo",no
+site_proof,Content,1,"Number of locations, area and client logos. Hidden until approved",value,text,,,yes
+site_proof,Content,1,"Number of locations, area and client logos. Hidden until approved",file_id,uuid,file,,yes
+site_proof,Content,1,"Number of locations, area and client logos. Hidden until approved",is_approved,boolean,,,no
+site_proof,Content,1,"Number of locations, area and client logos. Hidden until approved",approved_by,uuid,app_user,,yes
+invoice_copy,Financial view,2,An invoice read from Zoho Books,books_id,text,,,no
+invoice_copy,Financial view,2,An invoice read from Zoho Books,tenant_company_id,uuid,tenant_company,,no
+invoice_copy,Financial view,2,An invoice read from Zoho Books,number,text,,,no
+invoice_copy,Financial view,2,An invoice read from Zoho Books,issued_on,date,,,no
+invoice_copy,Financial view,2,An invoice read from Zoho Books,due_on,date,,,no
+invoice_copy,Financial view,2,An invoice read from Zoho Books,amount,"numeric(14,2)",,,no
+invoice_copy,Financial view,2,An invoice read from Zoho Books,balance,"numeric(14,2)",,,no
+invoice_copy,Financial view,2,An invoice read from Zoho Books,status,text,,,no
+invoice_copy,Financial view,2,An invoice read from Zoho Books,pdf_file_id,uuid,file,,yes
+invoice_copy,Financial view,2,An invoice read from Zoho Books,e_invoice_ref,text,,,yes
+invoice_copy,Financial view,2,An invoice read from Zoho Books,read_at,timestamptz,,,no
+payment_copy,Financial view,2,A payment or receipt read from Zoho Books,books_id,text,,,no
+payment_copy,Financial view,2,A payment or receipt read from Zoho Books,invoice_id,uuid,invoice_copy,,yes
+payment_copy,Financial view,2,A payment or receipt read from Zoho Books,paid_on,date,,,no
+payment_copy,Financial view,2,A payment or receipt read from Zoho Books,amount,"numeric(14,2)",,,no
+payment_copy,Financial view,2,A payment or receipt read from Zoho Books,receipt_file_id,uuid,file,,yes
+payment_copy,Financial view,2,A payment or receipt read from Zoho Books,read_at,timestamptz,,,no
+billing_request,Financial view,1,A request to create an invoice in Zoho Books,contract_id,uuid,customer_contract,,yes
+billing_request,Financial view,1,A request to create an invoice in Zoho Books,amount,"numeric(14,2)",,,no
+billing_request,Financial view,1,A request to create an invoice in Zoho Books,due_on,date,,,no
+billing_request,Financial view,1,A request to create an invoice in Zoho Books,tax_rate_pct,"numeric(5,2)",,,no
+billing_request,Financial view,1,A request to create an invoice in Zoho Books,status,text,,"waiting, approved, failed",no
+billing_request,Financial view,1,A request to create an invoice in Zoho Books,error,text,,,yes
+tax_rate,Financial view,1,Tax for each type of use,name_ar,text,,,no
+tax_rate,Financial view,1,Tax for each type of use,name_en,text,,,no
+tax_rate,Financial view,1,Tax for each type of use,rate_pct,"numeric(5,2)",,,no
+app_user,Access,1,A person who signs in,name,text,,,no
+app_user,Access,1,A person who signs in,email,text,,,no
+app_user,Access,1,A person who signs in,phone,text,,,yes
+app_user,Access,1,A person who signs in,kind,text,,"employee, owner, tenant",no
+app_user,Access,1,A person who signs in,owner_id,uuid,owner,,yes
+app_user,Access,1,A person who signs in,tenant_company_id,uuid,tenant_company,,yes
+app_user,Access,1,A person who signs in,language,text,,"ar, en",no
+app_user,Access,1,A person who signs in,is_active,boolean,,,no
+user_role,Access,1,Role and scope of an employee,user_id,uuid,app_user,,no
+user_role,Access,1,Role and scope of an employee,role,text,,"super_admin, management, branch_manager, leasing_manager, sales, operations_manager, finance, customer_service",no
+user_role,Access,1,Role and scope of an employee,building_id,uuid,building,,yes
+tenant_permission,Access,2,What a person in a tenant company may do,user_id,uuid,app_user,,no
+tenant_permission,Access,2,What a person in a tenant company may do,is_admin,boolean,,,no
+tenant_permission,Access,2,What a person in a tenant company may do,can_book,boolean,,,no
+tenant_permission,Access,2,What a person in a tenant company may do,can_order,boolean,,,no
+tenant_permission,Access,2,What a person in a tenant company may do,can_request,boolean,,,no
+tenant_permission,Access,2,What a person in a tenant company may do,can_see_invoices,boolean,,,no
+audit_entry,Access,1,Who changed what and when,user_id,uuid,app_user,,yes
+audit_entry,Access,1,Who changed what and when,record_type,text,,,no
+audit_entry,Access,1,Who changed what and when,record_id,uuid,,,no
+audit_entry,Access,1,Who changed what and when,action,text,,,no
+audit_entry,Access,1,Who changed what and when,old_value,jsonb,,,yes
+audit_entry,Access,1,Who changed what and when,new_value,jsonb,,,yes
+file,Access,1,A stored file,storage_key,text,,,no
+file,Access,1,A stored file,mime_type,text,,,no
+file,Access,1,A stored file,size_bytes,integer,,,no
+file,Access,1,A stored file,uploaded_by,uuid,app_user,,yes
+whatsapp_number,Integration,1,The number of a branch or mall,building_id,uuid,building,,no
+whatsapp_number,Integration,1,The number of a branch or mall,phone,text,,,no
+whatsapp_number,Integration,1,The number of a branch or mall,assistant_on,boolean,,,no
+conversation,Integration,1,A WhatsApp conversation,number_id,uuid,whatsapp_number,,no
+conversation,Integration,1,A WhatsApp conversation,lead_id,uuid,lead,,yes
+conversation,Integration,1,A WhatsApp conversation,customer_phone,text,,,no
+conversation,Integration,1,A WhatsApp conversation,handled_by,uuid,app_user,,yes
+conversation,Integration,1,A WhatsApp conversation,status,text,,"assistant, employee, closed",no
+conversation_message,Integration,1,One message,conversation_id,uuid,conversation,,no
+conversation_message,Integration,1,One message,sender,text,,"customer, assistant, employee",no
+conversation_message,Integration,1,One message,body,text,,,no
+conversation_message,Integration,1,One message,sent_at,timestamptz,,,no
+outgoing_message,Integration,1,A record waiting for HubSpot or Zoho Books,system,text,,"hubspot, zoho_books, ga4, meta",no
+outgoing_message,Integration,1,A record waiting for HubSpot or Zoho Books,payload,jsonb,,,no
+outgoing_message,Integration,1,A record waiting for HubSpot or Zoho Books,status,text,,"waiting, sent, failed",no
+outgoing_message,Integration,1,A record waiting for HubSpot or Zoho Books,attempts,integer,,,no
+outgoing_message,Integration,1,A record waiting for HubSpot or Zoho Books,error,text,,,yes
+outgoing_message,Integration,1,A record waiting for HubSpot or Zoho Books,next_try_at,timestamptz,,,yes
+unit_event,Integration,1,"Daily numbers of a unit, without names",unit_id,uuid,unit,,no
+unit_event,Integration,1,"Daily numbers of a unit, without names",day,date,,,no
+unit_event,Integration,1,"Daily numbers of a unit, without names",views,integer,,,no
+unit_event,Integration,1,"Daily numbers of a unit, without names",clicks,integer,,,no
+unit_event,Integration,1,"Daily numbers of a unit, without names",whatsapp_clicks,integer,,,no
+unit_event,Integration,1,"Daily numbers of a unit, without names",enquiries,integer,,,no
+unit_event,Integration,1,"Daily numbers of a unit, without names",viewings,integer,,,no
+building_prospect,Portfolio,3,A building under negotiation,name,text,,,no
+building_prospect,Portfolio,3,A building under negotiation,city,text,,,yes
+building_prospect,Portfolio,3,A building under negotiation,area_m2,"numeric(12,2)",,,yes
+building_prospect,Portfolio,3,A building under negotiation,stage,text,,"first_contact, site_visit, offer_sent, signature, won, lost",no
+building_prospect,Portfolio,3,A building under negotiation,proposed_type,text,,"management, lease, revenue_sharing, fill",yes
+building_prospect,Portfolio,3,A building under negotiation,next_step,text,,,yes
+building_prospect,Portfolio,3,A building under negotiation,next_step_on,date,,,yes
+building_prospect,Portfolio,3,A building under negotiation,responsible_id,uuid,app_user,,no
+fit_out_project,Portfolio,3,Preparing a unit or building,unit_id,uuid,unit,,yes
+fit_out_project,Portfolio,3,Preparing a unit or building,building_id,uuid,building,,no
+fit_out_project,Portfolio,3,Preparing a unit or building,contractor,text,,,no
+fit_out_project,Portfolio,3,Preparing a unit or building,budget,"numeric(14,2)",,,no
+fit_out_project,Portfolio,3,Preparing a unit or building,planned_finish,date,,,no
+fit_out_project,Portfolio,3,Preparing a unit or building,status,text,,"design, permits, works, handover, closed",no
+fit_out_cost,Portfolio,3,An actual cost of a project,project_id,uuid,fit_out_project,,no
+fit_out_cost,Portfolio,3,An actual cost of a project,amount,"numeric(14,2)",,,no
+fit_out_cost,Portfolio,3,An actual cost of a project,spent_on,date,,,no
+fit_out_cost,Portfolio,3,An actual cost of a project,note,text,,,yes
+fit_out_step,Portfolio,3,A step in the timeline,project_id,uuid,fit_out_project,,no
+fit_out_step,Portfolio,3,A step in the timeline,name,text,,,no
+fit_out_step,Portfolio,3,A step in the timeline,planned_on,date,,,no
+fit_out_step,Portfolio,3,A step in the timeline,done_on,date,,,yes
+parcel,Operations,3,Mail or a parcel at reception,tenant_company_id,uuid,tenant_company,,no
+parcel,Operations,3,Mail or a parcel at reception,building_id,uuid,building,,no
+parcel,Operations,3,Mail or a parcel at reception,arrived_at,timestamptz,,,no
+parcel,Operations,3,Mail or a parcel at reception,collected_at,timestamptz,,,yes
+checklist_item,Operations,3,A step of moving in or out,contract_id,uuid,customer_contract,,no
+checklist_item,Operations,3,A step of moving in or out,kind,text,,"move_in, move_out",no
+checklist_item,Operations,3,A step of moving in or out,text_ar,text,,,no
+checklist_item,Operations,3,A step of moving in or out,text_en,text,,,no
+checklist_item,Operations,3,A step of moving in or out,done_at,timestamptz,,,yes
+checklist_item,Operations,3,A step of moving in or out,done_by,uuid,app_user,,yes
+survey,Content,3,A short survey,building_id,uuid,building,,yes
+survey,Content,3,A short survey,question_ar,text,,,no
+survey,Content,3,A short survey,question_en,text,,,no
+survey,Content,3,A short survey,closes_on,date,,,no
+survey_answer,Content,3,One answer,survey_id,uuid,survey,,no
+survey_answer,Content,3,One answer,user_id,uuid,app_user,,no
+survey_answer,Content,3,One answer,answer,text,,,no
+community_event,Content,3,An event for tenants,building_id,uuid,building,,no
+community_event,Content,3,An event for tenants,title_ar,text,,,no
+community_event,Content,3,An event for tenants,title_en,text,,,no
+community_event,Content,3,An event for tenants,starts_at,timestamptz,,,no
+community_event,Content,3,An event for tenants,places,integer,,,yes
+event_place,Content,3,A saved place,event_id,uuid,community_event,,no
+event_place,Content,3,A saved place,user_id,uuid,app_user,,no
+tenant_offer,Content,3,An approved offer for tenants,title_ar,text,,,no
+tenant_offer,Content,3,An approved offer for tenants,title_en,text,,,no
+tenant_offer,Content,3,An approved offer for tenants,valid_until,date,,,yes
+tenant_offer,Content,3,An approved offer for tenants,is_approved,boolean,,,no

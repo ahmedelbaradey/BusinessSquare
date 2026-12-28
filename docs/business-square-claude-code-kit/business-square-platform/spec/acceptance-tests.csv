@@ -1,0 +1,52 @@
+﻿test,rules,when,then
+Tagged ad link,R06 R48,"A visitor opens a unit from a tagged Meta ad, moves between pages and sends the form","The contact and deal are in HubSpot within 1 minute, with unit, branch and UTM fields filled"
+Same phone twice,R07,"The same phone number sends two requests, once with 010 and once with +2010",HubSpot has one contact with two activities
+WhatsApp in two malls,R05 R36,A visitor taps WhatsApp on units in two different malls,"Each opens the right number, and the message has the unit code and name"
+Units API key,R50,"The units API is called with a key, without one, and with a cancelled one",Live data with the key. The other two are refused. No price range in any answer
+Own statistics,R49,A landlord asks for the statistics of another landlord’s unit,The answer is “not found”
+Unit leased in Admin,R01 R50 R51,An employee marks a published unit as leased,"It is gone from the website and the units API at once, and from the next dashboard export"
+Unsigned terms,R47,A landlord sends a unit without signing the listing terms,"The API refuses it, and nothing reaches Admin"
+Arabic on a phone,,The website is switched to Arabic on a phone,"The full layout runs right to left, with no broken text"
+Request reaches Admin,R04 R06,A visitor sends a valid request for DEMO-0301 while HubSpot is unavailable,"The visitor sees a reference number, Admin lists the request as not sent, and it reaches HubSpot once after recovery"
+Taken unit,R01 R03,A published unit becomes Reserved while a visitor has its page open,"It leaves search results, and the page offers similar units on the next load"
+Price outside the range,R11 R33,"Sales submits EGP 28,000 for a unit whose range is EGP 30,000 to 36,000","The API refuses it and names the range. After Management changes the range, the same offer can be submitted"
+Own approval,R12,A Leasing Manager prepares an offer inside the range and tries to approve it,"The API refuses, and the offer waits for Management"
+Range stays inside,R33 R42,"Every public, Owner Portal and Tenant Portal endpoint is called for a unit with a range",No response contains the lowest or highest price
+Contract without type of use,R38,A contract is submitted without a type of use,"The API refuses. With one, the billing request carries the matching rate from Settings"
+Rate changes later,R38,A rate changes after a contract is approved,"That contract keeps the old rate, and a new one uses the new rate"
+WhatsApp lead,R34 R36 R37,A visitor writes to the Sheikh Zayed number about DEMO-P104,"One lead appears in HubSpot with source, branch and unit, waiting for the Leasing Manager"
+Assistant stops,R36,An employee takes over and the customer writes again,Only the employee answers
+Commission on signature,R35,A contract from a broker lead is signed,"Two commissions exist, one for the broker and one for the employee, both unpaid and not approved"
+Hidden client name,R42 R43,A Fill owner calls every endpoint before the client is registered,"No response contains the client’s name or contacts, only “Interested company” and the area"
+Registration is permanent,R43,A Super Admin tries to edit or delete a registration,"The API refuses, and a correction creates a new entry"
+Fill owner answers,R44,The owner accepts an offer twice by tapping again,"One answer is saved, with the first date and time"
+Fill owner closes a unit,R45,A Fill owner marks a published unit as leased,"It is gone from the next website search, and Sales is alerted"
+Contract before offer,R14,A user tries to approve a contract whose offer is not approved,"The API refuses, and the screen links to the offer"
+Occupied after handover,R15,A contract is approved and its start date passes without a signed handover,"The unit is not Occupied, and the manager is alerted"
+Owner before publishing,R20,Finance has prepared December and Management has not published it,"The owner still sees November, and a direct request for December answers “not found”"
+Lease owner,R17,An owner with only a lease agreement calls every Owner Portal endpoint,"No response contains occupancy, tenants, tenant rent or collections, not even empty fields"
+Two agreements,R17 R18,One owner has a managed property and a leased property,They appear in separate sections and are never added into one total
+Statement total,R19 R21,"Rent collected is 180,000, fee is 10% and maintenance is 12,000","The amount due is 150,000 in the screen, PDF and Zoho Books payable"
+"Same room, same time",R23,Two people confirm Room A at 14:00 at the same moment,"One booking succeeds, and the other person sees the nearest free times"
+Late cancellation,R23,"A tenant cancels a room 23 hours before the start, and another room 25 hours before",The first is charged in full and the second is free. Both times become available
+No answer after a repair,R22,Operations completes a request and the tenant does not answer for 3 working days,"The tenant is reminded first, then the request closes. Friday and Saturday are not counted"
+Repair is reopened,R22,Operations completes a request and the tenant chooses “Still a problem”,It returns to In progress with its full history
+Revoked person,R28,An administrator revokes an employee who is signed in,"That person’s next request is refused, and their bookings stay with the company"
+Large first,R54,"The search opens with units of 620, 320, 45 and 80 m²","The order is 620, 320, then a separate section with 80 and 45"
+Area filter edges,R54,A unit of exactly 200 m² and one of exactly 500 m² exist,Each appears under one filter only: 200 to 500 m²
+Badge on Fill,R56,Someone tries to switch the badge or a service on for a Fill building,"The API and the database refuse it, and the building page shows neither"
+Service switched off,R56 R69,Concierge is switched off for one building,"Its icon leaves the website, its page leaves the Tenant Portal, and a request through the API is refused"
+Fill contract of 12 months,R58 R59,"The rules are one month and half a month. A 12-month contract at 86,000 is uploaded","The unit is Leased, the commission is 43,000 on both sides, and it stays 43,000 after a rule changes"
+Owner’s answer,R60,"An owner approves a repair, then tries to reject it",The first answer stays with its date and time. The second is refused
+Names hidden from an owner,R61,"A management or sharing owner opens contracts, deposits, maintenance and a handover report",No tenant name in the answer from the API or in the PDF
+Owner with two agreements,R60 R61 R62,"An owner has a management agreement for one building and a sharing agreement for another, and switches between them",Each page shows the records of one building only. An owner without the second agreement gets “not found” for it
+Missing month,R64 R77,"October and November costs are typed in, December is not","Cost, leads and deals cover October and November only, and an alert names December. After saving December, all three months count"
+Same labels everywhere,R47 R78,A unit is reserved in Admin,"Every page that lists, prices or offers it changes from Available to Reserved, and it leaves the website. Its class stays the same"
+Repairs in a sharing agreement,R76,"Collected 240,000, repairs 24,600, other deductions 15,400, owner’s share 60%","Revenue to share is 200,000, the owner receives 120,000, and repairs have their own line"
+Lease owner,R60 R61 R62,"A lease owner calls the approvals, contracts and results addresses",Each answers “not found”
+Role limits,R65,"A Branch Manager asks for a lead, a contract or a unit of another branch. Finance asks for the unit list",All are refused. The menu does not show those pages
+Sales sees own records,R65,"A Sales Employee asks for a colleague’s lead, and for the unit list",Both are refused
+No signed deal,R64,"A campaign cost 18,000 and has 6 leads and no deal","Cost per lead is 3,000. Cost per deal says there is no deal yet"
+Contracts back to back,R67,The owner’s contract ends on 31 December 2028 and a tenant’s on 31 January 2029,"The end date is flagged, with the difference in words"
+Arabic parity,,"Each screen is opened in Arabic at 360, 800 and 1240 pixels","No English interface text, no sideways scrolling, and codes and amounts read correctly"
+Keyboard and screen reader,,The thirteen prototype tasks are done without a mouse in both languages,"Each can be completed, and every error and result is announced"

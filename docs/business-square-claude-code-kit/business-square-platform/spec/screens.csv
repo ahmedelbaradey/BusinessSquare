@@ -1,0 +1,86 @@
+﻿id,product,screen,phase,who,shows,actions,rules
+home,Website,Home,1,Everyone,"Featured locations and units, services, large spaces first, small private offices in their own section, hidden places for proof","Search by city, area and delivery level. Request a viewing. WhatsApp. “Tell us what you need” opens the space request",R01 R02 R24 R48 R54 R55 R56 R57 R78
+locs,Website,Search spaces,1,Everyone,"Published units with delivery level, and the count of matches. Large spaces first","Filter by city, area and delivery level, remove a filter, open a unit. Filters stay in the page address. Request a space that is not listed Also filter by managed buildings",R01 R02 R47 R53 R54 R56 R78
+loc,Website,Location details,1,Everyone,"Location photos, its published units, confirmed facilities, map, managed badge and service icons","Swipe photos, request a viewing, directions",R01 R32 R56 R78
+unit,Website,Office details,1,Everyone,"Unit facts, photos, floor plan, price or “Price on request”, similar units, managed badge and service icons","Swipe photos. Request a viewing or WhatsApp, with the unit code filled in. WhatsApp opens the number of that branch or mall",R01 R02 R03 R05 R32 R36 R40 R47 R48 R53 R56 R78
+serv,Website,Services,1,Everyone,"Services switched on for the website, with Concierge and Business centre",Ask about a service,R24
+virt,Website,Virtual office,1,Everyone,What a virtual office is and the confirmed services of each branch,Ask about a virtual office,R24 R39
+owners,Website,For property owners,1,Everyone,The four partnership models,Register a property: name and phone required,R04 R06
+about,Website,About,1,Everyone,"Company text, vision, mission, locations, written for companies of all sizes",Contact,R57
+req,Website,"Request a viewing, contact",1,Everyone,"Chosen unit, or space type, size and budget when no unit is chosen",Send request. Success shows a reference number,R03 R04 R05 R06 R07 R48 R53 R78
+signin,Website,Sign in,1,Everyone,"Google sign-in for employees. Password and second step for landlords, and for tenants, in phase 2","Sign in, reset password. The role decides which product opens",R27 R28
+dash,Admin,Dashboard,1,"Management, Leasing Manager, Branch Manager (own branch), Finance, Sales (own records), Operations Manager, Customer Service, Super Admin","Work waiting for this role: offers, contracts, commissions, settlements, price requests, occupancy, viewings, problems, alerts, leads by source","Open an approval, the calendar or a problem. View Admin by role",R11 R12 R20 R30 R63 R64 R65
+units,Admin,Units list,1,"Management, Leasing Manager, Branch Manager (own branch), Operations Manager, Customer Service, Super Admin","Units with physical, commercial and website status","Filter, open, export. Bulk publish skips units that fail a rule",R01 R08 R78
+aunit,Admin,Unit details,1,"Management, Leasing Manager, Branch Manager (own branch), Operations Manager, Customer Service, Super Admin","One unit, its agreement, history and linked records","Publish or hide, reserve, extend, block",R01 R08 R09 R10 R33 R40 R78
+appr,Admin,Listing approvals,2,"Management, Leasing Manager, Super Admin","Units sent by landlords, with the state of the listing terms","Set the price range and publish, or return with a comment",R33 R47 R78
+prices,Admin,Price ranges,1,"Management, Leasing Manager, Super Admin. Only Management changes a range","Lowest, listed and highest price of each unit",Management changes a range,R33 R78
+occ,Admin,Occupancy map,1,"Management, Leasing Manager, Branch Manager (own branch), Operations Manager, Customer Service, Super Admin",Units by floor with a written status,Open a unit,R08
+leads,Admin,Leads from HubSpot,1,"Management, Leasing Manager, Sales (own records), Customer Service, Super Admin","Leads read from HubSpot with source, plus sync state","Assign to an employee, choose between two contacts when phone and email disagree, fix a failed record, schedule a viewing",R06 R07 R25 R34 R37 R55 R63 R65
+chat,Admin,WhatsApp conversation,1,"Management, Leasing Manager, Sales (own records), Customer Service, Super Admin",One WhatsApp conversation and the lead it created,"Take over, reply, assign the lead, schedule a viewing",R36 R37 R78
+regs,Admin,Client registrations,2,"Management, Leasing Manager, Super Admin","Clients registered under Business Square, and the steps of the current Fill offer, and the signed contract","Register a client, approve and send the offer. See the owner’s answer. Upload the signed contract",R42 R43 R44 R58 R78
+view,Admin,Viewings calendar,1,"Management, Leasing Manager, Branch Manager (own branch), Sales (own records), Customer Service, Super Admin",Viewings by day,"Confirm, reschedule, cancel, record the outcome",R13 R65
+offer,Admin,Offer and approval,1,"Management, Leasing Manager, Finance, Sales (own records), Super Admin","Terms, allowed price range, approval","Change the price, approve, return with a comment",R09 R11 R12 R33 R65 R66 R78
+contract,Admin,Contract details,1,"Management, Leasing Manager, Finance, Operations Manager, Super Admin","Terms from the offer, type of use and tax rate, payment schedule, commissions, attachments","Choose the type of use, approve, return, upload the signed copy",R11 R12 R14 R15 R16 R35 R38 R78
+brok,Admin,Brokers,1,"Management, Leasing Manager, Customer Service, Super Admin",Broker records with leads and signed contracts,Add or edit a broker. Brokers have no sign-in,R34
+comm,Admin,Commissions,1,"Management, Leasing Manager, Finance, Sales (own records)","Commissions Business Square pays, and those Fill owners owe","Approve, open the contract",R35 R46 R59 R65
+tax,Admin,Tax by type of use,1,"Management, Finance, Super Admin",Tax rate for each type of use,Change a rate,R38
+hosp,Admin,Hospitality by branch,2,"Management, Branch Manager (own branch), Operations Manager, Customer Service, Super Admin","Each hospitality item by branch: included, charged or not offered",Change an item and its price,R24 R41
+wanum,Admin,WhatsApp numbers,1,"Management, Super Admin","The WhatsApp number of each branch or mall, and which units use it. Assistant state","Connect a number, turn the assistant on or off",R36
+integ,Admin,Integrations,1,"Management, Super Admin","Connection state, last sync, failed records with a readable reason",Fix and retry. Create or cancel a key for the units API,R25 R26 R50 R51 R52
+roles,Admin,Employees and roles,1,"Management, Super Admin","Employees, role, scope, second sign-in step","Invite, change role or scope, revoke",R27 R28
+owns,Admin,Owners and agreements,2,"Management, Finance, Super Admin",Owner agreements of every type and the latest period,Open an agreement or a settlement. Change the two commission rules of a Fill agreement,R17 R18 R59
+fillq,Admin,Fill owner requests,2,"Management, Leasing Manager, Super Admin",What Fill owners changed or asked for,"Leasing Manager checks a price change, Management approves or declines it",R33 R45
+settle,Admin,Settlement review,2,"Management, Finance. Finance prepares, Management publishes","Each settlement line with its source, and the total",Finance prepares. Management publishes or returns,R19 R20 R21 R76
+tens,Admin,Tenants,2,"Management, Leasing Manager, Branch Manager (own branch), Operations Manager, Customer Service, Super Admin","Tenant companies, contract end, portal users, renewal state","Open a company, start a renewal",R16
+work,Admin,Work orders,2,"Management, Branch Manager (own branch), Operations Manager, Customer Service, Super Admin",Work orders from tenants and employees,"Assign, update, mark complete with a note and photo",R22 R73
+coll,Admin,Rent and collections,2,"Management, Finance",Invoices and collections read from Zoho Books,"Filter, export, open in Zoho Books. No editing",R26
+rep,Admin,Reports,2,"Management, Leasing Manager, Finance, Operations Manager, Super Admin","Ten reports from the brief, with the same filters","Open, export",R26 R30
+ownm,Owner Portal,"Overview, management agreement",2,Owner with a management agreement,"Latest published amount due, calculation, occupancy, renewal",Open the statement or property,R17 R19 R20
+props,Owner Portal,My properties,2,Owner with a management or sharing agreement,"Units with area, status and rent. No tenant names",Filter by floor and period,R17 R78
+perf,Owner Portal,Performance,2,Owner with a management or sharing agreement,Occupancy by month and recorded reasons for change,Change period,R17
+agr,Owner Portal,Agreement,2,Owner with a management agreement,Main terms and documents of this owner’s agreement,Download,R17 R29
+stmt,Owner Portal,"Statement, management",2,Owner with a management agreement,"Published statement, line by line","Download PDF, ask a question",R19 R20 R21 R29
+share,Owner Portal,"Statement, revenue sharing",2,Owner with revenue sharing,"Agreed basis in words, deductions, share","Download PDF, ask a question",R18 R19 R21 R29 R76
+ownl,Owner Portal,"Overview, lease from owner",2,Owner with a lease agreement,"Next lease payment, recent payments, lease end",Open agreement or payments,R17
+lprop,Owner Portal,"My properties, lease from owner",2,Owner with a lease agreement,Leased premises only,Open agreement or payments,R17
+lagr,Owner Portal,"Agreement, lease from owner",2,Owner with a lease agreement,The owner’s own lease and documents,Download,R17 R29
+lpay,Owner Portal,"Payments, lease from owner",2,Owner with a lease agreement,Lease payments and their status,Ask about a payment,R17 R26
+fown,Owner Portal,"Overview, Fill agreement",2,Landlord with a Fill agreement,"Available units, enquiries, viewings, offers waiting, commission due","Open the offer, units or commissions",R42 R78
+fprop,Owner Portal,"My properties, Fill",2,Landlord with a Fill agreement,The owner’s units with status and listed price,"Mark as leased, pause, open again, ask for a price change",R42 R45 R78
+fact,Owner Portal,"Leasing activity, Fill",2,Landlord with a Fill agreement,"Enquiries, viewings and the offer waiting for an answer","Accept, or refuse with a reason. Upload the signed contract",R42 R43 R44 R58 R78
+fagr,Owner Portal,"Agreement, Fill",2,Landlord with a Fill agreement,"Commission, client protection period, dates and documents",Download,R29 R42 R46 R59
+fnew,Owner Portal,"List a unit, landlord",2,Landlord with a Fill agreement,"Unit name, area, floor, delivery level, price, photos, listing terms","Sign the terms, send for approval",R40 R47
+fstat,Owner Portal,"Listing results, Fill",2,Landlord with a Fill agreement,"Views, clicks, WhatsApp clicks, enquiries and viewings of each unit, by week and by day","Choose a unit, download",R42 R49 R62 R78
+fcom,Owner Portal,"Commissions, Fill",2,Landlord with a Fill agreement,Commissions due to Business Square and past ones,Ask about a commission,R26 R42 R46 R58 R59
+acct,Owner Portal,Account and help,1,Any owner,"Contact details, language, second sign-in step","Change language, ask for help",R31
+thome,Tenant Portal,Home,2,Tenant administrator and employees,"Today’s bookings and requests, office facts. Next invoice for the administrator only","Book, report, order, open an invoice",R23 R27 R69
+office,Tenant Portal,My office,2,Company administrator,Contract terms and building information,"Download contract, ask for renewal",R16 R29
+book,Tenant Portal,Book a meeting room,2,Tenant administrator and employees,"Rooms that fit the group, with free times","Choose a time, confirm, cancel",R23 R72
+mreq,Tenant Portal,Report a problem,2,Tenant administrator and employees,"Problem type, description, “Is work stopped?”, photos",Send. Success opens the tracking page,R22 R72
+track,Tenant Portal,Track a request,2,Tenant administrator and employees,"Progress, messages, all requests",Confirm the fix or reopen. Rate the repair after closing,R22 R73
+food,Tenant Portal,Buffet order,2,Tenant administrator and employees,"Items offered at this branch, included or charged","Change quantities, place an order",R24 R41 R72
+inv,Tenant Portal,Invoices,2,People with the invoices permission,Invoices and balances read from Zoho Books,"Download, ask a question. No payment button at launch",R26 R29 R72
+users,Tenant Portal,Company users,2,Company administrator,People in this company with role and status,"Invite, revoke. Choose who can book, order, send requests or see invoices",R27 R28 R72
+space,Website,Space request,1,Everyone,"Eight fields: area, location, number of employees, delivery level, move-in date, name, phone, company",Send. A lead is created in HubSpot. Success shows a reference number,R04 R06 R07 R55
+inap,Admin,Internal approvals,1,"Management, Leasing Manager, Branch Manager (own branch)","Discounts, fee waivers and contract exceptions sent to this role, and requests waiting for a property owner","Approve, or return with a comment",R12 R33 R60 R66
+svcs,Admin,Building services,1,"Management, Operations Manager, Customer Service, Super Admin. Only Management and Super Admin change it","The managed badge and each service, for each building",Switch on or off,R24 R56 R69
+cost,Admin,Cost by source,1,"Management, Leasing Manager, Finance. The Leasing Manager views","Campaign cost, leads, cost per lead, signed deals and cost per signed deal. Leads by source","Type or correct the costs of a month, change the period, export",R34 R64 R77
+b2b,Admin,Back-to-back check,2,"Management, Leasing Manager, Finance","The owner’s contract beside each tenant’s contract: end date, yearly increase, termination notice","Choose a tenant, open either contract",R67
+deps,Admin,Security deposits,2,"Management, Finance","Each deposit with tenant, unit, amount and the date it is due back","Filter, export",R26 R68
+desk,Admin,Tenant requests,2,"Management, Branch Manager (own branch), Operations Manager, Customer Service","Visitors, access, concierge and contract requests from tenants","Start, mark as done, mark a visitor as arrived",R69 R70 R71
+rooms,Admin,Shared spaces calendar,2,"Management, Branch Manager (own branch), Operations Manager, Customer Service","Bookings by room and hour, and the use of each room, in all locations","Choose a day, open a booking",R23 R74
+supp,Admin,Suppliers,2,"Management, Branch Manager (own branch), Finance, Operations Manager","Suppliers with service, contract end, agreed and average response time","Add, edit",R74
+pipe,Admin,New buildings pipeline,3,Management,"Buildings under negotiation: stage, area, proposed agreement, next step, responsible person","Add, move to the next stage",R75
+fit,Admin,Fit-out projects,3,"Management, Finance, Operations Manager","Fit-out projects: steps, contractor, budget and actual cost","Add a cost, finish a step",R75
+oappr,Owner Portal,"Approval requests, managed and shared",2,Owner with a management or sharing agreement,"Requests waiting for the owner, and earlier answers with date and time","Approve, reject with a reason, ask a question",R17 R60
+omnt,Owner Portal,"Maintenance, managed and shared",2,Owner with a management or sharing agreement,"Number, type, cost and payer of maintenance on the owner’s units",Change period,R17 R61 R76
+olease,Owner Portal,"Contracts and deposits, managed and shared",2,Owner with a management or sharing agreement,"Start, end and deposit of each unit, with an alert 90 days before the end",Filter,R17 R61
+ohand,Owner Portal,"Handover reports, managed and shared",2,Owner with a management or sharing agreement,Move-in and move-out reports with photos,Download,R17 R29 R61
+mstat,Owner Portal,"Listing results, managed and shared",2,Owner with a management or sharing agreement,"Views, clicks, WhatsApp clicks, enquiries and viewings of each unit, by week",Choose a unit,R49 R62 R78
+visit,Tenant Portal,Visitors,2,Tenant administrator and employees,"Visitor form, the QR code or message, expected visitors",Register a visitor. Reception is told,R69 R70 R72
+accs,Tenant Portal,Access and parking,2,Tenant administrator and employees,"New, replaced and cancelled staff cards, visitor parking, access and air conditioning after hours","Send a request, follow its status",R69 R72
+conc,Tenant Portal,Concierge,2,Tenant administrator and employees,Concierge requests and their status,Send a request,R69 R72
+creq,Tenant Portal,Contract requests,2,Tenant administrator and employees,"Renewal, larger or smaller space, or a move, with an alert 90 days before the end",Send a request,R16 R71
+tacc,Tenant Portal,Account,2,People with the invoices permission,"Statement of account, receipts, e-invoices, deposit status",View and download,R26 R29 R68 R72
+binfo,Tenant Portal,Building information,2,Tenant administrator and employees,"Opening hours, emergency numbers, house rules, Wi-Fi, announcements",Show the Wi-Fi password,R69
+extra,Tenant Portal,"Mail, events and offers",3,Tenant administrator and employees,"Parcels, move-in and move-out checklists, surveys, events, offers","Save a place, answer, tick a step",R69
