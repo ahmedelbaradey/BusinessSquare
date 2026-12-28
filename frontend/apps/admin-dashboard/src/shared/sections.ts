@@ -1,0 +1,18 @@
+import type { IconName } from "@bs/ui";
+import type { MessageKey } from "@/messages";
+
+type Section = { href: string; text: MessageKey; icon: IconName };
+
+/** The parts of the dashboard: one name, one address and one icon each, wherever they are mentioned. */
+export const sections = {
+  dashboard: { href: "/", text: "nav.dashboard", icon: "home" },
+  properties: { href: "/properties", text: "nav.properties", icon: "building" },
+  units: { href: "/units", text: "nav.units", icon: "door" },
+  tenants: { href: "/tenants", text: "nav.tenants", icon: "users" },
+  owners: { href: "/owners", text: "nav.owners", icon: "key" },
+  organizations: { href: "/organizations", text: "nav.organizations", icon: "case" },
+  users: { href: "/users", text: "nav.users", icon: "user" },
+  roles: { href: "/roles", text: "nav.roles", icon: "shield" },
+} as const satisfies Record<string, Section>;
+
+export type SectionName = keyof typeof sections;

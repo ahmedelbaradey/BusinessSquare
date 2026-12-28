@@ -1,12 +1,12 @@
-import { Alert, Button, Dialog } from "@bs/ui";
+import { Alert, Button, Dialog, type IconName } from "@bs/ui";
 import { useState } from "react";
 import { useErrorText } from "./use-error-text";
 import { useText } from "./use-text";
 
-type Props = { label: string; question: string; variant?: "danger" | "secondary"; onConfirm: () => Promise<unknown> };
+type Props = { label: string; icon?: IconName; question: string; variant?: "danger" | "secondary"; onConfirm: () => Promise<unknown> };
 
 /** Asks before a step with consequences, and stays open to say why if it is refused. Red unless told otherwise. */
-export function ConfirmButton({ label, question, variant = "danger", onConfirm }: Props) {
+export function ConfirmButton({ label, question, variant = "danger", icon = variant === "danger" ? "close" : "check", onConfirm }: Props) {
   const t = useText();
   const errorText = useErrorText();
   const [open, setOpen] = useState(false);
@@ -28,7 +28,7 @@ export function ConfirmButton({ label, question, variant = "danger", onConfirm }
 
   return (
     <>
-      <Button variant={variant} onClick={() => setOpen(true)}>
+      <Button variant={variant} icon={icon} onClick={() => setOpen(true)}>
         {label}
       </Button>
       {open && (
@@ -37,7 +37,7 @@ export function ConfirmButton({ label, question, variant = "danger", onConfirm }
             <p>{question}</p>
             {error && <Alert>{error}</Alert>}
             <div className="actions">
-              <Button variant={variant === "danger" ? "danger" : "primary"} busy={busy} onClick={confirm}>
+              <Button variant={variant === "danger" ? "danger" : "primary"} icon={icon} busy={busy} onClick={confirm}>
                 {label}
               </Button>
               <Button variant="secondary" onClick={() => setOpen(false)}>

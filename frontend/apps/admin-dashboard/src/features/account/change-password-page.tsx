@@ -18,7 +18,7 @@ export function ChangePasswordPage() {
   );
   return (
     <>
-      <PageHeader title={t("account.changePassword")} subtitle={t("account.changePasswordHint")} />
+      <PageHeader icon="lock" title={t("account.changePassword")} subtitle={t("account.changePasswordHint")} />
       <Card>
         {change.isSuccess ? (
           <Notice>{t("account.passwordChanged")}</Notice>

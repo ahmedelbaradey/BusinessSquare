@@ -1,8 +1,8 @@
 "use client";
 
-import { PageHeader } from "@bs/ui";
 import { useRouter } from "next/navigation";
 import { QueryView } from "@/shared/query-view";
+import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { TenantForm } from "./tenant-form";
 import { useTenant } from "./use-tenant";
@@ -15,7 +15,7 @@ export function EditTenantPage({ id }: { id: string }) {
   const leave = () => router.push(`/tenants/${id}`);
   return (
     <>
-      <PageHeader title={t("tenants.edit")} />
+      <SectionHeader section="tenants" title={t("tenants.edit")} />
       <QueryView query={useTenant(id)}>
         {(tenant) => (
           <TenantForm

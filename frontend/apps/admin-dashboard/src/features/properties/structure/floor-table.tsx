@@ -15,8 +15,8 @@ export function FloorTable({ propertyId, floors, caption }: Props) {
       rows={floors}
       rowKey={(x) => x.id}
       columns={[
-        { header: t("structure.floorNumber"), cell: (x) => format.number(x.number) },
-        { header: t("structure.grossArea"), cell: (x) => (x.grossAreaSqm === null ? "—" : format.number(x.grossAreaSqm)) },
+        { header: t("structure.floorNumber"), icon: "floor", keepsHeading: true, cell: (x) => format.number(x.number) },
+        { header: t("structure.grossArea"), icon: "size", cell: (x) => (x.grossAreaSqm === null ? "—" : format.number(x.grossAreaSqm)) },
         { header: t("common.actions"), cell: (x) => <FloorActions propertyId={propertyId} floor={x} /> },
       ]}
     />

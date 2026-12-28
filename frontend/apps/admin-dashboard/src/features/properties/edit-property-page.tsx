@@ -1,8 +1,8 @@
 "use client";
 
-import { PageHeader } from "@bs/ui";
 import { useRouter } from "next/navigation";
 import { QueryView } from "@/shared/query-view";
+import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { PropertyForm } from "./property-form";
 import { useProperty } from "./use-property";
@@ -15,7 +15,7 @@ export function EditPropertyPage({ id }: { id: string }) {
   const leave = () => router.push(`/properties/${id}`);
   return (
     <>
-      <PageHeader title={t("properties.edit")} />
+      <SectionHeader section="properties" title={t("properties.edit")} />
       <QueryView query={useProperty(id)}>
         {(property) => (
           <PropertyForm

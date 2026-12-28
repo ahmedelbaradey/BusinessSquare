@@ -11,7 +11,7 @@ export async function signIn(page: Page, language: "ar" | "en" = "en") {
   await page.locator("input[type=email]").fill(stack.admin.email);
   await page.locator("input[type=password]").fill(stack.admin.password);
   await page.locator("button[type=submit]").click();
-  await expect(page.locator(".sidebar nav")).toBeVisible({ timeout: 20_000 }); // The first sign-in warms up both servers.
+  await expect(page.locator(".shell")).toBeVisible({ timeout: 20_000 }); // The first sign-in warms up both servers.
 }
 
 /** Prepares records through the portal's own proxy, as the signed-in user. */

@@ -15,7 +15,7 @@ export function SearchBox({ value, onChange }: { value: string; onChange: (value
     return () => clearTimeout(timer);
   }, [typed]);
   return (
-    <Field label={t("common.search")}>
+    <Field label={t("common.search")} icon="search">
       <Input type="search" maxLength={100} value={typed} onChange={(e) => setTyped(e.target.value)} />
     </Field>
   );

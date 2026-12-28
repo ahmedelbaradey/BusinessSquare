@@ -26,8 +26,8 @@ export function BuildingSection({ propertyId, building }: Props) {
         </strong>
         {canEdit && (
           <div className="actions">
-            <DialogButton label={t("structure.addFloor")}>{(close) => <AddFloorForm propertyId={propertyId} buildingId={building.id} close={close} />}</DialogButton>
-            <DialogButton label={t("structure.rename")}>{(close) => <EditBuildingForm propertyId={propertyId} building={building} close={close} />}</DialogButton>
+            <DialogButton icon="plus" label={t("structure.addFloor")}>{(close) => <AddFloorForm propertyId={propertyId} buildingId={building.id} close={close} />}</DialogButton>
+            <DialogButton icon="edit" label={t("structure.rename")}>{(close) => <EditBuildingForm propertyId={propertyId} building={building} close={close} />}</DialogButton>
             <ConfirmButton label={t("structure.deleteBuilding")} question={t("structure.confirmDeleteBuilding", { name })} onConfirm={() => remove.mutateAsync()} />
           </div>
         )}

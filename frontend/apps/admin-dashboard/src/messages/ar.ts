@@ -1,7 +1,7 @@
 import type { MessageKey } from ".";
 
 export const ar: Record<MessageKey, string> = {
-  "app.name": "بزنس سكوير",
+  "app.name": "بيزنس سكوير",
   "app.tagline": "العقارات والوحدات والملاك في مكان واحد.",
   "nav.main": "القائمة الرئيسية",
   "nav.dashboard": "لوحة المتابعة",
@@ -9,6 +9,12 @@ export const ar: Record<MessageKey, string> = {
   "nav.units": "الوحدات",
   "nav.owners": "الملاك",
   "nav.organizations": "المؤسسات",
+  "nav.more": "المزيد",
+  "nav.menu": "القائمة",
+  "nav.breadcrumbs": "أنت هنا",
+  "app.product": "الإدارة",
+  "common.close": "إغلاق",
+  "common.filters": "التصفية",
   "session.signIn": "تسجيل الدخول",
   "session.signOut": "تسجيل الخروج",
   "session.signOutFailed": "تعذر تسجيل الخروج. حاول مرة أخرى.",
@@ -52,7 +58,6 @@ export const ar: Record<MessageKey, string> = {
   "form.commercialRegistration": "رقم السجل التجاري",
   "form.taxNumber": "الرقم الضريبي",
   "dashboard.subtitle": "الأرقام الحالية لكل ما يمكنك الوصول إليه.",
-  "dashboard.portfolio": "المحفظة",
   "dashboard.occupancyRate": "معدل الإشغال",
   "dashboard.noUnitsYet": "لا توجد وحدات بعد، لذلك لا يوجد معدل لعرضه.",
   "dashboard.occupancyExplained": "{occupied} وحدة مشغولة من أصل {total}",

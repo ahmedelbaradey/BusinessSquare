@@ -15,8 +15,9 @@ export function OwnershipsCard({ propertyId }: { propertyId: string }) {
   const canManage = usePermission(permissions.owners.manage);
   return (
     <Card
+      icon="key"
       title={t("ownership.title")}
-      actions={canManage && <DialogButton label={t("ownership.assign")}>{(close) => <AssignOwnershipForm propertyId={propertyId} close={close} />}</DialogButton>}
+      actions={canManage && <DialogButton icon="plus" label={t("ownership.assign")}>{(close) => <AssignOwnershipForm propertyId={propertyId} close={close} />}</DialogButton>}
     >
       <QueryView query={useOwnerships(propertyId)}>
         {(rows) =>
@@ -28,15 +29,15 @@ export function OwnershipsCard({ propertyId }: { propertyId: string }) {
               rows={rows}
               rowKey={(x) => x.id}
               columns={[
-                { header: t("ownership.owner"), cell: (x) => format.text(x.ownerName) },
-                { header: t("ownership.share"), numeric: true, cell: (x) => format.percent(x.sharePercentage) },
-                { header: t("ownership.from"), cell: (x) => format.date(x.effectiveFrom) },
-                { header: t("ownership.to"), cell: (x) => (x.effectiveTo ? format.date(x.effectiveTo) : t("ownership.ongoing")) },
+                { header: t("ownership.owner"), icon: "key", cell: (x) => format.text(x.ownerName) },
+                { header: t("ownership.share"), icon: "percent", numeric: true, cell: (x) => format.percent(x.sharePercentage) },
+                { header: t("ownership.from"), icon: "calendar", cell: (x) => format.date(x.effectiveFrom) },
+                { header: t("ownership.to"), icon: "calendar", cell: (x) => (x.effectiveTo ? format.date(x.effectiveTo) : t("ownership.ongoing")) },
                 {
                   header: t("common.actions"),
                   cell: (x) =>
                     canManage && !x.effectiveTo ? (
-                      <DialogButton label={t("ownership.end")}>{(close) => <EndOwnershipForm propertyId={propertyId} ownership={x} close={close} />}</DialogButton>
+                      <DialogButton icon="close" label={t("ownership.end")}>{(close) => <EndOwnershipForm propertyId={propertyId} ownership={x} close={close} />}</DialogButton>
                     ) : (
                       "—"
                     ),

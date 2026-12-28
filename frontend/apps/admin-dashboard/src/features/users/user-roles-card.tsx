@@ -9,7 +9,7 @@ export function UserRolesCard({ user }: { user: Schemas["UserDetailsDto"] }) {
   const t = useText();
   const roleName = useRoleName();
   return (
-    <Card title={t("users.roles")} actions={<DialogButton label={t("users.changeRoles")}>{(close) => <ChangeRolesForm user={user} close={close} />}</DialogButton>}>
+    <Card icon="shield" title={t("users.roles")} actions={<DialogButton icon="edit" label={t("users.changeRoles")}>{(close) => <ChangeRolesForm user={user} close={close} />}</DialogButton>}>
       <p>{user.roles.map(roleName).join(t("common.listSeparator"))}</p>
     </Card>
   );

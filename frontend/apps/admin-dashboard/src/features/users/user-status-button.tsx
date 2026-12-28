@@ -9,9 +9,10 @@ export function UserStatusButton({ user }: { user: Schemas["UserDetailsDto"] }) 
   const t = useText();
   const setStatus = useSetUserStatus(user.id);
   if (user.accountStatus === "Active")
-    return <DialogButton label={t("users.suspend")}>{(close) => <SuspendUserForm userId={user.id} close={close} />}</DialogButton>;
+    return <DialogButton icon="pause" label={t("users.suspend")}>{(close) => <SuspendUserForm userId={user.id} close={close} />}</DialogButton>;
   return (
     <ConfirmButton
+      icon="play"
       label={t("users.reactivate")}
       question={t("users.confirmReactivate", { name: user.fullName })}
       variant="secondary"

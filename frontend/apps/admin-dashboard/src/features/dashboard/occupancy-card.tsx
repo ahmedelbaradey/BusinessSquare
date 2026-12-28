@@ -8,7 +8,7 @@ export function OccupancyCard({ summary }: { summary: Schemas["DashboardSummary"
   const { format } = useLocale();
   const rate = summary.occupancyRate;
   return (
-    <Card title={t("dashboard.occupancyRate")}>
+    <Card icon="percent" title={t("dashboard.occupancyRate")}>
       {rate === null ? (
         <p>{t("dashboard.noUnitsYet")}</p>
       ) : (

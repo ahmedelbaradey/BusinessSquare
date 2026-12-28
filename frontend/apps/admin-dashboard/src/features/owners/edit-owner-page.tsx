@@ -1,8 +1,8 @@
 "use client";
 
-import { PageHeader } from "@bs/ui";
 import { useRouter } from "next/navigation";
 import { QueryView } from "@/shared/query-view";
+import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { OwnerForm } from "./owner-form";
 import { useOwner } from "./use-owner";
@@ -15,7 +15,7 @@ export function EditOwnerPage({ id }: { id: string }) {
   const leave = () => router.push("/owners");
   return (
     <>
-      <PageHeader title={t("owners.edit")} />
+      <SectionHeader section="owners" title={t("owners.edit")} />
       <QueryView query={useOwner(id)}>
         {(owner) => (
           <OwnerForm

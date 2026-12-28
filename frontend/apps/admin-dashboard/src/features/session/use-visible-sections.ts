@@ -1,0 +1,27 @@
+import { useCurrentUser, type CurrentUser } from "@bs/auth/client";
+import { usePathname } from "next/navigation";
+import { permissions } from "@/shared/permissions";
+import { sections, type SectionName } from "@/shared/sections";
+
+const holds = (permission: string) => (user: CurrentUser) => user.permissions.includes(permission);
+const isSuperAdmin = (user: CurrentUser) => user.isSuperAdmin;
+
+const isShown: Record<SectionName, (user: CurrentUser) => boolean> = {
+  dashboard: holds(permissions.dashboard.view),
+  properties: holds(permissions.properties.view),
+  units: holds(permissions.units.view),
+  tenants: holds(permissions.tenants.view),
+  owners: holds(permissions.owners.view),
+  organizations: holds(permissions.organizations.view),
+  users: isSuperAdmin,
+  roles: isSuperAdmin,
+};
+
+/** The sections the user may open, in menu order, and which one is open now. */
+export function useVisibleSections() {
+  const pathname = usePathname();
+  const user = useCurrentUser();
+  return (Object.keys(sections) as SectionName[])
+    .filter((name) => isShown[name](user))
+    .map((name) => ({ ...sections[name], isCurrent: name === "dashboard" ? pathname === "/" : pathname.startsWith(sections[name].href) }));
+}

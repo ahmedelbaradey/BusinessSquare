@@ -1,4 +1,4 @@
-import { Field, Input, Select } from "@bs/ui";
+import { Field, Input, Select, type IconName } from "@bs/ui";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { useState } from "react";
 import { useText } from "./use-text";
@@ -7,6 +7,7 @@ type Option = { value: string; label: string };
 export type OptionPage = { options: Option[]; totalCount: number };
 type Props = {
   label: string;
+  icon?: IconName;
   value: string;
   onChange: (value: string) => void;
   /** Loads the choices for a search text. */
@@ -18,7 +19,7 @@ type Props = {
 };
 
 /** A select for lists that can outgrow one page: when they do, a search field appears above it. */
-export function SearchableSelect({ label, value, onChange, useOptions, error, required, placeholder }: Props) {
+export function SearchableSelect({ label, icon, value, onChange, useOptions, error, required, placeholder }: Props) {
   const t = useText();
   const [search, setSearch] = useState("");
   const { data, isPending } = useOptions(search);
@@ -29,11 +30,11 @@ export function SearchableSelect({ label, value, onChange, useOptions, error, re
   return (
     <div className="stack">
       {needsSearch && (
-        <Field label={t("common.searchIn", { list: label })}>
+        <Field label={t("common.searchIn", { list: label })} icon="search">
           <Input type="search" maxLength={100} value={search} onChange={(e) => setSearch(e.target.value)} />
         </Field>
       )}
-      <Field label={label} error={error} required={required}>
+      <Field label={label} icon={icon} error={error} required={required}>
         <Select
           value={value}
           options={shown}

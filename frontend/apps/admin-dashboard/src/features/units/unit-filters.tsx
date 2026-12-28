@@ -1,3 +1,4 @@
+import { FilterPanel } from "@/shared/filter-panel";
 import { FilterSelect } from "@/shared/filter-select";
 import { SearchBox } from "@/shared/search-box";
 import { SearchableSelect } from "@/shared/searchable-select";
@@ -9,16 +10,17 @@ import { availabilityStatuses, commercialStatuses, physicalStatuses, publication
 export function UnitFilters({ filters }: { filters: ReturnType<typeof useUrlFilters> }) {
   const t = useText();
   const selects = [
-    { name: "type", label: t("form.type"), options: unitTypes.map((x) => ({ value: x, label: t(`unitType.${x}`) })) },
-    { name: "physical", label: t("units.physicalStatus"), options: physicalStatuses.map((x) => ({ value: x, label: t(`physicalStatus.${x}`) })) },
-    { name: "availability", label: t("units.availabilityStatus"), options: availabilityStatuses.map((x) => ({ value: x, label: t(`availabilityStatus.${x}`) })) },
-    { name: "commercial", label: t("units.commercialStatus"), options: commercialStatuses.map((x) => ({ value: x, label: t(`commercialStatus.${x}`) })) },
-    { name: "publication", label: t("units.publicationStatus"), options: publicationStatuses.map((x) => ({ value: x, label: t(`publicationStatus.${x}`) })) },
-  ];
+    { name: "type", icon: "unit", label: t("form.type"), options: unitTypes.map((x) => ({ value: x, label: t(`unitType.${x}`) })) },
+    { name: "physical", icon: "wrench", label: t("units.physicalStatus"), options: physicalStatuses.map((x) => ({ value: x, label: t(`physicalStatus.${x}`) })) },
+    { name: "availability", icon: "calendar", label: t("units.availabilityStatus"), options: availabilityStatuses.map((x) => ({ value: x, label: t(`availabilityStatus.${x}`) })) },
+    { name: "commercial", icon: "tag", label: t("units.commercialStatus"), options: commercialStatuses.map((x) => ({ value: x, label: t(`commercialStatus.${x}`) })) },
+    { name: "publication", icon: "globe", label: t("units.publicationStatus"), options: publicationStatuses.map((x) => ({ value: x, label: t(`publicationStatus.${x}`) })) },
+  ] as const;
   return (
-    <div className="filters">
+    <FilterPanel>
       <SearchBox value={filters.get("search")} onChange={(x) => filters.update("search", x)} />
       <SearchableSelect
+        icon="building"
         label={t("units.property")}
         value={filters.get("property")}
         onChange={(x) => filters.update("property", x)}
@@ -26,8 +28,8 @@ export function UnitFilters({ filters }: { filters: ReturnType<typeof useUrlFilt
         placeholder={t("common.all")}
       />
       {selects.map((x) => (
-        <FilterSelect key={x.name} label={x.label} value={filters.get(x.name)} options={x.options} onChange={(value) => filters.update(x.name, value)} />
+        <FilterSelect key={x.name} icon={x.icon} label={x.label} value={filters.get(x.name)} options={x.options} onChange={(value) => filters.update(x.name, value)} />
       ))}
-    </div>
+    </FilterPanel>
   );
 }

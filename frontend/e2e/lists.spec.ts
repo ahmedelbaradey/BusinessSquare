@@ -89,3 +89,22 @@ test("no page scrolls sideways on a phone", async ({ page }) => {
     expect(overflow, path).toBeLessThanOrEqual(0);
   }
 });
+
+test("on a phone the menu and the filters open from their buttons", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await signIn(page);
+  await expect(page.locator(".sidebar")).toBeHidden();
+  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("dialog").getByRole("link", { name: "Units" }).click();
+  await expect(page.getByRole("heading", { name: "Units" })).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await expect(page.getByLabel("Type")).toBeHidden();
+  await page.getByRole("button", { name: "Filters" }).click();
+  await page.getByLabel("Type").selectOption("MeetingRoom");
+  await expect(page).toHaveURL(/type=MeetingRoom/);
+
+  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL(/sign-in/);
+});

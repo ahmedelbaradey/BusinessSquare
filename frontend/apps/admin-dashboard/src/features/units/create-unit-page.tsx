@@ -1,7 +1,7 @@
 "use client";
 
-import { PageHeader } from "@bs/ui";
 import { useRouter, useSearchParams } from "next/navigation";
+import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { UnitForm } from "./unit-form";
 import { useCreateUnit } from "./use-create-unit";
@@ -14,7 +14,7 @@ export function CreateUnitPage() {
   const create = useCreateUnit();
   return (
     <>
-      <PageHeader title={t("units.create")} />
+      <SectionHeader section="units" title={t("units.create")} />
       <UnitForm
         place={place}
         onCancel={() => router.push("/units")}

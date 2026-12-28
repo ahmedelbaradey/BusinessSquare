@@ -1,12 +1,16 @@
 import type { ReactNode } from "react";
+import { Icon, type IconName } from "./icon";
 
-type Props = { title?: ReactNode; actions?: ReactNode; children: ReactNode };
+type Props = { title?: ReactNode; icon?: IconName; actions?: ReactNode; children: ReactNode };
 
-export const Card = ({ title, actions, children }: Props) => (
+export const Card = ({ title, icon, actions, children }: Props) => (
   <section className="card">
     {(title || actions) && (
       <header className="card-header">
-        <h2>{title}</h2>
+        <h2>
+          {icon && <Icon name={icon} />}
+          {title}
+        </h2>
         {actions && <div className="actions">{actions}</div>}
       </header>
     )}

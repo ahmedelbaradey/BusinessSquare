@@ -2,11 +2,12 @@
 
 import { safeReturnPath, signIn } from "@bs/auth/client";
 import { useLocale } from "@bs/localization";
-import { Alert, Button, Field, Input } from "@bs/ui";
+import { Alert, Button, Field, Input, PageHeader } from "@bs/ui";
 import { useSearchParams } from "next/navigation";
 import { useApiForm } from "@/shared/use-api-form";
 import { useRules } from "@/shared/use-rules";
 import { useText } from "@/shared/use-text";
+import { BrandLogo } from "./brand-logo";
 import { LanguageSwitch } from "./language-switch";
 
 export function SignInForm() {
@@ -20,25 +21,26 @@ export function SignInForm() {
   });
 
   return (
-    <main className="sign-in">
-      <div className="sign-in-brand">
-        <strong>{t("app.name")}</strong>
-        <p>{t("app.tagline")}</p>
-      </div>
-      <form method="post" onSubmit={form.submit} noValidate>
-        <h1>{t("session.signIn")}</h1>
-        {form.formError && <Alert>{form.formError}</Alert>}
-        <Field label={t("session.email")} error={form.errorOf("email")} required>
-          <Input type="email" autoComplete="username" dir="ltr" {...form.register("email", rules.text(256))} />
-        </Field>
-        <Field label={t("session.password")} error={form.errorOf("password")} required>
-          <Input type="password" autoComplete="current-password" dir="ltr" {...form.register("password", rules.choice)} />
-        </Field>
-        <Button type="submit" busy={form.busy}>
-          {t("session.signIn")}
-        </Button>
+    <div className="sign-in">
+      <header className="topbar">
+        <BrandLogo color="red" />
         <LanguageSwitch />
-      </form>
-    </main>
+      </header>
+      <main>
+        <form method="post" onSubmit={form.submit} noValidate>
+          <PageHeader icon="login" title={t("session.signIn")} subtitle={t("app.tagline")} />
+          {form.formError && <Alert>{form.formError}</Alert>}
+          <Field label={t("session.email")} icon="mail" error={form.errorOf("email")} required>
+            <Input type="email" autoComplete="username" dir="ltr" {...form.register("email", rules.text(256))} />
+          </Field>
+          <Field label={t("session.password")} icon="lock" error={form.errorOf("password")} required>
+            <Input type="password" autoComplete="current-password" dir="ltr" {...form.register("password", rules.choice)} />
+          </Field>
+          <Button type="submit" icon="login" busy={form.busy}>
+            {t("session.signIn")}
+          </Button>
+        </form>
+      </main>
+    </div>
   );
 }

@@ -1,12 +1,15 @@
 "use client";
 
 import { CurrentUserProvider } from "@bs/auth/client";
+import { Icon } from "@bs/ui";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { QueryView } from "@/shared/query-view";
 import { useText } from "@/shared/use-text";
+import { BrandLogo } from "./brand-logo";
 import { LanguageSwitch } from "./language-switch";
 import { Navigation } from "./navigation";
+import { PhoneNavigation } from "./phone-navigation";
 import { SignOutButton } from "./sign-out-button";
 import { useMe } from "./use-me";
 
@@ -19,17 +22,24 @@ export function PortalShell({ children }: { children: ReactNode }) {
         <CurrentUserProvider user={me}>
           <div className="shell">
             <div className="sidebar">
-              <span className="brand">{t("app.name")}</span>
+              <BrandLogo color="white" />
               <Navigation />
             </div>
-            <div>
-              <div className="topbar">
-                <Link href="/account">{me.fullName}</Link>
+            <div className="page">
+              <header className="topbar">
+                <span className="product">{t("app.product")}</span>
+                <Link className="account-link" href="/account">
+                  <Icon name="user" />
+                  <span>{me.fullName}</span>
+                </Link>
                 <LanguageSwitch />
-                <SignOutButton />
-              </div>
+                <div className="desktop-only">
+                  <SignOutButton />
+                </div>
+              </header>
               <main className="content stack">{children}</main>
             </div>
+            <PhoneNavigation />
           </div>
         </CurrentUserProvider>
       )}

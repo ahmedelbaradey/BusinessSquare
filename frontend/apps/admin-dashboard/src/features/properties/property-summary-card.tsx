@@ -8,7 +8,7 @@ export function PropertySummaryCard({ property }: { property: Schemas["PropertyD
   const { format } = useLocale();
   const { latitude, longitude } = property;
   return (
-    <Card title={t("common.details")}>
+    <Card icon="file" title={t("common.details")}>
       <DetailsList
         items={[
           { label: t("properties.operator"), value: format.text(property.operatorName) },

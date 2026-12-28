@@ -1,5 +1,6 @@
 export * from "./alert";
 export * from "./badge";
+export * from "./breadcrumbs";
 export * from "./button";
 export * from "./card";
 export * from "./checkbox";
@@ -9,6 +10,7 @@ export * from "./data-table";
 export * from "./details-list";
 export * from "./dialog";
 export * from "./field";
+export * from "./icon";
 export * from "./meter";
 export * from "./notice";
 export * from "./page-header";

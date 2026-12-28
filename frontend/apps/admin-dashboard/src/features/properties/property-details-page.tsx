@@ -2,7 +2,6 @@
 
 import { usePermission } from "@bs/auth/client";
 import { useLocale } from "@bs/localization";
-import { PageHeader } from "@bs/ui";
 import { useRouter } from "next/navigation";
 import { AgreementsCard } from "@/features/ownership/agreements-card";
 import { OwnershipsCard } from "@/features/ownership/ownerships-card";
@@ -10,6 +9,7 @@ import { ConfirmButton } from "@/shared/confirm-button";
 import { LinkButton } from "@/shared/link-button";
 import { permissions } from "@/shared/permissions";
 import { QueryView } from "@/shared/query-view";
+import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { PropertySummaryCard } from "./property-summary-card";
 import { StructureCard } from "./structure/structure-card";
@@ -29,15 +29,16 @@ export function PropertyDetailsPage({ id }: { id: string }) {
     <QueryView query={useProperty(id)}>
       {(property) => (
         <>
-          <PageHeader
+          <SectionHeader
+            section="properties"
             title={format.text({ ar: property.nameAr, en: property.nameEn })}
             subtitle={<bdi>{property.code}</bdi>}
             actions={
               <>
-                <LinkButton variant="secondary" href={`/units?property=${id}`}>
+                <LinkButton variant="secondary" icon="door" href={`/units?property=${id}`}>
                   {t("properties.viewUnits")}
                 </LinkButton>
-                {canEdit && <LinkButton href={`/properties/${id}/edit`}>{t("common.edit")}</LinkButton>}
+                {canEdit && <LinkButton href={`/properties/${id}/edit`} icon="edit">{t("common.edit")}</LinkButton>}
                 {canDelete && (
                   <ConfirmButton
                     label={t("common.delete")}

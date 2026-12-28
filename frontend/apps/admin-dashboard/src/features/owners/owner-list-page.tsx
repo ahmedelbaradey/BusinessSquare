@@ -2,13 +2,14 @@
 
 import { usePermission } from "@bs/auth/client";
 import { useLocale } from "@bs/localization";
-import { Card, PageHeader } from "@bs/ui";
+import { Card } from "@bs/ui";
 import Link from "next/link";
 import { LinkButton } from "@/shared/link-button";
 import { PagedTable } from "@/shared/paged-table";
 import { permissions } from "@/shared/permissions";
 import { QueryView } from "@/shared/query-view";
 import { SearchBox } from "@/shared/search-box";
+import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { useUrlFilters } from "@/shared/use-url-filters";
 import { useOwners } from "./use-owners";
@@ -21,10 +22,10 @@ export function OwnerListPage() {
   const query = useOwners({ page: filters.page, search: filters.get("search") });
   return (
     <>
-      <PageHeader
-        title={t("nav.owners")}
+      <SectionHeader
+        section="owners"
         subtitle={t("owners.subtitle")}
-        actions={canManage && <LinkButton href="/owners/new">{t("owners.create")}</LinkButton>}
+        actions={canManage && <LinkButton href="/owners/new" icon="plus">{t("owners.create")}</LinkButton>}
       />
       <Card>
         <SearchBox value={filters.get("search")} onChange={(x) => filters.update("search", x)} />
@@ -37,15 +38,15 @@ export function OwnerListPage() {
               onPage={(x) => filters.update("page", String(x))}
               columns={[
                 {
-                  header: t("form.name"),
+                  header: t("form.name"), icon: "key",
                   cell: (x) => {
                     const name = format.text({ ar: x.nameAr, en: x.nameEn });
                     return canManage ? <Link href={`/owners/${x.id}/edit`}>{name}</Link> : name;
                   },
                 },
-                { header: t("form.type"), cell: (x) => t(`ownerType.${x.type}`) },
-                { header: t("session.email"), cell: (x) => <bdi>{x.email ?? "—"}</bdi> },
-                { header: t("form.phone"), cell: (x) => <bdi>{x.phone ?? "—"}</bdi> },
+                { header: t("form.type"), icon: "unit", cell: (x) => t(`ownerType.${x.type}`) },
+                { header: t("session.email"), icon: "mail", cell: (x) => <bdi>{x.email ?? "—"}</bdi> },
+                { header: t("form.phone"), icon: "phone", cell: (x) => <bdi>{x.phone ?? "—"}</bdi> },
               ]}
             />
           )}

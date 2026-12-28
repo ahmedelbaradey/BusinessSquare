@@ -1,7 +1,8 @@
 "use client";
 
-import { EmptyState, PageHeader } from "@bs/ui";
+import { EmptyState } from "@bs/ui";
 import { QueryView } from "@/shared/query-view";
+import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { RolePermissionsForm } from "./role-permissions-form";
 import { useRoleName } from "./use-role-name";
@@ -17,7 +18,7 @@ export function EditRolePage({ id }: { id: string }) {
         if (!role) return <EmptyState title={t("common.nothingFound")} />;
         return (
           <>
-            <PageHeader title={roleName(role.name)} subtitle={t("roles.editHint")} />
+            <SectionHeader section="roles" title={roleName(role.name)} subtitle={t("roles.editHint")} />
             <RolePermissionsForm role={role} />
           </>
         );

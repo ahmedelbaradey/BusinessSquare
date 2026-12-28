@@ -12,8 +12,9 @@ export function MembersCard({ tenant }: { tenant: Schemas["TenantDetailsDto"] })
   const canManage = usePermission(permissions.tenants.manage);
   return (
     <Card
+      icon="users"
       title={t("members.title")}
-      actions={canManage && <DialogButton label={t("members.add")}>{(close) => <AddMemberForm tenantId={tenant.id} close={close} />}</DialogButton>}
+      actions={canManage && <DialogButton icon="adduser" label={t("members.add")}>{(close) => <AddMemberForm tenantId={tenant.id} close={close} />}</DialogButton>}
     >
       {tenant.members.length === 0 ? (
         <EmptyState title={t("members.none")} />
@@ -23,9 +24,9 @@ export function MembersCard({ tenant }: { tenant: Schemas["TenantDetailsDto"] })
           rows={tenant.members}
           rowKey={(x) => x.userId}
           columns={[
-            { header: t("form.name"), cell: (x) => x.profile?.fullName ?? "—" },
-            { header: t("session.email"), cell: (x) => <bdi>{x.profile?.email ?? "—"}</bdi> },
-            { header: t("members.role"), cell: (x) => t(`memberRole.${x.role}`) },
+            { header: t("form.name"), icon: "users", cell: (x) => x.profile?.fullName ?? "—" },
+            { header: t("session.email"), icon: "mail", cell: (x) => <bdi>{x.profile?.email ?? "—"}</bdi> },
+            { header: t("members.role"), icon: "shield", cell: (x) => t(`memberRole.${x.role}`) },
             ...(canManage ? [{ header: t("common.actions"), cell: (x: Schemas["TenantMemberDto"]) => <RemoveMemberButton tenantId={tenant.id} member={x} /> }] : []),
           ]}
         />

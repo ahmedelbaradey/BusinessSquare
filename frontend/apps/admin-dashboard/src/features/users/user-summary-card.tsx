@@ -8,7 +8,7 @@ export function UserSummaryCard({ user }: { user: Schemas["UserDetailsDto"] }) {
   const t = useText();
   const { format } = useLocale();
   return (
-    <Card title={t("common.details")}>
+    <Card icon="file" title={t("common.details")}>
       <DetailsList
         items={[
           { label: t("common.status"), value: <AccountStatusBadge status={user.accountStatus} /> },

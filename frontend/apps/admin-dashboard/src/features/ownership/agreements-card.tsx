@@ -21,8 +21,9 @@ export function AgreementsCard({ property }: { property: Schemas["PropertyDto"] 
   if (type === "CompanyOwned") return null;
   return (
     <Card
+      icon="file"
       title={t("agreements.title")}
-      actions={canManage && <DialogButton label={t("agreements.draft")}>{(close) => <DraftAgreementForm propertyId={property.id} type={type} close={close} />}</DialogButton>}
+      actions={canManage && <DialogButton icon="file" label={t("agreements.draft")}>{(close) => <DraftAgreementForm propertyId={property.id} type={type} close={close} />}</DialogButton>}
     >
       <QueryView query={query}>
         {(rows) =>
@@ -34,12 +35,12 @@ export function AgreementsCard({ property }: { property: Schemas["PropertyDto"] 
               rows={rows}
               rowKey={(x) => x.id}
               columns={[
-                { header: t("agreements.reference"), cell: (x) => <bdi>{x.referenceNumber}</bdi> },
-                { header: t("ownership.owner"), cell: (x) => format.text(x.ownerName) },
-                { header: t("form.type"), cell: (x) => t(`operatingModel.${x.type}`) },
-                { header: t("agreements.start"), cell: (x) => format.date(x.startDate) },
-                { header: t("agreements.end"), cell: (x) => (x.endDate ? format.date(x.endDate) : t("agreements.openEnded")) },
-                { header: t("common.status"), cell: (x) => <Badge tone={agreementStatusTone[x.status]}>{t(`agreementStatus.${x.status}`)}</Badge> },
+                { header: t("agreements.reference"), icon: "hash", cell: (x) => <bdi>{x.referenceNumber}</bdi> },
+                { header: t("ownership.owner"), icon: "key", cell: (x) => format.text(x.ownerName) },
+                { header: t("form.type"), icon: "unit", cell: (x) => t(`operatingModel.${x.type}`) },
+                { header: t("agreements.start"), icon: "calendar", cell: (x) => format.date(x.startDate) },
+                { header: t("agreements.end"), icon: "calendar", cell: (x) => (x.endDate ? format.date(x.endDate) : t("agreements.openEnded")) },
+                { header: t("common.status"), icon: "flag", cell: (x) => <Badge tone={agreementStatusTone[x.status]}>{t(`agreementStatus.${x.status}`)}</Badge> },
                 ...(canManage ? [{ header: t("common.actions"), cell: (x: Schemas["OwnershipAgreementDto"]) => <AgreementActions propertyId={property.id} agreement={x} /> }] : []),
               ]}
             />
