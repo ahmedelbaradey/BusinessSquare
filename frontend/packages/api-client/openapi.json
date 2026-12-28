@@ -978,6 +978,16 @@
               }
             }
           },
+          "409": {
+            "description": "It was changed by someone else, or the code is already in use.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "422": {
             "description": "A field is not valid, or a business rule forbids it.",
             "content": {
@@ -2225,6 +2235,16 @@
               }
             }
           },
+          "409": {
+            "description": "It was changed by someone else, or the code is already in use.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "422": {
             "description": "A field is not valid, or a business rule forbids it.",
             "content": {
@@ -2840,6 +2860,16 @@
           },
           "404": {
             "description": "It does not exist, or is outside your organizations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "It was changed by someone else, or the code is already in use.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5720,6 +5750,16 @@
               }
             }
           },
+          "409": {
+            "description": "It was changed by someone else, or the code is already in use.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "422": {
             "description": "A field is not valid, or a business rule forbids it.",
             "content": {
@@ -6128,6 +6168,16 @@
           },
           "404": {
             "description": "It does not exist, or is outside your organizations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "It was changed by someone else, or the code is already in use.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6730,6 +6780,16 @@
               }
             }
           },
+          "409": {
+            "description": "It was changed by someone else, or the code is already in use.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "422": {
             "description": "A field is not valid, or a business rule forbids it.",
             "content": {
@@ -6975,6 +7035,16 @@
           },
           "404": {
             "description": "It does not exist, or is outside your organizations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "It was changed by someone else, or the code is already in use.",
             "content": {
               "application/json": {
                 "schema": {

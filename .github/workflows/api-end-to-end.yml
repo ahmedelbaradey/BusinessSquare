@@ -1,0 +1,51 @@
+name: API end to end
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Address of a running test server. Leave empty to start one just for this run.
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-end-to-end-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  journeys:
+    name: Business journeys
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-dotnet
+      - name: Build
+        run: dotnet build tests/BusinessSquare.EndToEndTests
+      - name: Run against a server started here
+        if: ${{ !inputs.base_url }}
+        run: >
+          dotnet test tests/BusinessSquare.EndToEndTests --no-build --results-directory test-results
+          --logger "GitHubActions;summary.includePassedTests=true" --logger "trx;LogFileName=end-to-end.trx"
+      - name: Run against the given server
+        if: ${{ inputs.base_url }}
+        env:
+          E2E_BASE_URL: ${{ inputs.base_url }}
+          E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+          E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+        run: >
+          dotnet test tests/BusinessSquare.EndToEndTests --no-build --results-directory test-results --filter "Needs!=OwnServer"
+          --logger "GitHubActions;summary.includePassedTests=true" --logger "trx;LogFileName=end-to-end.trx"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: end-to-end-results
+          path: test-results

@@ -69,6 +69,7 @@
   <data name="agreement.invalid_transition" xml:space="preserve"><value>لا يمكن تغيير حالة الاتفاقية بهذا الشكل.</value></data>
   <data name="common.in_use" xml:space="preserve"><value>ما زالت سجلات أخرى مرتبطة بهذا السجل.</value></data>
   <data name="common.invalid_data" xml:space="preserve"><value>البيانات تخالف إحدى القواعد ولم يتم حفظها.</value></data>
+  <data name="common.invalid_characters" xml:space="preserve"><value>يحتوي النص على رموز مخفية لا يمكن حفظها. اكتبه من جديد بدلًا من لصقه.</value></data>
   <data name="common.try_again" xml:space="preserve"><value>يقوم شخص آخر بتعديل البيانات نفسها. حاول مرة أخرى.</value></data>
   <data name="common.service_unavailable" xml:space="preserve"><value>الخدمة غير متاحة مؤقتًا. حاول مرة أخرى بعد قليل.</value></data>
   <data name="common.storage_unavailable" xml:space="preserve"><value>لا يمكن حفظ الملفات أو فتحها الآن. حاول مرة أخرى بعد قليل.</value></data>

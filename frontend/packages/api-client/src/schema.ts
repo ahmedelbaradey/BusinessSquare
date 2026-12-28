@@ -2372,6 +2372,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description It was changed by someone else, or the code is already in use. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description A field is not valid, or a business rule forbids it. */
             422: {
                 headers: {
@@ -3311,6 +3320,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description It was changed by someone else, or the code is already in use. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description A field is not valid, or a business rule forbids it. */
             422: {
                 headers: {
@@ -3748,6 +3766,15 @@ export interface operations {
             };
             /** @description It does not exist, or is outside your organizations. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It was changed by someone else, or the code is already in use. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5890,6 +5917,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description It was changed by someone else, or the code is already in use. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description A field is not valid, or a business rule forbids it. */
             422: {
                 headers: {
@@ -6180,6 +6216,15 @@ export interface operations {
             };
             /** @description It does not exist, or is outside your organizations. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It was changed by someone else, or the code is already in use. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6627,6 +6672,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description It was changed by someone else, or the code is already in use. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description A field is not valid, or a business rule forbids it. */
             422: {
                 headers: {
@@ -6806,6 +6860,15 @@ export interface operations {
             };
             /** @description It does not exist, or is outside your organizations. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It was changed by someone else, or the code is already in use. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

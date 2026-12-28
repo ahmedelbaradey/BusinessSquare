@@ -69,6 +69,7 @@
   <data name="agreement.invalid_transition" xml:space="preserve"><value>The agreement status cannot change this way.</value></data>
   <data name="common.in_use" xml:space="preserve"><value>Other records still depend on this one.</value></data>
   <data name="common.invalid_data" xml:space="preserve"><value>The data breaks a rule and was not saved.</value></data>
+  <data name="common.invalid_characters" xml:space="preserve"><value>The text contains hidden characters that cannot be saved. Type it again instead of pasting it.</value></data>
   <data name="common.try_again" xml:space="preserve"><value>Someone else is changing the same data. Please try again.</value></data>
   <data name="common.service_unavailable" xml:space="preserve"><value>The service is temporarily unavailable. Please try again shortly.</value></data>
   <data name="common.storage_unavailable" xml:space="preserve"><value>Files cannot be saved or opened right now. Please try again shortly.</value></data>

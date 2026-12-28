@@ -65,11 +65,13 @@ public class UserHandlerTests
     }
 
     [Fact]
-    public async Task SetUserRolesCommandHandler_replaces_the_roles()
+    public async Task SetUserRolesCommandHandler_replaces_the_roles_and_ends_sessions_that_carry_the_old_ones()
     {
-        var (assigner, command) = (Substitute.For<IUserRoleAssigner>(), new SetUserRolesCommand(Id, ["Finance"]));
-        Answer.IsDone(await new SetUserRolesCommandHandler(assigner).Handle(command, Ct));
+        var (assigner, sessions) = (Substitute.For<IUserRoleAssigner>(), Substitute.For<ISessionTerminator>());
+        var command = new SetUserRolesCommand(Id, ["Finance"]);
+        Answer.IsDone(await new SetUserRolesCommandHandler(assigner, sessions).Handle(command, Ct));
         await assigner.Received(1).SetAsync(Id, command.Roles, Ct);
+        await sessions.Received(1).TerminateAllAsync(Id, SessionTerminationReason.SecurityRevocation, null, Ct);
     }
 
     [Theory]

@@ -13,6 +13,7 @@ public static class CommonErrorCodes
     public const string Duplicate = "common.duplicate";
     public const string InUse = "common.in_use";
     public const string InvalidData = "common.invalid_data";
+    public const string InvalidCharacters = "common.invalid_characters";
     public const string TryAgain = "common.try_again";
     public const string ServiceUnavailable = "common.service_unavailable";
     public const string StorageUnavailable = "common.storage_unavailable";

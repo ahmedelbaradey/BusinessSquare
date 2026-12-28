@@ -25,7 +25,7 @@ internal sealed class UnitReader(InventoryDbContext db) : IUnitReader
         if (!string.IsNullOrWhiteSpace(query.Search))
         {
             var pattern = query.Search.ToLikePattern();
-            source = source.Where(x => EF.Functions.ILike(x.Code, pattern) || EF.Functions.ILike(x.NameAr!, pattern) || EF.Functions.ILike(x.NameEn!, pattern));
+            source = source.Where(x => EF.Functions.ILike(x.Code, pattern, QueryExtensions.LikeEscape) || EF.Functions.ILike(x.NameAr!, pattern, QueryExtensions.LikeEscape) || EF.Functions.ILike(x.NameEn!, pattern, QueryExtensions.LikeEscape));
         }
         return source.OrderByDescending(x => x.CreatedAt).ThenBy(x => x.Id)
             .Select(x => new UnitListItemDto(x.Id, x.Code, x.Type, x.AreaSqm, x.Capacity, x.PropertyId, x.FloorId, null,

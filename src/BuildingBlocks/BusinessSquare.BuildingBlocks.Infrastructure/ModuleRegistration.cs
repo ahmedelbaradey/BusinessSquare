@@ -1,5 +1,6 @@
 using System.Reflection;
 using BusinessSquare.BuildingBlocks.Application;
+using BusinessSquare.BuildingBlocks.Application.Errors;
 using BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
 using BusinessSquare.BuildingBlocks.Infrastructure.Storage;
 using FluentValidation;
@@ -20,6 +21,8 @@ public static class ModuleRegistration
         services.AddScoped<IAccessScope>(provider => provider.GetRequiredService<AccessScope>());
         services.AddScoped<AuditInterceptor>();
         services.AddSingleton<IFileStorage, LocalFileStorage>();
+        // In this order: the first one wraps the others, and each module's unit of work.
+        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ErrorHandlingBehavior<,>));
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
         return services;
     }

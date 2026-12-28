@@ -26,9 +26,10 @@ public sealed class UnitMediaController(ISender sender) : ApiControllerBase
 
     [EndpointSummary("Download an image or floor plan")]
     [HttpGet("{id:guid}/media/{mediaId:guid}"), Authorize(Permissions.Units.View), Produces("application/octet-stream")]
-    public async Task<FileStreamResult> DownloadMedia(Guid id, Guid mediaId)
+    public async Task<ActionResult> DownloadMedia(Guid id, Guid mediaId)
     {
-        var media = await sender.Send(new DownloadUnitMediaQuery(id, mediaId), HttpContext.RequestAborted);
+        var response = await sender.Send(new DownloadUnitMediaQuery(id, mediaId), HttpContext.RequestAborted);
+        if (response.Data is not { } media) return new JsonResult(response) { StatusCode = response.StatusCode };
         Response.Headers.XContentTypeOptions = "nosniff";
         return File(media.Content, media.ContentType, media.FileName);
     }

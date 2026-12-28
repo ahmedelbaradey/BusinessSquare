@@ -60,12 +60,11 @@ public class TenantHandlerTests
     {
         var users = Substitute.For<IUserDirectory>();
         var (handler, command) = (new AddTenantMemberCommandHandler(_memberships, users), new AddTenantMemberCommand(Id, OtherId, TenantMemberRole.Employee));
-        await Assert.ThrowsAsync<NotFoundException>(() => handler.Handle(command, Ct));
-        await _memberships.DidNotReceiveWithAnyArgs().AddAsync(default, default, default, default);
+        Assert.Equal("user.not_found", (await Assert.ThrowsAsync<NotFoundException>(() => handler.Handle(command, Ct))).Code);
 
         users.ExistsAsync(OtherId, Ct).Returns(true);
         Answer.IsDone(await handler.Handle(command, Ct));
-        await _memberships.Received(1).AddAsync(Id, OtherId, TenantMemberRole.Employee, Ct);
+        await _memberships.Received(2).AddAsync(Id, OtherId, TenantMemberRole.Employee, Ct);
     }
 
     [Fact]

@@ -1,13 +1,12 @@
 using System.Net;
 using System.Text.Json;
-using BusinessSquare.BuildingBlocks.Application;
 using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using FluentValidation;
 
-namespace BusinessSquare.Api.Errors;
+namespace BusinessSquare.BuildingBlocks.Application.Errors;
 
 /// <summary>Input that was read but is not acceptable, field by field.</summary>
-internal sealed class ValidationErrorTranslator : IErrorTranslator
+public sealed class ValidationErrorTranslator : IErrorTranslator
 {
     public ErrorDescription? Translate(Exception exception) => exception is not ValidationException e
         ? null

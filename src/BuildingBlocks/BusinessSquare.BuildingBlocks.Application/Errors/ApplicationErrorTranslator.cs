@@ -1,10 +1,10 @@
 using System.Net;
 using BusinessSquare.BuildingBlocks.Domain;
 
-namespace BusinessSquare.Api.Errors;
+namespace BusinessSquare.BuildingBlocks.Application.Errors;
 
 /// <summary>Failures the application raises on purpose: business rules, conflicts, missing records and missing rights.</summary>
-internal sealed class ApplicationErrorTranslator : IErrorTranslator
+public sealed class ApplicationErrorTranslator : IErrorTranslator
 {
     public ErrorDescription? Translate(Exception exception) => exception switch
     {

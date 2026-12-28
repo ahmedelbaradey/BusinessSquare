@@ -20,7 +20,7 @@ internal sealed class RecordingSender : ISender
     public IAsyncEnumerable<T> CreateStream<T>(IStreamRequest<T> request, CancellationToken cancellationToken = default) => throw new NotSupportedException();
     public IAsyncEnumerable<object?> CreateStream(object request, CancellationToken cancellationToken = default) => throw new NotSupportedException();
 
-    private static object AnswerOf(Type type) => type == typeof(MediaContent)
-        ? new MediaContent(Stream.Null, "application/pdf", "plan.pdf")
+    private static object AnswerOf(Type type) => type == typeof(BaseResponse<MediaContent>)
+        ? Response.Success(new MediaContent(Stream.Null, "application/pdf", "plan.pdf"))
         : typeof(Response).GetMethod(nameof(Response.Success))!.MakeGenericMethod(type.GetGenericArguments()).Invoke(null, [null])!;
 }

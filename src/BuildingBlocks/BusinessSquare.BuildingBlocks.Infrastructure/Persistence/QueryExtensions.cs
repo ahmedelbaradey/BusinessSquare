@@ -15,6 +15,9 @@ public static class QueryExtensions
         return new PaginatedResult<T>(items, page.Page, page.PageSize, total);
     }
 
+    /// <summary>Pass it to ILike. Without it, PostgreSQL would take the escaping in the pattern as part of the text.</summary>
+    public const string LikeEscape = "\\";
+
     /// <summary>Case-insensitive "contains" pattern with the user's wildcards escaped.</summary>
     public static string ToLikePattern(this string search) =>
         $"%{search.Trim().Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_")}%";

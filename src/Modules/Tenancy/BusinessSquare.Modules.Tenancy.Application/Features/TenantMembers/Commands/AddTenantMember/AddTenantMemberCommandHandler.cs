@@ -10,8 +10,9 @@ internal sealed class AddTenantMemberCommandHandler(ITenantMembershipWriter memb
 {
     public async Task<BaseResponse<bool>> Handle(AddTenantMemberCommand request, CancellationToken ct)
     {
-        if (!await users.ExistsAsync(request.UserId, ct)) throw new NotFoundException(UserErrorCodes.NotFound);
+        // The tenant comes first, so someone without access to it cannot find out which users exist. Nothing is saved if the user does not.
         await memberships.AddAsync(request.TenantId, request.UserId, request.Role, ct);
+        if (!await users.ExistsAsync(request.UserId, ct)) throw new NotFoundException(UserErrorCodes.NotFound);
         return Response.Success(true);
     }
 }
