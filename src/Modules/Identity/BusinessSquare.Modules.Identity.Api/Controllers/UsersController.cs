@@ -5,6 +5,7 @@ using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.Create
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserMemberships;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserRoles;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserStatus;
+using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.UpdateUser;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Dtos;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Queries.GetUser;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Queries.ListUsers;
@@ -24,12 +25,17 @@ public sealed class UsersController : ApiControllerBase
 
     [EndpointSummary("Get a user")]
     [HttpGet("{id:guid}")]
-    public Task<ActionResult<BaseResponse<UserDto>>> Get(Guid id) => Send(new GetUserQuery(id));
+    public Task<ActionResult<BaseResponse<UserDetailsDto>>> Get(Guid id) => Send(new GetUserQuery(id));
 
     [EndpointSummary("Create a user")]
     [ProducesResponseType<BaseResponse<Guid>>(StatusCodes.Status201Created)]
     [HttpPost]
     public Task<ActionResult<BaseResponse<Guid>>> Create(CreateUserCommand command) => Send(command);
+
+    [EndpointSummary("Edit a user's name, phone and language")]
+    [HttpPut("{id:guid}")]
+    public Task<ActionResult<BaseResponse<bool>>> Update(Guid id, UpdateUserRequest request) =>
+        Send(new UpdateUserCommand(id, request.FullName, request.PhoneNumber, request.PreferredLanguage));
 
     [EndpointSummary("Replace a user's roles")]
     [HttpPut("{id:guid}/roles")]

@@ -1,6 +1,6 @@
 import { ApiError } from "@bs/api-client";
 import { useState } from "react";
-import { get, useForm, type DefaultValues, type FieldError, type FieldValues, type Path } from "react-hook-form";
+import { get, useForm, type DefaultValues, type FieldError, type FieldValues, type Path, type PathValue } from "react-hook-form";
 import { useErrorText } from "./use-error-text";
 
 /**
@@ -36,6 +36,10 @@ export function useApiForm<T extends FieldValues>(defaultValues: DefaultValues<T
     busy: form.formState.isSubmitting,
     errorOf: (name: Path<T>) => (get(form.formState.errors, name) as FieldError | undefined)?.message,
     watch: form.watch,
-    setValue: form.setValue,
+    /** For controls that are not registered. An error left on one would stop the form from ever being sent again. */
+    setValue: <P extends Path<T>>(name: P, value: PathValue<T, P>) => {
+      form.clearErrors(name);
+      form.setValue(name, value);
+    },
   };
 }

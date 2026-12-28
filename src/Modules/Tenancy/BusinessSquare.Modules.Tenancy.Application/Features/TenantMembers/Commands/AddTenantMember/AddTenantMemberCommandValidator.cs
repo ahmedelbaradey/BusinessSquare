@@ -6,7 +6,7 @@ internal sealed class AddTenantMemberCommandValidator : AbstractValidator<AddTen
 {
     public AddTenantMemberCommandValidator()
     {
-        RuleFor(x => x.UserId).NotEmpty();
+        RuleFor(x => x.Email).NotEmpty().EmailAddress().MaximumLength(256);
         RuleFor(x => x.Role).IsInEnum();
     }
 }

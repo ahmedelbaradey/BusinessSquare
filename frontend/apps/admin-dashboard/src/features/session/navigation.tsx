@@ -1,15 +1,21 @@
-import { useCurrentUser } from "@bs/auth/client";
+import { useCurrentUser, type CurrentUser } from "@bs/auth/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { permissions } from "@/shared/permissions";
 import { useText } from "@/shared/use-text";
 
+const holds = (permission: string) => (user: CurrentUser) => user.permissions.includes(permission);
+const isSuperAdmin = (user: CurrentUser) => user.isSuperAdmin;
+
 const links = [
-  { href: "/", text: "nav.dashboard", permission: permissions.dashboard.view },
-  { href: "/properties", text: "nav.properties", permission: permissions.properties.view },
-  { href: "/units", text: "nav.units", permission: permissions.units.view },
-  { href: "/owners", text: "nav.owners", permission: permissions.owners.view },
-  { href: "/organizations", text: "nav.organizations", permission: permissions.organizations.view },
+  { href: "/", text: "nav.dashboard", isShown: holds(permissions.dashboard.view) },
+  { href: "/properties", text: "nav.properties", isShown: holds(permissions.properties.view) },
+  { href: "/units", text: "nav.units", isShown: holds(permissions.units.view) },
+  { href: "/tenants", text: "nav.tenants", isShown: holds(permissions.tenants.view) },
+  { href: "/owners", text: "nav.owners", isShown: holds(permissions.owners.view) },
+  { href: "/organizations", text: "nav.organizations", isShown: holds(permissions.organizations.view) },
+  { href: "/users", text: "nav.users", isShown: isSuperAdmin },
+  { href: "/roles", text: "nav.roles", isShown: isSuperAdmin },
 ] as const;
 
 export function Navigation() {
@@ -20,7 +26,7 @@ export function Navigation() {
   return (
     <nav aria-label={t("nav.main")}>
       {links
-        .filter((x) => user.permissions.includes(x.permission))
+        .filter((x) => x.isShown(user))
         .map((x) => (
           <Link key={x.href} href={x.href} aria-current={isCurrent(x.href) ? "page" : undefined}>
             {t(x.text)}

@@ -16,7 +16,7 @@ public sealed class TenantMembersController : ApiControllerBase
     [EndpointSummary("Give a user access to a tenant")]
     [HttpPost("{id:guid}/members"), Authorize(Permissions.Tenants.Manage)]
     public Task<ActionResult<BaseResponse<bool>>> AddMember(Guid id, AddTenantMemberRequest request) =>
-        Send(new AddTenantMemberCommand(id, request.UserId, request.Role));
+        Send(new AddTenantMemberCommand(id, request.Email, request.Role));
 
     [EndpointSummary("Remove a user's access to a tenant")]
     [HttpDelete("{id:guid}/members/{userId:guid}"), Authorize(Permissions.Tenants.Manage)]

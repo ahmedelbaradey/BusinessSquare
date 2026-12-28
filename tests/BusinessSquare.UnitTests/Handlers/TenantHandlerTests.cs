@@ -21,6 +21,7 @@ public class TenantHandlerTests
 
     private readonly ITenantReader _reader = Substitute.For<ITenantReader>();
     private readonly ITenantWriter _writer = Substitute.For<ITenantWriter>();
+    private readonly IUserDirectory _users = Substitute.For<IUserDirectory>();
     private readonly ITenantMembershipWriter _memberships = Substitute.For<ITenantMembershipWriter>();
 
     [Fact]
@@ -32,11 +33,17 @@ public class TenantHandlerTests
     }
 
     [Fact]
-    public async Task GetTenantQueryHandler_returns_the_tenant()
+    public async Task GetTenantQueryHandler_names_the_servicing_company_and_the_members()
     {
-        var tenant = new TenantDetailsDto(Id, "دلتا", "Delta", TenantStatus.Active, OtherId, null, null, null, null, [], 1);
-        _reader.GetAsync(Id, Ct).Returns(tenant);
-        Assert.Same(tenant, (await new GetTenantQueryHandler(_reader).Handle(new GetTenantQuery(Id), Ct)).Data);
+        var member = Guid.NewGuid();
+        _reader.GetAsync(Id, Ct).Returns(new TenantDetailsDto(Id, "دلتا", "Delta", TenantStatus.Active, OtherId, null, null, null, null, null,
+            [new TenantMemberDto(member, TenantMemberRole.Employee, null)], 1));
+        var organizations = Substitute.For<IOrganizationDirectory>();
+        organizations.GetNamesAsync(default!, default).ReturnsForAnyArgs(new Dictionary<Guid, LocalizedName> { [OtherId] = new("شركة", "Company") });
+        _users.GetProfilesAsync(default!, default).ReturnsForAnyArgs(new Dictionary<Guid, UserProfile> { [member] = new("Sara", "sara@example.com") });
+
+        var tenant = (await new GetTenantQueryHandler(_reader, organizations, _users).Handle(new GetTenantQuery(Id), Ct)).Data!;
+        Assert.Equal(("Company", "Sara"), (tenant.ServicingOrganizationName!.En, Assert.Single(tenant.Members).Profile!.FullName));
     }
 
     [Fact]
@@ -58,13 +65,14 @@ public class TenantHandlerTests
     [Fact]
     public async Task AddTenantMemberCommandHandler_adds_existing_users_only()
     {
-        var users = Substitute.For<IUserDirectory>();
-        var (handler, command) = (new AddTenantMemberCommandHandler(_memberships, users), new AddTenantMemberCommand(Id, OtherId, TenantMemberRole.Employee));
+        const string email = "sara@example.com";
+        var (handler, command) = (new AddTenantMemberCommandHandler(_memberships, _users), new AddTenantMemberCommand(Id, email, TenantMemberRole.Employee));
         Assert.Equal("user.not_found", (await Assert.ThrowsAsync<NotFoundException>(() => handler.Handle(command, Ct))).Code);
+        await _memberships.DidNotReceiveWithAnyArgs().AddAsync(default, default, default, default);
 
-        users.ExistsAsync(OtherId, Ct).Returns(true);
+        _users.FindByEmailAsync(email, Ct).Returns(OtherId);
         Answer.IsDone(await handler.Handle(command, Ct));
-        await _memberships.Received(2).AddAsync(Id, OtherId, TenantMemberRole.Employee, Ct);
+        await _memberships.Received(1).AddAsync(Id, OtherId, TenantMemberRole.Employee, Ct);
     }
 
     [Fact]

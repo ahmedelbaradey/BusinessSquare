@@ -219,7 +219,8 @@ export interface paths {
         };
         /** Get a user */
         get: operations["Users_Get"];
-        put?: never;
+        /** Edit a user's name, phone and language */
+        put: operations["Users_Update"];
         post?: never;
         delete?: never;
         options?: never;
@@ -772,8 +773,7 @@ export interface components {
             grossAreaSqm: null | number;
         };
         AddTenantMemberRequest: {
-            /** Format: uuid */
-            userId: string;
+            email: string;
             role: components["schemas"]["TenantMemberRole"];
         };
         /** @enum {unknown} */
@@ -981,13 +981,13 @@ export interface components {
             data?: null | components["schemas"]["UnitDto"];
             errors?: components["schemas"]["FieldError"][];
         };
-        BaseResponseOfUserDto: {
+        BaseResponseOfUserDetailsDto: {
             /** Format: int32 */
             statusCode: number;
             succeeded: boolean;
             code?: null | string;
             message?: null | string;
-            data?: null | components["schemas"]["UserDto"];
+            data?: null | components["schemas"]["UserDetailsDto"];
             errors?: components["schemas"]["FieldError"][];
         };
         BuildingDto: {
@@ -1410,6 +1410,7 @@ export interface components {
             status: components["schemas"]["TenantStatus"];
             /** Format: uuid */
             servicingOrganizationId: string;
+            servicingOrganizationName: null | components["schemas"]["LocalizedName"];
             commercialRegistrationNumber: null | string;
             taxNumber: null | string;
             contactEmail: null | string;
@@ -1433,6 +1434,7 @@ export interface components {
             /** Format: uuid */
             userId: string;
             role: components["schemas"]["TenantMemberRole"];
+            profile: null | components["schemas"]["UserProfile"];
         };
         /** @enum {unknown} */
         TenantMemberRole: "Administrator" | "Employee";
@@ -1569,6 +1571,25 @@ export interface components {
             /** Format: uint32 */
             version: number;
         };
+        UpdateUserRequest: {
+            fullName: string;
+            phoneNumber: null | string;
+            preferredLanguage: string;
+        };
+        UserDetailsDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            email: string;
+            phoneNumber: null | string;
+            preferredLanguage: string;
+            accountStatus: components["schemas"]["AccountStatus"];
+            lastStatusReason: null | string;
+            roles: string[];
+            organizations: components["schemas"]["UserOrganizationDto"][];
+            /** Format: date-time */
+            createdAt: string;
+        };
         UserDto: {
             /** Format: uuid */
             id: string;
@@ -1581,6 +1602,15 @@ export interface components {
             organizationIds: string[];
             /** Format: date-time */
             createdAt: string;
+        };
+        UserOrganizationDto: {
+            /** Format: uuid */
+            id: string;
+            name: null | components["schemas"]["LocalizedName"];
+        };
+        UserProfile: {
+            fullName: string;
+            email: string;
         };
     };
     responses: never;
@@ -2706,7 +2736,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["BaseResponseOfUserDto"];
+                    "application/json": components["schemas"]["BaseResponseOfUserDetailsDto"];
                 };
             };
             /** @description Not signed in, or the credentials or token are not valid. */
@@ -2729,6 +2759,115 @@ export interface operations {
             };
             /** @description It does not exist, or is outside your organizations. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    Users_Update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateUserRequest"];
+                "text/json": components["schemas"]["UpdateUserRequest"];
+                "application/*+json": components["schemas"]["UpdateUserRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfboolean"];
+                };
+            };
+            /** @description The request cannot be read. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It was changed by someone else, or the code is already in use. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The content type is not supported. */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A field is not valid, or a business rule forbids it. */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -1,0 +1,35 @@
+import type { Schemas } from "@bs/api-client";
+import { usePermission } from "@bs/auth/client";
+import { Card, DataTable, EmptyState } from "@bs/ui";
+import { DialogButton } from "@/shared/dialog-button";
+import { permissions } from "@/shared/permissions";
+import { useText } from "@/shared/use-text";
+import { AddMemberForm } from "./add-member-form";
+import { RemoveMemberButton } from "./remove-member-button";
+
+export function MembersCard({ tenant }: { tenant: Schemas["TenantDetailsDto"] }) {
+  const t = useText();
+  const canManage = usePermission(permissions.tenants.manage);
+  return (
+    <Card
+      title={t("members.title")}
+      actions={canManage && <DialogButton label={t("members.add")}>{(close) => <AddMemberForm tenantId={tenant.id} close={close} />}</DialogButton>}
+    >
+      {tenant.members.length === 0 ? (
+        <EmptyState title={t("members.none")} />
+      ) : (
+        <DataTable
+          caption={t("members.title")}
+          rows={tenant.members}
+          rowKey={(x) => x.userId}
+          columns={[
+            { header: t("form.name"), cell: (x) => x.profile?.fullName ?? "—" },
+            { header: t("session.email"), cell: (x) => <bdi>{x.profile?.email ?? "—"}</bdi> },
+            { header: t("members.role"), cell: (x) => t(`memberRole.${x.role}`) },
+            ...(canManage ? [{ header: t("common.actions"), cell: (x: Schemas["TenantMemberDto"]) => <RemoveMemberButton tenantId={tenant.id} member={x} /> }] : []),
+          ]}
+        />
+      )}
+    </Card>
+  );
+}

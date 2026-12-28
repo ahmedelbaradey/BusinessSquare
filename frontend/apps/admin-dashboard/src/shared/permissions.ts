@@ -6,4 +6,5 @@ export const permissions = {
   units: { view: "Units.View", create: "Units.Create", edit: "Units.Edit", delete: "Units.Delete", publish: "Units.Publish" },
   owners: { view: "Owners.View", manage: "Owners.Manage" },
   agreements: { view: "Agreements.View", manage: "Agreements.Manage" },
+  tenants: { view: "Tenants.View", manage: "Tenants.Manage" },
 } as const;

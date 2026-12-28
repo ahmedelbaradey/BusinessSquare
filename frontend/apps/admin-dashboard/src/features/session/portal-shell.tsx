@@ -1,6 +1,7 @@
 "use client";
 
 import { CurrentUserProvider } from "@bs/auth/client";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { QueryView } from "@/shared/query-view";
 import { useText } from "@/shared/use-text";
@@ -23,7 +24,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
             </div>
             <div>
               <div className="topbar">
-                <span>{me.fullName}</span>
+                <Link href="/account">{me.fullName}</Link>
                 <LanguageSwitch />
                 <SignOutButton />
               </div>

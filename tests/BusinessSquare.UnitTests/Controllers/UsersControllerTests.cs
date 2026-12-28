@@ -3,6 +3,7 @@ using BusinessSquare.Modules.Identity.Api.Requests;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserMemberships;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserRoles;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserStatus;
+using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.UpdateUser;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Queries.GetUser;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Queries.ListUsers;
 using BusinessSquare.Modules.Identity.Domain;
@@ -25,6 +26,10 @@ public class UsersControllerTests : ControllerTests<UsersController>
 
     [Fact]
     public Task Create() => Sends(Samples.User, Policies.SuperAdminOnly, x => x.Create(Samples.User));
+
+    [Fact]
+    public Task Update() => Sends(
+        new UpdateUserCommand(Id, "Sara", "0100", "ar"), Policies.SuperAdminOnly, x => x.Update(Id, new UpdateUserRequest("Sara", "0100", "ar")));
 
     [Fact]
     public Task SetRoles()

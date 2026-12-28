@@ -64,8 +64,8 @@ public class DeletedAndInactiveTests(ApiFactory api) : IClassFixture<ApiFactory>
     public async Task A_member_removed_from_a_tenant_can_be_added_again()
     {
         var tenant = await api.Admin.CreateAsync("tenants", new { servicingOrganizationId = await api.NewCompanyAsync(), nameAr = "x", nameEn = "x" });
-        var (_, userId, _) = await api.NewUserAsync("TenantEmployee");
-        Task<ApiResult> Add() => api.Admin.PostAsync($"tenants/{tenant}/members", new { userId, role = "Employee" });
+        var (_, userId, email) = await api.NewUserAsync("TenantEmployee");
+        Task<ApiResult> Add() => api.Admin.PostAsync($"tenants/{tenant}/members", new { email, role = "Employee" });
         Assert.Equal((200, "tenant.already_member"), ((await Add()).Status, (await Add()).Code));
         Assert.Equal(200, (await api.Admin.DeleteAsync($"tenants/{tenant}/members/{userId}")).Status);
         Assert.Equal(404, (await api.Admin.DeleteAsync($"tenants/{tenant}/members/{userId}")).Status);

@@ -1,0 +1,44 @@
+"use client";
+
+import { Card, PageHeader } from "@bs/ui";
+import Link from "next/link";
+import { useRoleName } from "@/features/roles/use-role-name";
+import { LinkButton } from "@/shared/link-button";
+import { PagedTable } from "@/shared/paged-table";
+import { QueryView } from "@/shared/query-view";
+import { SearchBox } from "@/shared/search-box";
+import { useText } from "@/shared/use-text";
+import { useUrlFilters } from "@/shared/use-url-filters";
+import { AccountStatusBadge } from "./account-status-badge";
+import { useUsers } from "./use-users";
+
+export function UserListPage() {
+  const t = useText();
+  const roleName = useRoleName();
+  const filters = useUrlFilters();
+  const query = useUsers({ page: filters.page, search: filters.get("search") });
+  return (
+    <>
+      <PageHeader title={t("nav.users")} subtitle={t("users.subtitle")} actions={<LinkButton href="/users/new">{t("users.create")}</LinkButton>} />
+      <Card>
+        <SearchBox value={filters.get("search")} onChange={(x) => filters.update("search", x)} />
+        <QueryView query={query}>
+          {(data) => (
+            <PagedTable
+              caption={t("nav.users")}
+              data={data}
+              rowKey={(x) => x.id}
+              onPage={(x) => filters.update("page", String(x))}
+              columns={[
+                { header: t("form.name"), cell: (x) => <Link href={`/users/${x.id}`}>{x.fullName}</Link> },
+                { header: t("session.email"), cell: (x) => <bdi>{x.email}</bdi> },
+                { header: t("users.roles"), cell: (x) => x.roles.map(roleName).join(t("common.listSeparator")) },
+                { header: t("common.status"), cell: (x) => <AccountStatusBadge status={x.accountStatus} /> },
+              ]}
+            />
+          )}
+        </QueryView>
+      </Card>
+    </>
+  );
+}

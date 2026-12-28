@@ -12,8 +12,8 @@ public class TenantMembersControllerTests : ControllerTests<TenantMembersControl
 {
     [Fact]
     public Task AddMember() => Sends(
-        new AddTenantMemberCommand(Id, OtherId, TenantMemberRole.Employee), Permissions.Tenants.Manage,
-        x => x.AddMember(Id, new AddTenantMemberRequest(OtherId, TenantMemberRole.Employee)));
+        new AddTenantMemberCommand(Id, "sara@example.com", TenantMemberRole.Employee), Permissions.Tenants.Manage,
+        x => x.AddMember(Id, new AddTenantMemberRequest("sara@example.com", TenantMemberRole.Employee)));
 
     [Fact]
     public Task RemoveMember() => Sends(new RemoveTenantMemberCommand(Id, OtherId), Permissions.Tenants.Manage, x => x.RemoveMember(Id, OtherId));

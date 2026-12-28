@@ -21,13 +21,14 @@ internal sealed class UserReader(IdentityModuleDbContext db) : IUserReader
             var pattern = query.Search.ToLikePattern();
             source = source.Where(x => EF.Functions.ILike(x.FullName, pattern, QueryExtensions.LikeEscape) || EF.Functions.ILike(x.Email!, pattern, QueryExtensions.LikeEscape));
         }
-        return await Project(source.OrderBy(x => x.FullName).ThenBy(x => x.Id)).ToPageAsync(query, ct);
+        return await source.OrderBy(x => x.FullName).ThenBy(x => x.Id).Select(x => new UserDto(
+            x.Id, x.FullName, x.Email!, x.PhoneNumber, x.PreferredLanguage, x.AccountStatus,
+            x.UserRoles.Select(r => r.Role.Name!).ToList(), x.Memberships.Select(m => m.OrganizationId).ToList(), x.CreatedAt)).ToPageAsync(query, ct);
     }
 
-    public async Task<UserDto> GetAsync(Guid id, CancellationToken ct) =>
-        await Project(db.Users.AsNoTracking().Where(x => x.Id == id)).SingleOrDefaultAsync(ct) ?? throw new NotFoundException(UserErrorCodes.NotFound);
-
-    private static IQueryable<UserDto> Project(IQueryable<User> source) => source.Select(x => new UserDto(
-        x.Id, x.FullName, x.Email!, x.PhoneNumber, x.PreferredLanguage, x.AccountStatus,
-        x.UserRoles.Select(r => r.Role.Name!).ToList(), x.Memberships.Select(m => m.OrganizationId).ToList(), x.CreatedAt));
+    public async Task<UserDetailsDto> GetAsync(Guid id, CancellationToken ct) =>
+        await db.Users.AsNoTracking().Where(x => x.Id == id).Select(x => new UserDetailsDto(
+            x.Id, x.FullName, x.Email!, x.PhoneNumber, x.PreferredLanguage, x.AccountStatus, x.LastStatusReason,
+            x.UserRoles.Select(r => r.Role.Name!).ToList(), x.Memberships.Select(m => new UserOrganizationDto(m.OrganizationId, null)).ToList(), x.CreatedAt))
+            .SingleOrDefaultAsync(ct) ?? throw new NotFoundException(UserErrorCodes.NotFound);
 }

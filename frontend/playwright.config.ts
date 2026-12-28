@@ -5,6 +5,7 @@ import { stack } from "./e2e/stack";
 export default defineConfig({
   testDir: "./e2e",
   timeout: process.env.CI ? 120_000 : 60_000,
+  expect: { timeout: 15_000 }, // Pages load slowly while three browsers share a busy computer.
   fullyParallel: true,
   workers: process.env.CI ? 2 : 3,
   reporter: "list",

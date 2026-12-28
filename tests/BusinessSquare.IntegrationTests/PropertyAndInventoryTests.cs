@@ -227,8 +227,8 @@ public class PropertyAndInventoryTests(ApiFactory api) : IClassFixture<ApiFactor
     public async Task Tenant_members_are_added_once_and_can_be_removed()
     {
         var tenant = await api.Admin.CreateAsync("tenants", new { servicingOrganizationId = await api.NewCompanyAsync(), nameAr = "مستأجر", nameEn = "Tenant" });
-        var (_, userId, _) = await api.NewUserAsync("TenantAdministrator");
-        var body = new { userId, role = "Administrator" };
+        var (_, userId, email) = await api.NewUserAsync("TenantAdministrator");
+        var body = new { email, role = "Administrator" };
         Assert.Equal(200, (await api.Admin.PostAsync($"tenants/{tenant}/members", body)).Status);
         Assert.Equal("tenant.already_member", (await api.Admin.PostAsync($"tenants/{tenant}/members", body)).Code);
         Assert.Equal(200, (await api.Admin.DeleteAsync($"tenants/{tenant}/members/{userId}")).Status);
