@@ -9,7 +9,7 @@ export function FormActions({ error, busy, submitLabel, onCancel }: Props) {
     <>
       {error && <Alert>{error}</Alert>}
       <div className="actions">
-        <Button type="submit" busy={busy}>
+        <Button type="submit" icon="check" busy={busy}>
           {submitLabel ?? t("common.save")}
         </Button>
         <Button variant="secondary" onClick={onCancel}>

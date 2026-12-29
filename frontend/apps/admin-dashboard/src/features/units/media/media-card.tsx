@@ -11,6 +11,7 @@ export function MediaCard({ unit }: { unit: Schemas["UnitDto"] }) {
   const canEdit = usePermission(permissions.units.edit);
   return (
     <Card
+      icon="camera"
       title={t("units.files")}
       actions={
         canEdit && (
@@ -22,7 +23,7 @@ export function MediaCard({ unit }: { unit: Schemas["UnitDto"] }) {
       }
     >
       {unit.media.length === 0 ? (
-        <EmptyState title={t("units.noFiles")} />
+        <EmptyState icon="camera" title={t("units.noFiles")} />
       ) : (
         <ul className="media-grid">
           {unit.media.map((x) => (

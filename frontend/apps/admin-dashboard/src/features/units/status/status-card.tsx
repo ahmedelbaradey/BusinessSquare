@@ -28,7 +28,7 @@ export function StatusCard({ unit }: { unit: Schemas["UnitDto"] }) {
     run();
   };
   return (
-    <Card title={t("units.statuses")}>
+    <Card icon="flag" title={t("units.statuses")}>
       {failed && <Alert>{errorText(failed.error)}</Alert>}
       <div>
         <StatusRow

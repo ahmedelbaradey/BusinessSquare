@@ -1,0 +1,60 @@
+﻿record,change,cause,result
+Offer,Draft → Waiting for approval,Sales submits a price inside the range,Unit becomes Reserved for 7 days
+Offer,Waiting → Approved,"Leasing Manager approves, or Management when a Leasing Manager prepared it","Offer locks, Sales is notified, HubSpot is told"
+Offer,Waiting → Returned,An approver returns it with a comment,Sales edits a new version
+Offer,Approved → Accepted or Refused,"Sales records the customer’s answer. For a Fill unit, the owner also answers",Accepted: a contract can be created. Refused: the unit is released
+Offer,Any open state → Expired,End date passes,"Unit is released, renewal is a new version"
+Customer contract,Draft → Waiting for approval,"Leasing Manager submits, with the type of use chosen",Terms are compared with the offer
+Customer contract,Waiting → Approved,Last required approver approves,Billing request goes to Finance. Signed copy is requested
+Customer contract,Approved → Signed,Signed copy is uploaded,"Unit becomes “Signed, before handover”. Commissions are recorded"
+Customer contract,Signed → Active,Both sides confirm the handover,Unit becomes Occupied. Portal invitation is allowed
+Customer contract,Active → Ended,"End date passes, or an agreed early end",Unit becomes Vacant and waits for inspection
+Unit reservation,Vacant → Reserved,Offer is submitted,Hidden from the website
+Unit reservation,Reserved → Vacant,"Offer expires, is refused or is cancelled",Can be published again
+Unit reservation,Reserved → Signed,Contract is signed,Stays hidden
+Viewing,Requested → Confirmed,"Employee sets time, unit and person",Visitor gets a confirmation
+Viewing,Confirmed → Rescheduled or Cancelled,Either side asks,Visitor and employee are told
+Viewing,Confirmed → Done,Employee records an outcome,Outcome is sent to HubSpot
+Fill offer,Interested → Registered,Employee registers the client,Entry is permanent. The owner now sees the name
+Fill offer,Registered → Sent to owner,Offer is approved inside the range,Owner is notified
+Fill offer,Sent → Accepted,Owner accepts,Date and time are saved. Unit stays reserved until the contract is signed
+Fill offer,Sent → Refused,Owner refuses with a reason,Sales is alerted. Unit is released
+Fill contract,Accepted → Signed,Business Square or the owner uploads the signed contract and its length,Unit becomes Leased. The commission is created from the matching rule
+Fill contract,Signed → Commission paid,Zoho Books shows the payment,Status is updated for both sides
+Internal approval,Waiting → Approved,The role set for this kind approves,The employee is told
+Internal approval,Waiting → Returned,The role returns it with a comment,The employee edits and sends again
+Owner approval,Waiting → Approved,The owner approves,Date and time are saved. Work can start
+Owner approval,Waiting → Rejected,The owner rejects with a reason,Date and time are saved. Operations is told
+Visitor,Expected → Arrived,Reception marks the arrival,The tenant is told
+Visitor,Expected → Cancelled,The tenant cancels,The code stops working
+"Tenant request: access, concierge, contract",Received → In progress,The team starts,Tenant sees it
+"Tenant request: access, concierge, contract",In progress → Done,The team finishes or answers,Tenant is told
+Fill unit,Open → Leased or Paused by owner,Fill owner marks it,"Hidden from the website at once, Sales is alerted"
+Fill unit,Leased or Paused → Open,Fill owner opens it,Stays hidden until an employee publishes it
+Price change request,Sent → Approved,Management approves a price inside the range,Listed price changes
+Price change request,Sent → Declined,"Management declines, or the price is outside the range","Old price stays, owner is told"
+Landlord’s new unit,Draft → Waiting,Landlord signs the terms and sends it,Hidden. Leasing is told
+Landlord’s new unit,Waiting → Published,Price range is set and an employee approves,On the website as Standard
+Landlord’s new unit,Waiting → Returned,An employee returns it with a comment,Landlord edits and sends again
+HubSpot deal,New → Qualified,Sales confirms the need in HubSpot,None in Business Square
+HubSpot deal,Qualified → Visit,A viewing is confirmed,Business Square reports the event
+HubSpot deal,Visit → Proposal,An approved offer is sent to the customer,Business Square reports the event
+HubSpot deal,Proposal → Won,The contract is signed,Business Square reports the event
+HubSpot deal,Any open stage → Lost,Sales closes it with a reason in HubSpot,An open offer is cancelled
+Commission,Recorded → Approved,"Finance checks, Management approves","Amount locks, payment request goes to Zoho Books"
+Commission,Approved → Paid,Zoho Books shows the payment,"Status is updated, read only"
+WhatsApp conversation,Assistant → Employee,"Employee takes over, or the assistant does not understand",Assistant stops answering
+WhatsApp conversation,Any → Closed,Employee closes it,History stays on the lead
+Settlement,Open → Prepared,Finance closes the period,Every line has a source and the total matches
+Settlement,Prepared → Returned,Management returns it with a comment,Finance corrects it
+Settlement,Prepared → Published,Management publishes,Owner is notified. Statement locks. Payable is recorded in Zoho Books
+Maintenance request,Received → Assigned,Operations sets priority and person,Tenant sees it
+Maintenance request,Assigned → In progress,Technician starts,Tenant sees it
+Maintenance request,In progress → Waiting for tenant,Marked complete with note and photo,Tenant is asked to confirm
+Maintenance request,Waiting → Closed,"Tenant confirms, or 3 working days pass without an answer",Completion is kept in the unit history
+Maintenance request,Waiting → In progress,Tenant answers “Still a problem”,Operations is alerted
+Room booking,Free → Held,Person chooses a time,Held briefly while they confirm
+Room booking,Held → Booked,Person confirms,Confirmation is sent. A charged booking becomes a billing request
+Room booking,Booked → Cancelled,Person cancels,"Time is free again. Less than 24 hours before, the full price becomes a billing request"
+Billing request,Waiting → Approved,Finance approves,Invoice is created in Zoho Books
+Billing request,Approved → Failed,Zoho Books refuses it,Finance sees the reason and retries

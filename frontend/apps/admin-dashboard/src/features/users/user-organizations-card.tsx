@@ -11,8 +11,9 @@ export function UserOrganizationsCard({ user }: { user: Schemas["UserDetailsDto"
   const names = user.organizations.map((x) => format.text(x.name));
   return (
     <Card
+      icon="case"
       title={t("users.organizations")}
-      actions={<DialogButton label={t("users.changeOrganizations")}>{(close) => <ChangeOrganizationsForm user={user} close={close} />}</DialogButton>}
+      actions={<DialogButton icon="edit" label={t("users.changeOrganizations")}>{(close) => <ChangeOrganizationsForm user={user} close={close} />}</DialogButton>}
     >
       <p>{names.length > 0 ? names.join(t("common.listSeparator")) : t("users.noOrganizations")}</p>
     </Card>

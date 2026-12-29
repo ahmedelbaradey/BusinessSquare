@@ -8,7 +8,7 @@ export function UnitSummaryCard({ unit }: { unit: Schemas["UnitDto"] }) {
   const t = useText();
   const { format } = useLocale();
   return (
-    <Card title={t("common.details")}>
+    <Card icon="file" title={t("common.details")}>
       <DetailsList
         items={[
           { label: t("units.publicName"), value: format.text({ ar: unit.nameAr ?? "", en: unit.nameEn ?? "" }) || "—" },

@@ -29,7 +29,7 @@ export function UploadButton({ unitId, kind, label }: Props) {
           if (file) upload.mutate({ kind, file });
         }}
       />
-      <Button variant="secondary" busy={upload.isPending} onClick={() => input.current?.click()}>
+      <Button variant="secondary" icon="upload" busy={upload.isPending} onClick={() => input.current?.click()}>
         {label}
       </Button>
       {upload.isError && <Alert>{errorText(upload.error)}</Alert>}

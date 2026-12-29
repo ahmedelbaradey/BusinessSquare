@@ -18,13 +18,13 @@ export function FloorActions({ propertyId, floor }: Props) {
   return (
     <div className="actions">
       {canAddUnits && (
-        <LinkButton variant="secondary" href={`/units/new?property=${propertyId}&floor=${floor.id}`}>
+        <LinkButton variant="secondary" icon="plus" href={`/units/new?property=${propertyId}&floor=${floor.id}`}>
           {t("units.create")}
         </LinkButton>
       )}
       {canEdit && (
         <>
-          <DialogButton label={t("structure.editFloor")}>{(close) => <EditFloorForm propertyId={propertyId} floor={floor} close={close} />}</DialogButton>
+          <DialogButton icon="edit" label={t("structure.editFloor")}>{(close) => <EditFloorForm propertyId={propertyId} floor={floor} close={close} />}</DialogButton>
           <ConfirmButton label={t("structure.deleteFloor")} question={t("structure.confirmDeleteFloor", { number: floor.number })} onConfirm={() => remove.mutateAsync()} />
         </>
       )}

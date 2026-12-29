@@ -11,7 +11,7 @@ export function SignOutButton() {
   return (
     <>
       {leave.isError && <Alert>{t("session.signOutFailed")}</Alert>}
-      <Button variant="secondary" busy={leave.isPending} onClick={() => leave.mutate()}>
+      <Button variant="secondary" icon="logout" busy={leave.isPending} onClick={() => leave.mutate()}>
         {t("session.signOut")}
       </Button>
     </>

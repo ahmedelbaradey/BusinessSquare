@@ -19,3 +19,4 @@ appsettings.*.local.json
 # uploaded files (local storage provider)
 storage/
 logs/
+docs/*.zip

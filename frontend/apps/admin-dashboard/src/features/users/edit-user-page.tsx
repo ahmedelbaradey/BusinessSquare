@@ -1,8 +1,8 @@
 "use client";
 
-import { PageHeader } from "@bs/ui";
 import { useRouter } from "next/navigation";
 import { QueryView } from "@/shared/query-view";
+import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { useUpdateUser } from "./use-update-user";
 import { useUser } from "./use-user";
@@ -15,7 +15,7 @@ export function EditUserPage({ id }: { id: string }) {
   const leave = () => router.push(`/users/${id}`);
   return (
     <>
-      <PageHeader title={t("users.edit")} />
+      <SectionHeader section="users" title={t("users.edit")} />
       <QueryView query={useUser(id)}>
         {(user) => (
           <UserForm

@@ -1,0 +1,29 @@
+﻿what,who decides,rule,holds up
+"Approved number of locations, total area and client logos",Management,R57,The proof on the homepage
+Whether visitor codes and staff cards connect to the door system of each building,Operations,R70,Visitors and access
+How a Sales Employee chooses a unit for an offer without opening the unit list. My suggestion is a small unit search inside the offer,Management,R65,Offers
+"Hours, rules, emergency numbers and Wi-Fi details of each building",Branch managers,R69,Building information
+Hourly price of each meeting room,Operations,R23,Bookings
+File types and size limits,Technical lead,R29,Uploads
+Lowest and highest price of each unit,Management,R33,Offers
+"Tax rates, when each applies, and whether prices include tax",Accountant and lawyer,R38,Contracts and billing
+"Commission rates, how they are calculated and when they are due",Management and Finance,R35,Commissions
+"WhatsApp provider, cost and the number of each branch","Technical lead, Business Square",R36,WhatsApp connection
+"Internal names of the HubSpot properties, and access",HubSpot administrator,R07 R13 R37,HubSpot connection
+Whether a second request from the same person opens a new deal or joins the open one. The brief asks for both a deal per request and one contact with two activities,Leasing Manager,R07,HubSpot connection
+"Whether Sales Hub Starter can move deal stages by rule. If not, Business Square moves the stage through the API",HubSpot administrator,R13,HubSpot connection
+"Whether every landlord who lists a unit has a Fill agreement, or the listing terms are enough",Management and lawyer,R47,Landlord portal
+Text of the listing terms and how they are signed,Lawyer,R47,Landlord portal
+Consent for GA4 and Meta tracking,Lawyer,R48,Website launch
+"Google Sheets, BigQuery or a direct connection for the dashboard",Technical lead,R51,Dashboard
+Whether meeting rooms and virtual offices are listed with a price or by request. The prototype uses a request,Management,R39,Website
+"What each branch offers, includes and charges",Branch managers,R39 R41,Hospitality and virtual office
+Who prepares the contract between a Fill owner and the tenant,Lawyer,R44,Fill contracts
+How long a Fill owner has to answer an offer,Management,R44,Fill offers
+Whether Fill units count in the occupancy rate. The prototype leaves them out,Management,R30,Reports
+Effect of the eight changes and the website brief on cost and schedule,Technical lead,,The start of phase 1
+Meaning of hybrid multi-tenancy: which groups need separate data,Technical lead,R27,"Database design, before any table is created"
+"Personal data, consent wording and retention",Business Square’s lawyer,R04,Website launch
+Electronic invoicing duties,Business Square’s accountant,R26,Zoho Books connection
+"Property photographs, addresses and facilities",Business Square,R01,Website launch
+Arabic wording review,Business Square,,Website launch

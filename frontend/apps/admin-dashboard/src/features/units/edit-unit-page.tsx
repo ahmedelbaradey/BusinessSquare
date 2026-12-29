@@ -1,8 +1,8 @@
 "use client";
 
-import { PageHeader } from "@bs/ui";
 import { useRouter } from "next/navigation";
 import { QueryView } from "@/shared/query-view";
+import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { UnitForm } from "./unit-form";
 import { useUnit } from "./use-unit";
@@ -15,7 +15,7 @@ export function EditUnitPage({ id }: { id: string }) {
   const leave = () => router.push(`/units/${id}`);
   return (
     <>
-      <PageHeader title={t("units.edit")} />
+      <SectionHeader section="units" title={t("units.edit")} />
       <QueryView query={useUnit(id)}>
         {(unit) => (
           <UnitForm

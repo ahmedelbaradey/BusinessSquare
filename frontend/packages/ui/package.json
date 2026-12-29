@@ -12,7 +12,9 @@
   "dependencies": {
     "@bs/api-client": "workspace:*",
     "@bs/localization": "workspace:*",
-    "@fontsource/ibm-plex-sans-arabic": "^6.0.0"
+    "@fontsource/alexandria": "^6",
+    "@fontsource/jost": "^6",
+    "@fontsource/montserrat": "^6"
   },
   "peerDependencies": {
     "react": "^19.0.0"

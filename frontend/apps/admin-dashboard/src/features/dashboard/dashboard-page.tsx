@@ -1,31 +1,36 @@
 "use client";
 
 import { useLocale } from "@bs/localization";
-import { Card, PageHeader, StatTile } from "@bs/ui";
+import { StatTile } from "@bs/ui";
 import { QueryView } from "@/shared/query-view";
+import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { OccupancyCard } from "./occupancy-card";
 import { useDashboardSummary } from "./use-dashboard-summary";
 
-const tiles = ["totalProperties", "totalBuildings", "totalUnits", "availableUnits", "occupiedUnits"] as const;
+const tiles = [
+  { name: "totalUnits", icon: "door" },
+  { name: "availableUnits", icon: "check" },
+  { name: "occupiedUnits", icon: "users" },
+  { name: "totalProperties", icon: "building" },
+  { name: "totalBuildings", icon: "floor" },
+] as const;
 
 export function DashboardPage() {
   const t = useText();
   const { format } = useLocale();
   return (
     <>
-      <PageHeader title={t("nav.dashboard")} subtitle={t("dashboard.subtitle")} />
+      <SectionHeader section="dashboard" subtitle={t("dashboard.subtitle")} />
       <QueryView query={useDashboardSummary()}>
         {(summary) => (
           <>
+            <dl className="stats">
+              {tiles.map((x) => (
+                <StatTile key={x.name} label={t(`dashboard.${x.name}`)} icon={x.icon} value={format.number(summary[x.name])} />
+              ))}
+            </dl>
             <OccupancyCard summary={summary} />
-            <Card title={t("dashboard.portfolio")}>
-              <dl className="stats">
-                {tiles.map((x) => (
-                  <StatTile key={x} label={t(`dashboard.${x}`)} value={format.number(summary[x])} />
-                ))}
-              </dl>
-            </Card>
           </>
         )}
       </QueryView>

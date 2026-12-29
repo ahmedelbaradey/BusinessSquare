@@ -2,12 +2,12 @@
 
 import { usePermission } from "@bs/auth/client";
 import { useLocale } from "@bs/localization";
-import { PageHeader } from "@bs/ui";
 import { useRouter } from "next/navigation";
 import { ConfirmButton } from "@/shared/confirm-button";
 import { LinkButton } from "@/shared/link-button";
 import { permissions } from "@/shared/permissions";
 import { QueryView } from "@/shared/query-view";
+import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { MediaCard } from "./media/media-card";
 import { StatusCard } from "./status/status-card";
@@ -26,12 +26,13 @@ export function UnitDetailsPage({ id }: { id: string }) {
     <QueryView query={useUnit(id)}>
       {(unit) => (
         <>
-          <PageHeader
+          <SectionHeader
+            section="units"
             title={t("units.title", { code: unit.code })}
             subtitle={format.text(unit.location?.property)}
             actions={
               <>
-                {canEdit && <LinkButton href={`/units/${id}/edit`}>{t("common.edit")}</LinkButton>}
+                {canEdit && <LinkButton href={`/units/${id}/edit`} icon="edit">{t("common.edit")}</LinkButton>}
                 {canDelete && (
                   <ConfirmButton
                     label={t("common.delete")}
@@ -45,9 +46,13 @@ export function UnitDetailsPage({ id }: { id: string }) {
               </>
             }
           />
-          <StatusCard unit={unit} />
-          <UnitSummaryCard unit={unit} />
-          <MediaCard unit={unit} />
+          <div className="split">
+            <div className="stack">
+              <UnitSummaryCard unit={unit} />
+              <MediaCard unit={unit} />
+            </div>
+            <StatusCard unit={unit} />
+          </div>
         </>
       )}
     </QueryView>

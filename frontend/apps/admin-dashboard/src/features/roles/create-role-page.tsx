@@ -1,9 +1,10 @@
 "use client";
 
 import type { Schemas } from "@bs/api-client";
-import { Card, Field, Input, PageHeader } from "@bs/ui";
+import { Card, Field, Input } from "@bs/ui";
 import { useRouter } from "next/navigation";
 import { FormActions } from "@/shared/form-actions";
+import { SectionHeader } from "@/shared/section-header";
 import { useApiForm } from "@/shared/use-api-form";
 import { useRules } from "@/shared/use-rules";
 import { useText } from "@/shared/use-text";
@@ -22,7 +23,7 @@ export function CreateRolePage() {
   });
   return (
     <>
-      <PageHeader title={t("roles.create")} />
+      <SectionHeader section="roles" title={t("roles.create")} />
       <Card>
         <form className="stack" onSubmit={form.submit} noValidate>
           <Field label={t("form.name")} error={form.errorOf("name")} required>

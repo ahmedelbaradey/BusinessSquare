@@ -9,7 +9,7 @@ export function TenantSummaryCard({ tenant }: { tenant: Schemas["TenantDetailsDt
   const { format } = useLocale();
   const leftToRight = (value: string | null) => value && <bdi>{value}</bdi>;
   return (
-    <Card title={t("common.details")}>
+    <Card icon="file" title={t("common.details")}>
       <DetailsList
         items={[
           { label: t("common.status"), value: <TenantStatusBadge status={tenant.status} /> },

@@ -433,7 +433,7 @@
             "description": "Create a company, or a branch of one",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"code\": \"PM-{{run}}\",\n  \"nameAr\": \"بزنس سكوير\",\n  \"nameEn\": \"Business Square {{run}}\"\n}",
+              "raw": "{\n  \"code\": \"PM-{{run}}\",\n  \"nameAr\": \"بيزنس سكوير\",\n  \"nameEn\": \"Business Square {{run}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -474,7 +474,7 @@
             "description": "Create a company, or a branch of one",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"code\": \"PM-{{run}}\",\n  \"nameAr\": \"بزنس سكوير\",\n  \"nameEn\": \"Duplicate\"\n}",
+              "raw": "{\n  \"code\": \"PM-{{run}}\",\n  \"nameAr\": \"بيزنس سكوير\",\n  \"nameEn\": \"Duplicate\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -589,7 +589,7 @@
             "description": "Edit an organization",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nameAr\": \"بزنس سكوير القاهرة\",\n  \"nameEn\": \"Business Square Cairo {{run}}\",\n  \"isActive\": true,\n  \"version\": {{organizationVersion}}\n}",
+              "raw": "{\n  \"nameAr\": \"بيزنس سكوير القاهرة\",\n  \"nameEn\": \"Business Square Cairo {{run}}\",\n  \"isActive\": true,\n  \"version\": {{organizationVersion}}\n}",
               "options": {
                 "raw": {
                   "language": "json"

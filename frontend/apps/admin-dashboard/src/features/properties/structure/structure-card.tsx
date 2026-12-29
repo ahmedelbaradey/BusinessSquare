@@ -12,10 +12,11 @@ export function StructureCard({ property }: { property: Schemas["PropertyDto"] }
   const canEdit = usePermission(permissions.properties.edit);
   return (
     <Card
+      icon="floor"
       title={t("structure.title")}
-      actions={canEdit && <DialogButton label={t("structure.addBuilding")}>{(close) => <AddBuildingForm propertyId={property.id} close={close} />}</DialogButton>}
+      actions={canEdit && <DialogButton icon="plus" label={t("structure.addBuilding")}>{(close) => <AddBuildingForm propertyId={property.id} close={close} />}</DialogButton>}
     >
-      {property.buildings.length === 0 && <EmptyState title={t("structure.noBuildings")} />}
+      {property.buildings.length === 0 && <EmptyState icon="building" title={t("structure.noBuildings")} />}
       {property.buildings.map((x) => (
         <BuildingSection key={x.id} propertyId={property.id} building={x} />
       ))}

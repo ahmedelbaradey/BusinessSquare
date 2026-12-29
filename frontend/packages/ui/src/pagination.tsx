@@ -1,4 +1,5 @@
 import { Button } from "./button";
+import { Icon } from "./icon";
 
 type Labels = { previous: string; next: string; summary: string };
 type Props = { page: number; totalPages: number; onChange: (page: number) => void; labels: Labels };
@@ -12,6 +13,7 @@ export const Pagination = ({ page, totalPages, onChange, labels }: Props) => (
       </Button>
       <Button variant="secondary" disabled={page >= totalPages} onClick={() => onChange(page + 1)}>
         {labels.next}
+        <Icon name="chevron" />
       </Button>
     </div>
   </nav>

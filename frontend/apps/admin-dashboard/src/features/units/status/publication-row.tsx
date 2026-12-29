@@ -25,7 +25,7 @@ export function PublicationRow({ unit }: { unit: Schemas["UnitDto"] }) {
         {!isPublished && !isMarketable && <span className="field-hint">{t("units.publishHint")}</span>}
       </div>
       {canPublish && (
-        <Button disabled={!isPublished && !isMarketable} busy={action.isPending} onClick={() => action.mutate({ version: unit.version })}>
+        <Button icon={isPublished ? "hide" : "globe"} disabled={!isPublished && !isMarketable} busy={action.isPending} onClick={() => action.mutate({ version: unit.version })}>
           {t(isPublished ? "units.unpublish" : "units.publish")}
         </Button>
       )}

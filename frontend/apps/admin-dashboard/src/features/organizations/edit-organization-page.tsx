@@ -1,8 +1,8 @@
 "use client";
 
-import { PageHeader } from "@bs/ui";
 import { useRouter } from "next/navigation";
 import { QueryView } from "@/shared/query-view";
+import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { OrganizationForm } from "./organization-form";
 import { useOrganization } from "./use-organization";
@@ -15,7 +15,7 @@ export function EditOrganizationPage({ id }: { id: string }) {
   const leave = () => router.push("/organizations");
   return (
     <>
-      <PageHeader title={t("organizations.edit")} />
+      <SectionHeader section="organizations" title={t("organizations.edit")} />
       <QueryView query={useOrganization(id)}>
         {(organization) => (
           <OrganizationForm

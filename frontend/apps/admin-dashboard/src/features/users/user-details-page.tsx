@@ -1,9 +1,9 @@
 "use client";
 
 import { useCurrentUser } from "@bs/auth/client";
-import { PageHeader } from "@bs/ui";
 import { LinkButton } from "@/shared/link-button";
 import { QueryView } from "@/shared/query-view";
+import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { useUser } from "./use-user";
 import { UserOrganizationsCard } from "./user-organizations-card";
@@ -18,12 +18,13 @@ export function UserDetailsPage({ id }: { id: string }) {
     <QueryView query={useUser(id)}>
       {(user) => (
         <>
-          <PageHeader
+          <SectionHeader
+            section="users"
             title={user.fullName}
             subtitle={<bdi>{user.email}</bdi>}
             actions={
               <>
-                <LinkButton href={`/users/${id}/edit`}>{t("common.edit")}</LinkButton>
+                <LinkButton href={`/users/${id}/edit`} icon="edit">{t("common.edit")}</LinkButton>
                 {id !== me.id && <UserStatusButton user={user} />}
               </>
             }

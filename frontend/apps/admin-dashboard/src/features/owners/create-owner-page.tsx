@@ -1,7 +1,7 @@
 "use client";
 
-import { PageHeader } from "@bs/ui";
 import { useRouter } from "next/navigation";
+import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { OwnerForm } from "./owner-form";
 import { useCreateOwner } from "./use-create-owner";
@@ -12,7 +12,7 @@ export function CreateOwnerPage() {
   const create = useCreateOwner();
   return (
     <>
-      <PageHeader title={t("owners.create")} />
+      <SectionHeader section="owners" title={t("owners.create")} />
       <OwnerForm
         onCancel={() => router.push("/owners")}
         onSave={async (values) => {
