@@ -38,7 +38,20 @@ permission reaches no organization's records.
 The access token lists what the user may do somewhere, which decides between 403 and 404 and which menu items appear. It never
 decides where. Changing somebody's roles signs them out.
 
-Super admins see everything, and only they manage users and roles.
+### What each role may do
+
+The access table of the kit (`spec/permissions.json`) decides, approved on 29 December 2026. "Manage" includes adding and
+deleting, "Edit" does not, and "Approve" includes viewing. `IdentitySeeder` holds the result, and `RolePermissionMatrixTests`
+states it a second time, so a change has to be made on purpose.
+
+- Super admins reach every organization, but only with the permissions in `Permissions.OfSuperAdmin`. They look at owners,
+  tenants and agreements and change none of them. One who also holds Finance in a company has Finance's permissions there only.
+- Only super admins add or delete properties and units, and only they change users and roles. Management sees the people and roles of its
+  own companies.
+- Finance drafts owner agreements and records who owns what. Management approves and ends agreements. Finance opens no
+  properties or units.
+- Who may use the Tenant Portal is separate from the tenant's record, with a permission of its own.
+- Sales will work with their own leads, viewings, offers and commissions. Until those exist they see their branch and nothing else.
 
 Staff who manage a tenant add its members by email, because only super admins can list users. Access to the tenant is checked
 before the email is looked up, so nobody else can use this to find out who has an account.

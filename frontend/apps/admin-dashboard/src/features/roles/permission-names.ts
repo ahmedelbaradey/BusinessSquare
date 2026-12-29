@@ -6,9 +6,11 @@ export const moduleNames: Record<string, MessageKey> = {
   Properties: "nav.properties",
   Units: "nav.units",
   Tenants: "nav.tenants",
+  PortalUsers: "permission.portalUsers",
   Owners: "nav.owners",
   Agreements: "agreements.title",
   Organizations: "nav.organizations",
+  Users: "permission.users",
 };
 
 export const actionNames: Record<string, MessageKey> = {
@@ -18,4 +20,5 @@ export const actionNames: Record<string, MessageKey> = {
   Edit: "permission.Edit",
   Delete: "permission.Delete",
   Publish: "permission.Publish",
+  Approve: "permission.Approve",
 };

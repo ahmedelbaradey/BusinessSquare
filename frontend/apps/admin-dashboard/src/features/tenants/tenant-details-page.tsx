@@ -15,6 +15,7 @@ export function TenantDetailsPage({ id }: { id: string }) {
   const t = useText();
   const { format } = useLocale();
   const canManage = usePermissionIn(permissions.tenants.manage);
+  const canSeeMembers = usePermissionIn(permissions.portalUsers.view);
   return (
     <QueryView query={useTenant(id)}>
       {(tenant) => (
@@ -25,7 +26,7 @@ export function TenantDetailsPage({ id }: { id: string }) {
             actions={canManage(tenant.servicingOrganizationId) && <LinkButton href={`/tenants/${id}/edit`} icon="edit">{t("common.edit")}</LinkButton>}
           />
           <TenantSummaryCard tenant={tenant} />
-          <MembersCard tenant={tenant} />
+          {canSeeMembers(tenant.servicingOrganizationId) && <MembersCard tenant={tenant} />}
         </>
       )}
     </QueryView>

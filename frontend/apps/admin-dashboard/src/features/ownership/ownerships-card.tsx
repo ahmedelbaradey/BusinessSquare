@@ -14,7 +14,7 @@ export function OwnershipsCard({ property }: { property: Schemas["PropertyDto"] 
   const propertyId = property.id;
   const t = useText();
   const { format } = useLocale();
-  const canManage = usePermissionIn(permissions.owners.manage)(property.operatorOrganizationId);
+  const canManage = usePermissionIn(permissions.agreements.manage)(property.operatorOrganizationId);
   return (
     <Card
       icon="key"

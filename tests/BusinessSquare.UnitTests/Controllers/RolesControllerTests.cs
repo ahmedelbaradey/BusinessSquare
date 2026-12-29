@@ -14,7 +14,7 @@ public class RolesControllerTests : ControllerTests<RolesController>
     private static readonly string[] Granted = [Permissions.Units.View];
 
     [Fact]
-    public Task List() => Sends(new ListRolesQuery(), Policies.SuperAdminOnly, x => x.List());
+    public Task List() => Sends(new ListRolesQuery(), Permissions.Users.View, x => x.List());
 
     [Fact]
     public Task Create()

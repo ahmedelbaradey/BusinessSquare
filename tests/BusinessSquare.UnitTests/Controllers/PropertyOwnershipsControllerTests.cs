@@ -11,14 +11,14 @@ namespace BusinessSquare.UnitTests.Controllers;
 public class PropertyOwnershipsControllerTests : ControllerTests<PropertyOwnershipsController>
 {
     [Fact]
-    public Task ListOwnerships() => Sends(new ListPropertyOwnershipsQuery(Id), Permissions.Owners.View, x => x.ListOwnerships(Id));
+    public Task ListOwnerships() => Sends(new ListPropertyOwnershipsQuery(Id), Permissions.Agreements.View, x => x.ListOwnerships(Id));
 
     [Fact]
     public Task Assign() => Sends(
-        new AssignOwnershipCommand(Id, OtherId, 60, Samples.Day, null), Permissions.Owners.Manage,
+        new AssignOwnershipCommand(Id, OtherId, 60, Samples.Day, null), Permissions.Agreements.Manage,
         x => x.Assign(Id, new AssignOwnershipRequest(OtherId, 60, Samples.Day, null)));
 
     [Fact]
     public Task End() => Sends(
-        new EndOwnershipCommand(Id, ChildId, Samples.Day, Version), Permissions.Owners.Manage, x => x.End(Id, ChildId, new EndOwnershipRequest(Samples.Day, Version)));
+        new EndOwnershipCommand(Id, ChildId, Samples.Day, Version), Permissions.Agreements.Manage, x => x.End(Id, ChildId, new EndOwnershipRequest(Samples.Day, Version)));
 }

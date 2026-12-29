@@ -10,7 +10,9 @@ public class WorkingInArabicTests(TestedSystem system, ITestOutputHelper output)
     public async Task Every_mistake_is_explained_in_arabic()
     {
         var company = await OpenCompanyAsync();
-        var manager = (await HireAsync("Management", company)).Api;
+        var role = $"PropertyEditor-{Run}";
+        await Admin.CreateAsync("roles", new { name = role, permissions = new[] { "Properties.View", "Properties.Create", "Properties.Edit", "Properties.Delete", "Units.View", "Units.Create", "Units.Edit", "Units.Publish" } });
+        var manager = (await HireAsync(role, company)).Api;
         manager.Http.DefaultRequestHeaders.AcceptLanguage.ParseAdd("ar-EG");
         var property = await AddPropertyAsync(manager, company, $"P-{Run}");
         var floor = await AddFloorAsync(manager, property);

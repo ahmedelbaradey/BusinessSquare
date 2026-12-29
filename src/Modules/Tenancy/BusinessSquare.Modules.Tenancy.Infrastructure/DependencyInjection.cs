@@ -20,6 +20,7 @@ public static class DependencyInjection
         services.AddScoped<TenantRepository>();
         services.AddScoped<TenantMembershipRepository>();
         services.AddScoped<ITenantReader, TenantReader>();
+        services.AddScoped<ITenantMemberReader, TenantMemberReader>();
         services.AddScoped<ITenantWriter, TenantWriter>();
         services.AddScoped<ITenantMembershipWriter, TenantMembershipWriter>();
         services.AddScoped<ITenantMembershipDirectory, TenantMembershipDirectory>();

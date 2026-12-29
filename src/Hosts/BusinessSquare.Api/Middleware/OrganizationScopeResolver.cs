@@ -1,5 +1,4 @@
 using BusinessSquare.Shared.Contracts;
-using Microsoft.AspNetCore.Authorization;
 
 namespace BusinessSquare.Api.Middleware;
 
@@ -10,10 +9,10 @@ namespace BusinessSquare.Api.Middleware;
 internal sealed class OrganizationScopeResolver(IUserDirectory users, IOrganizationDirectory organizations)
 {
     /// <summary>Nothing for an endpoint that names no permission, so forgetting one hides records instead of showing them.</summary>
-    public async Task<IReadOnlyCollection<Guid>> ResolveAsync(Guid userId, Endpoint? endpoint, CancellationToken ct)
+    public async Task<IReadOnlyCollection<Guid>> ResolveAsync(Guid userId, IReadOnlyCollection<string> permissions, CancellationToken ct)
     {
         HashSet<Guid>? allowed = null;
-        foreach (var permission in PermissionsOf(endpoint))
+        foreach (var permission in permissions)
         {
             var given = await users.GetOrganizationsWithAsync(permission, userId, ct);
             var covered = given.Count == 0 ? [] : (await organizations.ExpandToBranchesAsync(given, ct)).SelectMany(x => x).ToHashSet();
@@ -22,7 +21,4 @@ internal sealed class OrganizationScopeResolver(IUserDirectory users, IOrganizat
         }
         return allowed ?? [];
     }
-
-    private static IEnumerable<string> PermissionsOf(Endpoint? endpoint) =>
-        endpoint?.Metadata.GetOrderedMetadata<IAuthorizeData>().Select(x => x.Policy).OfType<string>().Where(Permissions.All.Contains).Distinct() ?? [];
 }

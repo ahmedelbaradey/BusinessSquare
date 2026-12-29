@@ -32,7 +32,7 @@ public class AuthEndpointTests(ApiFactory api)
         var me = (await client.GetAsync("auth/me")).Data;
         Assert.Equal((id, email, false), (me.GetProperty("id").GetGuid(), me.GetProperty("email").GetString(), me.GetProperty("isSuperAdmin").GetBoolean()));
         Assert.Equal(company, Assert.Single(me.GetProperty("organizationPermissions").EnumerateArray()).GetProperty("organizationId").GetGuid());
-        Assert.Contains("Units.View", me.GetProperty("permissions").EnumerateArray().Select(x => x.GetString()));
+        Assert.Contains("Agreements.View", me.GetProperty("permissions").EnumerateArray().Select(x => x.GetString()));
     }
 
     [Fact, Covers("POST auth/change-password")]

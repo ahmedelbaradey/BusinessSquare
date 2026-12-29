@@ -24,7 +24,7 @@ public class AccountHandlerTests
         var (profiles, organizations) = (Substitute.For<IAccountProfileReader>(), Substitute.For<IOrganizationDirectory>());
         var (company, branch) = (Guid.NewGuid(), Guid.NewGuid());
         profiles.GetAsync(SignedInUser.User, Ct).Returns(new MeResponse(
-            SignedInUser.User, "Sara", "sara@example.com", "ar", false, [], [], [new(company, ["Units.View"]), new(branch, ["Units.View", "Units.Edit"])]));
+            SignedInUser.User, "Sara", "sara@example.com", "ar", false, [], [], [], [new(company, ["Units.View"]), new(branch, ["Units.View", "Units.Edit"])]));
         organizations.ExpandToBranchesAsync(default!, default).ReturnsForAnyArgs(
             new[] { (company, company), (company, branch), (branch, branch) }.ToLookup(x => x.Item1, x => x.Item2));
 

@@ -22,10 +22,12 @@ export function UserDetailsPage({ id }: { id: string }) {
             title={user.fullName}
             subtitle={<bdi>{user.email}</bdi>}
             actions={
-              <>
-                <LinkButton href={`/users/${id}/edit`} icon="edit">{t("common.edit")}</LinkButton>
-                {id !== me.id && <UserStatusButton user={user} />}
-              </>
+              me.isSuperAdmin && (
+                <>
+                  <LinkButton href={`/users/${id}/edit`} icon="edit">{t("common.edit")}</LinkButton>
+                  {id !== me.id && <UserStatusButton user={user} />}
+                </>
+              )
             }
           />
           <UserSummaryCard user={user} />

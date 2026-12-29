@@ -14,7 +14,7 @@ public class WorkingHereTests(TestedSystem system, ITestOutputHelper output) : J
         var (gizaTower, cairoTower) = (await AddPropertyAsync(Admin, giza, $"G-{Run}"), await AddPropertyAsync(Admin, cairo, $"C-{Run}"));
 
         Step("Hired in Giza, they see Giza's property only");
-        var sara = await HireAsync("Operations", giza);
+        var sara = await HireAsync("OperationsManager", giza);
         Is(200, await sara.Api.GetAsync($"properties/{gizaTower}"));
         Is(404, await sara.Api.GetAsync($"properties/{cairoTower}"));
 
@@ -26,19 +26,18 @@ public class WorkingHereTests(TestedSystem system, ITestOutputHelper output) : J
         Is(401, await phone.GetAsync("auth/me"));
 
         Step("They move to Cairo, sign in again and no longer see Giza");
-        Is(200, await Admin.PutAsync($"users/{sara.Id}/roles", RoleChoice.Only("Operations", cairo)));
+        Is(200, await Admin.PutAsync($"users/{sara.Id}/roles", RoleChoice.Only("OperationsManager", cairo)));
         Is(401, await sara.Api.GetAsync("auth/me"));
         var moved = await System.SignInAsync(sara.Email, password);
         Is(404, await moved.GetAsync($"properties/{gizaTower}"));
         Is(200, await moved.GetAsync($"properties/{cairoTower}"));
 
-        Step("Promoted to manager of Cairo, with Finance in Giza, they add units in Cairo and only look at Giza");
-        Is(200, await Admin.PutAsync($"users/{sara.Id}/roles", RoleChoice.Only(RoleChoice.In(cairo, "BranchManager"), RoleChoice.In(giza, "Finance"))));
+        Step("Promoted to manager of Cairo, with Customer Service in Giza, they build in Cairo and only look at Giza");
+        Is(200, await Admin.PutAsync($"users/{sara.Id}/roles", RoleChoice.Only(RoleChoice.In(cairo, "BranchManager"), RoleChoice.In(giza, "CustomerService"))));
         var promoted = await System.SignInAsync(sara.Email, password);
-        await AddUnitAsync(promoted, await AddFloorAsync(Admin, cairoTower), "101");
-        var gizaFloor = await AddFloorAsync(Admin, gizaTower);
+        await AddFloorAsync(promoted, cairoTower);
         Is(200, await promoted.GetAsync($"properties/{gizaTower}"));
-        Refused("floor.not_found", await promoted.PostAsync("units", new { floorId = gizaFloor, code = "101", details = new { type = "PrivateOffice", areaSqm = 40 } }));
+        Refused("property.not_found", await promoted.PostAsync($"properties/{gizaTower}/buildings", new { code = "B1", nameAr = "مبنى", nameEn = "Building" }));
 
         Step("The access token is renewed during a long day");
         var renewed = await System.Anonymous().PostAsync("auth/refresh", new { refreshToken = promoted.RefreshToken });
@@ -57,12 +56,12 @@ public class WorkingHereTests(TestedSystem system, ITestOutputHelper output) : J
     {
         Step("Two companies use the same codes for their own things");
         var (one, two) = (await OpenCompanyAsync("ONE"), await OpenCompanyAsync("TWO"));
-        var (mona, karim) = (await HireAsync("Management", one), await HireAsync("Management", two));
-        var units = new Dictionary<ApiClient, Guid>();
+        var (mona, karim) = (await HireAsync("BranchManager", one), await HireAsync("BranchManager", two));
+        var (properties, units) = (new Dictionary<Employee, Guid>(), new Dictionary<Employee, Guid>());
         foreach (var (manager, company) in new[] { (mona, one), (karim, two) })
         {
-            var property = await AddPropertyAsync(manager.Api, company, "SAME");
-            units[manager.Api] = await AddUnitAsync(manager.Api, await AddFloorAsync(manager.Api, property), "101");
+            properties[manager] = await AddPropertyAsync(Admin, company, "SAME");
+            units[manager] = await AddUnitAsync(Admin, await AddFloorAsync(manager.Api, properties[manager]), "101");
         }
 
         Step("Each sees one of everything");
@@ -71,9 +70,9 @@ public class WorkingHereTests(TestedSystem system, ITestOutputHelper output) : J
             Assert.Equal(1, (await manager.Api.GetAsync(list)).Total);
 
         Step("Knowing the other one's id does not help");
-        Is(404, await karim.Api.GetAsync($"units/{units[mona.Api]}"));
-        Is(404, await karim.Api.DeleteAsync($"units/{units[mona.Api]}"));
-        Is(404, await karim.Api.PostAsync("properties", new { operatorOrganizationId = one, code = "X", operatingModel = "CompanyOwned", details = new { nameAr = "x", nameEn = "x", governorate = "x", city = "x", addressAr = "x", addressEn = "x" } }));
-        Is(200, await mona.Api.GetAsync($"units/{units[mona.Api]}"));
+        Is(404, await karim.Api.GetAsync($"units/{units[mona]}"));
+        Is(404, await karim.Api.PostAsync($"units/{units[mona]}/publish", new { version = 1 }));
+        Is(404, await karim.Api.PostAsync($"properties/{properties[mona]}/buildings", new { code = "X", nameAr = "x", nameEn = "x" }));
+        Is(200, await mona.Api.GetAsync($"units/{units[mona]}"));
     }
 }

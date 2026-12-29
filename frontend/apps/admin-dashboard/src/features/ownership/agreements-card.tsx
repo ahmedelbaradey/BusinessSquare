@@ -16,6 +16,7 @@ export function AgreementsCard({ property }: { property: Schemas["PropertyDto"] 
   const t = useText();
   const { format } = useLocale();
   const canManage = usePermissionIn(permissions.agreements.manage)(property.operatorOrganizationId);
+  const canApprove = usePermissionIn(permissions.agreements.approve)(property.operatorOrganizationId);
   const query = useAgreements(property.id);
   const type = property.operatingModel;
   if (type === "CompanyOwned") return null;
@@ -41,7 +42,7 @@ export function AgreementsCard({ property }: { property: Schemas["PropertyDto"] 
                 { header: t("agreements.start"), icon: "calendar", cell: (x) => format.date(x.startDate) },
                 { header: t("agreements.end"), icon: "calendar", cell: (x) => (x.endDate ? format.date(x.endDate) : t("agreements.openEnded")) },
                 { header: t("common.status"), icon: "flag", cell: (x) => <Badge tone={agreementStatusTone[x.status]}>{t(`agreementStatus.${x.status}`)}</Badge> },
-                ...(canManage ? [{ header: t("common.actions"), cell: (x: Schemas["OwnershipAgreementDto"]) => <AgreementActions propertyId={property.id} agreement={x} /> }] : []),
+                ...(canApprove ? [{ header: t("common.actions"), cell: (x: Schemas["OwnershipAgreementDto"]) => <AgreementActions propertyId={property.id} agreement={x} /> }] : []),
               ]}
             />
           )

@@ -34,11 +34,21 @@ public class TenantEndpointTests(ApiFactory api)
         Assert.Equal("Suspended", (await api.Admin.GetAsync($"tenants/{id}")).Data.GetProperty("status").GetString());
     }
 
+    [Fact, Covers("GET tenants/{id}/members")]
+    public async Task List_members_names_them()
+    {
+        var tenant = await NewTenantAsync("Delta");
+        var (_, _, email) = await api.NewUserAsync("TenantEmployee");
+        await api.Admin.PostAsync($"tenants/{tenant}/members", new { email, role = "Employee" });
+        var member = Assert.Single((await api.Admin.GetAsync($"tenants/{tenant}/members")).Data.EnumerateArray());
+        Assert.Equal(email, member.GetProperty("profile").GetProperty("email").GetString());
+    }
+
     [Fact, Covers("POST tenants/{id}/members")]
     public async Task Add_member_gives_a_user_access()
     {
         var (tenant, user, email) = await NewMemberAsync();
-        var member = Assert.Single((await api.Admin.GetAsync($"tenants/{tenant}")).Data.GetProperty("members").EnumerateArray());
+        var member = Assert.Single((await api.Admin.GetAsync($"tenants/{tenant}/members")).Data.EnumerateArray());
         Assert.Equal(user, member.GetProperty("userId").GetGuid());
         Assert.Equal((email, "Test User"), (member.GetProperty("profile").GetProperty("email").GetString(), member.GetProperty("profile").GetProperty("fullName").GetString()));
         Assert.Equal("user.not_found", (await api.Admin.PostAsync($"tenants/{tenant}/members", new { email = "nobody@test.local", role = "Employee" })).Code);
@@ -55,7 +65,7 @@ public class TenantEndpointTests(ApiFactory api)
     public async Task Someone_who_cannot_see_the_tenant_does_not_learn_who_has_an_account()
     {
         var (tenant, (_, _, known)) = (await NewTenantAsync("Delta"), await api.NewUserAsync("TenantEmployee"));
-        var (stranger, _, _) = await api.NewUserAsync("LeasingEmployee", await api.NewCompanyAsync());
+        var (stranger, _, _) = await api.NewUserAsync("CustomerService", await api.NewCompanyAsync());
         foreach (var email in new[] { known, "nobody@test.local" })
             Assert.Equal("tenant.not_found", (await stranger.PostAsync($"tenants/{tenant}/members", new { email, role = "Employee" })).Code);
     }
@@ -65,7 +75,7 @@ public class TenantEndpointTests(ApiFactory api)
     {
         var (tenant, user, _) = await NewMemberAsync();
         Assert.Equal(200, (await api.Admin.DeleteAsync($"tenants/{tenant}/members/{user}")).Status);
-        Assert.Equal(0, (await api.Admin.GetAsync($"tenants/{tenant}")).Data.GetProperty("members").GetArrayLength());
+        Assert.Equal(0, (await api.Admin.GetAsync($"tenants/{tenant}/members")).Data.GetArrayLength());
     }
 
     private async Task<Guid> NewTenantAsync(string name) =>

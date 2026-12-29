@@ -11,19 +11,20 @@ public class LeasingAnOfficeTests(TestedSystem system, ITestOutputHelper output)
         Step("The super admin opens a company with a branch and hires its staff");
         var company = await OpenCompanyAsync();
         var branch = await OpenBranchAsync(company, "GIZA");
-        var (management, branchManager) = (await HireAsync("Management", company), await HireAsync("BranchManager", branch));
-        var (operations, leasing, finance) = (await HireAsync("Operations", branch), await HireAsync("LeasingEmployee", branch), await HireAsync("Finance", company));
+        var branchManager = await HireAsync("BranchManager", branch);
+        var (operations, leasing, finance) = (await HireAsync("OperationsManager", branch), await HireAsync("LeasingManager", branch), await HireAsync("Finance", company));
 
-        Step("Management registers a property for the branch; the branch manager may not");
+        Step("The super admin registers a property for the branch; its manager may not, but describes the building");
         Is(403, await branchManager.Api.PostAsync("properties", new { }));
-        var property = await AddPropertyAsync(management.Api, branch, $"P-{Run}");
-        var floor = await AddFloorAsync(management.Api, property);
+        var property = await AddPropertyAsync(Admin, branch, $"P-{Run}");
+        var floor = await AddFloorAsync(branchManager.Api, property);
 
-        Step("The branch manager adds three offices");
-        var office = await AddUnitAsync(branchManager.Api, floor, "301");
-        await AddUnitAsync(branchManager.Api, floor, "302");
-        await AddUnitAsync(branchManager.Api, floor, "303");
-        Refused("common.duplicate", await branchManager.Api.PostAsync("units", new { floorId = floor, code = "301", details = new { type = "DayOffice", areaSqm = 10 } }));
+        Step("The super admin adds three offices");
+        Is(403, await branchManager.Api.PostAsync("units", new { }));
+        var office = await AddUnitAsync(Admin, floor, "301");
+        await AddUnitAsync(Admin, floor, "302");
+        await AddUnitAsync(Admin, floor, "303");
+        Refused("common.duplicate", await Admin.PostAsync("units", new { floorId = floor, code = "301", details = new { type = "DayOffice", areaSqm = 10 } }));
 
         Step("Nobody can let an office that is not finished");
         Refused("unit.must_be_ready_first", await TryMoveAsync(leasing.Api, office, "availability", "Available"));
@@ -52,13 +53,13 @@ public class LeasingAnOfficeTests(TestedSystem system, ITestOutputHelper output)
         await MoveAsync(leasing.Api, office, "commercial-status", "Leased");
         await MoveAsync(leasing.Api, office, "availability", "Occupied");
 
-        Step("Finance sees one of three offices occupied, and can change nothing");
+        Step("Finance sees that one of three offices is occupied, but may not open the offices");
         var summary = (await finance.Api.GetAsync("dashboard/summary")).Data;
         Assert.Equal((1, 3, 1), (summary.GetProperty("totalProperties").GetInt32(), summary.GetProperty("totalUnits").GetInt32(), summary.GetProperty("occupiedUnits").GetInt32()));
-        Is(403, await TryMoveAsync(finance.Api, office, "availability", "Unavailable"));
+        foreach (var path in new[] { "units", $"units/{office}", "properties", $"properties/{property}" }) Is(403, await finance.Api.GetAsync(path));
 
         Step("An occupied office cannot be deleted, renegotiated or refitted");
-        Refused("unit.in_use", await management.Api.DeleteAsync($"units/{office}"));
+        Refused("unit.in_use", await Admin.DeleteAsync($"units/{office}"));
         Refused("unit.must_be_vacated_first", await TryMoveAsync(leasing.Api, office, "commercial-status", "Offered"));
         Refused("unit.must_be_unavailable_first", await TryMoveAsync(operations.Api, office, "physical-status", "UnderMaintenance"));
 
@@ -81,7 +82,7 @@ public class LeasingAnOfficeTests(TestedSystem system, ITestOutputHelper output)
         var office = await AddUnitAsync(Admin, await AddFloorAsync(Admin, property), "301");
         foreach (var (what, status) in new[] { ("physical-status", "UnderFitOut"), ("physical-status", "Ready"), ("availability", "Available"), ("commercial-status", "Offered") })
             await MoveAsync(Admin, office, what, status);
-        var (first, second) = (await HireAsync("LeasingEmployee", company), await HireAsync("LeasingEmployee", company));
+        var (first, second) = (await HireAsync("LeasingManager", company), await HireAsync("LeasingManager", company));
         var version = (await first.Api.GetAsync($"units/{office}")).Version;
 
         Step("Both reserve it from the page they have open; one is told to reload");

@@ -1,5 +1,6 @@
 "use client";
 
+import { useCurrentUser } from "@bs/auth/client";
 import { Card } from "@bs/ui";
 import Link from "next/link";
 import { useRoleName } from "@/features/roles/use-role-name";
@@ -16,11 +17,12 @@ import { useUsers } from "./use-users";
 export function UserListPage() {
   const t = useText();
   const roleName = useRoleName();
+  const { isSuperAdmin } = useCurrentUser();
   const filters = useUrlFilters();
   const query = useUsers({ page: filters.page, search: filters.get("search") });
   return (
     <>
-      <SectionHeader section="users" subtitle={t("users.subtitle")} actions={<LinkButton href="/users/new" icon="adduser">{t("users.create")}</LinkButton>} />
+      <SectionHeader section="users" subtitle={t("users.subtitle")} actions={isSuperAdmin && <LinkButton href="/users/new" icon="adduser">{t("users.create")}</LinkButton>} />
       <Card>
         <SearchBox value={filters.get("search")} onChange={(x) => filters.update("search", x)} />
         <QueryView query={query}>

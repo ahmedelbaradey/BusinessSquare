@@ -6827,6 +6827,91 @@
       }
     },
     "/api/v1/tenants/{id}/members": {
+      "get": {
+        "tags": [
+          "TenantMembers"
+        ],
+        "summary": "List who may use the portal for a tenant",
+        "operationId": "TenantMembers_List",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponseOfIReadOnlyListOfTenantMemberDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the credentials or token are not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Your roles do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "It does not exist, or is outside your organizations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The database or file storage is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      },
       "post": {
         "tags": [
           "TenantMembers"
@@ -7339,7 +7424,7 @@
         "tags": [
           "Tenants"
         ],
-        "summary": "Get a tenant with its members",
+        "summary": "Get a tenant",
         "operationId": "Tenants_Get",
         "parameters": [
           {
@@ -8031,6 +8116,49 @@
             ],
             "items": {
               "$ref": "#/components/schemas/SessionDto"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldError"
+            }
+          }
+        }
+      },
+      "BaseResponseOfIReadOnlyListOfTenantMemberDto": {
+        "required": [
+          "statusCode",
+          "succeeded"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "succeeded": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/TenantMemberDto"
             }
           },
           "errors": {
@@ -9185,6 +9313,7 @@
           "isSuperAdmin",
           "roles",
           "permissions",
+          "permissionsEverywhere",
           "organizationPermissions"
         ],
         "type": "object",
@@ -9212,6 +9341,12 @@
             }
           },
           "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "permissionsEverywhere": {
             "type": "array",
             "items": {
               "type": "string"
@@ -10180,7 +10315,6 @@
           "taxNumber",
           "contactEmail",
           "contactPhone",
-          "members",
           "version"
         ],
         "type": "object",
@@ -10235,12 +10369,6 @@
               "null",
               "string"
             ]
-          },
-          "members": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TenantMemberDto"
-            }
           },
           "version": {
             "type": "integer",

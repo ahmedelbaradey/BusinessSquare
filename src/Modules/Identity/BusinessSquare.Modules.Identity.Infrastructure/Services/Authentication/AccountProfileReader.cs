@@ -15,7 +15,8 @@ internal sealed class AccountProfileReader(IdentityModuleDbContext db, UserGrant
         var user = await db.Users.AsNoTracking().SingleOrDefaultAsync(x => x.Id == userId, ct)
             ?? throw new NotFoundException(UserErrorCodes.NotFound);
         var (roles, permissions) = await grants.GetAsync(userId, ct);
-        return new MeResponse(user.Id, user.FullName, user.Email!, user.PreferredLanguage, roles.Contains(SystemRoles.SuperAdmin),
-            roles, permissions, await grants.GetByOrganizationAsync(userId, ct));
+        var isSuperAdmin = roles.Contains(SystemRoles.SuperAdmin);
+        return new MeResponse(user.Id, user.FullName, user.Email!, user.PreferredLanguage, isSuperAdmin,
+            roles, permissions, isSuperAdmin ? Permissions.OfSuperAdmin : [], await grants.GetByOrganizationAsync(userId, ct));
     }
 }

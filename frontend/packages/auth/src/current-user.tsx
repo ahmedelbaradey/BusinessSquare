@@ -22,6 +22,6 @@ export const usePermission = (permission: string) => useCurrentUser().permission
 
 /** Answers whether the user may do this in a given company or branch: roles can differ from one to another. */
 export function usePermissionIn(permission: string) {
-  const { isSuperAdmin, organizationPermissions } = useCurrentUser();
-  return (organizationId: string) => isSuperAdmin || organizationPermissions.some((x) => x.organizationId === organizationId && x.permissions.includes(permission));
+  const { permissionsEverywhere, organizationPermissions } = useCurrentUser();
+  return (organizationId: string) => permissionsEverywhere.includes(permission) || organizationPermissions.some((x) => x.organizationId === organizationId && x.permissions.includes(permission));
 }

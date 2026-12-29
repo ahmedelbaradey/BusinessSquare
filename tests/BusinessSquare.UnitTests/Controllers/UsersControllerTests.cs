@@ -18,11 +18,11 @@ public class UsersControllerTests : ControllerTests<UsersController>
     public Task List()
     {
         var query = new ListUsersQuery(2, 10, "sara");
-        return Sends(query, Policies.SuperAdminOnly, x => x.List(query));
+        return Sends(query, Permissions.Users.View, x => x.List(query));
     }
 
     [Fact]
-    public Task Get() => Sends(new GetUserQuery(Id), Policies.SuperAdminOnly, x => x.Get(Id));
+    public Task Get() => Sends(new GetUserQuery(Id), Permissions.Users.View, x => x.Get(Id));
 
     [Fact]
     public Task Create() => Sends(Samples.User, Policies.SuperAdminOnly, x => x.Create(Samples.User));

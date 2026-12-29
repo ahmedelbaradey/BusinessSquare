@@ -42,7 +42,7 @@ public class DeletedAndInactiveTests(ApiFactory api) : IClassFixture<ApiFactory>
     {
         var company = await api.NewCompanyAsync();
         var property = await api.NewPropertyAsync(company);
-        var (manager, _, _) = await api.NewUserAsync("Management", company);
+        var (manager, _, _) = await api.NewUserAsync(ApiFactory.Everything, company);
         var version = (await api.Admin.GetAsync($"organizations/{company}")).Version;
         await api.Admin.PutAsync($"organizations/{company}", new { nameAr = "شركة", nameEn = "Company", isActive = false, version });
 
