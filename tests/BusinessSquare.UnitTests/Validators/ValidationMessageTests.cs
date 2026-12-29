@@ -10,7 +10,7 @@ namespace BusinessSquare.UnitTests.Validators;
 
 public class ValidationMessageTests
 {
-    private static readonly string[] Modules = ["Identity", "Organizations", "Tenancy", "Property", "Inventory", "Ownership"];
+    private static readonly string[] Modules = ["Identity", "Organizations", "Tenancy", "Property", "Inventory", "Ownership", "Leasing"];
     private static readonly ResourceLanguageManager Messages = new();
 
     /// <summary>Without this, a new kind of rule would answer with a vague message instead of failing here.</summary>

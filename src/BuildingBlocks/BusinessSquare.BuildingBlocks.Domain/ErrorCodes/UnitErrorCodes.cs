@@ -16,6 +16,7 @@ public static class UnitErrorCodes
     public const string NotMarketable = "unit.not_marketable";
     public const string PhotoRequired = "unit.photo_required";
     public const string NotPublished = "unit.not_published";
+    public const string NoLongerAvailable = "unit.no_longer_available";
     public const string InUse = "unit.in_use";
     public const string TooManyFiles = "unit.too_many_files";
     public const string UnsupportedFile = "unit.unsupported_file";

@@ -31,7 +31,7 @@ internal sealed class ApiProcess(string connectionString) : IAsyncDisposable
         {
             ["ASPNETCORE_ENVIRONMENT"] = "EndToEnd", ["ASPNETCORE_URLS"] = Address.ToString(), ["ConnectionStrings__Default"] = connectionString,
             ["Database__MigrateOnStartup"] = "true", ["Jwt__Secret"] = _secret, ["AdminSeed__Email"] = AdminEmail, ["AdminSeed__Password"] = AdminPassword,
-            ["RateLimits__AuthPerMinute"] = "1000", ["Storage__LocalPath"] = _storage
+            ["RateLimits__AuthPerMinute"] = "1000", ["RateLimits__VisitorRequestsPerMinute"] = "1000", ["Crm__Provider"] = "StandIn", ["Crm__CheckEverySeconds"] = "1", ["Storage__LocalPath"] = _storage
         })
             start.Environment[name] = value;
 

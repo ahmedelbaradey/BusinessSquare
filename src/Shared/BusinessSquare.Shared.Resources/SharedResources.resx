@@ -100,4 +100,12 @@
   <data name="validation.ends_before_start" xml:space="preserve"><value>The end date cannot be before the start date.</value></data>
   <data name="validation.both_coordinates" xml:space="preserve"><value>Enter both latitude and longitude, or neither.</value></data>
   <data name="validation.organization_listed_twice" xml:space="preserve"><value>Each company or branch can be listed once.</value></data>
+  <data name="unit.no_longer_available" xml:space="preserve"><value>This office is no longer available.</value></data>
+  <data name="lead.not_found" xml:space="preserve"><value>Request not found.</value></data>
+  <data name="lead.employee_cannot_take_it" xml:space="preserve"><value>Choose an active sales employee of this branch or its company.</value></data>
+  <data name="lead.no_contact_to_choose" xml:space="preserve"><value>There is no contact to choose for this request.</value></data>
+  <data name="lead.not_one_of_the_contacts" xml:space="preserve"><value>Choose one of the two contacts shown.</value></data>
+  <data name="lead.nothing_to_send" xml:space="preserve"><value>Everything about this request has already been sent.</value></data>
+  <data name="lead.crm_unavailable" xml:space="preserve"><value>The customer system cannot be reached. Try again in a few minutes.</value></data>
+  <data name="validation.phone_number" xml:space="preserve"><value>Enter an 11-digit mobile number that starts with 010, 011, 012 or 015, or an international number that starts with +.</value></data>
 </root>

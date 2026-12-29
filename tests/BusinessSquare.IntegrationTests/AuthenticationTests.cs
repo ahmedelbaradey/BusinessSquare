@@ -9,11 +9,13 @@ namespace BusinessSquare.IntegrationTests;
 public class AuthenticationTests(ApiFactory api) : IClassFixture<ApiFactory>
 {
     [Fact]
-    public async Task Every_endpoint_except_sign_in_refresh_and_health_needs_a_token()
+    public async Task Every_endpoint_except_sign_in_refresh_health_and_the_website_needs_a_token()
     {
         var endpoints = api.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>().ToList();
         var open = endpoints.Where(x => x.Metadata.GetMetadata<IAllowAnonymous>() is not null).Select(x => x.RoutePattern.RawText!.TrimStart('/')).Order();
-        Assert.Equal(["api/v1/auth/refresh", "api/v1/auth/sign-in", "health/live", "health/ready"], open);
+        Assert.Equal(["api/v1/auth/refresh", "api/v1/auth/sign-in",
+            "api/v1/public/cities", "api/v1/public/units", "api/v1/public/units/{id:guid}", "api/v1/public/units/{id:guid}/media/{mediaId:guid}", "api/v1/public/viewing-requests",
+            "health/live", "health/ready"], open);
 
         var http = api.CreateClient();
         var closed = endpoints.Where(x => x.Metadata.GetMetadata<IAllowAnonymous>() is null).ToList();

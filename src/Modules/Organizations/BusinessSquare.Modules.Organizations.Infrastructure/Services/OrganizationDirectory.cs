@@ -19,6 +19,13 @@ internal sealed class OrganizationDirectory(OrganizationsDbContext db) : IOrgani
             .ToLookup(x => x.Given, x => x.Id);
     }
 
+    public async Task<IReadOnlyList<Guid>> GetWithCompanyAsync(Guid organizationId, CancellationToken ct)
+    {
+        var company = await db.Organizations.IgnoreQueryFilters([ModuleDbContext.ScopeFilter])
+            .Where(x => x.Id == organizationId).Select(x => x.ParentOrganizationId).SingleOrDefaultAsync(ct);
+        return company is { } parent ? [organizationId, parent] : [organizationId];
+    }
+
     public Task<bool> IsActiveAsync(Guid organizationId, CancellationToken ct) =>
         db.Organizations.AnyAsync(x => x.Id == organizationId && x.IsActive, ct);
 

@@ -26,6 +26,7 @@ public static class DependencyInjection
         services.AddScoped<IBuildingWriter, BuildingWriter>();
         services.AddScoped<IFloorWriter, FloorWriter>();
         services.AddScoped<IPropertyDirectory, PropertyDirectory>();
+        services.AddScoped<IPublicPropertyDirectory, PublicPropertyDirectory>();
         return services;
     }
 

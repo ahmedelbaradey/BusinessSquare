@@ -11,3 +11,4 @@
 9. [Errors and messages](0009-errors-and-messages.md)
 10. [The specification and design kit](0010-specification-kit.md)
 11. [Owner agreements](0011-owner-agreements.md)
+12. [Viewing requests and the CRM](0012-viewing-requests-and-the-crm.md)

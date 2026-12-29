@@ -74,6 +74,14 @@ public static class RequestSamples
             ["PUT units/{id}/commercial-status"] = new { status = "Reserved", version },
             ["POST units/{id}/publish"] = new { version },
             ["POST units/{id}/unpublish"] = new { version },
+            ["POST public/viewing-requests"] = new
+            {
+                submissionId = Guid.NewGuid(), unitId = w.PublishedUnit, name = "Sara", phone = "01012345678", email = "visitor@test.local", company = "Studio",
+                contactBy = "PhoneCall", teamSize = 5, moveInDate = "2027-02-01", notes = "Near the metro", language = "ar", page = "/ar/units/1",
+                utmSource = "meta", utmMedium = "cpc", utmCampaign = "autumn"
+            },
+            ["PUT leads/{id}/employee"] = new { employeeId = w.User, version },
+            ["PUT leads/{id}/contact"] = new { contactId = "contact-1" },
             ["POST owners"] = new { organizationId = w.Company, details = owner },
             ["PUT owners/{id}"] = new { details = owner, version },
             ["POST properties/{propertyId}/ownerships"] = new { ownerId = w.Owner, sharePercentage = 10, effectiveFrom = "2025-01-01", effectiveTo = "2025-06-30" },

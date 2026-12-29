@@ -8,7 +8,7 @@ public class RequestSampleTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public void Every_endpoint_that_takes_json_has_a_sample()
     {
-        string[] withoutBody = ["POST auth/sign-out", "POST auth/sessions/sign-out-others", "POST units/{id}/media"];
+        string[] withoutBody = ["POST auth/sign-out", "POST auth/sessions/sign-out-others", "POST units/{id}/media", "POST leads/{id}/send-now"];
         var expected = ApiDescription.Saved.Operations.Where(x => x.StartsWith("POST") || x.StartsWith("PUT")).Except(withoutBody);
         Assert.Equal(expected.Order(), RequestSamples.Operations.Order());
     }

@@ -11,7 +11,7 @@ namespace BusinessSquare.UnitTests;
 public partial class ArchitectureTests
 {
     private const string Prefix = "BusinessSquare.Modules.";
-    private static readonly string[] Modules = ["Identity", "Organizations", "Tenancy", "Property", "Inventory", "Ownership"];
+    private static readonly string[] Modules = ["Identity", "Organizations", "Tenancy", "Property", "Inventory", "Ownership", "Leasing"];
 
     private static IEnumerable<(string Module, string Layer, string[] References)> Assemblies() =>
         from module in Modules
@@ -135,6 +135,6 @@ public partial class ArchitectureTests
     [GeneratedRegex(@"^namespace ([\w.]+);", RegexOptions.Multiline)]
     private static partial Regex FileNamespace();
 
-    [GeneratedRegex("\"((?:common|auth|user|role|organization|tenant|property|building|floor|unit|owner|ownership|agreement|validation)\\.[a-z0-9_]+)\"")]
+    [GeneratedRegex("\"((?:common|auth|user|role|organization|tenant|property|building|floor|unit|owner|ownership|agreement|lead|validation)\\.[a-z0-9_]+)\"")]
     private static partial Regex ErrorCode();
 }

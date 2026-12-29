@@ -41,6 +41,9 @@ public class HostileShapeTests(ApiFactory api) : HostileRequests(api)
     [InlineData("properties/names", "Page PageSize Search PropertyId")]
     [InlineData("agreements", "Page PageSize Search Type Status")]
     [InlineData("units", "Page PageSize Search PropertyId FloorId Type PhysicalStatus AvailabilityStatus CommercialStatus PublicationStatus")]
+    [InlineData("leads", "Page PageSize Search Assigned Delivery EmployeeId")]
+    [InlineData("my-leads", "Page PageSize Search")]
+    [InlineData("public/units", "Page PageSize Search City Type AreaFrom AreaBelow SimilarTo")]
     public async Task No_filter_breaks_a_list(string list, string filters)
     {
         string[] values =

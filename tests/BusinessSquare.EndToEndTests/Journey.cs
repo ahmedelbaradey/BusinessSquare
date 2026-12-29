@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text.Json;
 using BusinessSquare.IntegrationTests;
 using Xunit;
@@ -68,6 +69,17 @@ public abstract class Journey(TestedSystem system, ITestOutputHelper output)
     {
         { new StringContent("Image"), "kind" }, { new ByteArrayContent([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3, 4]), "file", "room.png" }
     });
+
+    /// <summary>Waits for something the server does by itself in the background.</summary>
+    protected static async Task<JsonElement> EventuallyAsync(Func<Task<ApiResult>> ask, Func<JsonElement, bool> isDone)
+    {
+        for (var waited = Stopwatch.StartNew(); ; await Task.Delay(250))
+        {
+            var answer = await ask();
+            if (answer.Status == 200 && isDone(answer.Data)) return answer.Data;
+            Assert.True(waited.Elapsed < TimeSpan.FromSeconds(30), $"it did not happen within 30 seconds: {answer.Status} {answer.Body}");
+        }
+    }
 
     protected static async Task MoveAsync(ApiClient api, Guid unit, string what, string? status = null) => Is(200, await TryMoveAsync(api, unit, what, status));
 }

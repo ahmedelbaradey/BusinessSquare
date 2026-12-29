@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Infrastructure;
+using BusinessSquare.Modules.Identity.Domain;
 using BusinessSquare.Modules.Identity.Infrastructure.Persistence;
 using BusinessSquare.Shared.Contracts;
 using Microsoft.AspNetCore.Identity;
@@ -21,4 +22,10 @@ internal sealed class UserDirectory(IdentityModuleDbContext db, ILookupNormalize
         await db.OrganizationRoles
             .Where(x => x.UserId == userId && db.RoleClaims.Any(c => c.RoleId == x.RoleId && c.ClaimType == TokenClaims.Permission && c.ClaimValue == permission))
             .Select(x => x.OrganizationId).Distinct().ToListAsync(ct);
+
+    public async Task<IReadOnlyDictionary<Guid, UserProfile>> GetHoldersAsync(string permission, IReadOnlyCollection<Guid> organizationIds, CancellationToken ct) =>
+        await db.Users
+            .Where(x => x.AccountStatus == AccountStatus.Active && db.OrganizationRoles.Any(r => r.UserId == x.Id && organizationIds.Contains(r.OrganizationId)
+                && db.RoleClaims.Any(c => c.RoleId == r.RoleId && c.ClaimType == TokenClaims.Permission && c.ClaimValue == permission)))
+            .ToDictionaryAsync(x => x.Id, x => new UserProfile(x.FullName, x.Email!), ct);
 }

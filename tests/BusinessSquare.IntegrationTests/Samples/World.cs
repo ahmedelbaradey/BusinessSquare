@@ -5,7 +5,7 @@ namespace BusinessSquare.IntegrationTests.Samples;
 /// <summary>One of every kind of record, all belonging to the same company.</summary>
 public sealed record World(
     Guid Company, Guid Property, Guid Building, Guid Floor, Guid Unit, Guid Media, Guid Owner, Guid Ownership, Guid Agreement, Guid Tenant,
-    Guid Member, Guid User, Guid Role, string UserEmail)
+    Guid Member, Guid User, Guid Role, Guid PublishedUnit, Guid Lead, string UserEmail)
 {
     public static async Task<World> CreateAsync(ApiFactory api)
     {
@@ -22,11 +22,13 @@ public sealed record World(
         await api.Admin.PostAsync($"tenants/{tenant}/members", new { email = memberEmail, role = "Employee" });
         var (_, user, userEmail) = await api.NewUserAsync("Finance", company);
         var role = await api.Admin.CreateAsync("roles", new { name = api.Unique("Role"), permissions = new[] { "Units.View" } });
-        return new World(company, property, building, floor, unit, media, owner, ownership, agreement, tenant, member, user, role, userEmail);
+        var published = await api.NewPublishedUnitAsync(floor);
+        var lead = await api.NewLeadAsync(published);
+        return new World(company, property, building, floor, unit, media, owner, ownership, agreement, tenant, member, user, role, published, lead, userEmail);
     }
 
     /// <summary>The same shape, but none of the records exist.</summary>
-    public static World Missing() => new(New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), "nobody@test.local");
+    public static World Missing() => new(New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), "nobody@test.local");
 
     public static MultipartFormDataContent File(string kind, byte[] bytes, string name, string claimedType = "application/octet-stream")
     {
@@ -41,6 +43,7 @@ public sealed record World(
         var main = template.Split('/')[0] switch
         {
             "organizations" => Company, "properties" => Property, "units" => Unit, "owners" => Owner, "tenants" => Tenant, "users" => User, "roles" => Role,
+            "leads" or "my-leads" => Lead, "public" => Unit,
             _ => Guid.Empty
         };
         return template.Replace("{id}", $"{main}").Replace("{propertyId}", $"{Property}").Replace("{buildingId}", $"{Building}")

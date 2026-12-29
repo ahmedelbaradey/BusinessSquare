@@ -9,4 +9,7 @@ public interface IUserDirectory
 
     /// <summary>The organizations in which one of the user's roles includes the permission. Branches of a company are not listed.</summary>
     Task<IReadOnlyList<Guid>> GetOrganizationsWithAsync(string permission, Guid userId, CancellationToken ct);
+
+    /// <summary>Active users with a role in one of these organizations that includes the permission.</summary>
+    Task<IReadOnlyDictionary<Guid, UserProfile>> GetHoldersAsync(string permission, IReadOnlyCollection<Guid> organizationIds, CancellationToken ct);
 }

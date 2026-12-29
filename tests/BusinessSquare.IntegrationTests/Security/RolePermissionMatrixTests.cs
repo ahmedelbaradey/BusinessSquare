@@ -16,18 +16,18 @@ public class RolePermissionMatrixTests(ApiFactory api) : IClassFixture<ApiFactor
     [Theory]
     [InlineData("SuperAdmin",
         "Dashboard.View Organizations.View Organizations.Manage Properties.View Properties.Create Properties.Edit Properties.Delete " +
-        "Units.View Units.Create Units.Edit Units.Delete Units.Publish Units.ChangeCondition Units.ChangeAvailability Owners.View Agreements.View Tenants.View PortalUsers.View PortalUsers.Manage Users.View " + Policies.SuperAdminOnly)]
+        "Units.View Units.Create Units.Edit Units.Delete Units.Publish Units.ChangeCondition Units.ChangeAvailability Owners.View Agreements.View Tenants.View Leads.View PortalUsers.View PortalUsers.Manage Users.View " + Policies.SuperAdminOnly)]
     [InlineData("Management",
-        "Dashboard.View Organizations.View Organizations.Manage Properties.View Units.View Owners.View Agreements.View Agreements.Approve Tenants.View PortalUsers.View Users.View")]
+        "Dashboard.View Organizations.View Organizations.Manage Properties.View Units.View Owners.View Agreements.View Agreements.Approve Tenants.View Leads.View PortalUsers.View Users.View")]
     [InlineData("BranchManager",
         "Dashboard.View Organizations.View Properties.View Properties.Edit Units.View Units.Edit Units.Publish Units.ChangeAvailability Owners.View Tenants.View PortalUsers.View PortalUsers.Manage")]
     [InlineData("LeasingManager",
-        "Dashboard.View Organizations.View Properties.View Properties.Edit Units.View Units.Edit Units.Publish Units.ChangeAvailability Owners.View Owners.Manage Tenants.View Tenants.Manage")]
-    [InlineData("Sales", "Organizations.View")]
+        "Dashboard.View Organizations.View Properties.View Properties.Edit Units.View Units.Edit Units.Publish Units.ChangeAvailability Owners.View Owners.Manage Tenants.View Tenants.Manage Leads.View Leads.Manage")]
+    [InlineData("Sales", "Organizations.View Leads.ViewOwn")]
     [InlineData("OperationsManager", "Dashboard.View Organizations.View Properties.View Properties.Edit Units.View Units.Edit Units.ChangeCondition Owners.View Tenants.View")]
     [InlineData("Finance", "Dashboard.View Organizations.View Owners.View Owners.Manage Agreements.View Agreements.Manage Tenants.View Tenants.Manage")]
     [InlineData("CustomerService",
-        "Dashboard.View Organizations.View Properties.View Units.View Owners.View Owners.Manage Tenants.View Tenants.Manage PortalUsers.View PortalUsers.Manage")]
+        "Dashboard.View Organizations.View Properties.View Units.View Owners.View Owners.Manage Tenants.View Tenants.Manage Leads.View PortalUsers.View PortalUsers.Manage")]
     [InlineData("Owner", "")]
     [InlineData("TenantAdministrator", "")]
     [InlineData("TenantEmployee", "")]

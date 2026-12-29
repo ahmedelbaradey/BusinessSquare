@@ -47,7 +47,7 @@ public abstract class ControllerTests<TController> where TController : ApiContro
 
     // An action without a policy still needs a signed-in user: the host's fallback policy, covered by the integration tests.
     private static string AccessTo(MethodInfo action) =>
-        action.GetCustomAttribute<AllowAnonymousAttribute>() is not null
+        (action.GetCustomAttribute<AllowAnonymousAttribute>() ?? typeof(TController).GetCustomAttribute<AllowAnonymousAttribute>()) is not null
             ? Anyone
             : action.GetCustomAttributes<AuthorizeAttribute>().Concat(typeof(TController).GetCustomAttributes<AuthorizeAttribute>())
                 .Select(x => x.Policy!).SingleOrDefault() ?? SignedIn;
