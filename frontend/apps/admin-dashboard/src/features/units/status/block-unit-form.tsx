@@ -10,9 +10,9 @@ export function BlockUnitForm({ unit, close }: { unit: Schemas["UnitDto"]; close
   const t = useText();
   const rules = useRules();
   const block = useBlockUnit(unit.id);
-  const defaults = { reason: unit.blockReason ?? "", until: unit.blockedUntil ?? "", version: unit.version };
-  const form = useApiForm<Schemas["BlockUnitRequest"]>(defaults, async (values) => {
-    await block.mutateAsync(values);
+  const form = useApiForm<Omit<Schemas["BlockUnitRequest"], "version">>({ reason: unit.blockReason ?? "", until: unit.blockedUntil ?? "" }, async (values) => {
+    // The version on screen now, not when the form opened: the page may still have been reading the previous change.
+    await block.mutateAsync({ ...values, version: unit.version });
     close();
   });
   return (

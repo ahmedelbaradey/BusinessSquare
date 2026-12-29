@@ -91,6 +91,7 @@ test("from an empty system to an occupied, owned unit", async ({ page }) => {
   await set("Reserved");
   await expect(page.locator(".card [role=alert]")).toBeVisible();
   await set("Ready");
+  await expect(page.getByRole("group", { name: "Physical" }).getByText("Ready", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Block", exact: true }).click();
   await dialog.getByLabel("Reason").fill("Painting");
   await dialog.getByLabel("End date").fill("2020-01-01");
