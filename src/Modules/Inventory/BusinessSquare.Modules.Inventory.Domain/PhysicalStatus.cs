@@ -1,4 +1,4 @@
 namespace BusinessSquare.Modules.Inventory.Domain;
 
-/// <summary>Fit-out: what condition the space is in.</summary>
-public enum PhysicalStatus { CoreAndShell, UnderFitOut, Ready, UnderMaintenance }
+/// <summary>What condition the space is in. A new unit, and one a tenant has left, waits for an inspection.</summary>
+public enum PhysicalStatus { AwaitingInspection, Ready, UnderMaintenance }

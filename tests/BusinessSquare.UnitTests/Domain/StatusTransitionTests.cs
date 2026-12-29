@@ -9,13 +9,13 @@ namespace BusinessSquare.UnitTests.Domain;
 public class StatusTransitionTests
 {
     public static TheoryData<PhysicalStatus, PhysicalStatus, bool> Physical => All<PhysicalStatus>(
-        "CoreAndShell>UnderFitOut UnderFitOut>Ready UnderFitOut>CoreAndShell Ready>UnderMaintenance Ready>UnderFitOut UnderMaintenance>Ready UnderMaintenance>UnderFitOut");
+        "AwaitingInspection>Ready AwaitingInspection>UnderMaintenance Ready>UnderMaintenance Ready>AwaitingInspection UnderMaintenance>Ready UnderMaintenance>AwaitingInspection");
 
     public static TheoryData<AvailabilityStatus, AvailabilityStatus, bool> Availability => All<AvailabilityStatus>(
-        "Unavailable>Available Available>Reserved Available>Unavailable Reserved>Available Reserved>Occupied Occupied>Unavailable");
+        "Open>Blocked Open>OffMarket Blocked>Open Blocked>OffMarket Blocked>Blocked OffMarket>Open OffMarket>Blocked");
 
     public static TheoryData<CommercialStatus, CommercialStatus, bool> Commercial => All<CommercialStatus>(
-        "NotOffered>Offered Offered>UnderNegotiation Offered>NotOffered UnderNegotiation>Leased UnderNegotiation>Offered Leased>Offered Leased>NotOffered");
+        "Vacant>Reserved Reserved>Signed Reserved>Vacant Signed>Occupied Signed>Vacant Occupied>Vacant");
 
     public static TheoryData<AgreementStatus, AgreementStatus, bool> Agreement => All<AgreementStatus>("Draft>Active Draft>Terminated Active>Terminated");
 

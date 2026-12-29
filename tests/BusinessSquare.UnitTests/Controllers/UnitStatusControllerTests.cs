@@ -1,5 +1,6 @@
 using BusinessSquare.Modules.Inventory.Api.Controllers;
 using BusinessSquare.Modules.Inventory.Api.Requests;
+using BusinessSquare.Modules.Inventory.Application.Features.UnitStatuses.Commands.BlockUnit;
 using BusinessSquare.Modules.Inventory.Application.Features.UnitStatuses.Commands.ChangeAvailability;
 using BusinessSquare.Modules.Inventory.Application.Features.UnitStatuses.Commands.ChangeCommercialStatus;
 using BusinessSquare.Modules.Inventory.Application.Features.UnitStatuses.Commands.ChangePhysicalStatus;
@@ -15,18 +16,23 @@ public class UnitStatusControllerTests : ControllerTests<UnitStatusController>
 {
     [Fact]
     public Task ChangePhysicalStatus() => Sends(
-        new ChangePhysicalStatusCommand(Id, PhysicalStatus.Ready, Version), Permissions.Units.Edit,
+        new ChangePhysicalStatusCommand(Id, PhysicalStatus.Ready, Version), Permissions.Units.ChangeCondition,
         x => x.ChangePhysicalStatus(Id, new ChangePhysicalStatusRequest(PhysicalStatus.Ready, Version)));
 
     [Fact]
     public Task ChangeAvailability() => Sends(
-        new ChangeAvailabilityCommand(Id, AvailabilityStatus.Reserved, Version), Permissions.Units.Edit,
-        x => x.ChangeAvailability(Id, new ChangeAvailabilityRequest(AvailabilityStatus.Reserved, Version)));
+        new ChangeAvailabilityCommand(Id, AvailabilityStatus.OffMarket, Version), Permissions.Units.ChangeAvailability,
+        x => x.ChangeAvailability(Id, new ChangeAvailabilityRequest(AvailabilityStatus.OffMarket, Version)));
+
+    [Fact]
+    public Task Block() => Sends(
+        new BlockUnitCommand(Id, "Works", Samples.Day, Version), Permissions.Units.ChangeAvailability,
+        x => x.Block(Id, new BlockUnitRequest("Works", Samples.Day, Version)));
 
     [Fact]
     public Task ChangeCommercialStatus() => Sends(
-        new ChangeCommercialStatusCommand(Id, CommercialStatus.Leased, Version), Permissions.Units.Edit,
-        x => x.ChangeCommercialStatus(Id, new ChangeCommercialStatusRequest(CommercialStatus.Leased, Version)));
+        new ChangeCommercialStatusCommand(Id, CommercialStatus.Signed, Version), Permissions.Units.ChangeAvailability,
+        x => x.ChangeCommercialStatus(Id, new ChangeCommercialStatusRequest(CommercialStatus.Signed, Version)));
 
     [Fact]
     public Task Publish() => Sends(new PublishUnitCommand(Id, Version), Permissions.Units.Publish, x => x.Publish(Id, new PublicationRequest(Version)));

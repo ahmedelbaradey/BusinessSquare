@@ -342,7 +342,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Record the fit-out progress of a unit */
+        /** Record whether a unit is ready, under maintenance or awaiting inspection */
         put: operations["UnitStatus_ChangePhysicalStatus"];
         post?: never;
         delete?: never;
@@ -359,9 +359,26 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Change whether a unit is available, reserved or occupied */
+        /** Open a unit for leasing or take it off the market */
         put: operations["UnitStatus_ChangeAvailability"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/units/{id}/block": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Block a unit until a date, with a reason */
+        post: operations["UnitStatus_Block"];
         delete?: never;
         options?: never;
         head?: never;
@@ -376,7 +393,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Move a unit through offer, negotiation and lease */
+        /** Record that a unit is reserved, signed, occupied or vacant again */
         put: operations["UnitStatus_ChangeCommercialStatus"];
         post?: never;
         delete?: never;
@@ -394,7 +411,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Publish an available, offered unit */
+        /** Publish a unit that is ready, open and vacant and has an image */
         post: operations["UnitStatus_Publish"];
         delete?: never;
         options?: never;
@@ -783,7 +800,7 @@ export interface components {
             refreshTokenExpiresAt: string;
         };
         /** @enum {unknown} */
-        AvailabilityStatus: "Unavailable" | "Available" | "Reserved" | "Occupied";
+        AvailabilityStatus: "Open" | "Blocked" | "OffMarket";
         BaseResponseOfAuthTokens: {
             /** Format: int32 */
             statusCode: number;
@@ -983,6 +1000,13 @@ export interface components {
             data?: null | components["schemas"]["UserDetailsDto"];
             errors?: components["schemas"]["FieldError"][];
         };
+        BlockUnitRequest: {
+            reason: string;
+            /** Format: date */
+            until: string;
+            /** Format: uint32 */
+            version: number;
+        };
         BuildingDto: {
             /** Format: uuid */
             id: string;
@@ -1018,7 +1042,7 @@ export interface components {
             version: number;
         };
         /** @enum {unknown} */
-        CommercialStatus: "NotOffered" | "Offered" | "UnderNegotiation" | "Leased";
+        CommercialStatus: "Vacant" | "Reserved" | "Signed" | "Occupied";
         CreateOrganizationCommand: {
             code: string;
             nameAr: string;
@@ -1288,7 +1312,7 @@ export interface components {
             totalPages?: number;
         };
         /** @enum {unknown} */
-        PhysicalStatus: "CoreAndShell" | "UnderFitOut" | "Ready" | "UnderMaintenance";
+        PhysicalStatus: "AwaitingInspection" | "Ready" | "UnderMaintenance";
         PropertyDetails: {
             nameAr: string;
             nameEn: string;
@@ -1367,7 +1391,7 @@ export interface components {
             version: number;
         };
         /** @enum {unknown} */
-        PublicationStatus: "Draft" | "Published" | "Unpublished";
+        PublicationStatus: "Hidden" | "Published";
         RefreshTokenCommand: {
             refreshToken: string;
         };
@@ -1485,6 +1509,10 @@ export interface components {
             availabilityStatus: components["schemas"]["AvailabilityStatus"];
             commercialStatus: components["schemas"]["CommercialStatus"];
             publicationStatus: components["schemas"]["PublicationStatus"];
+            label: components["schemas"]["UnitLabel"];
+            blockReason: null | string;
+            /** Format: date */
+            blockedUntil: null | string;
             next: null | components["schemas"]["UnitNextStatusesDto"];
             media: components["schemas"]["UnitMediaDto"][];
             /** Format: date-time */
@@ -1494,6 +1522,8 @@ export interface components {
             /** Format: uint32 */
             version: number;
         };
+        /** @enum {unknown} */
+        UnitLabel: "Available" | "NotReady" | "Blocked" | "OffMarket" | "Reserved" | "Occupied";
         UnitListItemDto: {
             /** Format: uuid */
             id: string;
@@ -1512,6 +1542,7 @@ export interface components {
             availabilityStatus: components["schemas"]["AvailabilityStatus"];
             commercialStatus: components["schemas"]["CommercialStatus"];
             publicationStatus: components["schemas"]["PublicationStatus"];
+            label: components["schemas"]["UnitLabel"];
         };
         UnitMediaDto: {
             /** Format: uuid */
@@ -3968,6 +3999,115 @@ export interface operations {
                 "application/json": components["schemas"]["ChangeAvailabilityRequest"];
                 "text/json": components["schemas"]["ChangeAvailabilityRequest"];
                 "application/*+json": components["schemas"]["ChangeAvailabilityRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfboolean"];
+                };
+            };
+            /** @description The request cannot be read. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It was changed by someone else, or the code is already in use. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The content type is not supported. */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A field is not valid, or a business rule forbids it. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    UnitStatus_Block: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BlockUnitRequest"];
+                "text/json": components["schemas"]["BlockUnitRequest"];
+                "application/*+json": components["schemas"]["BlockUnitRequest"];
             };
         };
         responses: {

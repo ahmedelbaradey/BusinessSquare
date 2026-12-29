@@ -68,12 +68,12 @@ public class ListTests(ApiFactory api) : IClassFixture<ApiFactory>
     {
         var (property, _, floor) = await api.NewFloorAsync(await api.NewCompanyAsync());
         var (ready, _) = (await api.NewUnitAsync(floor), await api.NewUnitAsync(floor));
-        await api.MoveUnitAsync(ready, [.. ApiFactory.MakeAvailable, "publish"]);
+        await api.MoveUnitAsync(ready, ApiFactory.Publish);
 
         async Task<int> Count(string filter) => (await api.Admin.GetAsync($"units?propertyId={property}&{filter}")).Total;
         Assert.Equal(2, await Count("type=PrivateOffice"));
-        Assert.Equal(1, await Count("type=PrivateOffice&availabilityStatus=Available&commercialStatus=Offered&publicationStatus=Published&physicalStatus=Ready"));
-        Assert.Equal(0, await Count("type=MeetingRoom&availabilityStatus=Available"));
+        Assert.Equal(1, await Count("type=PrivateOffice&availabilityStatus=Open&commercialStatus=Vacant&publicationStatus=Published&physicalStatus=Ready"));
+        Assert.Equal(0, await Count("type=MeetingRoom&availabilityStatus=Open"));
         Assert.Equal(0, await Count($"floorId={Guid.NewGuid()}"));
     }
 

@@ -26,10 +26,10 @@ public class DeletedAndInactiveTests(ApiFactory api) : IClassFixture<ApiFactory>
     }
 
     [Theory]
-    [InlineData(4, 200)] // available and offered
-    [InlineData(6, 422)] // reserved
-    [InlineData(7, 422)] // leased
-    [InlineData(8, 422)] // occupied
+    [InlineData(2, 200)] // available
+    [InlineData(3, 422)] // reserved
+    [InlineData(4, 422)] // signed
+    [InlineData(5, 422)] // occupied
     public async Task A_unit_someone_counts_on_cannot_be_deleted(int steps, int status)
     {
         var unit = await api.NewUnitAsync((await api.NewFloorAsync(await api.NewCompanyAsync())).Floor);

@@ -1,4 +1,5 @@
 using BusinessSquare.Modules.Inventory.Application.Features.Media.Commands.UploadUnitMedia;
+using BusinessSquare.Modules.Inventory.Application.Features.UnitStatuses.Commands.BlockUnit;
 using BusinessSquare.Modules.Inventory.Application.Features.UnitStatuses.Commands.ChangeAvailability;
 using BusinessSquare.Modules.Inventory.Application.Features.UnitStatuses.Commands.ChangeCommercialStatus;
 using BusinessSquare.Modules.Inventory.Application.Features.UnitStatuses.Commands.ChangePhysicalStatus;
@@ -44,14 +45,23 @@ public class UnitValidatorTests
     [Fact]
     public void ChangeAvailabilityCommandValidator_knows_the_statuses()
     {
-        Check.Accepts(new ChangeAvailabilityCommandValidator(), new ChangeAvailabilityCommand(Guid.NewGuid(), AvailabilityStatus.Reserved, 1));
+        Check.Accepts(new ChangeAvailabilityCommandValidator(), new ChangeAvailabilityCommand(Guid.NewGuid(), AvailabilityStatus.Open, 1));
         Check.Refuses(new ChangeAvailabilityCommandValidator(), new ChangeAvailabilityCommand(Guid.NewGuid(), (AvailabilityStatus)99, 1), "Status");
+    }
+
+    [Fact]
+    public void BlockUnitCommandValidator_wants_a_reason_and_an_end_date()
+    {
+        var command = new BlockUnitCommand(Guid.NewGuid(), "Works", Samples.Day, 1);
+        Check.Accepts(new BlockUnitCommandValidator(), command);
+        Check.Refuses(new BlockUnitCommandValidator(), command with { Reason = " ", Until = default }, "Reason", "Until");
+        Check.Refuses(new BlockUnitCommandValidator(), command with { Reason = Samples.TooLong }, "Reason");
     }
 
     [Fact]
     public void ChangeCommercialStatusCommandValidator_knows_the_statuses()
     {
-        Check.Accepts(new ChangeCommercialStatusCommandValidator(), new ChangeCommercialStatusCommand(Guid.NewGuid(), CommercialStatus.Leased, 1));
+        Check.Accepts(new ChangeCommercialStatusCommandValidator(), new ChangeCommercialStatusCommand(Guid.NewGuid(), CommercialStatus.Signed, 1));
         Check.Refuses(new ChangeCommercialStatusCommandValidator(), new ChangeCommercialStatusCommand(Guid.NewGuid(), (CommercialStatus)99, 1), "Status");
     }
 

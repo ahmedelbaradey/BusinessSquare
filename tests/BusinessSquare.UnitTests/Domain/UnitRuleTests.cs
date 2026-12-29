@@ -12,9 +12,10 @@ public class UnitRuleTests
     public void A_refused_change_leaves_the_unit_as_it_was()
     {
         var unit = Samples.Unit();
-        Assert.Equal("unit.must_be_ready_first", CodeOf(() => unit.ChangeAvailability(AvailabilityStatus.Available)));
+        Assert.Equal("unit.must_be_open_first", CodeOf(() => unit.ChangeCommercialStatus(CommercialStatus.Reserved)));
         Assert.Equal("unit.not_marketable", CodeOf(unit.Publish));
-        Assert.Equal((AvailabilityStatus.Unavailable, PublicationStatus.Draft), (unit.AvailabilityStatus, unit.PublicationStatus));
+        Assert.Equal("unit.block_end_passed", CodeOf(() => unit.Block("Works", Samples.Day.AddDays(-1), Samples.Day)));
+        Assert.Equal((CommercialStatus.Vacant, PublicationStatus.Hidden, AvailabilityStatus.OffMarket), (unit.CommercialStatus, unit.PublicationStatus, unit.AvailabilityStatus));
     }
 
     [Fact]

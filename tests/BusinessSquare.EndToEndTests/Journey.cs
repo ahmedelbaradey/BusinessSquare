@@ -64,5 +64,10 @@ public abstract class Journey(TestedSystem system, ITestOutputHelper output)
         return status is null ? await api.PostAsync($"units/{unit}/{what}", new { version }) : await api.PutAsync($"units/{unit}/{what}", new { status, version });
     }
 
+    protected static Task<Guid> AddPhotoAsync(ApiClient api, Guid unit) => api.CreateAsync($"units/{unit}/media", new MultipartFormDataContent
+    {
+        { new StringContent("Image"), "kind" }, { new ByteArrayContent([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3, 4]), "file", "room.png" }
+    });
+
     protected static async Task MoveAsync(ApiClient api, Guid unit, string what, string? status = null) => Is(200, await TryMoveAsync(api, unit, what, status));
 }

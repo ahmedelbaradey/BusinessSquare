@@ -12,7 +12,8 @@ import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { useUrlFilters } from "@/shared/use-url-filters";
 import { UnitFilters } from "./unit-filters";
-import { availabilityTone, commercialTone, physicalTone, publicationTone } from "./unit-status-tones";
+import { UnitLabel } from "./unit-label";
+import { publicationTone } from "./unit-status-tones";
 import { availabilityStatuses, commercialStatuses, physicalStatuses, publicationStatuses, unitTypes } from "./unit-values";
 import { useUnits } from "./use-units";
 
@@ -50,9 +51,7 @@ export function UnitListPage() {
                 { header: t("units.property"), icon: "building", cell: (x) => format.text(x.location?.property) },
                 { header: t("form.type"), icon: "unit", cell: (x) => t(`unitType.${x.type}`) },
                 { header: t("units.area"), icon: "size", numeric: true, cell: (x) => format.number(x.areaSqm) },
-                { header: t("units.physicalStatus"), icon: "wrench", cell: (x) => <Badge tone={physicalTone[x.physicalStatus]}>{t(`physicalStatus.${x.physicalStatus}`)}</Badge> },
-                { header: t("units.availabilityStatus"), icon: "calendar", cell: (x) => <Badge tone={availabilityTone[x.availabilityStatus]}>{t(`availabilityStatus.${x.availabilityStatus}`)}</Badge> },
-                { header: t("units.commercialStatus"), icon: "tag", cell: (x) => <Badge tone={commercialTone[x.commercialStatus]}>{t(`commercialStatus.${x.commercialStatus}`)}</Badge> },
+                { header: t("common.status"), icon: "flag", cell: (x) => <UnitLabel value={x.label} /> },
                 { header: t("units.publicationStatus"), icon: "globe", cell: (x) => <Badge tone={publicationTone[x.publicationStatus]}>{t(`publicationStatus.${x.publicationStatus}`)}</Badge> },
               ]}
             />

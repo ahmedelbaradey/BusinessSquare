@@ -8,8 +8,8 @@ internal sealed class UnitRepository(InventoryDbContext db) : Repository<Invento
 {
     public Task<Unit?> FindAsync(Guid id, CancellationToken ct) => Db.Units.SingleOrDefaultAsync(x => x.Id == id, ct);
 
-    /// <summary>Loads the unit with its files and keeps other uploads to it waiting, so the file limit holds.</summary>
-    public async Task<Unit?> FindForUploadAsync(Guid id, CancellationToken ct)
+    /// <summary>Loads the unit with its files. Whoever else asks for it waits, so the file limit holds and a published unit keeps an image.</summary>
+    public async Task<Unit?> FindWithMediaAsync(Guid id, CancellationToken ct)
     {
         await Db.LockAsync(id, ct);
         return await Db.Units.Include(x => x.Media).SingleOrDefaultAsync(x => x.Id == id, ct);

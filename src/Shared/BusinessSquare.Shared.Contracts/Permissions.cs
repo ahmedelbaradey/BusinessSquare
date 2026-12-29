@@ -26,6 +26,10 @@ public static class Permissions
         public const string Edit = "Units.Edit";
         public const string Delete = "Units.Delete";
         public const string Publish = "Units.Publish";
+        /// <summary>Ready, under maintenance or awaiting inspection.</summary>
+        public const string ChangeCondition = "Units.ChangeCondition";
+        /// <summary>Open, blocked or off the market, and for now also who has the unit, until offers and contracts record that.</summary>
+        public const string ChangeAvailability = "Units.ChangeAvailability";
     }
 
     public static class Owners
@@ -62,7 +66,7 @@ public static class Permissions
         Dashboard.View,
         Organizations.View, Organizations.Manage,
         Properties.View, Properties.Create, Properties.Edit, Properties.Delete,
-        Units.View, Units.Create, Units.Edit, Units.Delete, Units.Publish,
+        Units.View, Units.Create, Units.Edit, Units.Delete, Units.Publish, Units.ChangeCondition, Units.ChangeAvailability,
         Owners.View, Owners.Manage,
         Agreements.View, Agreements.Manage, Agreements.Approve,
         Tenants.View, Tenants.Manage,

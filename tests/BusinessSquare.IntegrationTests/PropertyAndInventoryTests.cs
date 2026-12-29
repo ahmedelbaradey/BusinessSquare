@@ -121,7 +121,7 @@ public class PropertyAndInventoryTests(ApiFactory api) : IClassFixture<ApiFactor
         Assert.Equal((2, 1, 3, 1, 1), (Read("totalProperties"), Read("totalBuildings"), Read("totalUnits"), Read("availableUnits"), Read("occupiedUnits")));
         Assert.Equal(33.3m, data.GetProperty("occupancyRate").GetDecimal());
 
-        Assert.Equal(1, (await user.GetAsync("units?availabilityStatus=Occupied")).Total);
+        Assert.Equal(1, (await user.GetAsync("units?commercialStatus=Occupied")).Total);
         Assert.Equal(3, (await user.GetAsync("units?pageSize=2")).Total);
         Assert.Equal(1, (await user.GetAsync("units?pageSize=2&page=2")).Data.GetProperty("items").GetArrayLength());
     }
@@ -133,11 +133,14 @@ public class PropertyAndInventoryTests(ApiFactory api) : IClassFixture<ApiFactor
         var unit = await api.NewUnitAsync(floor);
         var version = Version(await api.Admin.GetAsync($"units/{unit}"));
         Assert.Equal("unit.not_marketable", (await api.Admin.PostAsync($"units/{unit}/publish", new { version })).Code);
+        await api.MoveUnitAsync(unit, ApiFactory.MakeAvailable);
+        version = Version(await api.Admin.GetAsync($"units/{unit}"));
+        Assert.Equal("unit.photo_required", (await api.Admin.PostAsync($"units/{unit}/publish", new { version })).Code);
 
-        await api.MoveUnitAsync(unit, [.. ApiFactory.MakeAvailable, "publish"]);
+        await api.MoveUnitAsync(unit, "photo", "publish");
         Assert.Equal("Published", (await api.Admin.GetAsync($"units/{unit}")).Data.GetProperty("publicationStatus").GetString());
-        await api.MoveUnitAsync(unit, "availability:Reserved");
-        Assert.Equal("Unpublished", (await api.Admin.GetAsync($"units/{unit}")).Data.GetProperty("publicationStatus").GetString());
+        await api.MoveUnitAsync(unit, "commercial-status:Reserved");
+        Assert.Equal("Hidden", (await api.Admin.GetAsync($"units/{unit}")).Data.GetProperty("publicationStatus").GetString());
     }
 
     [Fact]
@@ -145,7 +148,7 @@ public class PropertyAndInventoryTests(ApiFactory api) : IClassFixture<ApiFactor
     {
         var (_, _, floor) = await api.NewFloorAsync(await api.NewCompanyAsync());
         var unit = await api.NewUnitAsync(floor);
-        foreach (var change in new[] { "\"AvailabilityStatus\" = 'Available'", "\"PublicationStatus\" = 'Published'" })
+        foreach (var change in new[] { "\"CommercialStatus\" = 'Reserved'", "\"AvailabilityStatus\" = 'Blocked'", "\"BlockReason\" = 'x'", "\"PublicationStatus\" = 'Published'" })
             await Assert.ThrowsAsync<Npgsql.PostgresException>(() => api.ExecuteAsync($"UPDATE inventory.\"Units\" SET {change} WHERE \"Id\" = '{unit}'"));
     }
 
@@ -216,11 +219,11 @@ public class PropertyAndInventoryTests(ApiFactory api) : IClassFixture<ApiFactor
         var (user, userId, _) = await api.NewUserAsync(ApiFactory.Everything, company);
         var unit = await user.CreateAsync("units", new { floorId = floor, code = "AUD-1", details = ApiFactory.UnitDetails() });
         var version = Version(await user.GetAsync($"units/{unit}"));
-        await user.PutAsync($"units/{unit}/physical-status", new { status = "UnderFitOut", version });
+        await user.PutAsync($"units/{unit}/physical-status", new { status = "Ready", version });
 
         var from = $"FROM inventory.\"AuditLog\" WHERE \"EntityId\" = '{unit}' AND \"UserId\" = '{userId}'";
         Assert.Equal(2, await api.ScalarAsync<long>($"SELECT count(*) {from}"));
-        Assert.Equal("UnderFitOut", await api.ScalarAsync<string>($"SELECT \"Changes\"->'PhysicalStatus'->>'new' {from} AND \"Action\" = 'Updated'"));
+        Assert.Equal("Ready", await api.ScalarAsync<string>($"SELECT \"Changes\"->'PhysicalStatus'->>'new' {from} AND \"Action\" = 'Updated'"));
     }
 
     [Fact]

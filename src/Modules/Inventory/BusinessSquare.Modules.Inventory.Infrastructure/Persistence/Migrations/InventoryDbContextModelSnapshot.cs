@@ -72,6 +72,13 @@ namespace BusinessSquare.Modules.Inventory.Infrastructure.Persistence.Migrations
                         .HasMaxLength(40)
                         .HasColumnType("character varying(40)");
 
+                    b.Property<string>("BlockReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateOnly?>("BlockedUntil")
+                        .HasColumnType("date");
+
                     b.Property<Guid>("BuildingId")
                         .HasColumnType("uuid");
 
@@ -171,13 +178,11 @@ namespace BusinessSquare.Modules.Inventory.Infrastructure.Persistence.Migrations
                         {
                             t.HasCheckConstraint("CK_Units_Area", "\"AreaSqm\" > 0");
 
-                            t.HasCheckConstraint("CK_Units_LeasedIsNotAvailable", "\"AvailabilityStatus\" <> 'Available' OR \"CommercialStatus\" <> 'Leased'");
+                            t.HasCheckConstraint("CK_Units_BlockIsExplained", "(\"AvailabilityStatus\" = 'Blocked') = (\"BlockReason\" IS NOT NULL) AND (\"BlockReason\" IS NULL) = (\"BlockedUntil\" IS NULL)");
 
-                            t.HasCheckConstraint("CK_Units_OccupiedIsLeased", "\"AvailabilityStatus\" <> 'Occupied' OR \"CommercialStatus\" = 'Leased'");
+                            t.HasCheckConstraint("CK_Units_PublishedIsLettable", "\"PublicationStatus\" <> 'Published' OR (\"PhysicalStatus\" = 'Ready' AND \"AvailabilityStatus\" = 'Open' AND \"CommercialStatus\" = 'Vacant')");
 
-                            t.HasCheckConstraint("CK_Units_PublishedIsMarketable", "\"PublicationStatus\" <> 'Published' OR (\"AvailabilityStatus\" = 'Available' AND \"CommercialStatus\" = 'Offered')");
-
-                            t.HasCheckConstraint("CK_Units_UsableIsReady", "\"AvailabilityStatus\" = 'Unavailable' OR \"PhysicalStatus\" = 'Ready'");
+                            t.HasCheckConstraint("CK_Units_TakenIsOpen", "\"CommercialStatus\" = 'Vacant' OR \"AvailabilityStatus\" = 'Open'");
                         });
                 });
 

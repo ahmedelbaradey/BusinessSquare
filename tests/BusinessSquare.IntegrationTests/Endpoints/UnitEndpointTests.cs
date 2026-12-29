@@ -12,7 +12,7 @@ public class UnitEndpointTests(ApiFactory api)
         await api.NewUnitAsync(floor);
         await api.MoveUnitAsync(await api.NewUnitAsync(floor), ApiFactory.MakeAvailable);
         Assert.Equal(2, (await api.Admin.GetAsync($"units?propertyId={property}")).Total);
-        Assert.Equal(1, (await api.Admin.GetAsync($"units?propertyId={property}&availabilityStatus=Available&type=PrivateOffice")).Total);
+        Assert.Equal(1, (await api.Admin.GetAsync($"units?propertyId={property}&availabilityStatus=Open&type=PrivateOffice")).Total);
         Assert.Equal(400, (await api.Admin.GetAsync("units?type=Castle")).Status);
     }
 
@@ -21,14 +21,15 @@ public class UnitEndpointTests(ApiFactory api)
     {
         var data = (await api.Admin.GetAsync($"units/{await NewUnitAsync()}")).Data;
         Assert.Equal(1, data.GetProperty("location").GetProperty("floorNumber").GetInt32());
-        Assert.Contains("UnderFitOut", data.GetProperty("next").GetProperty("physical").EnumerateArray().Select(x => x.GetString()));
+        Assert.Equal("OffMarket", data.GetProperty("label").GetString());
+        Assert.Contains("Ready", data.GetProperty("next").GetProperty("physical").EnumerateArray().Select(x => x.GetString()));
     }
 
     [Fact, Covers("POST units")]
     public async Task Create_starts_an_unpublished_unit()
     {
         var data = (await api.Admin.GetAsync($"units/{await NewUnitAsync()}")).Data;
-        Assert.Equal(("Unavailable", "Draft"), (data.GetProperty("availabilityStatus").GetString(), data.GetProperty("publicationStatus").GetString()));
+        Assert.Equal(("OffMarket", "Hidden"), (data.GetProperty("availabilityStatus").GetString(), data.GetProperty("publicationStatus").GetString()));
     }
 
     [Fact, Covers("PUT units/{id}")]

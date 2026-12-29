@@ -88,15 +88,23 @@ test("from an empty system to an occupied, owned unit", async ({ page }) => {
 
   // Rules come from the server and are shown as it worded them.
   const set = (status: string) => page.getByRole("button", { name: `Set to ${status}` }).click();
-  await set("Available");
+  await set("Reserved");
   await expect(page.locator(".card [role=alert]")).toBeVisible();
-  await set("Under fit-out");
   await set("Ready");
-  await set("Available");
-  await expect(page.getByRole("button", { name: "Publish", exact: true })).toBeDisabled();
-  await set("Offered");
-  await page.getByRole("button", { name: "Publish", exact: true }).click();
-  await expect(page.getByText("Published", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Block", exact: true }).click();
+  await dialog.getByLabel("Reason").fill("Painting");
+  await dialog.getByLabel("End date").fill("2020-01-01");
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await expect(dialog.getByRole("alert")).toContainText("today or later");
+  await dialog.getByLabel("End date").fill("2099-12-31");
+  await confirm();
+  const availability = page.getByRole("group", { name: "Availability" });
+  await expect(availability.getByText(/Painting \(until .*2099\)/)).toBeVisible();
+  await set("Open");
+  await expect(availability.getByText("Painting")).toBeHidden();
+  const publish = page.getByRole("button", { name: "Publish", exact: true });
+  await expect(publish).toBeDisabled();
+  await expect(page.getByText("Add an image first.")).toBeVisible();
 
   const chooser = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "Add image" }).click();
@@ -105,9 +113,11 @@ test("from an empty system to an occupied, owned unit", async ({ page }) => {
   await expect(image).toBeVisible();
   expect(await image.evaluate((x: HTMLImageElement) => x.decode().then(() => x.naturalWidth))).toBe(1);
 
-  for (const status of ["Under negotiation", "Reserved", "Leased", "Occupied"]) await set(status);
-  await expect(page.getByRole("group", { name: "Availability" }).getByText("Occupied", { exact: true })).toBeVisible();
-  await expect(page.getByText("Unpublished", { exact: true })).toBeVisible();
+  await publish.click();
+  await expect(page.getByText("Published", { exact: true })).toBeVisible();
+  for (const status of ["Reserved", "Signed, before handover", "Occupied"]) await set(status);
+  await expect(page.getByRole("group", { name: "Commercial" }).getByText("Occupied", { exact: true })).toBeVisible();
+  await expect(page.getByText("Hidden", { exact: true })).toBeVisible();
 
   await page.getByRole("link", { name: "Dashboard" }).click();
   await expect(page.getByTestId("occupancy-rate")).toBeVisible();
