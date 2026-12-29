@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 import { stack } from "./e2e/stack";
 
-/** Runs the real API and a production build of the portal against a database that exists only for this run. */
+/** Runs the real API and production builds of the portal and the website against a database that exists only for this run. */
 export default defineConfig({
   testDir: "./e2e",
   timeout: 120_000, // The longest journeys need about a minute on a busy computer.
@@ -18,6 +18,12 @@ export default defineConfig({
       command: `pnpm --filter @bs/admin-dashboard exec next start -p ${stack.portalPort}`,
       url: `${stack.portalUrl}/sign-in`,
       env: { API_BASE_URL: stack.apiUrl, INSECURE_COOKIES: "true" },
+      timeout: 60_000,
+    },
+    {
+      command: `pnpm --filter @bs/public-website exec next start -p ${stack.websitePort}`,
+      url: `${stack.websiteUrl}/brand/symbol-red.svg`,
+      env: { API_BASE_URL: stack.apiUrl },
       timeout: 60_000,
     },
   ],

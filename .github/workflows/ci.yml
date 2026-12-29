@@ -81,7 +81,7 @@ jobs:
             frontend/packages/api-client/openapi.json
 
   dashboard:
-    name: Dashboard type-check and build
+    name: Website and dashboard type-check and build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -125,7 +125,7 @@ jobs:
           cache-dependency-path: frontend/pnpm-lock.yaml
       - name: Build the API
         run: dotnet build src/Hosts/BusinessSquare.Api
-      - name: Build the dashboard
+      - name: Build the website and the dashboard
         run: pnpm install --frozen-lockfile && pnpm build
         working-directory: frontend
       - name: Browser tests

@@ -2,7 +2,7 @@
   "name": "@bs/localization",
   "version": "0.0.0",
   "private": true,
-  "exports": { ".": "./src/index.tsx" },
+  "exports": { ".": "./src/index.tsx", "./locale": "./src/locale.ts" },
   "scripts": { "type-check": "tsc --noEmit" },
   "dependencies": {},
   "peerDependencies": { "react": "^19.0.0" },

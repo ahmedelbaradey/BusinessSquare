@@ -1,40 +1,8 @@
-import { expect, test, type Browser, type Page } from "@playwright/test";
-import { create, signIn, unique, useLanguage } from "./session";
-import { stack } from "./stack";
+import { expect, test, type Page } from "@playwright/test";
+import { newCompany, newUser, password, signInAs, trySignIn } from "./people";
+import { create, signIn, unique } from "./session";
 
-const password = "First-Passw0rd";
 const save = (page: Page) => page.getByRole("button", { name: "Save" }).click();
-
-/** Signs someone in on a device of their own. */
-async function signInAs(browser: Browser, email: string, secret = password) {
-  const page = await (await browser.newContext({ baseURL: stack.portalUrl })).newPage();
-  await useLanguage(page.context(), "en");
-  await trySignIn(page, email, secret);
-  await expect(page.locator(".sidebar nav")).toBeVisible();
-  return page;
-}
-
-async function trySignIn(page: Page, email: string, secret: string) {
-  await page.goto("/sign-in");
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(secret);
-  await page.getByRole("button", { name: "Sign in" }).click();
-}
-
-type Hiring = { roles?: string[]; places?: Record<string, string[]> };
-
-/** Someone with roles in companies and branches (`places`, by id), or with roles that belong to none. */
-async function newUser(page: Page, { roles = [], places = {} }: Hiring) {
-  const [email, fullName] = [`${unique("user").toLowerCase()}@e2e.local`, unique("Person")];
-  const organizationRoles = Object.entries(places).map(([organizationId, held]) => ({ organizationId, roles: held }));
-  const id = await create(page, "users", { fullName, email, preferredLanguage: "en", password, roles, organizationRoles });
-  return { id, email, fullName };
-}
-
-const newCompany = async (page: Page) => {
-  const name = unique("Company");
-  return { name, id: await create(page, "organizations", { code: unique("ORG"), nameAr: "شركة", nameEn: name }) };
-};
 
 test("a super admin makes a role, hires someone for it, and lets them go", async ({ page, browser }) => {
   await signIn(page);
@@ -168,11 +136,11 @@ test("each role finds its own pages in the menu", async ({ page, browser }) => {
   expect(await menu(finance)).toEqual(["Dashboard", "Tenants", "Owners", "Agreements", "Organizations"]);
 
   const sales = await open("Sales");
-  await expect(sales).toHaveURL(/organizations/);
-  expect(await menu(sales)).toEqual(["Organizations"]);
+  await expect(sales).toHaveURL(/my-leads/);
+  expect(await menu(sales)).toEqual(["My leads", "Organizations"]);
 
   const management = await open("Management");
-  expect(await menu(management)).toEqual(["Dashboard", "Properties", "Units", "Tenants", "Owners", "Agreements", "Organizations", "Users", "Roles"]);
+  expect(await menu(management)).toEqual(["Dashboard", "Properties", "Units", "Leads", "Tenants", "Owners", "Agreements", "Organizations", "Users", "Roles"]);
   const main = management.getByRole("main");
   await management.goto("/users");
   await expect(main.getByRole("row")).toHaveCount(4); // The heading and the three people of this company.

@@ -9,6 +9,8 @@ const isShown: Record<SectionName, (user: CurrentUser) => boolean> = {
   dashboard: holds(permissions.dashboard.view),
   properties: holds(permissions.properties.view),
   units: holds(permissions.units.view),
+  leads: holds(permissions.leads.view),
+  myLeads: holds(permissions.leads.viewOwn),
   tenants: holds(permissions.tenants.view),
   owners: holds(permissions.owners.view),
   agreements: holds(permissions.agreements.view),

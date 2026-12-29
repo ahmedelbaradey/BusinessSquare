@@ -8,6 +8,8 @@ export const sections = {
   dashboard: { href: "/", text: "nav.dashboard", icon: "home" },
   properties: { href: "/properties", text: "nav.properties", icon: "building" },
   units: { href: "/units", text: "nav.units", icon: "door" },
+  leads: { href: "/leads", text: "nav.leads", icon: "phone" },
+  myLeads: { href: "/my-leads", text: "nav.myLeads", icon: "phone" },
   tenants: { href: "/tenants", text: "nav.tenants", icon: "users" },
   owners: { href: "/owners", text: "nav.owners", icon: "key" },
   agreements: { href: "/agreements", text: "nav.agreements", icon: "file" },
