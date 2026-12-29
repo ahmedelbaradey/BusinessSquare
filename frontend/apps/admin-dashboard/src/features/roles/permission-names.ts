@@ -5,6 +5,7 @@ export const moduleNames: Record<string, MessageKey> = {
   Dashboard: "nav.dashboard",
   Properties: "nav.properties",
   Units: "nav.units",
+  Leads: "nav.leads",
   Tenants: "nav.tenants",
   PortalUsers: "permission.portalUsers",
   Owners: "nav.owners",
@@ -15,6 +16,7 @@ export const moduleNames: Record<string, MessageKey> = {
 
 export const actionNames: Record<string, MessageKey> = {
   View: "permission.View",
+  ViewOwn: "permission.ViewOwn",
   Manage: "permission.Manage",
   Create: "permission.Create",
   Edit: "permission.Edit",

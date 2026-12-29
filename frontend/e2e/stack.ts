@@ -18,6 +18,7 @@ process.env.E2E_PASSWORD ??= `${randomBytes(12).toString("hex")}-Aa1!`;
 
 const apiPort = 5190;
 const portalPort = 3190;
+const websitePort = 3290;
 const adminEmail = "admin@e2e.local";
 const adminPassword = process.env.E2E_PASSWORD;
 const database = process.env.E2E_DATABASE;
@@ -26,6 +27,8 @@ export const stack = {
   database,
   portalPort,
   portalUrl: `http://localhost:${portalPort}`,
+  websitePort,
+  websiteUrl: `http://localhost:${websitePort}`,
   apiUrl: `http://localhost:${apiPort}`,
   apiDll: path.join(host, "bin/Debug/net10.0/BusinessSquare.Api.dll"),
   admin: { email: adminEmail, password: adminPassword },
@@ -38,6 +41,9 @@ export const stack = {
     AdminSeed__Email: adminEmail,
     AdminSeed__Password: adminPassword,
     RateLimits__AuthPerMinute: "1000",
+    RateLimits__VisitorRequestsPerMinute: "1000",
+    Crm__Provider: "StandIn",
+    Crm__CheckEverySeconds: "1",
     Storage__LocalPath: path.join(process.env.TEMP ?? "/tmp", database),
   },
 };

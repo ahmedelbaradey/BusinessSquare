@@ -2,10 +2,9 @@
 
 import { safeReturnPath, signIn } from "@bs/auth/client";
 import { useLocale } from "@bs/localization";
-import { Alert, Button, Field, Input, PageHeader } from "@bs/ui";
+import { Alert, Button, Field, Input, PageHeader, useIsReady } from "@bs/ui";
 import { useSearchParams } from "next/navigation";
 import { useApiForm } from "@/shared/use-api-form";
-import { useIsReady } from "@/shared/use-is-ready";
 import { useRules } from "@/shared/use-rules";
 import { useText } from "@/shared/use-text";
 import { BrandLogo } from "./brand-logo";

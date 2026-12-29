@@ -1,12 +1,12 @@
 # Business Square
 
 Platform for operating serviced offices and commercial property. This repository holds the foundation: identity,
-organizations, tenants, properties, units, ownership, and the staff admin dashboard. Arabic (right to left) and English.
+organizations, tenants, properties, units, ownership, viewing requests, the public website and the staff admin dashboard. Arabic (right to left) and English.
 
 | Part | Technology |
 |---|---|
 | API | .NET 10, ASP.NET Core, modular monolith, CQRS with MediatR, EF Core, PostgreSQL 17 |
-| Admin dashboard | Next.js, React, TypeScript, TanStack Query (pnpm workspace) |
+| Public website, admin dashboard | Next.js, React, TypeScript, TanStack Query (pnpm workspace) |
 
 ## Run it locally
 
@@ -25,7 +25,8 @@ endpoints there, call `POST /api/v1/auth/sign-in`, copy `accessToken` from the a
 cd frontend
 pnpm install
 copy apps/admin-dashboard/.env.example apps/admin-dashboard/.env.development
-pnpm dev                                # http://localhost:3001
+copy apps/public-website/.env.example apps/public-website/.env.development
+pnpm dev                                # website http://localhost:3000, dashboard http://localhost:3001
 ```
 
 The first administrator's email and password are in `src/Hosts/BusinessSquare.Api/appsettings.Development.local.json`.
@@ -92,7 +93,7 @@ src/Shared            contracts between modules, translated messages
 src/Modules/<Name>    Api, Application, Domain, Infrastructure for each module
 src/Hosts             the API: composition, middleware, the dashboard query
 tests                 unit, architecture and integration tests
-frontend/apps         admin-dashboard; the public website and portals are placeholders
+frontend/apps         public-website, admin-dashboard; the portals are placeholders
 frontend/packages     api-client (generated), auth, localization, ui
 docs/adr              why things are the way they are
 ```
