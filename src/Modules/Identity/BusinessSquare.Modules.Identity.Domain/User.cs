@@ -20,5 +20,5 @@ public sealed class User : IdentityUser<Guid>, IAuditable
     public Guid? UpdatedBy { get; set; }
 
     public ICollection<UserRole> UserRoles { get; } = [];
-    public ICollection<OrganizationMembership> Memberships { get; } = [];
+    public ICollection<OrganizationRole> OrganizationRoles { get; } = [];
 }

@@ -17,5 +17,11 @@ export function useCurrentUser() {
   return user;
 }
 
-/** Decides what to show. What is allowed is decided by the API. */
+/** Whether the user may do this somewhere. Decides what to show; what is allowed is decided by the API. */
 export const usePermission = (permission: string) => useCurrentUser().permissions.includes(permission);
+
+/** Answers whether the user may do this in a given company or branch: roles can differ from one to another. */
+export function usePermissionIn(permission: string) {
+  const { isSuperAdmin, organizationPermissions } = useCurrentUser();
+  return (organizationId: string) => isSuperAdmin || organizationPermissions.some((x) => x.organizationId === organizationId && x.permissions.includes(permission));
+}

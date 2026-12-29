@@ -9,7 +9,7 @@ type Props = {
   label: string;
   icon?: IconName;
   value: string;
-  onChange: (value: string) => void;
+  onChange: (value: string, label: string) => void;
   /** Loads the choices for a search text. */
   useOptions: (search: string) => UseQueryResult<OptionPage>;
   error?: string;
@@ -40,8 +40,9 @@ export function SearchableSelect({ label, icon, value, onChange, useOptions, err
           options={shown}
           placeholder={isPending ? t("common.loading") : (placeholder ?? t("common.choose"))}
           onChange={(e) => {
-            setChosen(shown.find((x) => x.value === e.target.value));
-            onChange(e.target.value);
+            const option = shown.find((x) => x.value === e.target.value);
+            setChosen(option);
+            onChange(e.target.value, option?.label ?? "");
           }}
         />
       </Field>

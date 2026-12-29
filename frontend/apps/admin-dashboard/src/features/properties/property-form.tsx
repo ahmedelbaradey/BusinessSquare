@@ -2,11 +2,14 @@ import type { Schemas } from "@bs/api-client";
 import { Card, Checkbox, Field, Input, Select, Textarea } from "@bs/ui";
 import { useOrganizationOptions } from "@/features/organizations/use-organization-options";
 import { FormActions } from "@/shared/form-actions";
+import { permissions } from "@/shared/permissions";
 import { SearchableSelect } from "@/shared/searchable-select";
 import { useApiForm } from "@/shared/use-api-form";
 import { useRules } from "@/shared/use-rules";
 import { useText } from "@/shared/use-text";
 import { operatingModels } from "./operating-models";
+
+const useOptions = (search: string) => useOrganizationOptions(search, permissions.properties.create);
 
 export type PropertyValues = Schemas["CreatePropertyCommand"] & { isActive: boolean };
 type Props = { existing?: Schemas["PropertyDto"]; onSave: (values: PropertyValues) => Promise<unknown>; onCancel: () => void };
@@ -45,7 +48,7 @@ export function PropertyForm({ existing, onSave, onCancel }: Props) {
                 label={t("properties.operator")}
                 value={form.watch("operatorOrganizationId")}
                 onChange={(value) => form.setValue("operatorOrganizationId", value)}
-                useOptions={useOrganizationOptions}
+                useOptions={useOptions}
                 error={form.errorOf("operatorOrganizationId")}
                 required
               />

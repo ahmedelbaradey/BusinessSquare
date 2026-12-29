@@ -72,12 +72,20 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
     public async Task<(ApiClient Client, Guid Id, string Email)> NewUserAsync(string role, params Guid[] organizations)
     {
-        var email = $"{Unique("user")}@test.local";
-        var id = await Admin.CreateAsync("users", new
-        {
-            fullName = "Test User", email, preferredLanguage = "en", password = Password, roles = new[] { role }, organizationIds = organizations
-        });
+        // Staff always work somewhere. A test that does not care where gets an empty company.
+        if (organizations.Length == 0 && RoleChoice.NeedsOrganization(role)) organizations = [await NewCompanyAsync()];
+        var (id, email) = await CreateUserAsync(RoleChoice.InNone(role), RoleChoice.In(role, organizations));
         return (await SignInAsync(email), id, email);
+    }
+
+    /// <summary>Someone with different roles in different places.</summary>
+    public async Task<ApiClient> NewUserWithAsync(params object[] organizationRoles) => await SignInAsync((await CreateUserAsync([], organizationRoles)).Email);
+
+    private async Task<(Guid Id, string Email)> CreateUserAsync(string[] roles, object[] organizationRoles)
+    {
+        var email = $"{Unique("user")}@test.local";
+        var id = await Admin.CreateAsync("users", new { fullName = "Test User", email, preferredLanguage = "en", password = Password, roles, organizationRoles });
+        return (id, email);
     }
 
     public Task<Guid> NewCompanyAsync() => Admin.CreateAsync("organizations", new { code = Unique("ORG"), nameAr = "شركة", nameEn = "Company" });

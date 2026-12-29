@@ -1,6 +1,6 @@
 "use client";
 
-import { usePermission } from "@bs/auth/client";
+import { usePermissionIn } from "@bs/auth/client";
 import { useLocale } from "@bs/localization";
 import { useRouter } from "next/navigation";
 import { AgreementsCard } from "@/features/ownership/agreements-card";
@@ -21,10 +21,10 @@ export function PropertyDetailsPage({ id }: { id: string }) {
   const { format } = useLocale();
   const router = useRouter();
   const remove = useDeleteProperty(id);
-  const canEdit = usePermission(permissions.properties.edit);
-  const canDelete = usePermission(permissions.properties.delete);
-  const canSeeOwners = usePermission(permissions.owners.view);
-  const canSeeAgreements = usePermission(permissions.agreements.view);
+  const canEdit = usePermissionIn(permissions.properties.edit);
+  const canDelete = usePermissionIn(permissions.properties.delete);
+  const canSeeOwners = usePermissionIn(permissions.owners.view);
+  const canSeeAgreements = usePermissionIn(permissions.agreements.view);
   return (
     <QueryView query={useProperty(id)}>
       {(property) => (
@@ -38,8 +38,8 @@ export function PropertyDetailsPage({ id }: { id: string }) {
                 <LinkButton variant="secondary" icon="door" href={`/units?property=${id}`}>
                   {t("properties.viewUnits")}
                 </LinkButton>
-                {canEdit && <LinkButton href={`/properties/${id}/edit`} icon="edit">{t("common.edit")}</LinkButton>}
-                {canDelete && (
+                {canEdit(property.operatorOrganizationId) && <LinkButton href={`/properties/${id}/edit`} icon="edit">{t("common.edit")}</LinkButton>}
+                {canDelete(property.operatorOrganizationId) && (
                   <ConfirmButton
                     label={t("common.delete")}
                     question={t("properties.confirmDelete")}
@@ -54,8 +54,8 @@ export function PropertyDetailsPage({ id }: { id: string }) {
           />
           <PropertySummaryCard property={property} />
           <StructureCard property={property} />
-          {canSeeOwners && <OwnershipsCard propertyId={id} />}
-          {canSeeAgreements && <AgreementsCard property={property} />}
+          {canSeeOwners(property.operatorOrganizationId) && <OwnershipsCard property={property} />}
+          {canSeeAgreements(property.operatorOrganizationId) && <AgreementsCard property={property} />}
         </>
       )}
     </QueryView>

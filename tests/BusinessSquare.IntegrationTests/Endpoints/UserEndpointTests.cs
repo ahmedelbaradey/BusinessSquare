@@ -26,8 +26,8 @@ public class UserEndpointTests(ApiFactory api)
     {
         var company = await api.NewCompanyAsync();
         var (_, id, _) = await api.NewUserAsync("Finance", company);
-        var organization = Assert.Single((await api.Admin.GetAsync($"users/{id}")).Data.GetProperty("organizations").EnumerateArray());
-        Assert.Equal((company, "Company"), (organization.GetProperty("id").GetGuid(), organization.GetProperty("name").GetProperty("en").GetString()));
+        var organization = Assert.Single((await api.Admin.GetAsync($"users/{id}")).Data.GetProperty("organizationRoles").EnumerateArray());
+        Assert.Equal((company, "Company"), (organization.GetProperty("organizationId").GetGuid(), organization.GetProperty("organizationName").GetProperty("en").GetString()));
     }
 
     [Fact, Covers("PUT users/{id}")]
@@ -47,7 +47,8 @@ public class UserEndpointTests(ApiFactory api)
         var (_, _, email) = await api.NewUserAsync("Finance");
         var again = await api.Admin.PostAsync("users", new
         {
-            fullName = "Copy", email, preferredLanguage = "en", password = ApiFactory.Password, roles = new[] { "Finance" }, organizationIds = Array.Empty<Guid>()
+            fullName = "Copy", email, preferredLanguage = "en", password = ApiFactory.Password, roles = Array.Empty<string>(),
+            organizationRoles = RoleChoice.In("Finance", await api.NewCompanyAsync())
         });
         Assert.InRange(again.Status, 409, 422);
     }
@@ -55,19 +56,16 @@ public class UserEndpointTests(ApiFactory api)
     [Fact, Covers("PUT users/{id}/roles")]
     public async Task Set_roles_replaces_the_old_ones()
     {
-        var (_, id, _) = await api.NewUserAsync("Finance");
-        Assert.Equal(200, (await api.Admin.PutAsync($"users/{id}/roles", new { roles = new[] { "Operations" } })).Status);
-        Assert.Equal("Operations", Assert.Single((await api.Admin.GetAsync($"users/{id}")).Data.GetProperty("roles").EnumerateArray()).GetString());
-    }
+        var (first, second) = (await api.NewCompanyAsync(), await api.NewCompanyAsync());
+        var (user, id, email) = await api.NewUserAsync("Finance", first);
+        Assert.Equal(200, (await api.Admin.PutAsync($"users/{id}/roles", RoleChoice.Only("Operations", second))).Status);
+        var place = Assert.Single((await api.Admin.GetAsync($"users/{id}")).Data.GetProperty("organizationRoles").EnumerateArray());
+        Assert.Equal(second, place.GetProperty("organizationId").GetGuid());
+        Assert.Equal("Operations", Assert.Single(place.GetProperty("roles").EnumerateArray()).GetString());
 
-    [Fact, Covers("PUT users/{id}/memberships")]
-    public async Task Set_memberships_decides_what_the_user_sees()
-    {
-        var company = await api.NewCompanyAsync();
-        var (user, id, _) = await api.NewUserAsync("Finance");
-        Assert.Equal(0, (await user.GetAsync("organizations")).Total);
-        Assert.Equal(200, (await api.Admin.PutAsync($"users/{id}/memberships", new { organizationIds = new[] { company } })).Status);
-        Assert.Equal(1, (await user.GetAsync("organizations")).Total);
+        Assert.Equal(401, (await user.GetAsync("organizations")).Status);
+        user = await api.SignInAsync(email);
+        Assert.Equal((200, 404), ((await user.GetAsync($"organizations/{second}")).Status, (await user.GetAsync($"organizations/{first}")).Status));
     }
 
     [Fact, Covers("PUT users/{id}/status")]

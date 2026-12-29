@@ -19,6 +19,7 @@ The kit sets the scope, and its phases are built in small parts on the code that
 | Other systems | HubSpot for leads and deals, Zoho Books for invoices and payments. |
 | "Hybrid multi-tenancy" | One shared database with access checked on every request, as in [ADR 3](0003-tenancy-and-isolation.md). |
 | Employee sign-in | Google. Passwords stay until it works. |
+| Roles | Held in a company or a branch, one or more in each, as in [ADR 3](0003-tenancy-and-isolation.md). The kit scopes them by building; a branch can hold several. |
 
 Values listed in the kit's `spec/open-values.csv` are asked for, never invented.
 

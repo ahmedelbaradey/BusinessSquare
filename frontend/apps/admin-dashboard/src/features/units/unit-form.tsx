@@ -3,12 +3,15 @@ import { Card, Field, Input, Select, Textarea } from "@bs/ui";
 import { useState } from "react";
 import { usePropertyOptions } from "@/features/properties/use-property-options";
 import { FormActions } from "@/shared/form-actions";
+import { permissions } from "@/shared/permissions";
 import { SearchableSelect } from "@/shared/searchable-select";
 import { useApiForm } from "@/shared/use-api-form";
 import { useRules } from "@/shared/use-rules";
 import { useText } from "@/shared/use-text";
 import { FloorSelect } from "./floor-select";
 import { unitTypes } from "./unit-values";
+
+const useOptions = (search: string) => usePropertyOptions(search, permissions.units.create);
 
 export type UnitValues = Schemas["CreateUnitCommand"];
 type Place = { propertyId: string; floorId: string };
@@ -47,7 +50,7 @@ export function UnitForm({ existing, place, onSave, onCancel }: Props) {
                 setPropertyId(value);
                 form.setValue("floorId", "");
               }}
-              useOptions={usePropertyOptions}
+              useOptions={useOptions}
               required
             />
           )}

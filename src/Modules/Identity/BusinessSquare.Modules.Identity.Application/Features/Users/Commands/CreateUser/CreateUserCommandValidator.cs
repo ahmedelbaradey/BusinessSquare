@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
+using BusinessSquare.Modules.Identity.Application.Common;
 using FluentValidation;
 
 namespace BusinessSquare.Modules.Identity.Application.Features.Users.Commands.CreateUser;
@@ -12,7 +13,6 @@ internal sealed class CreateUserCommandValidator : AbstractValidator<CreateUserC
         RuleFor(x => x.PhoneNumber).MaximumLength(30);
         RuleFor(x => x.PreferredLanguage).Must(x => x is "ar" or "en").WithErrorCode(ValidationErrorCodes.UnsupportedLanguage);
         RuleFor(x => x.Password).NotEmpty().MaximumLength(200);
-        RuleFor(x => x.Roles).NotEmpty();
-        RuleFor(x => x.OrganizationIds).NotNull();
+        Include(new RoleSelectionValidator());
     }
 }

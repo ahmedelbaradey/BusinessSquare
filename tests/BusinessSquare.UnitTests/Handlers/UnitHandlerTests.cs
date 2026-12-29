@@ -40,7 +40,7 @@ public class UnitHandlerTests
     public async Task GetUnitQueryHandler_adds_the_location_and_the_allowed_next_statuses()
     {
         _reader.GetAsync(Id, Ct).Returns(new UnitDto(
-            Id, "A-1", UnitType.PrivateOffice, 50, 5, null, null, null, null, Id, Id, OtherId, null, PhysicalStatus.CoreAndShell,
+            Id, "A-1", UnitType.PrivateOffice, 50, 5, null, null, null, null, Id, Id, Id, OtherId, null, PhysicalStatus.CoreAndShell,
             AvailabilityStatus.Unavailable, CommercialStatus.NotOffered, PublicationStatus.Draft, null, [], default, null, 1));
         var unit = (await new GetUnitQueryHandler(_reader, _properties).Handle(new GetUnitQuery(Id), Ct)).Data!;
         Assert.Equal(Label, unit.Location);

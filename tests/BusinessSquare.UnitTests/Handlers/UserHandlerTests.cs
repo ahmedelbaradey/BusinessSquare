@@ -1,7 +1,6 @@
 using BusinessSquare.BuildingBlocks.Domain;
 using BusinessSquare.Modules.Identity.Application.Abstractions;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.CreateUser;
-using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserMemberships;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserRoles;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserStatus;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.UpdateUser;
@@ -22,7 +21,7 @@ public class UserHandlerTests
 
     private readonly IOrganizationDirectory _organizations = Substitute.For<IOrganizationDirectory>();
     private readonly IUserReader _reader = Substitute.For<IUserReader>();
-    private static readonly UserDto User = new(Id, "Sara", "sara@example.com", null, "ar", AccountStatus.Active, [], [], default);
+    private static readonly UserDto User = new(Id, "Sara", "sara@example.com", null, "ar", AccountStatus.Active, [], default);
 
     [Fact]
     public async Task ListUsersQueryHandler_returns_the_page()
@@ -35,10 +34,10 @@ public class UserHandlerTests
     [Fact]
     public async Task GetUserQueryHandler_names_the_organizations()
     {
-        _reader.GetAsync(Id, Ct).Returns(new UserDetailsDto(Id, "Sara", "sara@example.com", null, "ar", AccountStatus.Active, null, [], [new UserOrganizationDto(OtherId, null)], default));
+        _reader.GetAsync(Id, Ct).Returns(new UserDetailsDto(Id, "Sara", "sara@example.com", null, "ar", AccountStatus.Active, null, [], [new OrganizationRolesDto(OtherId, null, ["Finance"])], default));
         _organizations.GetNamesAsync(default!, default).ReturnsForAnyArgs(new Dictionary<Guid, LocalizedName> { [OtherId] = new("شركة", "Company") });
         var user = (await new GetUserQueryHandler(_reader, _organizations).Handle(new GetUserQuery(Id), Ct)).Data!;
-        Assert.Equal("Company", Assert.Single(user.Organizations).Name!.En);
+        Assert.Equal("Company", Assert.Single(user.OrganizationRoles).OrganizationName!.En);
     }
 
     [Fact]
@@ -58,30 +57,23 @@ public class UserHandlerTests
         await Assert.ThrowsAsync<NotFoundException>(() => handler.Handle(Samples.User, Ct));
         await creator.DidNotReceiveWithAnyArgs().CreateAsync(default!, default);
 
-        _organizations.IsActiveAsync(Samples.User.OrganizationIds[0], Ct).Returns(true);
+        _organizations.IsActiveAsync(Samples.User.OrganizationRoles[0].OrganizationId, Ct).Returns(true);
         Answer.IsCreated(Id, await handler.Handle(Samples.User, Ct));
-    }
-
-    [Fact]
-    public async Task SetUserMembershipsCommandHandler_assigns_active_organizations_only()
-    {
-        var assigner = Substitute.For<IUserMembershipAssigner>();
-        var (handler, command) = (new SetUserMembershipsCommandHandler(assigner, _organizations), new SetUserMembershipsCommand(Id, [OtherId]));
-        await Assert.ThrowsAsync<NotFoundException>(() => handler.Handle(command, Ct));
-        await assigner.DidNotReceiveWithAnyArgs().SetAsync(default, default!, default);
-
-        _organizations.IsActiveAsync(OtherId, Ct).Returns(true);
-        Answer.IsDone(await handler.Handle(command, Ct));
-        await assigner.Received(1).SetAsync(Id, command.OrganizationIds, Ct);
     }
 
     [Fact]
     public async Task SetUserRolesCommandHandler_replaces_the_roles_and_ends_sessions_that_carry_the_old_ones()
     {
-        var (assigner, sessions) = (Substitute.For<IUserRoleAssigner>(), Substitute.For<ISessionTerminator>());
-        var command = new SetUserRolesCommand(Id, ["Finance"]);
-        Answer.IsDone(await new SetUserRolesCommandHandler(assigner, sessions).Handle(command, Ct));
-        await assigner.Received(1).SetAsync(Id, command.Roles, Ct);
+        var (roles, places, sessions) = (Substitute.For<IUserRoleAssigner>(), Substitute.For<IOrganizationRoleAssigner>(), Substitute.For<ISessionTerminator>());
+        var (handler, command) = (new SetUserRolesCommandHandler(roles, places, _organizations, sessions), new SetUserRolesCommand(Id, ["Owner"], [new(OtherId, ["Finance"])]));
+        await Assert.ThrowsAsync<NotFoundException>(() => handler.Handle(command, Ct));
+        await roles.DidNotReceiveWithAnyArgs().SetAsync(default, default!, default);
+        await places.DidNotReceiveWithAnyArgs().SetAsync(default, default!, default);
+
+        _organizations.IsActiveAsync(OtherId, Ct).Returns(true);
+        Answer.IsDone(await handler.Handle(command, Ct));
+        await roles.Received(1).SetAsync(Id, command.Roles, Ct);
+        await places.Received(1).SetAsync(Id, command.OrganizationRoles, Ct);
         await sessions.Received(1).TerminateAllAsync(Id, SessionTerminationReason.SecurityRevocation, null, Ct);
     }
 

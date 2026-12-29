@@ -1,6 +1,6 @@
 "use client";
 
-import { usePermission } from "@bs/auth/client";
+import { usePermissionIn } from "@bs/auth/client";
 import { useLocale } from "@bs/localization";
 import { useRouter } from "next/navigation";
 import { ConfirmButton } from "@/shared/confirm-button";
@@ -20,8 +20,8 @@ export function UnitDetailsPage({ id }: { id: string }) {
   const { format } = useLocale();
   const router = useRouter();
   const remove = useDeleteUnit(id);
-  const canEdit = usePermission(permissions.units.edit);
-  const canDelete = usePermission(permissions.units.delete);
+  const canEdit = usePermissionIn(permissions.units.edit);
+  const canDelete = usePermissionIn(permissions.units.delete);
   return (
     <QueryView query={useUnit(id)}>
       {(unit) => (
@@ -32,8 +32,8 @@ export function UnitDetailsPage({ id }: { id: string }) {
             subtitle={format.text(unit.location?.property)}
             actions={
               <>
-                {canEdit && <LinkButton href={`/units/${id}/edit`} icon="edit">{t("common.edit")}</LinkButton>}
-                {canDelete && (
+                {canEdit(unit.operatorOrganizationId) && <LinkButton href={`/units/${id}/edit`} icon="edit">{t("common.edit")}</LinkButton>}
+                {canDelete(unit.operatorOrganizationId) && (
                   <ConfirmButton
                     label={t("common.delete")}
                     question={t("units.confirmDelete")}

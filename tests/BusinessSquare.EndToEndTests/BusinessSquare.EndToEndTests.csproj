@@ -18,5 +18,6 @@
     <Compile Include="../BusinessSquare.IntegrationTests/ApiResult.cs" Link="Shared/ApiResult.cs" />
     <Compile Include="../BusinessSquare.IntegrationTests/ApiDescription.cs" Link="Shared/ApiDescription.cs" />
     <Compile Include="../BusinessSquare.IntegrationTests/CallLog.cs" Link="Shared/CallLog.cs" />
+    <Compile Include="../BusinessSquare.IntegrationTests/RoleChoice.cs" Link="Shared/RoleChoice.cs" />
   </ItemGroup>
 </Project>

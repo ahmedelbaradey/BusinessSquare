@@ -1,5 +1,5 @@
 import type { Schemas } from "@bs/api-client";
-import { usePermission } from "@bs/auth/client";
+import { usePermissionIn } from "@bs/auth/client";
 import { Card, DataTable, EmptyState } from "@bs/ui";
 import { DialogButton } from "@/shared/dialog-button";
 import { permissions } from "@/shared/permissions";
@@ -9,7 +9,7 @@ import { RemoveMemberButton } from "./remove-member-button";
 
 export function MembersCard({ tenant }: { tenant: Schemas["TenantDetailsDto"] }) {
   const t = useText();
-  const canManage = usePermission(permissions.tenants.manage);
+  const canManage = usePermissionIn(permissions.tenants.manage)(tenant.servicingOrganizationId);
   return (
     <Card
       icon="users"

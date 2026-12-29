@@ -8,4 +8,6 @@ public static class RoleErrorCodes
     public const string SuperAdminIsFixed = "role.super_admin_is_fixed";
     public const string SystemRole = "role.system_role";
     public const string InUse = "role.in_use";
+    public const string NeedsOrganization = "role.needs_organization";
+    public const string BelongsToNoOrganization = "role.belongs_to_no_organization";
 }

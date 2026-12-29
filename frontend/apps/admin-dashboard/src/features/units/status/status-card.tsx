@@ -1,5 +1,5 @@
 import type { Schemas } from "@bs/api-client";
-import { usePermission } from "@bs/auth/client";
+import { usePermissionIn } from "@bs/auth/client";
 import { Alert, Card } from "@bs/ui";
 import { permissions } from "@/shared/permissions";
 import { useErrorText } from "@/shared/use-error-text";
@@ -14,7 +14,7 @@ import { useChangePhysicalStatus } from "./use-change-physical-status";
 export function StatusCard({ unit }: { unit: Schemas["UnitDto"] }) {
   const t = useText();
   const errorText = useErrorText();
-  const canEdit = usePermission(permissions.units.edit);
+  const canEdit = usePermissionIn(permissions.units.edit)(unit.operatorOrganizationId);
   const physical = useChangePhysicalStatus(unit.id);
   const availability = useChangeAvailability(unit.id);
   const commercial = useChangeCommercialStatus(unit.id);

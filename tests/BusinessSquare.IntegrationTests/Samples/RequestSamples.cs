@@ -40,11 +40,10 @@ public static class RequestSamples
             ["POST users"] = new
             {
                 fullName = "Sara", email = $"{code}@test.local", phoneNumber = "0100", preferredLanguage = "ar", password = ApiFactory.Password,
-                roles = new[] { "Finance" }, organizationIds = new[] { w.Company }
+                roles = Array.Empty<string>(), organizationRoles = RoleChoice.In("Finance", w.Company)
             },
             ["PUT users/{id}"] = new { fullName = "Sara", phoneNumber = "0100", preferredLanguage = "ar" },
-            ["PUT users/{id}/roles"] = new { roles = new[] { "Finance" } },
-            ["PUT users/{id}/memberships"] = new { organizationIds = new[] { w.Company } },
+            ["PUT users/{id}/roles"] = RoleChoice.Only("Finance", w.Company),
             ["PUT users/{id}/status"] = new { status = "Active", reason = "Back from leave" },
             ["POST roles"] = new { name = code, permissions = new[] { "Units.View" } },
             ["PUT roles/{id}/permissions"] = new { permissions = new[] { "Units.View" } },

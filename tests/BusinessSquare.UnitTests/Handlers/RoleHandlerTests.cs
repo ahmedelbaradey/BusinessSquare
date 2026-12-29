@@ -22,7 +22,7 @@ public class RoleHandlerTests
     public async Task ListRolesQueryHandler_returns_the_roles()
     {
         var reader = Substitute.For<IRoleReader>();
-        RoleDto[] roles = [new(Id, "Finance", true, Granted)];
+        RoleDto[] roles = [new(Id, "Finance", true, true, Granted)];
         reader.ListAsync(Ct).Returns(roles);
         Assert.Same(roles, (await new ListRolesQueryHandler(reader).Handle(new ListRolesQuery(), Ct)).Data);
     }

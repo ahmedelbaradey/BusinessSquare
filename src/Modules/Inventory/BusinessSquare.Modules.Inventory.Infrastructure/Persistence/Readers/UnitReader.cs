@@ -35,7 +35,8 @@ internal sealed class UnitReader(InventoryDbContext db) : IUnitReader
 
     public async Task<UnitDto> GetAsync(Guid id, CancellationToken ct) =>
         await db.Units.AsNoTracking().Where(x => x.Id == id).Select(x => new UnitDto(
-            x.Id, x.Code, x.Type, x.AreaSqm, x.Capacity, x.NameAr, x.NameEn, x.DescriptionAr, x.DescriptionEn, x.PropertyId, x.BuildingId, x.FloorId, null,
+            x.Id, x.Code, x.Type, x.AreaSqm, x.Capacity, x.NameAr, x.NameEn, x.DescriptionAr, x.DescriptionEn,
+            x.OperatorOrganizationId, x.PropertyId, x.BuildingId, x.FloorId, null,
             x.PhysicalStatus, x.AvailabilityStatus, x.CommercialStatus, x.PublicationStatus, null,
             x.Media.OrderBy(m => m.CreatedAt).Select(m => new UnitMediaDto(m.Id, m.Kind, m.FileName, m.ContentType, m.SizeBytes)).ToList(),
             x.CreatedAt, x.UpdatedAt, x.Version)).SingleOrDefaultAsync(ct)

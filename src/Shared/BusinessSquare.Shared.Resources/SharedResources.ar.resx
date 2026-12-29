@@ -27,6 +27,8 @@
   <data name="role.super_admin_is_fixed" xml:space="preserve"><value>دور المدير العام يملك جميع الصلاحيات دائمًا.</value></data>
   <data name="role.system_role" xml:space="preserve"><value>لا يمكن حذف أدوار النظام.</value></data>
   <data name="role.in_use" xml:space="preserve"><value>هذا الدور مسند إلى مستخدمين.</value></data>
+  <data name="role.needs_organization" xml:space="preserve"><value>هذا الدور يُسند في شركة أو فرع. اختر المكان.</value></data>
+  <data name="role.belongs_to_no_organization" xml:space="preserve"><value>هذا الدور لا يُسند في شركة أو فرع.</value></data>
   <data name="organization.not_found" xml:space="preserve"><value>المؤسسة غير موجودة.</value></data>
   <data name="organization.branch_parent_must_be_company" xml:space="preserve"><value>يجب أن يتبع الفرع شركة تشغيل.</value></data>
   <data name="organization.only_super_admin_creates_companies" xml:space="preserve"><value>يمكن للمدير العام فقط إنشاء شركة تشغيل.</value></data>
@@ -96,4 +98,5 @@
   <data name="validation.file_size" xml:space="preserve"><value>يجب ألا يكون الملف فارغًا أو أكبر من 10 ميجابايت.</value></data>
   <data name="validation.ends_before_start" xml:space="preserve"><value>لا يمكن أن يسبق تاريخ النهاية تاريخ البداية.</value></data>
   <data name="validation.both_coordinates" xml:space="preserve"><value>أدخل خط العرض وخط الطول معًا، أو اتركهما فارغين.</value></data>
+  <data name="validation.organization_listed_twice" xml:space="preserve"><value>يمكن إدراج كل شركة أو فرع مرة واحدة فقط.</value></data>
 </root>

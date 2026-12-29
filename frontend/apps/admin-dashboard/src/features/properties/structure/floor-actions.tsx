@@ -1,5 +1,5 @@
 import type { Schemas } from "@bs/api-client";
-import { usePermission } from "@bs/auth/client";
+import { usePermissionIn } from "@bs/auth/client";
 import { ConfirmButton } from "@/shared/confirm-button";
 import { DialogButton } from "@/shared/dialog-button";
 import { LinkButton } from "@/shared/link-button";
@@ -8,13 +8,14 @@ import { useText } from "@/shared/use-text";
 import { EditFloorForm } from "./edit-floor-form";
 import { useDeleteFloor } from "./use-delete-floor";
 
-type Props = { propertyId: string; floor: Schemas["FloorDto"] };
+type Props = { property: Schemas["PropertyDto"]; floor: Schemas["FloorDto"] };
 
-export function FloorActions({ propertyId, floor }: Props) {
+export function FloorActions({ property, floor }: Props) {
   const t = useText();
+  const { id: propertyId, operatorOrganizationId } = property;
   const remove = useDeleteFloor(propertyId, floor.id);
-  const canEdit = usePermission(permissions.properties.edit);
-  const canAddUnits = usePermission(permissions.units.create);
+  const canEdit = usePermissionIn(permissions.properties.edit)(operatorOrganizationId);
+  const canAddUnits = usePermissionIn(permissions.units.create)(operatorOrganizationId);
   return (
     <div className="actions">
       {canAddUnits && (

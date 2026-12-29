@@ -1,5 +1,5 @@
 import type { Schemas } from "@bs/api-client";
-import { usePermission } from "@bs/auth/client";
+import { usePermissionIn } from "@bs/auth/client";
 import { Card, EmptyState } from "@bs/ui";
 import { permissions } from "@/shared/permissions";
 import { useText } from "@/shared/use-text";
@@ -8,7 +8,7 @@ import { UploadButton } from "./upload-button";
 
 export function MediaCard({ unit }: { unit: Schemas["UnitDto"] }) {
   const t = useText();
-  const canEdit = usePermission(permissions.units.edit);
+  const canEdit = usePermissionIn(permissions.units.edit)(unit.operatorOrganizationId);
   return (
     <Card
       icon="camera"
@@ -27,7 +27,7 @@ export function MediaCard({ unit }: { unit: Schemas["UnitDto"] }) {
       ) : (
         <ul className="media-grid">
           {unit.media.map((x) => (
-            <MediaItem key={x.id} unitId={unit.id} media={x} />
+            <MediaItem key={x.id} unitId={unit.id} media={x} canEdit={canEdit} />
           ))}
         </ul>
       )}

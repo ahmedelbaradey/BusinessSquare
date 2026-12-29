@@ -2,7 +2,6 @@ using BusinessSquare.BuildingBlocks.Application;
 using BusinessSquare.BuildingBlocks.Infrastructure.Web;
 using BusinessSquare.Modules.Identity.Api.Requests;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.CreateUser;
-using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserMemberships;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserRoles;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserStatus;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.UpdateUser;
@@ -37,14 +36,10 @@ public sealed class UsersController : ApiControllerBase
     public Task<ActionResult<BaseResponse<bool>>> Update(Guid id, UpdateUserRequest request) =>
         Send(new UpdateUserCommand(id, request.FullName, request.PhoneNumber, request.PreferredLanguage));
 
-    [EndpointSummary("Replace a user's roles")]
+    [EndpointSummary("Replace a user's roles in companies and branches")]
     [HttpPut("{id:guid}/roles")]
-    public Task<ActionResult<BaseResponse<bool>>> SetRoles(Guid id, SetRolesRequest request) => Send(new SetUserRolesCommand(id, request.Roles));
-
-    [EndpointSummary("Replace the organizations a user works for")]
-    [HttpPut("{id:guid}/memberships")]
-    public Task<ActionResult<BaseResponse<bool>>> SetMemberships(Guid id, SetMembershipsRequest request) =>
-        Send(new SetUserMembershipsCommand(id, request.OrganizationIds));
+    public Task<ActionResult<BaseResponse<bool>>> SetRoles(Guid id, SetRolesRequest request) =>
+        Send(new SetUserRolesCommand(id, request.Roles, request.OrganizationRoles));
 
     [EndpointSummary("Suspend or reactivate a user")]
     [HttpPut("{id:guid}/status")]

@@ -21,9 +21,13 @@ async function trySignIn(page: Page, email: string, secret: string) {
   await page.getByRole("button", { name: "Sign in" }).click();
 }
 
-async function newUser(page: Page, role: string, organizationIds: string[] = []) {
+type Hiring = { roles?: string[]; places?: Record<string, string[]> };
+
+/** Someone with roles in companies and branches (`places`, by id), or with roles that belong to none. */
+async function newUser(page: Page, { roles = [], places = {} }: Hiring) {
   const [email, fullName] = [`${unique("user").toLowerCase()}@e2e.local`, unique("Person")];
-  const id = await create(page, "users", { fullName, email, preferredLanguage: "en", password, roles: [role], organizationIds });
+  const organizationRoles = Object.entries(places).map(([organizationId, held]) => ({ organizationId, roles: held }));
+  const id = await create(page, "users", { fullName, email, preferredLanguage: "en", password, roles, organizationRoles });
   return { id, email, fullName };
 }
 
@@ -51,10 +55,14 @@ test("a super admin makes a role, hires someone for it, and lets them go", async
   await page.getByLabel("Full name").fill(person);
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("First password").fill("weak");
-  await page.getByLabel(company).check();
   await save(page);
-  await expect(page.getByRole("group", { name: "Roles" }).getByRole("alert")).toBeVisible();
-  await page.getByLabel(role).check();
+  await expect(page.getByText("Choose at least one role.")).toBeVisible();
+  await page.getByLabel("Add a company or branch").selectOption({ label: company });
+  await save(page);
+  const place = page.getByRole("group", { name: company });
+  await expect(place.getByRole("alert")).toBeVisible();
+  await expect(place.getByLabel("Super admin")).toHaveCount(0);
+  await place.getByLabel(role).check();
   await save(page);
   await expect(page.locator("form > [role=alert]")).toContainText("at least 10 characters");
   await page.getByLabel("First password").fill(password);
@@ -91,7 +99,7 @@ test("a super admin makes a role, hires someone for it, and lets them go", async
 test("a user is edited, promoted and moved to another company", async ({ page, browser }) => {
   await signIn(page);
   const [first, second] = [await newCompany(page), await newCompany(page)];
-  const user = await newUser(page, "Finance", [first.id]);
+  const user = await newUser(page, { places: { [first.id]: ["Finance"] } });
   const theirs = await signInAs(browser, user.email);
 
   await page.goto(`/users/${user.id}`);
@@ -103,31 +111,57 @@ test("a user is edited, promoted and moved to another company", async ({ page, b
   await expect(page.getByText("0100200300")).toBeVisible();
 
   const dialog = page.getByRole("dialog");
-  await page.getByRole("button", { name: "Change organizations" }).click();
-  await expect(dialog.getByLabel(first.name)).toBeChecked();
-  await dialog.getByLabel(first.name).uncheck();
-  await dialog.getByLabel(second.name).check();
+  await page.getByRole("button", { name: "Change roles" }).click();
+  await expect(dialog.getByRole("group", { name: first.name }).getByLabel("Finance")).toBeChecked();
+  await dialog.getByRole("button", { name: `Remove ${first.name}` }).click();
+  await dialog.getByLabel("Add a company or branch").selectOption({ label: second.name });
+  await dialog.getByRole("group", { name: second.name }).getByLabel("Branch manager").check();
+  await dialog.getByRole("group", { name: second.name }).getByLabel("Operations").check();
   await dialog.getByRole("button", { name: "Save" }).click();
   await expect(dialog).toHaveCount(0); // Saved. Until then the dialog shows the same names.
-  await expect(page.getByText(second.name)).toBeVisible();
-  await theirs.goto("/organizations");
-  await expect(theirs.getByText(second.name)).toBeVisible();
-  await expect(theirs.getByText(first.name)).toHaveCount(0);
+  await expect(page.getByRole("main").getByText("Branch manager, Operations")).toBeVisible();
+  await expect(page.getByRole("main").getByText(first.name)).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Change roles" }).click();
-  await dialog.getByLabel("Finance").uncheck();
-  await dialog.getByLabel("Branch manager").check();
-  await dialog.getByRole("button", { name: "Save" }).click();
-  await expect(dialog).toHaveCount(0);
-  await expect(page.getByRole("main").getByText("Branch manager")).toBeVisible();
   await theirs.goto("/units");
   await expect(theirs).toHaveURL(/sign-in/);
+  const moved = await signInAs(browser, user.email);
+  await moved.goto("/organizations");
+  await expect(moved.getByText(second.name)).toBeVisible();
+  await expect(moved.getByText(first.name)).toHaveCount(0);
+});
+
+test("someone manages one branch and only looks at another", async ({ page, browser }) => {
+  await signIn(page);
+  const company = await newCompany(page);
+  const branch = async (nameEn: string) => create(page, "organizations", { code: unique("BR"), nameAr: "فرع", nameEn, parentOrganizationId: company.id });
+  const property = async (operatorOrganizationId: string, nameEn: string) => {
+    const details = { nameAr: "برج", nameEn, governorate: "Cairo", city: "Cairo", addressAr: "شارع", addressEn: "Street" };
+    return create(page, "properties", { operatorOrganizationId, code: unique("P"), operatingModel: "CompanyOwned", details });
+  };
+  const [cairo, giza] = [unique("Cairo"), unique("Giza")];
+  const [cairoId, gizaId] = [await branch(cairo), await branch(giza)];
+  const [cairoTower, gizaTower] = [await property(cairoId, "Cairo Tower"), await property(gizaId, "Giza Tower")];
+  const user = await newUser(page, { places: { [cairoId]: ["BranchManager"], [gizaId]: ["Finance"] } });
+
+  const theirs = await signInAs(browser, user.email);
+  const main = theirs.getByRole("main");
+  await theirs.goto(`/properties/${cairoTower}`);
+  await expect(main.getByRole("link", { name: "Edit" })).toBeVisible();
+  await theirs.goto(`/properties/${gizaTower}`);
+  await expect(theirs.getByRole("heading", { name: "Giza Tower" })).toBeVisible();
+  await expect(main.getByRole("link", { name: "Edit" })).toHaveCount(0);
+  await expect(main.getByRole("button", { name: "Add building" })).toHaveCount(0);
+
+  await theirs.goto("/tenants/new");
+  const servedBy = theirs.getByLabel("Served by");
+  await expect(servedBy.getByRole("option", { name: cairo })).toBeAttached();
+  await expect(servedBy.getByRole("option", { name: giza })).toHaveCount(0);
 });
 
 test("a tenant is registered, gets a member and is suspended", async ({ page, browser }) => {
   await signIn(page);
   const company = await newCompany(page);
-  const [member, clerk] = [await newUser(page, "TenantEmployee"), await newUser(page, "Finance", [company.id])];
+  const [member, clerk] = [await newUser(page, { roles: ["TenantEmployee"] }), await newUser(page, { places: { [company.id]: ["Finance"] } })];
   const tenant = unique("Startup");
 
   await page.goto("/tenants");
@@ -169,7 +203,7 @@ test("a tenant is registered, gets a member and is suspended", async ({ page, br
 
 test("someone replaces the password they were given", async ({ page, browser }) => {
   await signIn(page);
-  const user = await newUser(page, "Finance");
+  const user = await newUser(page, { places: { [(await newCompany(page)).id]: ["Finance"] } });
   const [desk, phone] = [await signInAs(browser, user.email), await signInAs(browser, user.email)];
   const next = "My-0wn-Passw0rd";
 

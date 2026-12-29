@@ -4,9 +4,9 @@ import { DataTable } from "@bs/ui";
 import { useText } from "@/shared/use-text";
 import { FloorActions } from "./floor-actions";
 
-type Props = { propertyId: string; floors: Schemas["FloorDto"][]; caption: string };
+type Props = { property: Schemas["PropertyDto"]; floors: Schemas["FloorDto"][]; caption: string };
 
-export function FloorTable({ propertyId, floors, caption }: Props) {
+export function FloorTable({ property, floors, caption }: Props) {
   const t = useText();
   const { format } = useLocale();
   return (
@@ -17,7 +17,7 @@ export function FloorTable({ propertyId, floors, caption }: Props) {
       columns={[
         { header: t("structure.floorNumber"), icon: "floor", keepsHeading: true, cell: (x) => format.number(x.number) },
         { header: t("structure.grossArea"), icon: "size", cell: (x) => (x.grossAreaSqm === null ? "—" : format.number(x.grossAreaSqm)) },
-        { header: t("common.actions"), cell: (x) => <FloorActions propertyId={propertyId} floor={x} /> },
+        { header: t("common.actions"), cell: (x) => <FloorActions property={property} floor={x} /> },
       ]}
     />
   );

@@ -23,12 +23,18 @@ internal sealed class UserReader(IdentityModuleDbContext db) : IUserReader
         }
         return await source.OrderBy(x => x.FullName).ThenBy(x => x.Id).Select(x => new UserDto(
             x.Id, x.FullName, x.Email!, x.PhoneNumber, x.PreferredLanguage, x.AccountStatus,
-            x.UserRoles.Select(r => r.Role.Name!).ToList(), x.Memberships.Select(m => m.OrganizationId).ToList(), x.CreatedAt)).ToPageAsync(query, ct);
+            db.Roles.Where(r => x.UserRoles.Any(u => u.RoleId == r.Id) || x.OrganizationRoles.Any(o => o.RoleId == r.Id)).OrderBy(r => r.Name).Select(r => r.Name!).ToList(),
+            x.CreatedAt)).ToPageAsync(query, ct);
     }
 
-    public async Task<UserDetailsDto> GetAsync(Guid id, CancellationToken ct) =>
-        await db.Users.AsNoTracking().Where(x => x.Id == id).Select(x => new UserDetailsDto(
-            x.Id, x.FullName, x.Email!, x.PhoneNumber, x.PreferredLanguage, x.AccountStatus, x.LastStatusReason,
-            x.UserRoles.Select(r => r.Role.Name!).ToList(), x.Memberships.Select(m => new UserOrganizationDto(m.OrganizationId, null)).ToList(), x.CreatedAt))
-            .SingleOrDefaultAsync(ct) ?? throw new NotFoundException(UserErrorCodes.NotFound);
+    public async Task<UserDetailsDto> GetAsync(Guid id, CancellationToken ct)
+    {
+        var user = await db.Users.AsNoTracking().Include(x => x.UserRoles).ThenInclude(x => x.Role).Include(x => x.OrganizationRoles).ThenInclude(x => x.Role)
+            .SingleOrDefaultAsync(x => x.Id == id, ct) ?? throw new NotFoundException(UserErrorCodes.NotFound);
+        var organizationRoles = user.OrganizationRoles.GroupBy(x => x.OrganizationId, x => x.Role.Name!)
+            .Select(x => new OrganizationRolesDto(x.Key, null, [.. x.Order()]));
+        return new UserDetailsDto(
+            user.Id, user.FullName, user.Email!, user.PhoneNumber, user.PreferredLanguage, user.AccountStatus, user.LastStatusReason,
+            [.. user.UserRoles.Select(x => x.Role.Name!).Order()], [.. organizationRoles], user.CreatedAt);
+    }
 }

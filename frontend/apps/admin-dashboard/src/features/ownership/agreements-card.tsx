@@ -1,5 +1,5 @@
 import type { Schemas } from "@bs/api-client";
-import { usePermission } from "@bs/auth/client";
+import { usePermissionIn } from "@bs/auth/client";
 import { useLocale } from "@bs/localization";
 import { Badge, Card, DataTable, EmptyState } from "@bs/ui";
 import { DialogButton } from "@/shared/dialog-button";
@@ -15,7 +15,7 @@ import { useAgreements } from "./use-agreements";
 export function AgreementsCard({ property }: { property: Schemas["PropertyDto"] }) {
   const t = useText();
   const { format } = useLocale();
-  const canManage = usePermission(permissions.agreements.manage);
+  const canManage = usePermissionIn(permissions.agreements.manage)(property.operatorOrganizationId);
   const query = useAgreements(property.id);
   const type = property.operatingModel;
   if (type === "CompanyOwned") return null;

@@ -25,6 +25,7 @@ builder.Services.AddTenancyModule();
 builder.Services.AddPropertyModule();
 builder.Services.AddInventoryModule();
 builder.Services.AddOwnershipModule();
+builder.Services.AddScoped<OrganizationScopeResolver>();
 builder.Services.AddMediatR(options => options.RegisterServicesFromAssemblyContaining<DashboardController>());
 builder.Services.AddErrorHandling().AddLocalizedValidation();
 builder.Services.AddApiJson().AddMalformedRequestResponses().AddApiLocalization().AddAuthRateLimiting().AddTrustedProxies(builder.Configuration);

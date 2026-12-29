@@ -12,10 +12,10 @@ internal sealed class AccountProfileReader(IdentityModuleDbContext db, UserGrant
 {
     public async Task<MeResponse> GetAsync(Guid userId, CancellationToken ct)
     {
-        var user = await db.Users.AsNoTracking().Include(x => x.Memberships).SingleOrDefaultAsync(x => x.Id == userId, ct)
+        var user = await db.Users.AsNoTracking().SingleOrDefaultAsync(x => x.Id == userId, ct)
             ?? throw new NotFoundException(UserErrorCodes.NotFound);
         var (roles, permissions) = await grants.GetAsync(userId, ct);
         return new MeResponse(user.Id, user.FullName, user.Email!, user.PreferredLanguage, roles.Contains(SystemRoles.SuperAdmin),
-            roles, permissions, user.Memberships.Select(x => x.OrganizationId).ToList());
+            roles, permissions, await grants.GetByOrganizationAsync(userId, ct));
     }
 }

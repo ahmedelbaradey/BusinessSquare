@@ -1,5 +1,5 @@
 import type { Schemas } from "@bs/api-client";
-import { usePermission } from "@bs/auth/client";
+import { usePermissionIn } from "@bs/auth/client";
 import { Alert, Badge, Button } from "@bs/ui";
 import { permissions } from "@/shared/permissions";
 import { useErrorText } from "@/shared/use-error-text";
@@ -11,7 +11,7 @@ import { useUnpublishUnit } from "./use-unpublish-unit";
 export function PublicationRow({ unit }: { unit: Schemas["UnitDto"] }) {
   const t = useText();
   const errorText = useErrorText();
-  const canPublish = usePermission(permissions.units.publish);
+  const canPublish = usePermissionIn(permissions.units.publish)(unit.operatorOrganizationId);
   const publish = usePublishUnit(unit.id);
   const unpublish = useUnpublishUnit(unit.id);
   const isPublished = unit.publicationStatus === "Published";

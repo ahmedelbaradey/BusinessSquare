@@ -72,7 +72,8 @@ public class SessionTests(ApiFactory api) : IClassFixture<ApiFactory>
     {
         var (user, _, _) = await api.NewUserAsync("Finance");
         Assert.Equal("auth.weak_password", (await user.PostAsync("auth/change-password", new { currentPassword = ApiFactory.Password, newPassword = password })).Code);
-        var created = await api.Admin.PostAsync("users", new { fullName = "x", email = $"{api.Unique("weak")}@test.local", preferredLanguage = "en", password, roles = new[] { "Finance" }, organizationIds = Array.Empty<Guid>() });
+        var created = await api.Admin.PostAsync("users", new { fullName = "x", email = $"{api.Unique("weak")}@test.local", preferredLanguage = "en", password,
+            roles = Array.Empty<string>(), organizationRoles = RoleChoice.In("Finance", await api.NewCompanyAsync()) });
         Assert.Equal("auth.weak_password", created.Code);
     }
 
@@ -81,7 +82,8 @@ public class SessionTests(ApiFactory api) : IClassFixture<ApiFactory>
     {
         var (_, _, email) = await api.NewUserAsync("Finance");
         Assert.Equal(200, (await api.Anonymous().PostAsync("auth/sign-in", new { email = email.ToUpperInvariant(), password = ApiFactory.Password })).Status);
-        var again = await api.Admin.PostAsync("users", new { fullName = "x", email = email.ToUpperInvariant(), preferredLanguage = "en", password = ApiFactory.Password, roles = new[] { "Finance" }, organizationIds = Array.Empty<Guid>() });
+        var again = await api.Admin.PostAsync("users", new { fullName = "x", email = email.ToUpperInvariant(), preferredLanguage = "en", password = ApiFactory.Password,
+            roles = Array.Empty<string>(), organizationRoles = RoleChoice.In("Finance", await api.NewCompanyAsync()) });
         Assert.Equal((409, "user.duplicate_email"), (again.Status, again.Code));
     }
 

@@ -1,18 +1,17 @@
 import type { Schemas } from "@bs/api-client";
 import { Card, Field, Input, Select } from "@bs/ui";
-import { OrganizationPicker } from "@/features/organizations/organization-picker";
-import { RolePicker } from "@/features/roles/role-picker";
 import { FormActions } from "@/shared/form-actions";
 import { useApiForm } from "@/shared/use-api-form";
 import { useRules } from "@/shared/use-rules";
 import { useText } from "@/shared/use-text";
+import { RoleFields } from "./role-fields";
 
 const languages = ["ar", "en"] as const;
 
 export type UserValues = Schemas["CreateUserCommand"];
 type Props = { existing?: Schemas["UserDetailsDto"]; onSave: (values: UserValues) => Promise<unknown>; onCancel: () => void };
 
-/** Roles, organizations and status of an existing user are changed on the user's page, one at a time. */
+/** Roles and status of an existing user are changed on the user's page, one at a time. */
 export function UserForm({ existing, onSave, onCancel }: Props) {
   const t = useText();
   const rules = useRules();
@@ -24,7 +23,7 @@ export function UserForm({ existing, onSave, onCancel }: Props) {
       preferredLanguage: existing?.preferredLanguage ?? "ar",
       password: "",
       roles: [],
-      organizationIds: [],
+      organizationRoles: [],
     },
     onSave,
   );
@@ -54,10 +53,14 @@ export function UserForm({ existing, onSave, onCancel }: Props) {
           )}
         </div>
         {!existing && (
-          <>
-            <RolePicker value={form.watch("roles")} onChange={(x) => form.setValue("roles", x)} error={form.errorOf("roles")} />
-            <OrganizationPicker value={form.watch("organizationIds")} onChange={(x) => form.setValue("organizationIds", x)} error={form.errorOf("organizationIds")} />
-          </>
+          <RoleFields
+            value={{ roles: form.watch("roles"), organizationRoles: form.watch("organizationRoles") }}
+            onChange={(x) => {
+              form.setValue("roles", x.roles);
+              form.setValue("organizationRoles", x.organizationRoles);
+            }}
+            errorOf={form.errorOf}
+          />
         )}
         <FormActions error={form.formError} busy={form.busy} onCancel={onCancel} />
       </form>

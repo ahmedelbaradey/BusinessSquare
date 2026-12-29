@@ -5,29 +5,19 @@ using BusinessSquare.Shared.Contracts;
 namespace BusinessSquare.Api.Middleware;
 
 /// <summary>
-/// Works out which organizations and tenants the signed-in user may see, from the database, on every request.
-/// Removing a membership therefore takes effect on the next request, whatever the token says.
+/// Works out which organizations' and tenants' records the signed-in user may reach with this request, from the database, every time.
+/// Taking a role away therefore takes effect on the next request, whatever the token says.
 /// </summary>
 internal sealed class AccessScopeMiddleware(RequestDelegate next)
 {
     public async Task InvokeAsync(
-        HttpContext context, AccessScope scope, ICurrentUserService currentUser, IUserDirectory users,
-        IOrganizationDirectory organizations, ITenantMembershipDirectory tenants)
+        HttpContext context, AccessScope scope, ICurrentUserService currentUser, OrganizationScopeResolver organizations, ITenantMembershipDirectory tenants)
     {
         if (context.User.Identity?.IsAuthenticated == true && currentUser.UserId is { } userId)
         {
-            if (currentUser.IsInRole(SystemRoles.SuperAdmin))
-            {
-                scope.GrantUnrestricted();
-            }
-            else
-            {
-                var ct = context.RequestAborted;
-                var memberships = await users.GetOrganizationMembershipsAsync(userId, ct);
-                scope.Grant(
-                    memberships.Count == 0 ? [] : await organizations.ExpandToBranchesAsync(memberships, ct),
-                    await tenants.GetTenantMembershipsAsync(userId, ct));
-            }
+            var ct = context.RequestAborted;
+            if (currentUser.IsInRole(SystemRoles.SuperAdmin)) scope.GrantUnrestricted();
+            else scope.Grant(await organizations.ResolveAsync(userId, context.GetEndpoint(), ct), await tenants.GetTenantMembershipsAsync(userId, ct));
         }
         await next(context);
     }

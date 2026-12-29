@@ -35,7 +35,8 @@ public abstract class Journey(TestedSystem system, ITestOutputHelper output)
     protected async Task<Employee> HireAsync(string role, params Guid[] organizations)
     {
         var (email, password) = ($"{role}.{Guid.NewGuid():N}@e2e.local".ToLowerInvariant(), $"Aa1!{Guid.NewGuid():N}");
-        var id = await Admin.CreateAsync("users", new { fullName = $"{role} {Run}", email, preferredLanguage = "ar", password, roles = new[] { role }, organizationIds = organizations });
+        var id = await Admin.CreateAsync("users", new { fullName = $"{role} {Run}", email, preferredLanguage = "ar", password,
+            roles = RoleChoice.InNone(role), organizationRoles = RoleChoice.In(role, organizations) });
         return new Employee(await system.SignInAsync(email, password), id, email, password);
     }
 

@@ -55,11 +55,12 @@ public static class DependencyInjection
         services.AddScoped<IUserCreator, UserCreator>();
         services.AddScoped<SuperAdminGuard>();
         services.AddScoped<IUserRoleAssigner, UserRoleAssigner>();
-        services.AddScoped<IUserMembershipAssigner, UserMembershipAssigner>();
+        services.AddScoped<IOrganizationRoleAssigner, OrganizationRoleAssigner>();
         services.AddScoped<IUserStatusChanger, UserStatusChanger>();
         services.AddScoped<IUserProfileEditor, UserProfileEditor>();
         services.AddScoped<IUserDirectory, UserDirectory>();
 
+        services.AddScoped<RoleFinder>();
         services.AddScoped<IRoleReader, RoleReader>();
         services.AddScoped<IRoleWriter, RoleWriter>();
 

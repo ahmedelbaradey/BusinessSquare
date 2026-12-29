@@ -8,11 +8,16 @@ namespace BusinessSquare.Modules.Organizations.Infrastructure.Services;
 internal sealed class OrganizationDirectory(OrganizationsDbContext db) : IOrganizationDirectory
 {
     // Runs while the caller's scope is still being worked out, so it must not depend on that scope.
-    public async Task<IReadOnlyList<Guid>> ExpandToBranchesAsync(IReadOnlyCollection<Guid> organizationIds, CancellationToken ct) =>
-        await db.Organizations.IgnoreQueryFilters([ModuleDbContext.ScopeFilter])
+    public async Task<ILookup<Guid, Guid>> ExpandToBranchesAsync(IReadOnlyCollection<Guid> organizationIds, CancellationToken ct)
+    {
+        var covered = await db.Organizations.IgnoreQueryFilters([ModuleDbContext.ScopeFilter])
             .Where(x => x.IsActive && (organizationIds.Contains(x.Id) || (x.ParentOrganizationId != null && organizationIds.Contains(x.ParentOrganizationId.Value))))
-            .Select(x => x.Id)
+            .Select(x => new { x.Id, x.ParentOrganizationId })
             .ToListAsync(ct);
+        return covered
+            .SelectMany(x => new[] { x.Id, x.ParentOrganizationId }.OfType<Guid>().Where(organizationIds.Contains), (x, given) => (Given: given, x.Id))
+            .ToLookup(x => x.Given, x => x.Id);
+    }
 
     public Task<bool> IsActiveAsync(Guid organizationId, CancellationToken ct) =>
         db.Organizations.AnyAsync(x => x.Id == organizationId && x.IsActive, ct);

@@ -1,6 +1,6 @@
 "use client";
 
-import { usePermission } from "@bs/auth/client";
+import { usePermissionIn } from "@bs/auth/client";
 import { useLocale } from "@bs/localization";
 import { LinkButton } from "@/shared/link-button";
 import { permissions } from "@/shared/permissions";
@@ -14,7 +14,7 @@ import { useTenant } from "./use-tenant";
 export function TenantDetailsPage({ id }: { id: string }) {
   const t = useText();
   const { format } = useLocale();
-  const canManage = usePermission(permissions.tenants.manage);
+  const canManage = usePermissionIn(permissions.tenants.manage);
   return (
     <QueryView query={useTenant(id)}>
       {(tenant) => (
@@ -22,7 +22,7 @@ export function TenantDetailsPage({ id }: { id: string }) {
           <SectionHeader
             section="tenants"
             title={format.text({ ar: tenant.nameAr, en: tenant.nameEn })}
-            actions={canManage && <LinkButton href={`/tenants/${id}/edit`} icon="edit">{t("common.edit")}</LinkButton>}
+            actions={canManage(tenant.servicingOrganizationId) && <LinkButton href={`/tenants/${id}/edit`} icon="edit">{t("common.edit")}</LinkButton>}
           />
           <TenantSummaryCard tenant={tenant} />
           <MembersCard tenant={tenant} />
