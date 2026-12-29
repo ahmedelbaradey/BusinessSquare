@@ -16,8 +16,10 @@ internal sealed class AccessScopeMiddleware(RequestDelegate next)
         if (context.User.Identity?.IsAuthenticated == true && currentUser.UserId is { } userId)
         {
             var ct = context.RequestAborted;
-            if (currentUser.IsInRole(SystemRoles.SuperAdmin)) scope.GrantUnrestricted();
-            else scope.Grant(await organizations.ResolveAsync(userId, context.GetEndpoint(), ct), await tenants.GetTenantMembershipsAsync(userId, ct));
+            var needed = EndpointPermissions.Of(context.GetEndpoint());
+            // A super admin who also works somewhere, for example in Finance, has that role's permissions only there.
+            if (currentUser.IsInRole(SystemRoles.SuperAdmin) && needed.All(Permissions.OfSuperAdmin.Contains)) scope.GrantUnrestricted();
+            else scope.Grant(await organizations.ResolveAsync(userId, needed, ct), await tenants.GetTenantMembershipsAsync(userId, ct));
         }
         await next(context);
     }

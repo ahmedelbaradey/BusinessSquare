@@ -13,7 +13,7 @@ public class IsolationTests(ApiFactory api) : IClassFixture<ApiFactory>
         var unit = await api.NewUnitAsync(floor);
         var owner = await api.NewOwnerAsync(theirs);
         var tenant = await api.Admin.CreateAsync("tenants", new { servicingOrganizationId = theirs, nameAr = "مستأجر", nameEn = "Tenant" });
-        var (user, _, _) = await api.NewUserAsync("Management", mine);
+        var (user, _, _) = await api.NewUserAsync(ApiFactory.Everything, mine);
 
         foreach (var path in new[]
         {
@@ -42,7 +42,7 @@ public class IsolationTests(ApiFactory api) : IClassFixture<ApiFactory>
         var (_, _, theirFloor) = await api.NewFloorAsync(theirs);
         var theirOwner = await api.NewOwnerAsync(theirs);
         var myProperty = await api.NewPropertyAsync(mine);
-        var (user, _, _) = await api.NewUserAsync("Management", mine);
+        var (user, _, _) = await api.NewUserAsync(ApiFactory.Everything, mine);
         user.Http.DefaultRequestHeaders.Add("X-Tenant-Id", theirs.ToString());
         user.Http.DefaultRequestHeaders.Add("X-Organization-Id", theirs.ToString());
 
@@ -66,7 +66,7 @@ public class IsolationTests(ApiFactory api) : IClassFixture<ApiFactory>
         var northProperty = await api.NewPropertyAsync(north);
         var southProperty = await api.NewPropertyAsync(south);
 
-        var (manager, _, _) = await api.NewUserAsync("Management", company);
+        var (manager, _, _) = await api.NewUserAsync(ApiFactory.Everything, company);
         Assert.Equal(3, (await manager.GetAsync("properties")).Total);
 
         var (branch, _, _) = await api.NewUserAsync("BranchManager", north);
@@ -83,7 +83,7 @@ public class IsolationTests(ApiFactory api) : IClassFixture<ApiFactory>
         var property = await api.NewPropertyAsync(branch);
         var owner = await api.NewOwnerAsync(company);
         await api.Admin.CreateAsync($"properties/{property}/ownerships", new { ownerId = owner, sharePercentage = 100, effectiveFrom = "2026-01-01" });
-        var (user, _, _) = await api.NewUserAsync("BranchManager", branch);
+        var (user, _, _) = await api.NewUserAsync(ApiFactory.Everything, branch);
 
         Assert.Equal(1, (await user.GetAsync($"properties/{property}/ownerships")).Data.GetArrayLength());
         Assert.Equal(404, (await user.GetAsync($"owners/{owner}")).Status);
@@ -97,12 +97,15 @@ public class IsolationTests(ApiFactory api) : IClassFixture<ApiFactory>
         var (_, _, floor) = await api.NewFloorAsync(company);
         var unit = await api.NewUnitAsync(floor);
 
-        var (finance, _, _) = await api.NewUserAsync("Finance", company);
-        Assert.Equal(200, (await finance.GetAsync($"units/{unit}")).Status);
-        Assert.Equal(403, (await finance.DeleteAsync($"units/{unit}")).Status);
-        Assert.Equal(403, (await finance.PostAsync("properties", new { })).Status);
+        var (service, _, _) = await api.NewUserAsync("CustomerService", company);
+        Assert.Equal(200, (await service.GetAsync($"units/{unit}")).Status);
+        Assert.Equal(403, (await service.DeleteAsync($"units/{unit}")).Status);
+        Assert.Equal(403, (await service.PostAsync("properties", new { })).Status);
 
-        var (operations, _, _) = await api.NewUserAsync("Operations", company);
+        var (finance, _, _) = await api.NewUserAsync("Finance", company);
+        Assert.Equal(403, (await finance.GetAsync($"units/{unit}")).Status);
+
+        var (operations, _, _) = await api.NewUserAsync("OperationsManager", company);
         Assert.Equal(403, (await operations.PostAsync($"units/{unit}/publish", new { version = 1 })).Status);
 
         foreach (var role in new[] { "Owner", "TenantAdministrator", "TenantEmployee" })
@@ -114,11 +117,11 @@ public class IsolationTests(ApiFactory api) : IClassFixture<ApiFactory>
     }
 
     [Fact]
-    public async Task Only_a_super_admin_manages_users_and_roles()
+    public async Task Only_a_super_admin_changes_users_and_roles()
     {
-        var (manager, id, _) = await api.NewUserAsync("Management", await api.NewCompanyAsync());
-        Assert.Equal(403, (await manager.GetAsync("users")).Status);
-        Assert.Equal(403, (await manager.GetAsync("roles")).Status);
+        var (manager, id, _) = await api.NewUserAsync(ApiFactory.Everything, await api.NewCompanyAsync());
+        Assert.Equal(200, (await manager.GetAsync("roles")).Status);
+        Assert.Equal(403, (await manager.PostAsync("roles", new { name = api.Unique("Role"), permissions = new[] { "Units.View" } })).Status);
         Assert.Equal(403, (await manager.PutAsync($"users/{id}/roles", RoleChoice.Only("SuperAdmin"))).Status);
     }
 }

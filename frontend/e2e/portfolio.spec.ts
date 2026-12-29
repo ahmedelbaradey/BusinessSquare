@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { signIn, unique } from "./session";
+import { signIn, unique, workIn } from "./session";
 
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
 
@@ -21,6 +21,8 @@ test("from an empty system to an occupied, owned unit", async ({ page }) => {
   await page.getByLabel("Code").fill(unique("ORG"));
   await save();
   await expect(page.getByRole("link", { name: company })).toBeVisible();
+  const { items } = (await (await page.request.get(`/api/v1/organizations?search=${company}`)).json()).data;
+  await workIn(page, items[0].id);
 
   const owner = unique("Owner");
   await page.getByRole("link", { name: "Owners" }).click();

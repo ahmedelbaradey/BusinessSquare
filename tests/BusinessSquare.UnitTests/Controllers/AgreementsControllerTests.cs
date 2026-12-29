@@ -21,6 +21,6 @@ public class AgreementsControllerTests : ControllerTests<AgreementsController>
 
     [Fact]
     public Task ChangeAgreementStatus() => Sends(
-        new ChangeAgreementStatusCommand(Id, ChildId, AgreementStatus.Active, Version), Permissions.Agreements.Manage,
+        new ChangeAgreementStatusCommand(Id, ChildId, AgreementStatus.Active, Version), Permissions.Agreements.Approve,
         x => x.ChangeAgreementStatus(Id, ChildId, new ChangeAgreementStatusRequest(AgreementStatus.Active, Version)));
 }

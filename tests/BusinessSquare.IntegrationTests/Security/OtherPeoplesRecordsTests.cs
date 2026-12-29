@@ -13,7 +13,7 @@ public class OtherPeoplesRecordsTests(ApiFactory api) : IClassFixture<ApiFactory
     public async Task A_record_of_another_company_answers_exactly_like_one_that_does_not_exist()
     {
         var (theirs, missing) = (await World.CreateAsync(api), World.Missing());
-        var (stranger, _, _) = await api.NewUserAsync("Management", await api.NewCompanyAsync());
+        var (stranger, _, _) = await api.NewUserAsync(ApiFactory.Everything, await api.NewCompanyAsync());
         var before = await SnapshotAsync(theirs);
 
         Assert.True(PerRecord.Length > 30);
@@ -50,7 +50,7 @@ public class OtherPeoplesRecordsTests(ApiFactory api) : IClassFixture<ApiFactory
     public async Task A_unit_cannot_be_moved_to_another_companys_floor()
     {
         var (mine, theirs) = (await World.CreateAsync(api), await World.CreateAsync(api));
-        var (manager, _, _) = await api.NewUserAsync("Management", mine.Company);
+        var (manager, _, _) = await api.NewUserAsync(ApiFactory.Everything, mine.Company);
         var version = (await manager.GetAsync($"units/{mine.Unit}")).Version;
         var body = new { floorId = theirs.Floor, details = ApiFactory.UnitDetails(), version };
         Assert.Equal((404, "floor.not_found"), (await manager.PutAsync($"units/{mine.Unit}", body)) is var r ? (r.Status, r.Code) : default);

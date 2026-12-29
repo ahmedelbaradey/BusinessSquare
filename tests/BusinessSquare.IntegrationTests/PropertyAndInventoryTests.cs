@@ -115,7 +115,7 @@ public class PropertyAndInventoryTests(ApiFactory api) : IClassFixture<ApiFactor
         await api.MoveUnitAsync(units[0], [.. ApiFactory.MakeAvailable, .. ApiFactory.Occupy]);
         await api.MoveUnitAsync(units[1], ApiFactory.MakeAvailable);
 
-        var (user, _, _) = await api.NewUserAsync("Management", company);
+        var (user, _, _) = await api.NewUserAsync(ApiFactory.Everything, company);
         var data = (await user.GetAsync("dashboard/summary")).Data;
         int Read(string name) => data.GetProperty(name).GetInt32();
         Assert.Equal((2, 1, 3, 1, 1), (Read("totalProperties"), Read("totalBuildings"), Read("totalUnits"), Read("availableUnits"), Read("occupiedUnits")));
@@ -173,7 +173,7 @@ public class PropertyAndInventoryTests(ApiFactory api) : IClassFixture<ApiFactor
         var download = await api.Admin.Http.GetAsync($"/api/v1/{path}");
         Assert.Equal(png, await download.Content.ReadAsByteArrayAsync());
         Assert.Equal("image/png", download.Content.Headers.ContentType!.MediaType);
-        var (stranger, _, _) = await api.NewUserAsync("Management", await api.NewCompanyAsync());
+        var (stranger, _, _) = await api.NewUserAsync(ApiFactory.Everything, await api.NewCompanyAsync());
         Assert.Equal(404, (await stranger.GetAsync(path)).Status);
 
         Assert.Equal(200, (await api.Admin.DeleteAsync(path)).Status);
@@ -213,7 +213,7 @@ public class PropertyAndInventoryTests(ApiFactory api) : IClassFixture<ApiFactor
     {
         var company = await api.NewCompanyAsync();
         var (_, _, floor) = await api.NewFloorAsync(company);
-        var (user, userId, _) = await api.NewUserAsync("Management", company);
+        var (user, userId, _) = await api.NewUserAsync(ApiFactory.Everything, company);
         var unit = await user.CreateAsync("units", new { floorId = floor, code = "AUD-1", details = ApiFactory.UnitDetails() });
         var version = Version(await user.GetAsync($"units/{unit}"));
         await user.PutAsync($"units/{unit}/physical-status", new { status = "UnderFitOut", version });
@@ -232,7 +232,7 @@ public class PropertyAndInventoryTests(ApiFactory api) : IClassFixture<ApiFactor
         Assert.Equal(200, (await api.Admin.PostAsync($"tenants/{tenant}/members", body)).Status);
         Assert.Equal("tenant.already_member", (await api.Admin.PostAsync($"tenants/{tenant}/members", body)).Code);
         Assert.Equal(200, (await api.Admin.DeleteAsync($"tenants/{tenant}/members/{userId}")).Status);
-        Assert.Equal(0, (await api.Admin.GetAsync($"tenants/{tenant}")).Data.GetProperty("members").GetArrayLength());
+        Assert.Equal(0, (await api.Admin.GetAsync($"tenants/{tenant}/members")).Data.GetArrayLength());
         Assert.Equal(200, (await api.Admin.PostAsync($"tenants/{tenant}/members", body)).Status);
     }
 }

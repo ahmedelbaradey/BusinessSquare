@@ -1,3 +1,4 @@
+using BusinessSquare.Shared.Contracts;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Npgsql;
@@ -11,6 +12,9 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
     public const string AdminEmail = "admin@test.local", Password = "Test-Passw0rd!", JwtSecret = "integration-tests-signing-key-0123456789-abcdef";
 
+    /// <summary>A role with every permission, for tests that are not about who may do what.</summary>
+    public const string Everything = "Everything";
+
     private static readonly Lazy<Task<PostgreSqlContainer>> Container = new(async () =>
     {
         var container = new PostgreSqlBuilder("postgres:17-alpine").WithCommand("-c", "fsync=off", "-c", "max_connections=300").Build();
@@ -22,6 +26,8 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     private int _sequence;
     protected virtual int AuthRequestsPerMinute => 100_000;
     public string ConnectionString { get; private set; } = "";
+
+    /// <summary>The super admin, who can also do everything else in the companies made with <see cref="NewCompanyAsync"/>.</summary>
     public ApiClient Admin { get; private set; } = null!;
 
     public async Task InitializeAsync()
@@ -35,6 +41,9 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         }
         ConnectionString = new NpgsqlConnectionStringBuilder(server) { Database = database, MaxPoolSize = 20 }.ConnectionString;
         Admin = await SignInAsync(AdminEmail);
+        await Admin.CreateAsync("roles", new { name = Everything, permissions = Permissions.All });
+        await LetAdminDoEverythingInAsync(Guid.NewGuid());
+        Admin = await SignInAsync(AdminEmail); // The token lists what they may do somewhere.
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -88,7 +97,18 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         return (id, email);
     }
 
-    public Task<Guid> NewCompanyAsync() => Admin.CreateAsync("organizations", new { code = Unique("ORG"), nameAr = "شركة", nameEn = "Company" });
+    public async Task<Guid> NewCompanyAsync()
+    {
+        var company = await Admin.CreateAsync("organizations", new { code = Unique("ORG"), nameAr = "شركة", nameEn = "Company" });
+        await LetAdminDoEverythingInAsync(company);
+        return company;
+    }
+
+    /// <summary>Not through the API, which would sign the admin out every time.</summary>
+    private Task LetAdminDoEverythingInAsync(Guid organization) => ExecuteAsync($"""
+        INSERT INTO identity."OrganizationRoles" ("Id", "UserId", "OrganizationId", "RoleId", "CreatedAt")
+        SELECT gen_random_uuid(), u."Id", '{organization}', r."Id", now() FROM identity."Users" u, identity."Roles" r WHERE u."Email" = '{AdminEmail}' AND r."Name" = '{Everything}'
+        """);
 
     public Task<Guid> NewBranchAsync(Guid parent) =>
         Admin.CreateAsync("organizations", new { code = Unique("BR"), nameAr = "فرع", nameEn = "Branch", parentOrganizationId = parent });

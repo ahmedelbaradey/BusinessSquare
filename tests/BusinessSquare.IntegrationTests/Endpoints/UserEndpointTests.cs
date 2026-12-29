@@ -58,10 +58,10 @@ public class UserEndpointTests(ApiFactory api)
     {
         var (first, second) = (await api.NewCompanyAsync(), await api.NewCompanyAsync());
         var (user, id, email) = await api.NewUserAsync("Finance", first);
-        Assert.Equal(200, (await api.Admin.PutAsync($"users/{id}/roles", RoleChoice.Only("Operations", second))).Status);
+        Assert.Equal(200, (await api.Admin.PutAsync($"users/{id}/roles", RoleChoice.Only("OperationsManager", second))).Status);
         var place = Assert.Single((await api.Admin.GetAsync($"users/{id}")).Data.GetProperty("organizationRoles").EnumerateArray());
         Assert.Equal(second, place.GetProperty("organizationId").GetGuid());
-        Assert.Equal("Operations", Assert.Single(place.GetProperty("roles").EnumerateArray()).GetString());
+        Assert.Equal("OperationsManager", Assert.Single(place.GetProperty("roles").EnumerateArray()).GetString());
 
         Assert.Equal(401, (await user.GetAsync("organizations")).Status);
         user = await api.SignInAsync(email);

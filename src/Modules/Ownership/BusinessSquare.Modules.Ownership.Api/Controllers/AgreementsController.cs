@@ -26,7 +26,7 @@ public sealed class AgreementsController : ApiControllerBase
         Send(new DraftAgreementCommand(propertyId, r.OwnerId, r.Type, r.ReferenceNumber, r.StartDate, r.EndDate));
 
     [EndpointSummary("Activate or terminate an agreement")]
-    [HttpPut("agreements/{agreementId:guid}/status"), Authorize(Permissions.Agreements.Manage)]
+    [HttpPut("agreements/{agreementId:guid}/status"), Authorize(Permissions.Agreements.Approve)]
     public Task<ActionResult<BaseResponse<bool>>> ChangeAgreementStatus(Guid propertyId, Guid agreementId, ChangeAgreementStatusRequest r) =>
         Send(new ChangeAgreementStatusCommand(propertyId, agreementId, r.Status, r.Version));
 }

@@ -38,6 +38,7 @@ public static class Permissions
     {
         public const string View = "Agreements.View";
         public const string Manage = "Agreements.Manage";
+        public const string Approve = "Agreements.Approve";
     }
 
     public static class Tenants
@@ -46,6 +47,16 @@ public static class Permissions
         public const string Manage = "Tenants.Manage";
     }
 
+    /// <summary>People of a tenant who may use the Tenant Portal.</summary>
+    public static class PortalUsers
+    {
+        public const string View = "PortalUsers.View";
+        public const string Manage = "PortalUsers.Manage";
+    }
+
+    /// <summary>Employees and their roles. Only super admins change them.</summary>
+    public static class Users { public const string View = "Users.View"; }
+
     public static readonly IReadOnlyList<string> All =
     [
         Dashboard.View,
@@ -53,7 +64,15 @@ public static class Permissions
         Properties.View, Properties.Create, Properties.Edit, Properties.Delete,
         Units.View, Units.Create, Units.Edit, Units.Delete, Units.Publish,
         Owners.View, Owners.Manage,
-        Agreements.View, Agreements.Manage,
-        Tenants.View, Tenants.Manage
+        Agreements.View, Agreements.Manage, Agreements.Approve,
+        Tenants.View, Tenants.Manage,
+        PortalUsers.View, PortalUsers.Manage,
+        Users.View
+    ];
+
+    /// <summary>What super admins may do, in every organization. They look after the system, not the customers and their contracts.</summary>
+    public static readonly IReadOnlyList<string> OfSuperAdmin =
+    [
+        .. All.Except([Owners.Manage, Agreements.Manage, Agreements.Approve, Tenants.Manage])
     ];
 }

@@ -20,7 +20,7 @@ public sealed class TenantsController : ApiControllerBase
     [HttpGet, Authorize(Permissions.Tenants.View)]
     public Task<ActionResult<BaseResponse<PaginatedResult<TenantDto>>>> List([FromQuery] ListTenantsQuery query) => Send(query);
 
-    [EndpointSummary("Get a tenant with its members")]
+    [EndpointSummary("Get a tenant")]
     [HttpGet("{id:guid}"), Authorize(Permissions.Tenants.View)]
     public Task<ActionResult<BaseResponse<TenantDetailsDto>>> Get(Guid id) => Send(new GetTenantQuery(id));
 

@@ -66,11 +66,7 @@ public class PrivilegeTests(ApiFactory api) : IClassFixture<ApiFactory>
             Assert.Single(results, x => x.Status == 200);
             Assert.Equal(1L, await alone.ScalarAsync<long>(
                 """SELECT count(*) FROM identity."Users" u JOIN identity."UserRoles" ur ON ur."UserId" = u."Id" JOIN identity."Roles" r ON r."Id" = ur."RoleId" WHERE r."Name" = 'SuperAdmin' AND u."AccountStatus" = 'Active'"""));
-            if (results[0].Status == 200) continue;
-            // The second one won; it reactivates the first for the next round.
-            await second.PutAsync($"users/{me}/status", new { status = "Active" });
-            await second.PutAsync($"users/{id}/roles", RoleChoice.Only("Finance", await alone.NewCompanyAsync()));
-            return;
+            if (results[0].Status != 200) return; // The second one won, and the first can prepare no other round.
         }
     }
 

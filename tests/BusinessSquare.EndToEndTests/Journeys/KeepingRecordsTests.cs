@@ -14,8 +14,8 @@ public class KeepingRecordsTests(TestedSystem system, ITestOutputHelper output) 
     {
         Step("A floor plan is uploaded");
         var company = await OpenCompanyAsync();
-        var manager = (await HireAsync("Management", company)).Api;
-        var unit = await AddUnitAsync(manager, await AddFloorAsync(manager, await AddPropertyAsync(manager, company, $"P-{Run}")), "101");
+        var manager = (await HireAsync("BranchManager", company)).Api;
+        var unit = await AddUnitAsync(Admin, await AddFloorAsync(manager, await AddPropertyAsync(Admin, company, $"P-{Run}")), "101");
         var plan = "%PDF-1.7\n"u8.ToArray().Concat(Enumerable.Range(0, 200_000).Select(x => (byte)x)).ToArray();
         var file = new ByteArrayContent(plan);
         file.Headers.ContentType = new MediaTypeHeaderValue("application/pdf");

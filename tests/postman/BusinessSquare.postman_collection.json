@@ -63,6 +63,10 @@
       "value": ""
     },
     {
+      "key": "managerToken",
+      "value": ""
+    },
+    {
       "key": "mediaId",
       "value": ""
     },
@@ -112,6 +116,10 @@
     },
     {
       "key": "spareUnitId",
+      "value": ""
+    },
+    {
+      "key": "staffToken",
       "value": ""
     },
     {
@@ -399,7 +407,7 @@
       ]
     },
     {
-      "name": "2. Organizations",
+      "name": "2. Organizations and staff",
       "item": [
         {
           "name": "Create a company",
@@ -632,6 +640,178 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nameAr\": \"قديم\",\n  \"nameEn\": \"Outdated\",\n  \"isActive\": true,\n  \"version\": {{organizationVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Hire someone for finance and customer service",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            },
+            "description": "Create a user",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Someone for finance and customer service\",\n  \"email\": \"staff-{{run}}@example.com\",\n  \"preferredLanguage\": \"en\",\n  \"password\": \"{{userPassword}}\",\n  \"roles\": [],\n  \"organizationRoles\": [\n    {\n      \"organizationId\": \"{{organizationId}}\",\n      \"roles\": [\n        \"Finance\",\n        \"CustomerService\"\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sign in as someone for finance and customer service",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"staffToken\", result.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/sign-in",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "sign-in"
+              ]
+            },
+            "description": "Sign in with email and password",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"staff-{{run}}@example.com\",\n  \"password\": \"{{userPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Hire a manager",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            },
+            "description": "Create a user",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"A manager\",\n  \"email\": \"manager-{{run}}@example.com\",\n  \"preferredLanguage\": \"en\",\n  \"password\": \"{{userPassword}}\",\n  \"roles\": [],\n  \"organizationRoles\": [\n    {\n      \"organizationId\": \"{{organizationId}}\",\n      \"roles\": [\n        \"Management\"\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sign in as a manager",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"managerToken\", result.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/sign-in",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "sign-in"
+              ]
+            },
+            "description": "Sign in with email and password",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"manager-{{run}}@example.com\",\n  \"password\": \"{{userPassword}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1823,6 +2003,57 @@
       "name": "7. Owners and agreements",
       "item": [
         {
+          "name": "A super admin may not register owners",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"common.forbidden\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/owners",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "owners"
+              ]
+            },
+            "description": "Register an owner",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"organizationId\": \"{{organizationId}}\",\n  \"details\": {\n    \"type\": \"Company\",\n    \"nameAr\": \"شركة النيل\",\n    \"nameEn\": \"Nile Holding {{run}}\",\n    \"email\": \"info@example.com\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Register an owner",
           "event": [
             {
@@ -2219,6 +2450,16 @@
                   "language": "json"
                 }
               }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{managerToken}}",
+                  "type": "string"
+                }
+              ]
             }
           },
           "response": []
@@ -2267,7 +2508,17 @@
           },
           "response": []
         }
-      ]
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{staffToken}}",
+            "type": "string"
+          }
+        ]
+      }
     },
     {
       "name": "8. Roles and users",
@@ -2608,7 +2859,7 @@
             "description": "Replace a user's roles in companies and branches",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"roles\": [],\n  \"organizationRoles\": [\n    {\n      \"organizationId\": \"{{organizationId}}\",\n      \"roles\": [\n        \"Operations\",\n        \"Finance\"\n      ]\n    }\n  ]\n}",
+              "raw": "{\n  \"roles\": [],\n  \"organizationRoles\": [\n    {\n      \"organizationId\": \"{{organizationId}}\",\n      \"roles\": [\n        \"OperationsManager\",\n        \"Finance\"\n      ]\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3071,9 +3322,7 @@
                 "exec": [
                   "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
                   "const result = pm.response.json().data;",
-                  "pm.collectionVariables.set(\"tenantVersion\", result.version);",
-                  "pm.test(\"has the member\", () => pm.expect(result.members.map(x => x.userId)).to.include(pm.collectionVariables.get(\"userId\")));",
-                  "pm.test(\"names the member\", () => pm.expect(result.members[0].profile.email).to.eql(\"user-\" + pm.collectionVariables.get(\"run\") + \"@example.com\"));"
+                  "pm.collectionVariables.set(\"tenantVersion\", result.version);"
                 ]
               }
             }
@@ -3093,7 +3342,43 @@
                 "{{tenantId}}"
               ]
             },
-            "description": "Get a tenant with its members"
+            "description": "Get a tenant"
+          },
+          "response": []
+        },
+        {
+          "name": "List the members",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"has the member\", () => pm.expect(result.map(x => x.userId)).to.include(pm.collectionVariables.get(\"userId\")));",
+                  "pm.test(\"names the member\", () => pm.expect(result[0].profile.email).to.eql(\"user-\" + pm.collectionVariables.get(\"run\") + \"@example.com\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/tenants/{{tenantId}}/members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "members"
+              ]
+            },
+            "description": "List who may use the portal for a tenant"
           },
           "response": []
         },
@@ -3172,7 +3457,17 @@
           },
           "response": []
         }
-      ]
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{staffToken}}",
+            "type": "string"
+          }
+        ]
+      }
     },
     {
       "name": "11. Dashboard",

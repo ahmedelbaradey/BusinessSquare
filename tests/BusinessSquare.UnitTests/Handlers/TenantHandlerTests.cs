@@ -2,6 +2,8 @@ using BusinessSquare.BuildingBlocks.Domain;
 using BusinessSquare.Modules.Tenancy.Application.Abstractions;
 using BusinessSquare.Modules.Tenancy.Application.Features.TenantMembers.Commands.AddTenantMember;
 using BusinessSquare.Modules.Tenancy.Application.Features.TenantMembers.Commands.RemoveTenantMember;
+using BusinessSquare.Modules.Tenancy.Application.Features.TenantMembers.Dtos;
+using BusinessSquare.Modules.Tenancy.Application.Features.TenantMembers.Queries.ListTenantMembers;
 using BusinessSquare.Modules.Tenancy.Application.Features.Tenants.Commands.CreateTenant;
 using BusinessSquare.Modules.Tenancy.Application.Features.Tenants.Commands.UpdateTenant;
 using BusinessSquare.Modules.Tenancy.Application.Features.Tenants.Dtos;
@@ -33,17 +35,22 @@ public class TenantHandlerTests
     }
 
     [Fact]
-    public async Task GetTenantQueryHandler_names_the_servicing_company_and_the_members()
+    public async Task GetTenantQueryHandler_names_the_servicing_company()
     {
-        var member = Guid.NewGuid();
-        _reader.GetAsync(Id, Ct).Returns(new TenantDetailsDto(Id, "دلتا", "Delta", TenantStatus.Active, OtherId, null, null, null, null, null,
-            [new TenantMemberDto(member, TenantMemberRole.Employee, null)], 1));
+        _reader.GetAsync(Id, Ct).Returns(new TenantDetailsDto(Id, "دلتا", "Delta", TenantStatus.Active, OtherId, null, null, null, null, null, 1));
         var organizations = Substitute.For<IOrganizationDirectory>();
         organizations.GetNamesAsync(default!, default).ReturnsForAnyArgs(new Dictionary<Guid, LocalizedName> { [OtherId] = new("شركة", "Company") });
-        _users.GetProfilesAsync(default!, default).ReturnsForAnyArgs(new Dictionary<Guid, UserProfile> { [member] = new("Sara", "sara@example.com") });
+        Assert.Equal("Company", (await new GetTenantQueryHandler(_reader, organizations).Handle(new GetTenantQuery(Id), Ct)).Data!.ServicingOrganizationName!.En);
+    }
 
-        var tenant = (await new GetTenantQueryHandler(_reader, organizations, _users).Handle(new GetTenantQuery(Id), Ct)).Data!;
-        Assert.Equal(("Company", "Sara"), (tenant.ServicingOrganizationName!.En, Assert.Single(tenant.Members).Profile!.FullName));
+    [Fact]
+    public async Task ListTenantMembersQueryHandler_names_the_members_and_keeps_those_without_an_account()
+    {
+        var members = Substitute.For<ITenantMemberReader>();
+        members.ListAsync(Id, Ct).Returns([new(OtherId, TenantMemberRole.Employee, null), new(Guid.NewGuid(), TenantMemberRole.Administrator, null)]);
+        _users.GetProfilesAsync(default!, default).ReturnsForAnyArgs(new Dictionary<Guid, UserProfile> { [OtherId] = new("Sara", "sara@example.com") });
+        var found = (await new ListTenantMembersQueryHandler(members, _users).Handle(new ListTenantMembersQuery(Id), Ct)).Data!;
+        Assert.Equal(["Sara", null], found.Select(x => x.Profile?.FullName));
     }
 
     [Fact]

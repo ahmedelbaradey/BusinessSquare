@@ -27,6 +27,6 @@ internal sealed class TenantReader(TenancyDbContext db) : ITenantReader
     public async Task<TenantDetailsDto> GetAsync(Guid id, CancellationToken ct) =>
         await db.Tenants.AsNoTracking().Where(x => x.Id == id).Select(x => new TenantDetailsDto(
             x.Id, x.NameAr, x.NameEn, x.Status, x.ServicingOrganizationId, null, x.CommercialRegistrationNumber, x.TaxNumber, x.ContactEmail, x.ContactPhone,
-            x.Memberships.Select(m => new TenantMemberDto(m.UserId, m.Role, null)).ToList(), x.Version)).SingleOrDefaultAsync(ct)
+            x.Version)).SingleOrDefaultAsync(ct)
             ?? throw new NotFoundException(TenantErrorCodes.NotFound);
 }

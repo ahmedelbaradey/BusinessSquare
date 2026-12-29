@@ -5,6 +5,7 @@ import { useLocale } from "@bs/localization";
 import { Alert, Button, Field, Input, PageHeader } from "@bs/ui";
 import { useSearchParams } from "next/navigation";
 import { useApiForm } from "@/shared/use-api-form";
+import { useIsReady } from "@/shared/use-is-ready";
 import { useRules } from "@/shared/use-rules";
 import { useText } from "@/shared/use-text";
 import { BrandLogo } from "./brand-logo";
@@ -14,6 +15,7 @@ export function SignInForm() {
   const t = useText();
   const rules = useRules();
   const { locale } = useLocale();
+  const isReady = useIsReady();
   const next = safeReturnPath(useSearchParams().get("next"));
   const form = useApiForm({ email: "", password: "" }, async (values) => {
     await signIn(values, locale);
@@ -36,7 +38,7 @@ export function SignInForm() {
           <Field label={t("session.password")} icon="lock" error={form.errorOf("password")} required>
             <Input type="password" autoComplete="current-password" dir="ltr" {...form.register("password", rules.choice)} />
           </Field>
-          <Button type="submit" icon="login" busy={form.busy}>
+          <Button type="submit" icon="login" busy={form.busy} disabled={!isReady}>
             {t("session.signIn")}
           </Button>
         </form>

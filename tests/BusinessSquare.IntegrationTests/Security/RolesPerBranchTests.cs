@@ -27,7 +27,7 @@ public class RolesPerBranchTests(ApiFactory api) : IClassFixture<ApiFactory>
     public async Task Managing_one_branch_gives_no_rights_in_another_where_you_only_look()
     {
         var (_, north, south, northProperty, southProperty) = await NewBranchesAsync();
-        var user = await HireAsync(RoleChoice.In(north, "BranchManager"), RoleChoice.In(south, "Finance"));
+        var user = await HireAsync(RoleChoice.In(north, "BranchManager"), RoleChoice.In(south, "CustomerService", "Finance"));
 
         Assert.Equal(2, (await user.GetAsync("properties")).Total);
         Assert.Equal(200, (await user.GetAsync($"properties/{southProperty}")).Status);
@@ -43,21 +43,20 @@ public class RolesPerBranchTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public async Task New_records_can_only_be_added_where_the_role_allows_it()
     {
-        var (_, north, south, _, _) = await NewBranchesAsync();
-        var (northFloor, southFloor) = ((await api.NewFloorAsync(north)).Floor, (await api.NewFloorAsync(south)).Floor);
-        var user = await HireAsync(RoleChoice.In(north, "BranchManager"), RoleChoice.In(south, "Finance"));
+        var (_, north, south, northProperty, southProperty) = await NewBranchesAsync();
+        var user = await HireAsync(RoleChoice.In(north, "BranchManager"), RoleChoice.In(south, "CustomerService"));
 
-        Task<ApiResult> AddUnit(Guid floor) => user.PostAsync("units", new { floorId = floor, code = api.Unique("U"), details = ApiFactory.UnitDetails() });
+        Task<ApiResult> AddBuilding(Guid property) => user.PostAsync($"properties/{property}/buildings", new { code = "B1", nameAr = "مبنى", nameEn = "Building" });
         Task<ApiResult> AddTenant(Guid branch) => user.PostAsync("tenants", new { servicingOrganizationId = branch, nameAr = "مستأجر", nameEn = "Tenant" });
-        Assert.Equal((201, 404), ((await AddUnit(northFloor)).Status, (await AddUnit(southFloor)).Status));
-        Assert.Equal((201, 404), ((await AddTenant(north)).Status, (await AddTenant(south)).Status));
+        Assert.Equal((201, 404), ((await AddBuilding(northProperty)).Status, (await AddBuilding(southProperty)).Status));
+        Assert.Equal((404, 201), ((await AddTenant(north)).Status, (await AddTenant(south)).Status));
     }
 
     [Fact]
     public async Task Several_roles_in_one_branch_add_up()
     {
         var (_, north, _, northProperty, _) = await NewBranchesAsync();
-        var user = await HireAsync(RoleChoice.In(north, "Operations", "Finance"));
+        var user = await HireAsync(RoleChoice.In(north, "OperationsManager", "Finance"));
         Assert.Equal(200, await RenameAsync(user, northProperty));
         Assert.Equal(200, (await user.GetAsync($"properties/{northProperty}/agreements")).Status);
         Assert.Equal(1, (await user.GetAsync("properties")).Total);
@@ -67,7 +66,7 @@ public class RolesPerBranchTests(ApiFactory api) : IClassFixture<ApiFactory>
     public async Task A_role_in_the_company_covers_every_branch_and_a_branch_can_add_to_it()
     {
         var (company, north, _, northProperty, southProperty) = await NewBranchesAsync();
-        var user = await HireAsync(RoleChoice.In(company, "Finance"), RoleChoice.In(north, "BranchManager"));
+        var user = await HireAsync(RoleChoice.In(company, "CustomerService"), RoleChoice.In(north, "BranchManager"));
         Assert.Equal(2, (await user.GetAsync("properties")).Total);
         Assert.Equal((200, 404), (await RenameAsync(user, northProperty), await RenameAsync(user, southProperty)));
     }
@@ -91,15 +90,15 @@ public class RolesPerBranchTests(ApiFactory api) : IClassFixture<ApiFactory>
     {
         var (company, north, _, _, _) = await NewBranchesAsync();
         var (_, id, email) = await api.NewUserAsync("Finance", company);
-        Assert.Equal(200, (await api.Admin.PutAsync($"users/{id}/roles", RoleChoice.Only(RoleChoice.In(company, "Finance"), RoleChoice.In(north, "Operations", "Finance")))).Status);
+        Assert.Equal(200, (await api.Admin.PutAsync($"users/{id}/roles", RoleChoice.Only(RoleChoice.In(company, "Finance"), RoleChoice.In(north, "OperationsManager", "Finance")))).Status);
 
         var places = (await api.Admin.GetAsync($"users/{id}")).Data.GetProperty("organizationRoles").EnumerateArray().ToDictionary(x => x.GetProperty("organizationId").GetGuid());
         Assert.Equal(["Finance"], Names(places[company]));
-        Assert.Equal(["Finance", "Operations"], Names(places[north]));
+        Assert.Equal(["Finance", "OperationsManager"], Names(places[north]));
         Assert.Equal("Branch", places[north].GetProperty("organizationName").GetProperty("en").GetString());
 
         var listed = (await api.Admin.GetAsync($"users?search={email}")).Data.GetProperty("items")[0];
-        Assert.Equal(["Finance", "Operations"], Names(listed));
+        Assert.Equal(["Finance", "OperationsManager"], Names(listed));
     }
 
     private static string[] Names(JsonElement x) => [.. x.GetProperty("roles").EnumerateArray().Select(r => r.GetString()!)];
@@ -109,7 +108,7 @@ public class RolesPerBranchTests(ApiFactory api) : IClassFixture<ApiFactory>
     {
         var company = await api.NewCompanyAsync();
         var property = await api.NewPropertyAsync(company);
-        var (user, id, _) = await api.NewUserAsync("Management", company);
+        var (user, id, _) = await api.NewUserAsync(ApiFactory.Everything, company);
         Assert.Equal(200, (await user.GetAsync($"properties/{property}")).Status);
         await api.ExecuteAsync($"""DELETE FROM identity."OrganizationRoles" WHERE "UserId" = '{id}'""");
         Assert.Equal(404, (await user.GetAsync($"properties/{property}")).Status);
@@ -140,7 +139,7 @@ public class RolesPerBranchTests(ApiFactory api) : IClassFixture<ApiFactory>
         await Refused(RoleChoice.Only());
         await Refused(RoleChoice.Only(RoleChoice.In(company)));
         await Refused(RoleChoice.Only(RoleChoice.In(Guid.Empty, "Finance")));
-        await Refused(RoleChoice.Only(RoleChoice.In(company, "Finance"), RoleChoice.In(company, "Operations")));
+        await Refused(RoleChoice.Only(RoleChoice.In(company, "Finance"), RoleChoice.In(company, "OperationsManager")));
         await Refused(new { roles = Array.Empty<string>(), organizationRoles = new object?[] { null } });
         await Refused(new { roles = Array.Empty<string>(), organizationRoles = new[] { new { organizationId = company, roles = (string[]?)null } } }, 400);
     }

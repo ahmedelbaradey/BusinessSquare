@@ -1,5 +1,5 @@
-import { DashboardPage } from "@/features/dashboard/dashboard-page";
+import { HomePage } from "@/features/session/home-page";
 
 export default function Page() {
-  return <DashboardPage />;
+  return <HomePage />;
 }

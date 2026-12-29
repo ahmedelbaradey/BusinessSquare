@@ -675,7 +675,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** List who may use the portal for a tenant */
+        get: operations["TenantMembers_List"];
         put?: never;
         /** Give a user access to a tenant */
         post: operations["TenantMembers_AddMember"];
@@ -727,7 +728,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get a tenant with its members */
+        /** Get a tenant */
         get: operations["Tenants_Get"];
         /** Edit or suspend a tenant */
         put: operations["Tenants_Update"];
@@ -854,6 +855,15 @@ export interface components {
             code?: null | string;
             message?: null | string;
             data?: null | components["schemas"]["SessionDto"][];
+            errors?: components["schemas"]["FieldError"][];
+        };
+        BaseResponseOfIReadOnlyListOfTenantMemberDto: {
+            /** Format: int32 */
+            statusCode: number;
+            succeeded: boolean;
+            code?: null | string;
+            message?: null | string;
+            data?: null | components["schemas"]["TenantMemberDto"][];
             errors?: components["schemas"]["FieldError"][];
         };
         BaseResponseOfMeResponse: {
@@ -1138,6 +1148,7 @@ export interface components {
             isSuperAdmin: boolean;
             roles: string[];
             permissions: string[];
+            permissionsEverywhere: string[];
             organizationPermissions: components["schemas"]["OrganizationPermissionsDto"][];
         };
         /** @enum {unknown} */
@@ -1413,7 +1424,6 @@ export interface components {
             taxNumber: null | string;
             contactEmail: null | string;
             contactPhone: null | string;
-            members: components["schemas"]["TenantMemberDto"][];
             /** Format: uint32 */
             version: number;
         };
@@ -6707,6 +6717,73 @@ export interface operations {
             };
             /** @description A field is not valid, or a business rule forbids it. */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    TenantMembers_List: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfIReadOnlyListOfTenantMemberDto"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

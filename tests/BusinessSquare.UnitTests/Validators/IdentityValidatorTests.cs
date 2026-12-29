@@ -85,8 +85,8 @@ public class IdentityValidatorTests
     public void RoleSelectionValidator_needs_every_place_once_with_a_role()
     {
         var (validator, cairo, giza) = (new RoleSelectionValidator(), Guid.NewGuid(), Guid.NewGuid());
-        Check.Accepts<IRoleSelection>(validator, Choice([], new(cairo, ["Finance", "Operations"]), new(giza, ["Finance"])));
-        Check.Refuses<IRoleSelection>(validator, Choice([], new(cairo, ["Finance"]), new(cairo, ["Operations"])), "OrganizationRoles");
+        Check.Accepts<IRoleSelection>(validator, Choice([], new(cairo, ["Finance", "OperationsManager"]), new(giza, ["Finance"])));
+        Check.Refuses<IRoleSelection>(validator, Choice([], new(cairo, ["Finance"]), new(cairo, ["OperationsManager"])), "OrganizationRoles");
         Check.Refuses<IRoleSelection>(validator, Choice([], new RolesInOrganization(cairo, [])), "OrganizationRoles[0].Roles");
         Check.Refuses<IRoleSelection>(validator, Choice([], new RolesInOrganization(default, ["Finance"])), "OrganizationRoles[0].OrganizationId");
         Check.Refuses<IRoleSelection>(validator, Choice([], [null!]), "OrganizationRoles[0]");

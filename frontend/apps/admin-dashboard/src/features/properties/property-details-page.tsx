@@ -23,7 +23,6 @@ export function PropertyDetailsPage({ id }: { id: string }) {
   const remove = useDeleteProperty(id);
   const canEdit = usePermissionIn(permissions.properties.edit);
   const canDelete = usePermissionIn(permissions.properties.delete);
-  const canSeeOwners = usePermissionIn(permissions.owners.view);
   const canSeeAgreements = usePermissionIn(permissions.agreements.view);
   return (
     <QueryView query={useProperty(id)}>
@@ -54,8 +53,12 @@ export function PropertyDetailsPage({ id }: { id: string }) {
           />
           <PropertySummaryCard property={property} />
           <StructureCard property={property} />
-          {canSeeOwners(property.operatorOrganizationId) && <OwnershipsCard property={property} />}
-          {canSeeAgreements(property.operatorOrganizationId) && <AgreementsCard property={property} />}
+          {canSeeAgreements(property.operatorOrganizationId) && (
+            <>
+              <OwnershipsCard property={property} />
+              <AgreementsCard property={property} />
+            </>
+          )}
         </>
       )}
     </QueryView>

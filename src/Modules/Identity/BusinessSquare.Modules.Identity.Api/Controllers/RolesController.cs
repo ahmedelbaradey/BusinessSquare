@@ -13,24 +13,24 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BusinessSquare.Modules.Identity.Api.Controllers;
 
-[Route("api/v1/roles"), Authorize(Policies.SuperAdminOnly)]
+[Route("api/v1/roles")]
 public sealed class RolesController : ApiControllerBase
 {
     [EndpointSummary("List roles with their permissions")]
-    [HttpGet]
+    [HttpGet, Authorize(Permissions.Users.View)]
     public Task<ActionResult<BaseResponse<IReadOnlyList<RoleDto>>>> List() => Send(new ListRolesQuery());
 
     [EndpointSummary("Create a role")]
     [ProducesResponseType<BaseResponse<Guid>>(StatusCodes.Status201Created)]
-    [HttpPost]
+    [HttpPost, Authorize(Policies.SuperAdminOnly)]
     public Task<ActionResult<BaseResponse<Guid>>> Create(CreateRoleCommand command) => Send(command);
 
     [EndpointSummary("Replace a role's permissions")]
-    [HttpPut("{id:guid}/permissions")]
+    [HttpPut("{id:guid}/permissions"), Authorize(Policies.SuperAdminOnly)]
     public Task<ActionResult<BaseResponse<bool>>> SetPermissions(Guid id, SetPermissionsRequest request) =>
         Send(new SetRolePermissionsCommand(id, request.Permissions));
 
     [EndpointSummary("Delete a role that nobody holds")]
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), Authorize(Policies.SuperAdminOnly)]
     public Task<ActionResult<BaseResponse<bool>>> Delete(Guid id) => Send(new DeleteRoleCommand(id));
 }

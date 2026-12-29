@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { create, signIn, unique } from "./session";
+import { create, signIn, unique, workIn } from "./session";
 
 async function newFloor(page: import("@playwright/test").Page) {
   const organization = await create(page, "organizations", { code: unique("ORG"), nameAr: "شركة", nameEn: unique("Company") });
@@ -9,7 +9,7 @@ async function newFloor(page: import("@playwright/test").Page) {
   const property = await create(page, "properties", { operatorOrganizationId: organization, code: unique("P"), operatingModel: "CompanyOwned", details });
   const building = await create(page, `properties/${property}/buildings`, { code: "B1", nameAr: "مبنى", nameEn: "Building" });
   const floor = await create(page, `properties/${property}/buildings/${building}/floors`, { number: 1 });
-  return { property, floor, nameEn, nameAr };
+  return { organization, property, floor, nameEn, nameAr };
 }
 
 test("units are searched, filtered and paged by the server, and the address remembers it", async ({ page }) => {
@@ -75,9 +75,10 @@ test("the portal works in Arabic, right to left, and switches language in place"
 test("no page scrolls sideways on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await signIn(page, "ar");
-  const { property, floor } = await newFloor(page);
+  const { organization, property, floor } = await newFloor(page);
+  await workIn(page, organization, "ar");
   const unit = await create(page, "units", { floorId: floor, code: unique("M"), details: { type: "DayOffice", areaSqm: 20 } });
-  const tenant = await create(page, "tenants", { servicingOrganizationId: (await (await page.request.get(`/api/v1/properties/${property}`)).json()).data.operatorOrganizationId, nameAr: "مستأجر", nameEn: unique("Tenant") });
+  const tenant = await create(page, "tenants", { servicingOrganizationId: organization, nameAr: "مستأجر", nameEn: unique("Tenant") });
   const me = (await (await page.request.get("/api/v1/auth/me")).json()).data.id;
   const role = (await (await page.request.get("/api/v1/roles")).json()).data.find((x: { name: string }) => x.name === "Finance").id;
   const people = ["/users", "/users/new", `/users/${me}`, `/users/${me}/edit`, "/roles", "/roles/new", `/roles/${role}/edit`, "/tenants", "/tenants/new", `/tenants/${tenant}`, `/tenants/${tenant}/edit`, "/account"];

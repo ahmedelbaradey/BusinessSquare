@@ -85,12 +85,12 @@ public class UploadTests(ApiFactory api) : IClassFixture<ApiFactory>
     public async Task Reading_units_does_not_allow_uploading_or_deleting()
     {
         var world = await World.CreateAsync(api);
-        var (finance, _, _) = await api.NewUserAsync("Finance", world.Company);
+        var (service, _, _) = await api.NewUserAsync("CustomerService", world.Company);
         var path = $"units/{world.Unit}/media";
-        using var download = await finance.Http.GetAsync($"/api/v1/{path}/{world.Media}");
+        using var download = await service.Http.GetAsync($"/api/v1/{path}/{world.Media}");
         Assert.Equal(200, (int)download.StatusCode);
-        Assert.Equal(403, (await finance.PostAsync(path, World.File("FloorPlan", Pdf, "a.pdf"))).Status);
-        Assert.Equal(403, (await finance.DeleteAsync($"{path}/{world.Media}")).Status);
+        Assert.Equal(403, (await service.PostAsync(path, World.File("FloorPlan", Pdf, "a.pdf"))).Status);
+        Assert.Equal(403, (await service.DeleteAsync($"{path}/{world.Media}")).Status);
     }
 
     private async Task<Guid> NewUnitAsync() => await api.NewUnitAsync((await api.NewFloorAsync(await api.NewCompanyAsync())).Floor);
