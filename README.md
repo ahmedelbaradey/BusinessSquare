@@ -1,7 +1,7 @@
 # Business Square
 
 Platform for operating serviced offices and commercial property. This repository holds the foundation: identity,
-organizations, tenants, properties, units, ownership, viewing requests, the public website and the staff admin dashboard. Arabic (right to left) and English.
+organizations, tenants, properties, units, ownership, viewing requests, viewings, the public website and the staff admin dashboard. Arabic (right to left) and English.
 
 | Part | Technology |
 |---|---|

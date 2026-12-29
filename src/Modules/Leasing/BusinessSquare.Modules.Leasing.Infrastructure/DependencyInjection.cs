@@ -20,6 +20,7 @@ public static class DependencyInjection
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(LeasingUnitOfWork<,>));
         services.AddScoped<LeadRepository>();
         services.AddScoped<LeadDeliveryRepository>();
+        services.AddScoped<ViewingRepository>();
         services.AddScoped<LeadEmployees>();
         services.AddScoped<ContactMatcher>();
         services.AddScoped<DealKeeper>();
@@ -30,6 +31,14 @@ public static class DependencyInjection
         services.AddScoped<ILeadAssigner, LeadAssigner>();
         services.AddScoped<ILeadContactChooser, LeadContactChooser>();
         services.AddScoped<ILeadDeliverer, LeadDeliverer>();
+        services.AddScoped<ViewingEmployees>();
+        services.AddScoped<ViewingReporter>();
+        services.AddScoped<ViewingHandOver>();
+        services.AddScoped<IViewingReader, ViewingReader>();
+        services.AddScoped<IViewingNames, ViewingNames>();
+        services.AddScoped<IViewingEmployees>(provider => provider.GetRequiredService<ViewingEmployees>());
+        services.AddScoped<IViewingPlanner, ViewingPlanner>();
+        services.AddScoped<IViewingCloser, ViewingCloser>();
         return services.AddCrm(configuration, environment);
     }
 

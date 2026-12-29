@@ -24,5 +24,6 @@ public static class ValidationErrorCodes
     public const string EndsBeforeStart = "validation.ends_before_start";
     public const string BothCoordinates = "validation.both_coordinates";
     public const string PhoneNumber = "validation.phone_number";
+    public const string PeriodTooLong = "validation.period_too_long";
     public const string OrganizationListedTwice = "validation.organization_listed_twice";
 }

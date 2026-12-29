@@ -135,6 +135,6 @@ public partial class ArchitectureTests
     [GeneratedRegex(@"^namespace ([\w.]+);", RegexOptions.Multiline)]
     private static partial Regex FileNamespace();
 
-    [GeneratedRegex("\"((?:common|auth|user|role|organization|tenant|property|building|floor|unit|owner|ownership|agreement|lead|validation)\\.[a-z0-9_]+)\"")]
+    [GeneratedRegex("\"((?:common|auth|user|role|organization|tenant|property|building|floor|unit|owner|ownership|agreement|lead|viewing|validation)\\.[a-z0-9_]+)\"")]
     private static partial Regex ErrorCode();
 }

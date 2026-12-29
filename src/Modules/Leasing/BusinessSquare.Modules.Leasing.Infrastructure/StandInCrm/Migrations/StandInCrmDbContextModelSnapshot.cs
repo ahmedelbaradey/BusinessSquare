@@ -125,6 +125,37 @@ namespace BusinessSquare.Modules.Leasing.Infrastructure.StandInCrm.Migrations
                     b.ToTable("Deals", "crm_stand_in");
                 });
 
+            modelBuilder.Entity("BusinessSquare.Modules.Leasing.Infrastructure.StandInCrm.StandInViewing", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("DealId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("EmployeeEmail")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Outcome")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.Property<DateTimeOffset>("StartsAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DealId");
+
+                    b.ToTable("Viewings", "crm_stand_in");
+                });
+
             modelBuilder.Entity("BusinessSquare.Modules.Leasing.Infrastructure.StandInCrm.StandInActivity", b =>
                 {
                     b.HasOne("BusinessSquare.Modules.Leasing.Infrastructure.StandInCrm.StandInDeal", null)
@@ -139,6 +170,15 @@ namespace BusinessSquare.Modules.Leasing.Infrastructure.StandInCrm.Migrations
                     b.HasOne("BusinessSquare.Modules.Leasing.Infrastructure.StandInCrm.StandInContact", null)
                         .WithMany()
                         .HasForeignKey("ContactId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("BusinessSquare.Modules.Leasing.Infrastructure.StandInCrm.StandInViewing", b =>
+                {
+                    b.HasOne("BusinessSquare.Modules.Leasing.Infrastructure.StandInCrm.StandInDeal", null)
+                        .WithMany()
+                        .HasForeignKey("DealId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

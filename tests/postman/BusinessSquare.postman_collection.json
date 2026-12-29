@@ -181,6 +181,26 @@
     {
       "key": "leadVersion",
       "value": ""
+    },
+    {
+      "key": "viewingId",
+      "value": ""
+    },
+    {
+      "key": "viewingVersion",
+      "value": ""
+    },
+    {
+      "key": "viewingTime",
+      "value": ""
+    },
+    {
+      "key": "viewingDay",
+      "value": ""
+    },
+    {
+      "key": "viewingDayAfter",
+      "value": ""
     }
   ],
   "item": [
@@ -4988,7 +5008,1003 @@
       ]
     },
     {
-      "name": "12. Dashboard",
+      "name": "12. Viewings",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{leasingToken}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Who can show the unit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"includes the sales employee\", () => pm.expect(result.map(x => x.id)).to.include(pm.collectionVariables.get(\"salesId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leads/{{leadId}}/viewings/employees",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "leads",
+                "{{leadId}}",
+                "viewings",
+                "employees"
+              ]
+            },
+            "description": "List the employees who may show the unit"
+          },
+          "response": []
+        },
+        {
+          "name": "Plan a viewing in the past",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"viewingTime\", new Date(Date.now() + -3600000).toISOString());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"viewing.not_in_the_future\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leads/{{leadId}}/viewings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "leads",
+                "{{leadId}}",
+                "viewings"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startsAt\": \"{{viewingTime}}\",\n  \"employeeId\": \"{{salesId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Plan a viewing for a request"
+          },
+          "response": []
+        },
+        {
+          "name": "Plan a viewing for tomorrow",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"viewingTime\", new Date(Date.now() + 86400000).toISOString());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 201\", () => pm.response.to.have.status(201));",
+                  "const result = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"viewingId\", result);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leads/{{leadId}}/viewings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "leads",
+                "{{leadId}}",
+                "viewings"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startsAt\": \"{{viewingTime}}\",\n  \"employeeId\": \"{{salesId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Plan a viewing for a request"
+          },
+          "response": []
+        },
+        {
+          "name": "Plan a second one",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"viewing.already_planned\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leads/{{leadId}}/viewings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "leads",
+                "{{leadId}}",
+                "viewings"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startsAt\": \"{{viewingTime}}\",\n  \"employeeId\": \"{{salesId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Plan a viewing for a request"
+          },
+          "response": []
+        },
+        {
+          "name": "Viewings of the request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"has the viewing\", () => pm.expect(result.map(x => x.id)).to.include(pm.collectionVariables.get(\"viewingId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leads/{{leadId}}/viewings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "leads",
+                "{{leadId}}",
+                "viewings"
+              ]
+            },
+            "description": "List the viewings of a request, the latest first"
+          },
+          "response": []
+        },
+        {
+          "name": "Calendar of those days",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// The calendar goes by days in Egypt, where it can already be the day after.",
+                  "const start = Date.parse(pm.collectionVariables.get(\"viewingTime\"));",
+                  "const day = (time) => new Date(time).toISOString().slice(0, 10);",
+                  "pm.collectionVariables.set(\"viewingDay\", day(start));",
+                  "pm.collectionVariables.set(\"viewingDayAfter\", day(start + 86400000));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"has the viewing\", () => pm.expect(result.map(x => x.id)).to.include(pm.collectionVariables.get(\"viewingId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/viewings?From={{viewingDay}}&To={{viewingDayAfter}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "viewings"
+              ],
+              "query": [
+                {
+                  "key": "From",
+                  "value": "{{viewingDay}}"
+                },
+                {
+                  "key": "To",
+                  "value": "{{viewingDayAfter}}"
+                }
+              ]
+            },
+            "description": "List the viewings of some days, at most a month"
+          },
+          "response": []
+        },
+        {
+          "name": "Open the viewing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"is confirmed\", () => pm.expect(result.status).to.eql(\"Confirmed\"));",
+                  "pm.test(\"has the phone number\", () => pm.expect(result.phone).to.eql(\"+201012345678\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/viewings/{{viewingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "viewings",
+                "{{viewingId}}"
+              ]
+            },
+            "description": "Get a viewing with how to reach the visitor"
+          },
+          "response": []
+        },
+        {
+          "name": "Move it to the day after",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"viewingTime\", new Date(Date.now() + 172800000).toISOString());",
+                  "// A change needs the version the viewing has now.",
+                  "pm.sendRequest({",
+                  "  url: pm.variables.replaceIn(\"{{baseUrl}}/api/v1/viewings/{{viewingId}}\"),",
+                  "  header: { Authorization: \"Bearer \" + pm.collectionVariables.get(\"leasingToken\") },",
+                  "}, (error, response) => {",
+                  "  if (error) throw error;",
+                  "  pm.collectionVariables.set(\"viewingVersion\", response.json().data.version);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/viewings/{{viewingId}}/appointment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "viewings",
+                "{{viewingId}}",
+                "appointment"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startsAt\": \"{{viewingTime}}\",\n  \"employeeId\": \"{{salesId}}\",\n  \"version\": {{viewingVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Change the time of a viewing or who shows the unit"
+          },
+          "response": []
+        },
+        {
+          "name": "Their own calendar",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// The calendar goes by days in Egypt, where it can already be the day after.",
+                  "const start = Date.parse(pm.collectionVariables.get(\"viewingTime\"));",
+                  "const day = (time) => new Date(time).toISOString().slice(0, 10);",
+                  "pm.collectionVariables.set(\"viewingDay\", day(start));",
+                  "pm.collectionVariables.set(\"viewingDayAfter\", day(start + 86400000));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"has the viewing\", () => pm.expect(result.map(x => x.id)).to.include(pm.collectionVariables.get(\"viewingId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/my-viewings?From={{viewingDay}}&To={{viewingDayAfter}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "my-viewings"
+              ],
+              "query": [
+                {
+                  "key": "From",
+                  "value": "{{viewingDay}}"
+                },
+                {
+                  "key": "To",
+                  "value": "{{viewingDayAfter}}"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{salesToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "List the signed-in employee's viewings of some days, at most a month"
+          },
+          "response": []
+        },
+        {
+          "name": "Open their viewing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"is theirs\", () => pm.expect(result.employeeId).to.eql(pm.collectionVariables.get(\"salesId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/my-viewings/{{viewingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "my-viewings",
+                "{{viewingId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{salesToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Get one of the signed-in employee's viewings"
+          },
+          "response": []
+        },
+        {
+          "name": "Record the outcome too early",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// A change needs the version the viewing has now.",
+                  "pm.sendRequest({",
+                  "  url: pm.variables.replaceIn(\"{{baseUrl}}/api/v1/my-viewings/{{viewingId}}\"),",
+                  "  header: { Authorization: \"Bearer \" + pm.collectionVariables.get(\"salesToken\") },",
+                  "}, (error, response) => {",
+                  "  if (error) throw error;",
+                  "  pm.collectionVariables.set(\"viewingVersion\", response.json().data.version);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"viewing.not_started\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/my-viewings/{{viewingId}}/outcome",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "my-viewings",
+                "{{viewingId}}",
+                "outcome"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{salesToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outcome\": \"Interested\",\n  \"version\": {{viewingVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Record what came of an own viewing; it cannot be changed afterwards"
+          },
+          "response": []
+        },
+        {
+          "name": "They move it themselves",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"viewingTime\", new Date(Date.now() + 259200000).toISOString());",
+                  "// A change needs the version the viewing has now.",
+                  "pm.sendRequest({",
+                  "  url: pm.variables.replaceIn(\"{{baseUrl}}/api/v1/my-viewings/{{viewingId}}\"),",
+                  "  header: { Authorization: \"Bearer \" + pm.collectionVariables.get(\"salesToken\") },",
+                  "}, (error, response) => {",
+                  "  if (error) throw error;",
+                  "  pm.collectionVariables.set(\"viewingVersion\", response.json().data.version);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/my-viewings/{{viewingId}}/appointment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "my-viewings",
+                "{{viewingId}}",
+                "appointment"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{salesToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startsAt\": \"{{viewingTime}}\",\n  \"version\": {{viewingVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Change the time of an own viewing"
+          },
+          "response": []
+        },
+        {
+          "name": "The Leasing Manager cancels it",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// A change needs the version the viewing has now.",
+                  "pm.sendRequest({",
+                  "  url: pm.variables.replaceIn(\"{{baseUrl}}/api/v1/viewings/{{viewingId}}\"),",
+                  "  header: { Authorization: \"Bearer \" + pm.collectionVariables.get(\"leasingToken\") },",
+                  "}, (error, response) => {",
+                  "  if (error) throw error;",
+                  "  pm.collectionVariables.set(\"viewingVersion\", response.json().data.version);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/viewings/{{viewingId}}/cancellation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "viewings",
+                "{{viewingId}}",
+                "cancellation"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": {{viewingVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Cancel a viewing"
+          },
+          "response": []
+        },
+        {
+          "name": "They cancel it as well",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// A change needs the version the viewing has now.",
+                  "pm.sendRequest({",
+                  "  url: pm.variables.replaceIn(\"{{baseUrl}}/api/v1/my-viewings/{{viewingId}}\"),",
+                  "  header: { Authorization: \"Bearer \" + pm.collectionVariables.get(\"salesToken\") },",
+                  "}, (error, response) => {",
+                  "  if (error) throw error;",
+                  "  pm.collectionVariables.set(\"viewingVersion\", response.json().data.version);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"viewing.closed\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/my-viewings/{{viewingId}}/cancellation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "my-viewings",
+                "{{viewingId}}",
+                "cancellation"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{salesToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": {{viewingVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Cancel an own viewing"
+          },
+          "response": []
+        },
+        {
+          "name": "Plan their own viewing in three seconds",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"viewingTime\", new Date(Date.now() + 3000).toISOString());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 201\", () => pm.response.to.have.status(201));",
+                  "const result = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"viewingId\", result);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/my-leads/{{leadId}}/viewings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "my-leads",
+                "{{leadId}}",
+                "viewings"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{salesToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startsAt\": \"{{viewingTime}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Plan to show the unit of an own request"
+          },
+          "response": []
+        },
+        {
+          "name": "Viewings of their request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"shows both\", () => pm.expect(result.map(x => x.status)).to.have.members([\"Cancelled\", \"Confirmed\"]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/my-leads/{{leadId}}/viewings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "my-leads",
+                "{{leadId}}",
+                "viewings"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{salesToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "List the viewings of an own request, the latest first"
+          },
+          "response": []
+        },
+        {
+          "name": "Record the outcome",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// The viewing has to begin first.",
+                  "setTimeout(() => {}, 3500);",
+                  "// A change needs the version the viewing has now.",
+                  "pm.sendRequest({",
+                  "  url: pm.variables.replaceIn(\"{{baseUrl}}/api/v1/my-viewings/{{viewingId}}\"),",
+                  "  header: { Authorization: \"Bearer \" + pm.collectionVariables.get(\"salesToken\") },",
+                  "}, (error, response) => {",
+                  "  if (error) throw error;",
+                  "  pm.collectionVariables.set(\"viewingVersion\", response.json().data.version);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/my-viewings/{{viewingId}}/outcome",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "my-viewings",
+                "{{viewingId}}",
+                "outcome"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{salesToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outcome\": \"Interested\",\n  \"version\": {{viewingVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Record what came of an own viewing; it cannot be changed afterwards"
+          },
+          "response": []
+        },
+        {
+          "name": "Record another outcome",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// A change needs the version the viewing has now.",
+                  "pm.sendRequest({",
+                  "  url: pm.variables.replaceIn(\"{{baseUrl}}/api/v1/viewings/{{viewingId}}\"),",
+                  "  header: { Authorization: \"Bearer \" + pm.collectionVariables.get(\"leasingToken\") },",
+                  "}, (error, response) => {",
+                  "  if (error) throw error;",
+                  "  pm.collectionVariables.set(\"viewingVersion\", response.json().data.version);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"viewing.closed\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/viewings/{{viewingId}}/outcome",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "viewings",
+                "{{viewingId}}",
+                "outcome"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outcome\": \"NotSuitable\",\n  \"version\": {{viewingVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Record what came of a viewing; it cannot be changed afterwards"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "13. Dashboard",
       "item": [
         {
           "name": "Summary",
@@ -5028,7 +6044,7 @@
       ]
     },
     {
-      "name": "13. Clean up and sign out",
+      "name": "14. Clean up and sign out",
       "item": [
         {
           "name": "Delete a floor that has units",

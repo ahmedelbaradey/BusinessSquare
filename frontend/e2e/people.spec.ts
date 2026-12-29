@@ -137,10 +137,10 @@ test("each role finds its own pages in the menu", async ({ page, browser }) => {
 
   const sales = await open("Sales");
   await expect(sales).toHaveURL(/my-leads/);
-  expect(await menu(sales)).toEqual(["My leads", "Organizations"]);
+  expect(await menu(sales)).toEqual(["My leads", "My viewings", "Organizations"]);
 
   const management = await open("Management");
-  expect(await menu(management)).toEqual(["Dashboard", "Properties", "Units", "Leads", "Tenants", "Owners", "Agreements", "Organizations", "Users", "Roles"]);
+  expect(await menu(management)).toEqual(["Dashboard", "Properties", "Units", "Leads", "Viewings", "Tenants", "Owners", "Agreements", "Organizations", "Users", "Roles"]);
   const main = management.getByRole("main");
   await management.goto("/users");
   await expect(main.getByRole("row")).toHaveCount(4); // The heading and the three people of this company.

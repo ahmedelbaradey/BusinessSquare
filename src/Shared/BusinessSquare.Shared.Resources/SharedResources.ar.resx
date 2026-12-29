@@ -108,4 +108,11 @@
   <data name="lead.nothing_to_send" xml:space="preserve"><value>تم إرسال كل ما يخص هذا الطلب.</value></data>
   <data name="lead.crm_unavailable" xml:space="preserve"><value>تعذر الوصول إلى نظام العملاء. حاول مرة أخرى بعد بضع دقائق.</value></data>
   <data name="validation.phone_number" xml:space="preserve"><value>اكتب رقم موبايل من 11 رقمًا يبدأ بـ 010 أو 011 أو 012 أو 015، أو رقمًا دوليًا يبدأ بـ +.</value></data>
+  <data name="viewing.not_found" xml:space="preserve"><value>المعاينة غير موجودة.</value></data>
+  <data name="viewing.not_in_the_future" xml:space="preserve"><value>اختر موعدًا لم يأتِ بعد.</value></data>
+  <data name="viewing.already_planned" xml:space="preserve"><value>توجد معاينة محددة لهذا الطلب بالفعل. غيّر موعدها أو ألغها أولًا.</value></data>
+  <data name="viewing.employee_cannot_show_it" xml:space="preserve"><value>اختر موظفًا نشطًا يعمل على المعاينات في هذا الفرع أو في شركته.</value></data>
+  <data name="viewing.closed" xml:space="preserve"><value>أُلغيت هذه المعاينة أو سُجلت نتيجتها، ولا يمكن تغييرها.</value></data>
+  <data name="viewing.not_started" xml:space="preserve"><value>يمكن تسجيل النتيجة بعد بدء المعاينة.</value></data>
+  <data name="validation.period_too_long" xml:space="preserve"><value>اختر 31 يومًا على الأكثر.</value></data>
 </root>

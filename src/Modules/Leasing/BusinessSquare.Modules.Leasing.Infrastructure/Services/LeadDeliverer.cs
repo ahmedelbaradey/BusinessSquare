@@ -14,7 +14,7 @@ namespace BusinessSquare.Modules.Leasing.Infrastructure.Services;
 /// halfway can simply be repeated.
 /// </summary>
 internal sealed class LeadDeliverer(
-    LeadRepository leads, LeadDeliveryRepository deliveries, ContactMatcher contacts, DealKeeper deals, DealAssigner assigner,
+    LeadRepository leads, LeadDeliveryRepository deliveries, ContactMatcher contacts, DealKeeper deals, DealAssigner assigner, ViewingReporter viewings,
     IOptions<CrmOptions> options, TimeProvider clock, ILogger<LeadDeliverer> logger) : ILeadDeliverer
 {
     public async Task DeliverAsync(Guid leadId, CancellationToken ct)
@@ -60,6 +60,7 @@ internal sealed class LeadDeliverer(
             await assigner.TakeOverAsync(lead, dealId, ct);
         }
         if (lead.ProposedEmployeeId is { } employeeId) await assigner.AssignAsync(lead, delivery.DealId!, employeeId, ct);
+        if (delivery.HasViewingsToReport) await viewings.ReportAsync(lead.Id, delivery.DealId!, ct);
         delivery.Rest();
     }
 

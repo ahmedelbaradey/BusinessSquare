@@ -14,6 +14,7 @@ internal sealed class StandInCrmDbContext(DbContextOptions<StandInCrmDbContext> 
     public DbSet<StandInContact> Contacts => Set<StandInContact>();
     public DbSet<StandInDeal> Deals => Set<StandInDeal>();
     public DbSet<StandInActivity> Activities => Set<StandInActivity>();
+    public DbSet<StandInViewing> Viewings => Set<StandInViewing>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -32,6 +33,13 @@ internal sealed class StandInCrmDbContext(DbContextOptions<StandInCrmDbContext> 
         {
             b.HasKey(x => x.Reference);
             b.Property(x => x.Request).HasColumnType("jsonb");
+            b.HasOne<StandInDeal>().WithMany().HasForeignKey(x => x.DealId);
+        });
+        modelBuilder.Entity<StandInViewing>(b =>
+        {
+            b.Property(x => x.Id).ValueGeneratedNever();
+            b.Property(x => x.Status).HasEnumText();
+            b.Property(x => x.Outcome).HasConversion<string>().HasMaxLength(40);
             b.HasOne<StandInDeal>().WithMany().HasForeignKey(x => x.DealId);
         });
     }

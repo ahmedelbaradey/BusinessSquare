@@ -61,6 +61,15 @@ public static class Permissions
         public const string ViewOwn = "Leads.ViewOwn";
     }
 
+    public static class Viewings
+    {
+        public const string View = "Viewings.View";
+        /// <summary>Plan, move and cancel viewings and record what came of them.</summary>
+        public const string Manage = "Viewings.Manage";
+        /// <summary>The same for the viewings one does oneself and those of one's own requests, and no others.</summary>
+        public const string ManageOwn = "Viewings.ManageOwn";
+    }
+
     /// <summary>People of a tenant who may use the Tenant Portal.</summary>
     public static class PortalUsers
     {
@@ -81,6 +90,7 @@ public static class Permissions
         Agreements.View, Agreements.Manage, Agreements.Approve,
         Tenants.View, Tenants.Manage,
         Leads.View, Leads.Manage, Leads.ViewOwn,
+        Viewings.View, Viewings.Manage, Viewings.ManageOwn,
         PortalUsers.View, PortalUsers.Manage,
         Users.View
     ];
@@ -88,6 +98,6 @@ public static class Permissions
     /// <summary>What super admins may do, in every organization. They look after the system, not the customers and their contracts.</summary>
     public static readonly IReadOnlyList<string> OfSuperAdmin =
     [
-        .. All.Except([Owners.Manage, Agreements.Manage, Agreements.Approve, Tenants.Manage, Leads.Manage, Leads.ViewOwn])
+        .. All.Except([Owners.Manage, Agreements.Manage, Agreements.Approve, Tenants.Manage, Leads.Manage, Leads.ViewOwn, Viewings.Manage, Viewings.ManageOwn])
     ];
 }
