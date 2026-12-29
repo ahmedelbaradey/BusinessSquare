@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>BusinessSquare.Modules.Leasing.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BusinessSquare.Modules.Leasing.Domain/BusinessSquare.Modules.Leasing.Domain.csproj" />
+    <ProjectReference Include="../../../BuildingBlocks/BusinessSquare.BuildingBlocks.Application/BusinessSquare.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="../../../Shared/BusinessSquare.Shared.Contracts/BusinessSquare.Shared.Contracts.csproj" />
+  </ItemGroup>
+</Project>

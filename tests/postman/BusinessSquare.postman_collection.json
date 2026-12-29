@@ -153,6 +153,34 @@
     {
       "key": "fillAgreementVersion",
       "value": ""
+    },
+    {
+      "key": "leasingToken",
+      "value": ""
+    },
+    {
+      "key": "salesToken",
+      "value": ""
+    },
+    {
+      "key": "salesId",
+      "value": ""
+    },
+    {
+      "key": "photoId",
+      "value": ""
+    },
+    {
+      "key": "reference",
+      "value": ""
+    },
+    {
+      "key": "leadId",
+      "value": ""
+    },
+    {
+      "key": "leadVersion",
+      "value": ""
     }
   ],
   "item": [
@@ -3898,7 +3926,1069 @@
       }
     },
     {
-      "name": "11. Dashboard",
+      "name": "11. Visitors and their requests",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{leasingToken}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Hire a leasing manager",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            },
+            "description": "Create a user",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"A leasing manager\",\n  \"email\": \"leasing-{{run}}@example.com\",\n  \"preferredLanguage\": \"en\",\n  \"password\": \"{{userPassword}}\",\n  \"roles\": [],\n  \"organizationRoles\": [\n    {\n      \"organizationId\": \"{{organizationId}}\",\n      \"roles\": [\n        \"LeasingManager\"\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sign in as a leasing manager",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"leasingToken\", result.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/sign-in",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "sign-in"
+              ]
+            },
+            "description": "Sign in with email and password",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"leasing-{{run}}@example.com\",\n  \"password\": \"{{userPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Hire a sales employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 201\", () => pm.response.to.have.status(201));",
+                  "const result = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"salesId\", result);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            },
+            "description": "Create a user",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"A sales employee\",\n  \"email\": \"sales-{{run}}@example.com\",\n  \"preferredLanguage\": \"en\",\n  \"password\": \"{{userPassword}}\",\n  \"roles\": [],\n  \"organizationRoles\": [\n    {\n      \"organizationId\": \"{{organizationId}}\",\n      \"roles\": [\n        \"Sales\"\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sign in as a sales employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"salesToken\", result.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/sign-in",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "sign-in"
+              ]
+            },
+            "description": "Sign in with email and password",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"sales-{{run}}@example.com\",\n  \"password\": \"{{userPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Put the unit on the website",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// A change needs the version the unit has now.",
+                  "pm.sendRequest({",
+                  "  url: pm.variables.replaceIn(\"{{baseUrl}}/api/v1/units/{{unitId}}\"),",
+                  "  header: { Authorization: \"Bearer \" + pm.collectionVariables.get(\"accessToken\") },",
+                  "}, (error, response) => {",
+                  "  if (error) throw error;",
+                  "  pm.collectionVariables.set(\"unitVersion\", response.json().data.version);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/units/{{unitId}}/publish",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "units",
+                "{{unitId}}",
+                "publish"
+              ]
+            },
+            "description": "Publish a unit that is ready, open and vacant and has an image",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": {{unitVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A visitor looks for offices",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"finds the unit\", () => pm.expect(result.items.map(x => x.id)).to.include(pm.collectionVariables.get(\"unitId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/public/units?Type=PrivateOffice&PageSize=100",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "public",
+                "units"
+              ],
+              "query": [
+                {
+                  "key": "Type",
+                  "value": "PrivateOffice"
+                },
+                {
+                  "key": "PageSize",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": "Units on the website",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cities with an office",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"is not empty\", () => pm.expect(result).to.be.an(\"array\").that.is.not.empty);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/public/cities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "public",
+                "cities"
+              ]
+            },
+            "description": "Cities that have a unit on the website",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Open the unit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"photoId\", result.files[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/public/units/{{unitId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "public",
+                "units",
+                "{{unitId}}"
+              ]
+            },
+            "description": "A unit on the website",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "See its photo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/public/units/{{unitId}}/media/{{photoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "public",
+                "units",
+                "{{unitId}}",
+                "media",
+                "{{photoId}}"
+              ]
+            },
+            "description": "An image or floor plan of a unit on the website",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ask for a viewing with a wrong phone number",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"common.validation_failed\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/public/viewing-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "public",
+                "viewing-requests"
+              ]
+            },
+            "description": "Ask to see a unit",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"submissionId\": \"{{$guid}}\",\n  \"unitId\": \"{{unitId}}\",\n  \"name\": \"سارة عادل\",\n  \"phone\": \"12\",\n  \"email\": \"visitor-{{run}}@example.com\",\n  \"contactBy\": \"WhatsApp\",\n  \"teamSize\": 5,\n  \"language\": \"ar\",\n  \"utmSource\": \"meta\",\n  \"utmCampaign\": \"autumn\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ask for a viewing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 201\", () => pm.response.to.have.status(201));",
+                  "const result = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"reference\", result);",
+                  "pm.test(\"gives a reference\", () => pm.expect(result).to.match(/^BS-/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/public/viewing-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "public",
+                "viewing-requests"
+              ]
+            },
+            "description": "Ask to see a unit",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"submissionId\": \"{{$guid}}\",\n  \"unitId\": \"{{unitId}}\",\n  \"name\": \"سارة عادل\",\n  \"phone\": \"01012345678\",\n  \"email\": \"visitor-{{run}}@example.com\",\n  \"contactBy\": \"WhatsApp\",\n  \"teamSize\": 5,\n  \"language\": \"ar\",\n  \"utmSource\": \"meta\",\n  \"utmCampaign\": \"autumn\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Find the request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"leadId\", result.items[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leads?Search={{reference}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "leads"
+              ],
+              "query": [
+                {
+                  "key": "Search",
+                  "value": "{{reference}}"
+                }
+              ]
+            },
+            "description": "Search the requests"
+          },
+          "response": []
+        },
+        {
+          "name": "Who can take it",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"includes the sales employee\", () => pm.expect(result.map(x => x.id)).to.include(pm.collectionVariables.get(\"salesId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leads/{{leadId}}/employees",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "leads",
+                "{{leadId}}",
+                "employees"
+              ]
+            },
+            "description": "Sales employees who can take a request"
+          },
+          "response": []
+        },
+        {
+          "name": "Read the request",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// The server sends requests to the CRM in the background, so look until it has done so.",
+                  "const look = (triesLeft) => pm.sendRequest({",
+                  "  url: pm.variables.replaceIn(\"{{baseUrl}}/api/v1/leads/{{leadId}}\"),",
+                  "  header: { Authorization: \"Bearer \" + pm.collectionVariables.get(\"leasingToken\") },",
+                  "}, (error, response) => {",
+                  "  if (error) throw error;",
+                  "  const lead = response.json().data;",
+                  "  if (!(lead.delivery === \"Delivered\") && triesLeft > 0) setTimeout(() => look(triesLeft - 1), 500);",
+                  "});",
+                  "look(30);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"leadVersion\", result.version);",
+                  "pm.test(\"has reached the CRM\", () => pm.expect(result.delivery).to.eql(\"Delivered\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leads/{{leadId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "leads",
+                "{{leadId}}"
+              ]
+            },
+            "description": "Get a request"
+          },
+          "response": []
+        },
+        {
+          "name": "Assign it",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leads/{{leadId}}/employee",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "leads",
+                "{{leadId}}",
+                "employee"
+              ]
+            },
+            "description": "Assign a request to a sales employee",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": \"{{salesId}}\",\n  \"version\": {{leadVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Their own requests",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// The server sends requests to the CRM in the background, so look until it has done so.",
+                  "const look = (triesLeft) => pm.sendRequest({",
+                  "  url: pm.variables.replaceIn(\"{{baseUrl}}/api/v1/leads/{{leadId}}\"),",
+                  "  header: { Authorization: \"Bearer \" + pm.collectionVariables.get(\"leasingToken\") },",
+                  "}, (error, response) => {",
+                  "  if (error) throw error;",
+                  "  const lead = response.json().data;",
+                  "  if (!(lead.employeeId) && triesLeft > 0) setTimeout(() => look(triesLeft - 1), 500);",
+                  "});",
+                  "look(30);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"has the request\", () => pm.expect(result.items.map(x => x.id)).to.eql([pm.collectionVariables.get(\"leadId\")]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/my-leads",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "my-leads"
+              ]
+            },
+            "description": "The requests of the employee who asks",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{salesToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Open their request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"has the phone number\", () => pm.expect(result.phone).to.eql(\"+201012345678\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/my-leads/{{leadId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "my-leads",
+                "{{leadId}}"
+              ]
+            },
+            "description": "A request of the employee who asks",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{salesToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A sales employee may not see every request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"common.forbidden\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leads",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "leads"
+              ]
+            },
+            "description": "Search the requests",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{salesToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Possible contacts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"there is nothing to choose\", () => pm.expect(result).to.eql([]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leads/{{leadId}}/contacts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "leads",
+                "{{leadId}}",
+                "contacts"
+              ]
+            },
+            "description": "Contacts to choose from when a phone number and an email belong to two people"
+          },
+          "response": []
+        },
+        {
+          "name": "Choose a contact without need",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"lead.no_contact_to_choose\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leads/{{leadId}}/contact",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "leads",
+                "{{leadId}}",
+                "contact"
+              ]
+            },
+            "description": "Choose whose request it is",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contactId\": \"contact-1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send it again without need",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"lead.nothing_to_send\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/leads/{{leadId}}/send-now",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "leads",
+                "{{leadId}}",
+                "send-now"
+              ]
+            },
+            "description": "Send a waiting request without delay"
+          },
+          "response": []
+        },
+        {
+          "name": "Take the unit off the website",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// A change needs the version the unit has now.",
+                  "pm.sendRequest({",
+                  "  url: pm.variables.replaceIn(\"{{baseUrl}}/api/v1/units/{{unitId}}\"),",
+                  "  header: { Authorization: \"Bearer \" + pm.collectionVariables.get(\"accessToken\") },",
+                  "}, (error, response) => {",
+                  "  if (error) throw error;",
+                  "  pm.collectionVariables.set(\"unitVersion\", response.json().data.version);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/units/{{unitId}}/unpublish",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "units",
+                "{{unitId}}",
+                "unpublish"
+              ]
+            },
+            "description": "Withdraw a published unit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": {{unitVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "The visitor comes back too late",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"unit.no_longer_available\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/public/units/{{unitId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "public",
+                "units",
+                "{{unitId}}"
+              ]
+            },
+            "description": "A unit on the website",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "12. Dashboard",
       "item": [
         {
           "name": "Summary",
@@ -3938,7 +5028,7 @@
       ]
     },
     {
-      "name": "12. Clean up and sign out",
+      "name": "13. Clean up and sign out",
       "item": [
         {
           "name": "Delete a floor that has units",

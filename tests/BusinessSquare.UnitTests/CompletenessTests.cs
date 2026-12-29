@@ -12,7 +12,7 @@ public class CompletenessTests
     private static readonly Assembly[] Production =
     [
         typeof(DashboardController).Assembly, typeof(PagedQueryValidator).Assembly,
-        .. new[] { "Identity", "Organizations", "Tenancy", "Property", "Inventory", "Ownership" }
+        .. new[] { "Identity", "Organizations", "Tenancy", "Property", "Inventory", "Ownership", "Leasing" }
             .SelectMany(x => new[] { "Api", "Application" }.Select(layer => Assembly.Load($"BusinessSquare.Modules.{x}.{layer}")))
     ];
 

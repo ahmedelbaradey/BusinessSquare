@@ -1,6 +1,8 @@
+using BusinessSquare.Modules.Leasing.Infrastructure.Crm;
 using BusinessSquare.Shared.Contracts;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
 using Testcontainers.PostgreSql;
 using Xunit;
@@ -25,6 +27,8 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     private readonly string _storage = Path.Combine(Path.GetTempPath(), "bs-tests", Guid.NewGuid().ToString("N"));
     private int _sequence;
     protected virtual int AuthRequestsPerMinute => 100_000;
+    protected virtual int VisitorRequestsPerMinute => 100_000;
+    protected virtual string Crm => "StandIn";
     public string ConnectionString { get; private set; } = "";
 
     /// <summary>The super admin, who can also do everything else in the companies made with <see cref="NewCompanyAsync"/>.</summary>
@@ -55,6 +59,11 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("AdminSeed:Email", AdminEmail);
         builder.UseSetting("AdminSeed:Password", Password);
         builder.UseSetting("RateLimits:AuthPerMinute", AuthRequestsPerMinute.ToString());
+        builder.UseSetting("RateLimits:VisitorRequestsPerMinute", VisitorRequestsPerMinute.ToString());
+        builder.UseSetting("Crm:Provider", Crm);
+        // Tests send requests on themselves, with DeliverAsync, and do not wait between tries.
+        builder.UseSetting("Crm:CheckEverySeconds", "0");
+        for (var i = 0; i < 4; i++) builder.UseSetting($"Crm:RetryAfterSeconds:{i}", "0");
         builder.UseSetting("Storage:LocalPath", _storage);
         builder.UseSetting("Logging:LogLevel:Default", "Warning");
     }
@@ -183,6 +192,35 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     {
         { new StringContent("Image"), "kind" }, { new ByteArrayContent([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3, 4]), "file", "room.png" }
     });
+
+    public async Task<Guid> NewPublishedUnitAsync(Guid floor)
+    {
+        var unit = await NewUnitAsync(floor);
+        await MoveUnitAsync(unit, Publish);
+        return unit;
+    }
+
+    /// <summary>A mobile number nobody else in this database has.</summary>
+    public string NewPhone() => $"010{Interlocked.Increment(ref _sequence):00000000}";
+
+    public static object ViewingRequest(Guid unit, string phone, string? email = null, string name = "Sara Adel", Guid? submission = null, string? campaign = null) => new
+    {
+        submissionId = submission ?? Guid.NewGuid(), unitId = unit, name, phone, email, contactBy = "WhatsApp", language = "ar", utmSource = "meta", utmCampaign = campaign
+    };
+
+    /// <summary>A visitor asks to see a unit. Returns the id our staff know the request by.</summary>
+    public async Task<Guid> NewLeadAsync(Guid unit, string? phone = null, string? email = null, string name = "Sara Adel", string? campaign = null)
+    {
+        var answer = await Anonymous().PostAsync("public/viewing-requests", ViewingRequest(unit, phone ?? NewPhone(), email, name, campaign: campaign));
+        Assert.True(answer.Status == 201, $"{answer.Status} {answer.Body}");
+        return await ScalarAsync<Guid>($"SELECT \"Id\" FROM leasing.\"Leads\" WHERE \"Reference\" = '{answer.Data.GetString()}'");
+    }
+
+    /// <summary>What the background job does every few seconds.</summary>
+    public Task<int> DeliverAsync() => Services.GetRequiredService<LeadDeliveryRun>().RunAsync(CancellationToken.None);
+
+    public async Task<ApiResult> AssignAsync(ApiClient manager, Guid lead, Guid employee) =>
+        await manager.PutAsync($"leads/{lead}/employee", new { employeeId = employee, version = (await manager.GetAsync($"leads/{lead}")).Version });
 
     public async Task<T> ScalarAsync<T>(string sql)
     {

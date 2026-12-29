@@ -37,6 +37,8 @@ function startApi() {
       AdminSeed__Email: admin.email,
       AdminSeed__Password: admin.password,
       Storage__LocalPath: storage,
+      Crm__Provider: "StandIn",
+      Crm__CheckEverySeconds: "1",
     },
   });
 }

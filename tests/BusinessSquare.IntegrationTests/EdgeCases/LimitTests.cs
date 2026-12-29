@@ -14,6 +14,7 @@ public class LimitTests(ApiFactory api) : IClassFixture<ApiFactory>
     [InlineData("POST properties/{id}/buildings", "code:30 nameAr:200 nameEn:200")]
     [InlineData("POST units", "code:30 details.nameAr:200 details.nameEn:200 details.descriptionAr:4000 details.descriptionEn:4000")]
     [InlineData("POST properties/{propertyId}/agreements", "referenceNumber:50")]
+    [InlineData("POST public/viewing-requests", "name:200 email:256 company:200 notes:2000 page:500 utmSource:200 utmMedium:200 utmCampaign:200")]
     [InlineData("POST roles", "name:100")]
     [InlineData("POST users", "fullName:200 phoneNumber:30 email:256")]
     [InlineData("PUT users/{id}/status", "reason:500")]

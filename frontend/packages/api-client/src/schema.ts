@@ -262,6 +262,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/units": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search published units, or list those most similar to another one */
+        get: operations["PublicUnits_List"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/units/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a published unit */
+        get: operations["PublicUnits_Get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/units/{id}/media/{mediaId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show an image or floor plan of a published unit */
+        get: operations["PublicUnits_DownloadMedia"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/cities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the cities that have published units */
+        get: operations["PublicUnits_ListCities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/units/{id}/media": {
         parameters: {
             query?: never;
@@ -430,6 +498,176 @@ export interface paths {
         put?: never;
         /** Withdraw a published unit */
         post: operations["UnitStatus_Unpublish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search and filter visitors' requests */
+        get: operations["Leads_List"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leads/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a request with the visitor's details */
+        get: operations["Leads_Get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leads/{id}/employees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the employees who may take a request */
+        get: operations["Leads_ListEmployees"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leads/{id}/employee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Assign a request to an employee; it counts once the CRM has confirmed it */
+        put: operations["Leads_Assign"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leads/{id}/contacts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the two contacts to choose from when the phone number and the email belong to different ones */
+        get: operations["Leads_ListContacts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leads/{id}/contact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Choose the contact a request belongs to */
+        put: operations["Leads_ChooseContact"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leads/{id}/send-now": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a waiting request to the CRM without waiting for the next try */
+        post: operations["Leads_SendNow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/my-leads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search the requests assigned to the signed-in employee */
+        get: operations["MyLeads_List"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/my-leads/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a request assigned to the signed-in employee */
+        get: operations["MyLeads_Get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/viewing-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask to see a published unit; answers with a reference number */
+        post: operations["ViewingRequests_Create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -843,6 +1081,12 @@ export interface components {
         AgreementStatus: "Draft" | "Active" | "Terminated";
         /** @enum {unknown} */
         AgreementType: "Management" | "Lease" | "RevenueSharing" | "Fill";
+        AssignLeadRequest: {
+            /** Format: uuid */
+            employeeId: string;
+            /** Format: uint32 */
+            version: number;
+        };
         AssignOwnershipRequest: {
             /** Format: uuid */
             ownerId: string;
@@ -909,6 +1153,24 @@ export interface components {
             data?: null | components["schemas"]["AgreementPlaceDto"][];
             errors?: components["schemas"]["FieldError"][];
         };
+        BaseResponseOfIReadOnlyListOfLeadContactDto: {
+            /** Format: int32 */
+            statusCode: number;
+            succeeded: boolean;
+            code?: null | string;
+            message?: null | string;
+            data?: null | components["schemas"]["LeadContactDto"][];
+            errors?: components["schemas"]["FieldError"][];
+        };
+        BaseResponseOfIReadOnlyListOfLeadEmployeeDto: {
+            /** Format: int32 */
+            statusCode: number;
+            succeeded: boolean;
+            code?: null | string;
+            message?: null | string;
+            data?: null | components["schemas"]["LeadEmployeeDto"][];
+            errors?: components["schemas"]["FieldError"][];
+        };
         BaseResponseOfIReadOnlyListOfOwnershipAgreementDto: {
             /** Format: int32 */
             statusCode: number;
@@ -945,6 +1207,15 @@ export interface components {
             data?: null | components["schemas"]["SessionDto"][];
             errors?: components["schemas"]["FieldError"][];
         };
+        BaseResponseOfIReadOnlyListOfstring: {
+            /** Format: int32 */
+            statusCode: number;
+            succeeded: boolean;
+            code?: null | string;
+            message?: null | string;
+            data?: null | string[];
+            errors?: components["schemas"]["FieldError"][];
+        };
         BaseResponseOfIReadOnlyListOfTenantMemberDto: {
             /** Format: int32 */
             statusCode: number;
@@ -952,6 +1223,15 @@ export interface components {
             code?: null | string;
             message?: null | string;
             data?: null | components["schemas"]["TenantMemberDto"][];
+            errors?: components["schemas"]["FieldError"][];
+        };
+        BaseResponseOfLeadDto: {
+            /** Format: int32 */
+            statusCode: number;
+            succeeded: boolean;
+            code?: null | string;
+            message?: null | string;
+            data?: null | components["schemas"]["LeadDto"];
             errors?: components["schemas"]["FieldError"][];
         };
         BaseResponseOfMeResponse: {
@@ -979,6 +1259,15 @@ export interface components {
             code?: null | string;
             message?: null | string;
             data?: null | components["schemas"]["OwnerDto"];
+            errors?: components["schemas"]["FieldError"][];
+        };
+        BaseResponseOfPaginatedResultOfLeadListItemDto: {
+            /** Format: int32 */
+            statusCode: number;
+            succeeded: boolean;
+            code?: null | string;
+            message?: null | string;
+            data?: null | components["schemas"]["PaginatedResultOfLeadListItemDto"];
             errors?: components["schemas"]["FieldError"][];
         };
         BaseResponseOfPaginatedResultOfOrganizationDto: {
@@ -1026,6 +1315,15 @@ export interface components {
             data?: null | components["schemas"]["PaginatedResultOfPropertyNameDto"];
             errors?: components["schemas"]["FieldError"][];
         };
+        BaseResponseOfPaginatedResultOfPublicUnitListItemDto: {
+            /** Format: int32 */
+            statusCode: number;
+            succeeded: boolean;
+            code?: null | string;
+            message?: null | string;
+            data?: null | components["schemas"]["PaginatedResultOfPublicUnitListItemDto"];
+            errors?: components["schemas"]["FieldError"][];
+        };
         BaseResponseOfPaginatedResultOfTenantDto: {
             /** Format: int32 */
             statusCode: number;
@@ -1060,6 +1358,24 @@ export interface components {
             code?: null | string;
             message?: null | string;
             data?: null | components["schemas"]["PropertyDto"];
+            errors?: components["schemas"]["FieldError"][];
+        };
+        BaseResponseOfPublicUnitDto: {
+            /** Format: int32 */
+            statusCode: number;
+            succeeded: boolean;
+            code?: null | string;
+            message?: null | string;
+            data?: null | components["schemas"]["PublicUnitDto"];
+            errors?: components["schemas"]["FieldError"][];
+        };
+        BaseResponseOfstring: {
+            /** Format: int32 */
+            statusCode: number;
+            succeeded: boolean;
+            code?: null | string;
+            message?: null | string;
+            data?: null | string;
             errors?: components["schemas"]["FieldError"][];
         };
         BaseResponseOfTenantDetailsDto: {
@@ -1130,8 +1446,13 @@ export interface components {
             /** Format: uint32 */
             version: number;
         };
+        ChooseLeadContactRequest: {
+            contactId: string;
+        };
         /** @enum {unknown} */
         CommercialStatus: "Vacant" | "Reserved" | "Signed" | "Occupied";
+        /** @enum {unknown} */
+        ContactMethod: "PhoneCall" | "WhatsApp";
         CreateOrganizationCommand: {
             code: string;
             nameAr: string;
@@ -1194,6 +1515,10 @@ export interface components {
             occupiedUnits: number;
             occupancy: components["schemas"]["OccupancyFigures"];
         };
+        /** @enum {unknown} */
+        DeliveryProblem: "NotConnected" | "Unavailable" | "Unexpected" | null;
+        /** @enum {unknown} */
+        DeliveryStatus: "Waiting" | "NeedsContactChoice" | "Delivered";
         DraftAgreementRequest: {
             /** Format: uuid */
             ownerId: string;
@@ -1249,6 +1574,84 @@ export interface components {
         };
         /** Format: binary */
         IFormFile: string;
+        LeadContactDto: {
+            id: string;
+            name: string;
+            phone: null | string;
+            email: null | string;
+            company: null | string;
+        };
+        LeadDto: {
+            /** Format: uuid */
+            id: string;
+            reference: string;
+            name: string;
+            phone: string;
+            email: null | string;
+            company: null | string;
+            /** Format: uuid */
+            unitId: string;
+            unitCode: string;
+            /** Format: uuid */
+            propertyId: string;
+            property: null | components["schemas"]["LocalizedName"];
+            contactBy: components["schemas"]["ContactMethod"];
+            /** Format: int32 */
+            teamSize: null | number;
+            /** Format: date */
+            moveInDate: null | string;
+            notes: null | string;
+            source: components["schemas"]["LeadSource"];
+            language: string;
+            page: null | string;
+            utmSource: null | string;
+            utmMedium: null | string;
+            utmCampaign: null | string;
+            /** Format: uuid */
+            employeeId: null | string;
+            employeeName: null | string;
+            /** Format: uuid */
+            proposedEmployeeId: null | string;
+            proposedEmployeeName: null | string;
+            delivery: components["schemas"]["DeliveryStatus"];
+            deliveryProblem: null | components["schemas"]["DeliveryProblem"];
+            /** Format: date-time */
+            nextTryAt: null | string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: uint32 */
+            version: number;
+        };
+        LeadEmployeeDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+        };
+        LeadListItemDto: {
+            /** Format: uuid */
+            id: string;
+            reference: string;
+            name: string;
+            company: null | string;
+            unitCode: string;
+            /** Format: uuid */
+            propertyId: string;
+            property: null | components["schemas"]["LocalizedName"];
+            source: components["schemas"]["LeadSource"];
+            campaign: null | string;
+            /** Format: uuid */
+            employeeId: null | string;
+            employeeName: null | string;
+            /** Format: uuid */
+            proposedEmployeeId: null | string;
+            proposedEmployeeName: null | string;
+            delivery: components["schemas"]["DeliveryStatus"];
+            deliveryProblem: null | components["schemas"]["DeliveryProblem"];
+            /** Format: date-time */
+            createdAt: string;
+        };
+        /** @enum {unknown} */
+        LeadSource: "Website" | "Campaign";
         LocalizedName: {
             ar: string;
             en: string;
@@ -1352,6 +1755,17 @@ export interface components {
         };
         /** @enum {unknown} */
         OwnerType: "Individual" | "Company";
+        PaginatedResultOfLeadListItemDto: {
+            items: components["schemas"]["LeadListItemDto"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
         PaginatedResultOfOrganizationDto: {
             items: components["schemas"]["OrganizationDto"][];
             /** Format: int32 */
@@ -1398,6 +1812,17 @@ export interface components {
         };
         PaginatedResultOfPropertyNameDto: {
             items: components["schemas"]["PropertyNameDto"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        PaginatedResultOfPublicUnitListItemDto: {
+            items: components["schemas"]["PublicUnitListItemDto"][];
             /** Format: int32 */
             page: number;
             /** Format: int32 */
@@ -1528,8 +1953,86 @@ export interface components {
         };
         /** @enum {unknown} */
         PublicationStatus: "Hidden" | "Published";
+        PublicProperty: {
+            /** Format: uuid */
+            id: string;
+            name: components["schemas"]["LocalizedName"];
+            governorate: string;
+            city: string;
+            address: components["schemas"]["LocalizedName"];
+            /** Format: double */
+            latitude: null | number;
+            /** Format: double */
+            longitude: null | number;
+        };
+        PublicUnitDto: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            type: components["schemas"]["UnitType"];
+            /** Format: double */
+            areaSqm: number;
+            /** Format: int32 */
+            capacity: null | number;
+            nameAr: null | string;
+            nameEn: null | string;
+            descriptionAr: null | string;
+            descriptionEn: null | string;
+            /** Format: uuid */
+            propertyId: string;
+            property: null | components["schemas"]["PublicProperty"];
+            /** Format: uuid */
+            floorId: string;
+            location: null | components["schemas"]["FloorLabel"];
+            files: components["schemas"]["PublicUnitFileDto"][];
+        };
+        PublicUnitFileDto: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["UnitMediaKind"];
+            contentType: string;
+        };
+        PublicUnitListItemDto: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            type: components["schemas"]["UnitType"];
+            /** Format: double */
+            areaSqm: number;
+            isLarge: boolean;
+            /** Format: int32 */
+            capacity: null | number;
+            nameAr: null | string;
+            nameEn: null | string;
+            /** Format: uuid */
+            propertyId: string;
+            property: null | components["schemas"]["PublicProperty"];
+            /** Format: uuid */
+            photoId: null | string;
+        };
         RefreshTokenCommand: {
             refreshToken: string;
+        };
+        RequestViewingCommand: {
+            /** Format: uuid */
+            submissionId: string;
+            /** Format: uuid */
+            unitId: string;
+            name: string;
+            phone: string;
+            email: null | string;
+            company: null | string;
+            contactBy: components["schemas"]["ContactMethod"];
+            /** Format: int32 */
+            teamSize: null | number;
+            /** Format: date */
+            moveInDate: null | string;
+            notes: null | string;
+            language: string;
+            page: null | string;
+            utmSource: null | string;
+            utmMedium: null | string;
+            utmCampaign: null | string;
         };
         RoleDto: {
             /** Format: uuid */
@@ -3284,6 +3787,245 @@ export interface operations {
             };
         };
     };
+    PublicUnits_List: {
+        parameters: {
+            query?: {
+                Page?: number;
+                PageSize?: number;
+                Search?: string;
+                City?: string;
+                Type?: components["schemas"]["UnitType"];
+                AreaFrom?: number;
+                AreaBelow?: number;
+                SimilarTo?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfPaginatedResultOfPublicUnitListItemDto"];
+                };
+            };
+            /** @description The request cannot be read. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A field is not valid, or a business rule forbids it. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicUnits_Get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfPublicUnitDto"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicUnits_DownloadMedia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                mediaId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                    "application/octet-stream": unknown;
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicUnits_ListCities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfIReadOnlyListOfstring"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     UnitMedia_UploadMedia: {
         parameters: {
             query?: never;
@@ -4639,6 +5381,843 @@ export interface operations {
             };
             /** @description A field is not valid, or a business rule forbids it. */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    Leads_List: {
+        parameters: {
+            query?: {
+                Page?: number;
+                PageSize?: number;
+                Search?: string;
+                Assigned?: boolean;
+                Delivery?: components["schemas"]["DeliveryStatus"];
+                EmployeeId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfPaginatedResultOfLeadListItemDto"];
+                };
+            };
+            /** @description The request cannot be read. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A field is not valid, or a business rule forbids it. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    Leads_Get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfLeadDto"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    Leads_ListEmployees: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfIReadOnlyListOfLeadEmployeeDto"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    Leads_Assign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignLeadRequest"];
+                "text/json": components["schemas"]["AssignLeadRequest"];
+                "application/*+json": components["schemas"]["AssignLeadRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfboolean"];
+                };
+            };
+            /** @description The request cannot be read. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It was changed by someone else, or the code is already in use. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The content type is not supported. */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A field is not valid, or a business rule forbids it. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    Leads_ListContacts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfIReadOnlyListOfLeadContactDto"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    Leads_ChooseContact: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChooseLeadContactRequest"];
+                "text/json": components["schemas"]["ChooseLeadContactRequest"];
+                "application/*+json": components["schemas"]["ChooseLeadContactRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfboolean"];
+                };
+            };
+            /** @description The request cannot be read. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It was changed by someone else, or the code is already in use. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The content type is not supported. */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A field is not valid, or a business rule forbids it. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    Leads_SendNow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfboolean"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It was changed by someone else, or the code is already in use. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A field is not valid, or a business rule forbids it. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MyLeads_List: {
+        parameters: {
+            query?: {
+                Page?: number;
+                PageSize?: number;
+                Search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfPaginatedResultOfLeadListItemDto"];
+                };
+            };
+            /** @description The request cannot be read. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A field is not valid, or a business rule forbids it. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MyLeads_Get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfLeadDto"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    ViewingRequests_Create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestViewingCommand"];
+                "text/json": components["schemas"]["RequestViewingCommand"];
+                "application/*+json": components["schemas"]["RequestViewingCommand"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfstring"];
+                };
+            };
+            /** @description The request cannot be read. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It was changed by someone else, or the code is already in use. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The content type is not supported. */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A field is not valid, or a business rule forbids it. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too many attempts; wait a minute. */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -69,7 +69,7 @@ public class OtherPeoplesRecordsTests(ApiFactory api) : IClassFixture<ApiFactory
         string[] paths =
         [
             $"organizations/{w.Company}", $"properties/{w.Property}", $"properties/{w.Property}/ownerships", $"properties/{w.Property}/agreements",
-            $"units/{w.Unit}", $"owners/{w.Owner}", $"tenants/{w.Tenant}"
+            $"units/{w.Unit}", $"owners/{w.Owner}", $"tenants/{w.Tenant}", $"leads/{w.Lead}"
         ];
         return string.Join('\n', await Task.WhenAll(paths.Select(async x => (await api.Admin.GetAsync(x)).Body.GetRawText())));
     }

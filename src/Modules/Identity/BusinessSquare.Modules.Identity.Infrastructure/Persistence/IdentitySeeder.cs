@@ -24,7 +24,7 @@ internal sealed class IdentitySeeder(
         [SystemRoles.Management] =
         [
             P.Dashboard.View, P.Organizations.View, P.Organizations.Manage, P.Properties.View, P.Units.View, P.Owners.View,
-            P.Agreements.View, P.Agreements.Approve, P.Tenants.View, P.PortalUsers.View, P.Users.View
+            P.Agreements.View, P.Agreements.Approve, P.Tenants.View, P.Leads.View, P.PortalUsers.View, P.Users.View
         ],
         [SystemRoles.BranchManager] =
         [
@@ -34,10 +34,10 @@ internal sealed class IdentitySeeder(
         [SystemRoles.LeasingManager] =
         [
             P.Dashboard.View, P.Organizations.View, P.Properties.View, P.Properties.Edit, P.Units.View, P.Units.Edit, P.Units.Publish, P.Units.ChangeAvailability,
-            P.Owners.View, P.Owners.Manage, P.Tenants.View, P.Tenants.Manage
+            P.Owners.View, P.Owners.Manage, P.Tenants.View, P.Tenants.Manage, P.Leads.View, P.Leads.Manage
         ],
-        // Sales employees work with their own leads, viewings, offers and commissions, which are still to come.
-        [SystemRoles.Sales] = [P.Organizations.View],
+        // Viewings, offers and commissions of their own are still to come.
+        [SystemRoles.Sales] = [P.Organizations.View, P.Leads.ViewOwn],
         [SystemRoles.OperationsManager] =
         [
             P.Dashboard.View, P.Organizations.View, P.Properties.View, P.Properties.Edit, P.Units.View, P.Units.Edit, P.Units.ChangeCondition, P.Owners.View, P.Tenants.View
@@ -49,7 +49,7 @@ internal sealed class IdentitySeeder(
         [SystemRoles.CustomerService] =
         [
             P.Dashboard.View, P.Organizations.View, P.Properties.View, P.Units.View, P.Owners.View, P.Owners.Manage,
-            P.Tenants.View, P.Tenants.Manage, P.PortalUsers.View, P.PortalUsers.Manage
+            P.Tenants.View, P.Tenants.Manage, P.Leads.View, P.PortalUsers.View, P.PortalUsers.Manage
         ],
         // Portal roles hold no staff permission; the portals get their own endpoints.
         [SystemRoles.Owner] = [],

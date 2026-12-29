@@ -1,6 +1,8 @@
 using BusinessSquare.BuildingBlocks.Application;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.CreateUser;
 using BusinessSquare.Modules.Inventory.Domain;
+using BusinessSquare.Modules.Leasing.Application.Features.ViewingRequests.Commands.RequestViewing;
+using BusinessSquare.Modules.Leasing.Domain;
 using BusinessSquare.Modules.Ownership.Domain;
 using BusinessSquare.Modules.Properties.Domain;
 
@@ -17,6 +19,13 @@ internal static class Samples
 
     public static readonly CreateUserCommand User =
         new("Sara Adel", "sara@example.com", null, "ar", "Test-Passw0rd!", [], [new(Guid.NewGuid(), ["Finance"])]);
+
+    public static readonly RequestViewingCommand ViewingRequest = new(
+        Guid.NewGuid(), Guid.NewGuid(), "Sara Adel", "01012345678", null, null, ContactMethod.PhoneCall, null, null, null, "ar", null, null, null, null);
+
+    public static Lead Lead(string? campaign = null) => BusinessSquare.Modules.Leasing.Domain.Lead.Create(Guid.NewGuid(), "BS-23456789",
+        new RequestedUnit(Guid.NewGuid(), "A-101", Guid.NewGuid(), Guid.NewGuid()), new Visitor("Sara Adel", "+201012345678", null, null),
+        new ViewingWishes(ContactMethod.PhoneCall, null, null, null), new LeadOrigin("ar", null, "meta", null, campaign));
 
     public static Unit Unit() => BusinessSquare.Modules.Inventory.Domain.Unit.Create("A-101", new UnitLocation(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid()), UnitDetails);
 

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>BusinessSquare.Modules.Leasing.Api</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BusinessSquare.Modules.Leasing.Infrastructure/BusinessSquare.Modules.Leasing.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

@@ -100,4 +100,12 @@
   <data name="validation.ends_before_start" xml:space="preserve"><value>لا يمكن أن يسبق تاريخ النهاية تاريخ البداية.</value></data>
   <data name="validation.both_coordinates" xml:space="preserve"><value>أدخل خط العرض وخط الطول معًا، أو اتركهما فارغين.</value></data>
   <data name="validation.organization_listed_twice" xml:space="preserve"><value>يمكن إدراج كل شركة أو فرع مرة واحدة فقط.</value></data>
+  <data name="unit.no_longer_available" xml:space="preserve"><value>لم يعد هذا المكتب متاحًا.</value></data>
+  <data name="lead.not_found" xml:space="preserve"><value>الطلب غير موجود.</value></data>
+  <data name="lead.employee_cannot_take_it" xml:space="preserve"><value>اختر موظف مبيعات نشطًا في هذا الفرع أو في شركته.</value></data>
+  <data name="lead.no_contact_to_choose" xml:space="preserve"><value>لا توجد جهة اتصال للاختيار في هذا الطلب.</value></data>
+  <data name="lead.not_one_of_the_contacts" xml:space="preserve"><value>اختر إحدى جهتي الاتصال المعروضتين.</value></data>
+  <data name="lead.nothing_to_send" xml:space="preserve"><value>تم إرسال كل ما يخص هذا الطلب.</value></data>
+  <data name="lead.crm_unavailable" xml:space="preserve"><value>تعذر الوصول إلى نظام العملاء. حاول مرة أخرى بعد بضع دقائق.</value></data>
+  <data name="validation.phone_number" xml:space="preserve"><value>اكتب رقم موبايل من 11 رقمًا يبدأ بـ 010 أو 011 أو 012 أو 015، أو رقمًا دوليًا يبدأ بـ +.</value></data>
 </root>

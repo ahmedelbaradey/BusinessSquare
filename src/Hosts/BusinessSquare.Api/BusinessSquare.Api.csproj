@@ -15,6 +15,7 @@
     <ProjectReference Include="../../Modules/Tenancy/BusinessSquare.Modules.Tenancy.Api/BusinessSquare.Modules.Tenancy.Api.csproj" />
     <ProjectReference Include="../../Modules/Property/BusinessSquare.Modules.Property.Api/BusinessSquare.Modules.Property.Api.csproj" />
     <ProjectReference Include="../../Modules/Inventory/BusinessSquare.Modules.Inventory.Api/BusinessSquare.Modules.Inventory.Api.csproj" />
+    <ProjectReference Include="../../Modules/Leasing/BusinessSquare.Modules.Leasing.Api/BusinessSquare.Modules.Leasing.Api.csproj" />
     <ProjectReference Include="../../Modules/Ownership/BusinessSquare.Modules.Ownership.Api/BusinessSquare.Modules.Ownership.Api.csproj" />
   </ItemGroup>
 </Project>
