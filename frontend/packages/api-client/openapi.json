@@ -4273,12 +4273,137 @@
         ]
       }
     },
+    "/api/v1/agreements": {
+      "get": {
+        "tags": [
+          "Agreements"
+        ],
+        "summary": "Search the agreements of every property",
+        "operationId": "Agreements_SearchAgreements",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Type",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/AgreementType"
+            }
+          },
+          {
+            "name": "Status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/AgreementStatus"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponseOfPaginatedResultOfOwnershipAgreementDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request cannot be read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the credentials or token are not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Your roles do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is not valid, or a business rule forbids it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The database or file storage is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/v1/properties/{propertyId}/agreements": {
       "get": {
         "tags": [
           "Agreements"
         ],
-        "summary": "List the operating agreements of a property",
+        "summary": "List the agreements of a property",
         "operationId": "Agreements_ListAgreements",
         "parameters": [
           {
@@ -4363,7 +4488,7 @@
         "tags": [
           "Agreements"
         ],
-        "summary": "Draft an agreement with an owner of the property",
+        "summary": "Draft an agreement for a property, building, floor or unit",
         "operationId": "Agreements_DraftAgreement",
         "parameters": [
           {
@@ -4469,6 +4594,93 @@
           },
           "422": {
             "description": "A field is not valid, or a business rule forbids it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The database or file storage is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/properties/{propertyId}/agreements/places": {
+      "get": {
+        "tags": [
+          "Agreements"
+        ],
+        "summary": "List the buildings, floors and units an agreement can cover",
+        "operationId": "Agreements_ListAgreementPlaces",
+        "parameters": [
+          {
+            "name": "propertyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponseOfIReadOnlyListOfAgreementPlaceDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the credentials or token are not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Your roles do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "It does not exist, or is outside your organizations.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6401,13 +6613,6 @@
             }
           },
           {
-            "name": "OperatingModel",
-            "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/OperatingModel"
-            }
-          },
-          {
             "name": "OrganizationId",
             "in": "query",
             "schema": {
@@ -6590,6 +6795,125 @@
           },
           "415": {
             "description": "The content type is not supported.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is not valid, or a business rule forbids it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The database or file storage is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/properties/names": {
+      "get": {
+        "tags": [
+          "Properties"
+        ],
+        "summary": "Search the names of the properties whose agreements you may see",
+        "operationId": "Properties_ListNames",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PropertyId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponseOfPaginatedResultOfPropertyNameDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request cannot be read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the credentials or token are not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Your roles do not allow this.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6871,7 +7195,7 @@
         "tags": [
           "Properties"
         ],
-        "summary": "Delete a property that has no buildings",
+        "summary": "Delete a property that has no buildings or agreements",
         "operationId": "Properties_Delete",
         "parameters": [
           {
@@ -7861,6 +8185,49 @@
           }
         }
       },
+      "AgreementCoverage": {
+        "enum": [
+          "Property",
+          "Building",
+          "Floor",
+          "Unit"
+        ]
+      },
+      "AgreementPlaceDto": {
+        "required": [
+          "id",
+          "coverage",
+          "building",
+          "floorNumber",
+          "unitCode"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/AgreementCoverage"
+          },
+          "building": {
+            "$ref": "#/components/schemas/LocalizedName"
+          },
+          "floorNumber": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "unitCode": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "AgreementStatus": {
         "enum": [
           "Draft",
@@ -7870,9 +8237,10 @@
       },
       "AgreementType": {
         "enum": [
-          "ThirdPartyManagement",
-          "MasterLease",
-          "RevenueShare"
+          "Management",
+          "Lease",
+          "RevenueSharing",
+          "Fill"
         ]
       },
       "AssignOwnershipRequest": {
@@ -8091,6 +8459,49 @@
           "data": {
             "type": "string",
             "format": "uuid"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldError"
+            }
+          }
+        }
+      },
+      "BaseResponseOfIReadOnlyListOfAgreementPlaceDto": {
+        "required": [
+          "statusCode",
+          "succeeded"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "succeeded": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AgreementPlaceDto"
+            }
           },
           "errors": {
             "type": "array",
@@ -8535,6 +8946,50 @@
           }
         }
       },
+      "BaseResponseOfPaginatedResultOfOwnershipAgreementDto": {
+        "required": [
+          "statusCode",
+          "succeeded"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "succeeded": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "data": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PaginatedResultOfOwnershipAgreementDto"
+              }
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldError"
+            }
+          }
+        }
+      },
       "BaseResponseOfPaginatedResultOfPropertyListItemDto": {
         "required": [
           "statusCode",
@@ -8568,6 +9023,50 @@
               },
               {
                 "$ref": "#/components/schemas/PaginatedResultOfPropertyListItemDto"
+              }
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldError"
+            }
+          }
+        }
+      },
+      "BaseResponseOfPaginatedResultOfPropertyNameDto": {
+        "required": [
+          "statusCode",
+          "succeeded"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "succeeded": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "data": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PaginatedResultOfPropertyNameDto"
               }
             ]
           },
@@ -9092,7 +9591,6 @@
         "required": [
           "operatorOrganizationId",
           "code",
-          "operatingModel",
           "details"
         ],
         "type": "object",
@@ -9103,9 +9601,6 @@
           },
           "code": {
             "type": "string"
-          },
-          "operatingModel": {
-            "$ref": "#/components/schemas/OperatingModel"
           },
           "details": {
             "$ref": "#/components/schemas/PropertyDetails"
@@ -9249,7 +9744,7 @@
           "totalUnits",
           "availableUnits",
           "occupiedUnits",
-          "occupancyRate"
+          "occupancy"
         ],
         "type": "object",
         "properties": {
@@ -9273,12 +9768,8 @@
             "type": "integer",
             "format": "int32"
           },
-          "occupancyRate": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "format": "double"
+          "occupancy": {
+            "$ref": "#/components/schemas/OccupancyFigures"
           }
         }
       },
@@ -9286,6 +9777,8 @@
         "required": [
           "ownerId",
           "type",
+          "coverage",
+          "placeId",
           "referenceNumber",
           "startDate",
           "endDate"
@@ -9298,6 +9791,16 @@
           },
           "type": {
             "$ref": "#/components/schemas/AgreementType"
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/AgreementCoverage"
+          },
+          "placeId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           },
           "referenceNumber": {
             "type": "string"
@@ -9527,13 +10030,40 @@
           }
         }
       },
-      "OperatingModel": {
-        "enum": [
-          "CompanyOwned",
-          "ThirdPartyManagement",
-          "MasterLease",
-          "RevenueShare"
-        ]
+      "OccupancyFigures": {
+        "required": [
+          "rate",
+          "occupiedAreaSqm",
+          "lettableAreaSqm",
+          "occupiedUnits",
+          "lettableUnits"
+        ],
+        "type": "object",
+        "properties": {
+          "rate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "occupiedAreaSqm": {
+            "type": "number",
+            "format": "double"
+          },
+          "lettableAreaSqm": {
+            "type": "number",
+            "format": "double"
+          },
+          "occupiedUnits": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lettableUnits": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
       },
       "OrganizationDto": {
         "required": [
@@ -9747,9 +10277,14 @@
       "OwnershipAgreementDto": {
         "required": [
           "id",
+          "propertyId",
+          "propertyName",
           "ownerId",
           "ownerName",
           "type",
+          "coverage",
+          "placeId",
+          "place",
           "referenceNumber",
           "startDate",
           "endDate",
@@ -9762,6 +10297,20 @@
             "type": "string",
             "format": "uuid"
           },
+          "propertyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "propertyName": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/LocalizedName"
+              }
+            ]
+          },
           "ownerId": {
             "type": "string",
             "format": "uuid"
@@ -9771,6 +10320,23 @@
           },
           "type": {
             "$ref": "#/components/schemas/AgreementType"
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/AgreementCoverage"
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "place": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AgreementPlaceDto"
+              }
+            ]
           },
           "referenceNumber": {
             "type": "string"
@@ -9867,6 +10433,39 @@
           }
         }
       },
+      "PaginatedResultOfOwnershipAgreementDto": {
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OwnershipAgreementDto"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "PaginatedResultOfPropertyListItemDto": {
         "required": [
           "items",
@@ -9880,6 +10479,39 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PropertyListItemDto"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "PaginatedResultOfPropertyNameDto": {
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PropertyNameDto"
             }
           },
           "page": {
@@ -10075,7 +10707,6 @@
           "nameEn",
           "descriptionAr",
           "descriptionEn",
-          "operatingModel",
           "operatorOrganizationId",
           "operatorName",
           "governorate",
@@ -10116,9 +10747,6 @@
               "null",
               "string"
             ]
-          },
-          "operatingModel": {
-            "$ref": "#/components/schemas/OperatingModel"
           },
           "operatorOrganizationId": {
             "type": "string",
@@ -10192,7 +10820,6 @@
           "code",
           "nameAr",
           "nameEn",
-          "operatingModel",
           "operatorOrganizationId",
           "governorate",
           "city",
@@ -10214,9 +10841,6 @@
           "nameEn": {
             "type": "string"
           },
-          "operatingModel": {
-            "$ref": "#/components/schemas/OperatingModel"
-          },
           "operatorOrganizationId": {
             "type": "string",
             "format": "uuid"
@@ -10233,6 +10857,35 @@
           "buildingCount": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "PropertyNameDto": {
+        "required": [
+          "id",
+          "code",
+          "nameAr",
+          "nameEn",
+          "operatorOrganizationId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "operatorOrganizationId": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },

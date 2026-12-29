@@ -13,6 +13,6 @@ public class DashboardEndpointTests(ApiFactory api)
         var (user, _, _) = await api.NewUserAsync("Finance", company);
         var data = (await user.GetAsync("dashboard/summary")).Data;
         Assert.Equal(1, data.GetProperty("totalUnits").GetInt32());
-        Assert.Equal(0m, data.GetProperty("occupancyRate").GetDecimal());
+        Assert.Equal(0, data.GetProperty("occupancy").GetProperty("occupiedUnits").GetInt32());
     }
 }

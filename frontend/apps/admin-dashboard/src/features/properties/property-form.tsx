@@ -1,5 +1,5 @@
 import type { Schemas } from "@bs/api-client";
-import { Card, Checkbox, Field, Input, Select, Textarea } from "@bs/ui";
+import { Card, Checkbox, Field, Input, Textarea } from "@bs/ui";
 import { useOrganizationOptions } from "@/features/organizations/use-organization-options";
 import { FormActions } from "@/shared/form-actions";
 import { permissions } from "@/shared/permissions";
@@ -7,7 +7,6 @@ import { SearchableSelect } from "@/shared/searchable-select";
 import { useApiForm } from "@/shared/use-api-form";
 import { useRules } from "@/shared/use-rules";
 import { useText } from "@/shared/use-text";
-import { operatingModels } from "./operating-models";
 
 const useOptions = (search: string) => useOrganizationOptions(search, permissions.properties.create);
 
@@ -21,7 +20,6 @@ export function PropertyForm({ existing, onSave, onCancel }: Props) {
     {
       operatorOrganizationId: existing?.operatorOrganizationId ?? "",
       code: existing?.code ?? "",
-      operatingModel: existing?.operatingModel ?? "CompanyOwned",
       isActive: existing?.isActive ?? true,
       details: {
         nameAr: existing?.nameAr ?? "",
@@ -54,9 +52,6 @@ export function PropertyForm({ existing, onSave, onCancel }: Props) {
               />
               <Field label={t("form.code.label")} error={form.errorOf("code")} required>
                 <Input dir="ltr" {...form.register("code", rules.code)} />
-              </Field>
-              <Field label={t("properties.operatingModel")} error={form.errorOf("operatingModel")} required>
-                <Select options={operatingModels.map((x) => ({ value: x, label: t(`operatingModel.${x}`) }))} {...form.register("operatingModel", rules.choice)} />
               </Field>
             </>
           )}

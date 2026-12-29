@@ -10,7 +10,6 @@ public sealed class Property : AuditedEntity
     /// <summary>The organization that runs the property. Fixed: a change of operator is a business process, not an edit.</summary>
     public Guid OperatorOrganizationId { get; private init; }
     public string Code { get; private init; } = "";
-    public OperatingModel OperatingModel { get; private init; }
     public string NameAr { get; private set; } = "";
     public string NameEn { get; private set; } = "";
     public string? DescriptionAr { get; private set; }
@@ -24,9 +23,9 @@ public sealed class Property : AuditedEntity
     public bool IsActive { get; private set; } = true;
     public IReadOnlyCollection<Building> Buildings => _buildings;
 
-    public static Property Create(Guid operatorOrganizationId, string code, OperatingModel model, PropertyDetails details)
+    public static Property Create(Guid operatorOrganizationId, string code, PropertyDetails details)
     {
-        var property = new Property { OperatorOrganizationId = operatorOrganizationId, Code = code, OperatingModel = model };
+        var property = new Property { OperatorOrganizationId = operatorOrganizationId, Code = code };
         property.Update(details, isActive: true);
         return property;
     }

@@ -66,7 +66,8 @@
   <data name="ownership.exceeds_100" xml:space="preserve"><value>Shares would exceed 100%. At most {0:0.####}% is left in that period.</value></data>
   <data name="agreement.not_found" xml:space="preserve"><value>Agreement not found.</value></data>
   <data name="agreement.invalid_period" xml:space="preserve"><value>The agreement dates are not valid.</value></data>
-  <data name="agreement.type_does_not_match_property" xml:space="preserve"><value>The agreement type must match how the property is operated.</value></data>
+  <data name="agreement.place_not_found" xml:space="preserve"><value>The property has no such building, floor or unit.</value></data>
+  <data name="agreement.still_covers" xml:space="preserve"><value>An agreement covers this. Terminate the agreement first.</value></data>
   <data name="agreement.party_is_not_owner" xml:space="preserve"><value>The selected owner does not own the property on the start date.</value></data>
   <data name="agreement.invalid_transition" xml:space="preserve"><value>The agreement status cannot change this way.</value></data>
   <data name="common.in_use" xml:space="preserve"><value>Other records still depend on this one.</value></data>

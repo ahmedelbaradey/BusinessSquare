@@ -56,22 +56,4 @@ public class OwnershipTests
         ownership.End(D(3));
         Assert.Equal(D(3), ownership.EffectiveTo);
     }
-
-    [Fact]
-    public void An_agreement_needs_a_real_owner_and_the_matching_type()
-    {
-        var owner = Guid.NewGuid();
-        PropertyOwnership[] owners = [Assign(100, D(2), null, [], owner)];
-        OwnershipAgreement Draft(Guid party, AgreementType type, DateOnly start) =>
-            OwnershipAgreement.Draft(Property, Operator, party, type, "R-1", start, null, "MasterLease", owners);
-
-        Fails("agreement.party_is_not_owner", () => Draft(Guid.NewGuid(), AgreementType.MasterLease, D(3)));
-        Fails("agreement.party_is_not_owner", () => Draft(owner, AgreementType.MasterLease, D(1)));
-        Fails("agreement.type_does_not_match_property", () => Draft(owner, AgreementType.RevenueShare, D(3)));
-
-        var agreement = Draft(owner, AgreementType.MasterLease, D(3));
-        agreement.MoveTo(AgreementStatus.Active);
-        agreement.MoveTo(AgreementStatus.Terminated);
-        Fails("agreement.invalid_transition", () => agreement.MoveTo(AgreementStatus.Active));
-    }
 }

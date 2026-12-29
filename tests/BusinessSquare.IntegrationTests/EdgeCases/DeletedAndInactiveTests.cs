@@ -49,7 +49,7 @@ public class DeletedAndInactiveTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal(404, (await manager.GetAsync($"properties/{property}")).Status);
         Assert.Equal(404, (await api.Admin.PostAsync("owners", new { organizationId = company, details = new { type = "Company", nameAr = "x", nameEn = "x" } })).Status);
         Assert.Equal(404, (await api.Admin.PostAsync("tenants", new { servicingOrganizationId = company, nameAr = "x", nameEn = "x" })).Status);
-        Assert.Equal(404, (await api.Admin.PostAsync("properties", new { operatorOrganizationId = company, code = "X", operatingModel = "CompanyOwned", details = ApiFactory.PropertyDetails() })).Status);
+        Assert.Equal(404, (await api.Admin.PostAsync("properties", new { operatorOrganizationId = company, code = "X", details = ApiFactory.PropertyDetails() })).Status);
     }
 
     [Fact]

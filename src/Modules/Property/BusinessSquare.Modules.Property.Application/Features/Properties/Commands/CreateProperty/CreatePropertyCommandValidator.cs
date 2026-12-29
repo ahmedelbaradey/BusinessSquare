@@ -11,7 +11,6 @@ internal sealed class CreatePropertyCommandValidator : AbstractValidator<CreateP
     {
         RuleFor(x => x.OperatorOrganizationId).NotEmpty();
         RuleFor(x => x.Code).IsRecordCode();
-        RuleFor(x => x.OperatingModel).IsInEnum();
         RuleFor(x => x.Details).NotNull().SetValidator(new PropertyDetailsValidator());
     }
 }

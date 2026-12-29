@@ -12,7 +12,6 @@ export function PropertySummaryCard({ property }: { property: Schemas["PropertyD
       <DetailsList
         items={[
           { label: t("properties.operator"), value: format.text(property.operatorName) },
-          { label: t("properties.operatingModel"), value: t(`operatingModel.${property.operatingModel}`) },
           { label: t("common.status"), value: <Badge tone={property.isActive ? "good" : "neutral"}>{t(property.isActive ? "common.active" : "common.inactive")}</Badge> },
           { label: t("properties.governorate"), value: property.governorate },
           { label: t("properties.city"), value: property.city },

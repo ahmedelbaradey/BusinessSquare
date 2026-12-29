@@ -472,6 +472,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/agreements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search the agreements of every property */
+        get: operations["Agreements_SearchAgreements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/properties/{propertyId}/agreements": {
         parameters: {
             query?: never;
@@ -479,11 +496,28 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List the operating agreements of a property */
+        /** List the agreements of a property */
         get: operations["Agreements_ListAgreements"];
         put?: never;
-        /** Draft an agreement with an owner of the property */
+        /** Draft an agreement for a property, building, floor or unit */
         post: operations["Agreements_DraftAgreement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/properties/{propertyId}/agreements/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the buildings, floors and units an agreement can cover */
+        get: operations["Agreements_ListAgreementPlaces"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -666,6 +700,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/properties/names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search the names of the properties whose agreements you may see */
+        get: operations["Properties_ListNames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/properties/{id}": {
         parameters: {
             query?: never;
@@ -678,7 +729,7 @@ export interface paths {
         /** Edit a property */
         put: operations["Properties_Update"];
         post?: never;
-        /** Delete a property that has no buildings */
+        /** Delete a property that has no buildings or agreements */
         delete: operations["Properties_Delete"];
         options?: never;
         head?: never;
@@ -778,9 +829,20 @@ export interface components {
             role: components["schemas"]["TenantMemberRole"];
         };
         /** @enum {unknown} */
+        AgreementCoverage: "Property" | "Building" | "Floor" | "Unit";
+        AgreementPlaceDto: {
+            /** Format: uuid */
+            id: string;
+            coverage: components["schemas"]["AgreementCoverage"];
+            building: components["schemas"]["LocalizedName"];
+            /** Format: int32 */
+            floorNumber: null | number;
+            unitCode: null | string;
+        };
+        /** @enum {unknown} */
         AgreementStatus: "Draft" | "Active" | "Terminated";
         /** @enum {unknown} */
-        AgreementType: "ThirdPartyManagement" | "MasterLease" | "RevenueShare";
+        AgreementType: "Management" | "Lease" | "RevenueSharing" | "Fill";
         AssignOwnershipRequest: {
             /** Format: uuid */
             ownerId: string;
@@ -836,6 +898,15 @@ export interface components {
             message?: null | string;
             /** Format: uuid */
             data?: string;
+            errors?: components["schemas"]["FieldError"][];
+        };
+        BaseResponseOfIReadOnlyListOfAgreementPlaceDto: {
+            /** Format: int32 */
+            statusCode: number;
+            succeeded: boolean;
+            code?: null | string;
+            message?: null | string;
+            data?: null | components["schemas"]["AgreementPlaceDto"][];
             errors?: components["schemas"]["FieldError"][];
         };
         BaseResponseOfIReadOnlyListOfOwnershipAgreementDto: {
@@ -928,6 +999,15 @@ export interface components {
             data?: null | components["schemas"]["PaginatedResultOfOwnerDto"];
             errors?: components["schemas"]["FieldError"][];
         };
+        BaseResponseOfPaginatedResultOfOwnershipAgreementDto: {
+            /** Format: int32 */
+            statusCode: number;
+            succeeded: boolean;
+            code?: null | string;
+            message?: null | string;
+            data?: null | components["schemas"]["PaginatedResultOfOwnershipAgreementDto"];
+            errors?: components["schemas"]["FieldError"][];
+        };
         BaseResponseOfPaginatedResultOfPropertyListItemDto: {
             /** Format: int32 */
             statusCode: number;
@@ -935,6 +1015,15 @@ export interface components {
             code?: null | string;
             message?: null | string;
             data?: null | components["schemas"]["PaginatedResultOfPropertyListItemDto"];
+            errors?: components["schemas"]["FieldError"][];
+        };
+        BaseResponseOfPaginatedResultOfPropertyNameDto: {
+            /** Format: int32 */
+            statusCode: number;
+            succeeded: boolean;
+            code?: null | string;
+            message?: null | string;
+            data?: null | components["schemas"]["PaginatedResultOfPropertyNameDto"];
             errors?: components["schemas"]["FieldError"][];
         };
         BaseResponseOfPaginatedResultOfTenantDto: {
@@ -1061,7 +1150,6 @@ export interface components {
             /** Format: uuid */
             operatorOrganizationId: string;
             code: string;
-            operatingModel: components["schemas"]["OperatingModel"];
             details: components["schemas"]["PropertyDetails"];
         };
         CreateRoleCommand: {
@@ -1104,13 +1192,15 @@ export interface components {
             availableUnits: number;
             /** Format: int32 */
             occupiedUnits: number;
-            /** Format: double */
-            occupancyRate: null | number;
+            occupancy: components["schemas"]["OccupancyFigures"];
         };
         DraftAgreementRequest: {
             /** Format: uuid */
             ownerId: string;
             type: components["schemas"]["AgreementType"];
+            coverage: components["schemas"]["AgreementCoverage"];
+            /** Format: uuid */
+            placeId: null | string;
             referenceNumber: string;
             /** Format: date */
             startDate: string;
@@ -1175,8 +1265,18 @@ export interface components {
             permissionsEverywhere: string[];
             organizationPermissions: components["schemas"]["OrganizationPermissionsDto"][];
         };
-        /** @enum {unknown} */
-        OperatingModel: "CompanyOwned" | "ThirdPartyManagement" | "MasterLease" | "RevenueShare";
+        OccupancyFigures: {
+            /** Format: double */
+            rate: null | number;
+            /** Format: double */
+            occupiedAreaSqm: number;
+            /** Format: double */
+            lettableAreaSqm: number;
+            /** Format: int32 */
+            occupiedUnits: number;
+            /** Format: int32 */
+            lettableUnits: number;
+        };
         OrganizationDto: {
             /** Format: uuid */
             id: string;
@@ -1231,9 +1331,16 @@ export interface components {
             /** Format: uuid */
             id: string;
             /** Format: uuid */
+            propertyId: string;
+            propertyName: null | components["schemas"]["LocalizedName"];
+            /** Format: uuid */
             ownerId: string;
             ownerName: components["schemas"]["LocalizedName"];
             type: components["schemas"]["AgreementType"];
+            coverage: components["schemas"]["AgreementCoverage"];
+            /** Format: uuid */
+            placeId: string;
+            place: null | components["schemas"]["AgreementPlaceDto"];
             referenceNumber: string;
             /** Format: date */
             startDate: string;
@@ -1267,8 +1374,30 @@ export interface components {
             /** Format: int32 */
             totalPages?: number;
         };
+        PaginatedResultOfOwnershipAgreementDto: {
+            items: components["schemas"]["OwnershipAgreementDto"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
         PaginatedResultOfPropertyListItemDto: {
             items: components["schemas"]["PropertyListItemDto"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        PaginatedResultOfPropertyNameDto: {
+            items: components["schemas"]["PropertyNameDto"][];
             /** Format: int32 */
             page: number;
             /** Format: int32 */
@@ -1335,7 +1464,6 @@ export interface components {
             nameEn: string;
             descriptionAr: null | string;
             descriptionEn: null | string;
-            operatingModel: components["schemas"]["OperatingModel"];
             /** Format: uuid */
             operatorOrganizationId: string;
             operatorName: null | components["schemas"]["LocalizedName"];
@@ -1362,7 +1490,6 @@ export interface components {
             code: string;
             nameAr: string;
             nameEn: string;
-            operatingModel: components["schemas"]["OperatingModel"];
             /** Format: uuid */
             operatorOrganizationId: string;
             governorate: string;
@@ -1370,6 +1497,15 @@ export interface components {
             isActive: boolean;
             /** Format: int32 */
             buildingCount: number;
+        };
+        PropertyNameDto: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            nameAr: string;
+            nameEn: string;
+            /** Format: uuid */
+            operatorOrganizationId: string;
         };
         PropertyOwnershipDto: {
             /** Format: uuid */
@@ -4891,6 +5027,86 @@ export interface operations {
             };
         };
     };
+    Agreements_SearchAgreements: {
+        parameters: {
+            query?: {
+                Page?: number;
+                PageSize?: number;
+                Search?: string;
+                Type?: components["schemas"]["AgreementType"];
+                Status?: components["schemas"]["AgreementStatus"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfPaginatedResultOfOwnershipAgreementDto"];
+                };
+            };
+            /** @description The request cannot be read. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A field is not valid, or a business rule forbids it. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     Agreements_ListAgreements: {
         parameters: {
             query?: never;
@@ -5040,6 +5256,73 @@ export interface operations {
             };
             /** @description A field is not valid, or a business rule forbids it. */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    Agreements_ListAgreementPlaces: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfIReadOnlyListOfAgreementPlaceDto"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6441,7 +6724,6 @@ export interface operations {
                 Page?: number;
                 PageSize?: number;
                 Search?: string;
-                OperatingModel?: components["schemas"]["OperatingModel"];
                 OrganizationId?: string;
                 IsActive?: boolean;
             };
@@ -6587,6 +6869,85 @@ export interface operations {
             };
             /** @description The content type is not supported. */
             415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A field is not valid, or a business rule forbids it. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    Properties_ListNames: {
+        parameters: {
+            query?: {
+                Page?: number;
+                PageSize?: number;
+                Search?: string;
+                PropertyId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfPaginatedResultOfPropertyNameDto"];
+                };
+            };
+            /** @description The request cannot be read. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your roles do not allow this. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

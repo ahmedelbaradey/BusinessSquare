@@ -25,11 +25,11 @@ public class PropertyValidatorTests
     [Fact]
     public void CreatePropertyCommandValidator_checks_the_operator_code_and_details()
     {
-        var valid = new CreatePropertyCommand(Guid.NewGuid(), "NC-90", OperatingModel.MasterLease, Samples.Property);
+        var valid = new CreatePropertyCommand(Guid.NewGuid(), "NC-90", Samples.Property);
         Check.Accepts(new CreatePropertyCommandValidator(), valid);
         Check.Refuses(new CreatePropertyCommandValidator(),
-            new CreatePropertyCommand(Guid.Empty, "no/slash", (OperatingModel)99, Samples.Property with { NameEn = "" }),
-            "OperatorOrganizationId", "Code", "OperatingModel", "Details.NameEn");
+            new CreatePropertyCommand(Guid.Empty, "no/slash", Samples.Property with { NameEn = "" }),
+            "OperatorOrganizationId", "Code", "Details.NameEn");
         Check.Refuses(new CreatePropertyCommandValidator(), valid with { Details = null! }, "Details");
     }
 

@@ -2,7 +2,9 @@ using BusinessSquare.Modules.Ownership.Application.Abstractions;
 using BusinessSquare.Modules.Ownership.Application.Features.Agreements.Commands.ChangeAgreementStatus;
 using BusinessSquare.Modules.Ownership.Application.Features.Agreements.Commands.DraftAgreement;
 using BusinessSquare.Modules.Ownership.Application.Features.Agreements.Dtos;
+using BusinessSquare.Modules.Ownership.Application.Features.Agreements.Queries.ListAgreementPlaces;
 using BusinessSquare.Modules.Ownership.Application.Features.Agreements.Queries.ListAgreements;
+using BusinessSquare.Modules.Ownership.Application.Features.Agreements.Queries.SearchAgreements;
 using BusinessSquare.Modules.Ownership.Application.Features.Owners.Commands.CreateOwner;
 using BusinessSquare.Modules.Ownership.Application.Features.Owners.Commands.UpdateOwner;
 using BusinessSquare.Modules.Ownership.Application.Features.Owners.Dtos;
@@ -87,11 +89,32 @@ public class OwnershipHandlerTests
         await _ownerships.Received(1).EndAsync(command, Ct);
     }
 
+    private static readonly OwnershipAgreementDto Agreement = new(
+        Id, OtherId, null, OtherId, OwnerName, AgreementType.Lease, AgreementCoverage.Property, OtherId, null, "AG-1", Samples.Day, null, AgreementStatus.Draft, 1);
+
+    [Fact]
+    public async Task SearchAgreementsQueryHandler_returns_the_page()
+    {
+        var reader = Substitute.For<IAgreementReader>();
+        var (query, page) = (new SearchAgreementsQuery(), Samples.Page(Agreement));
+        reader.SearchAsync(query, Ct).Returns(page);
+        Assert.Same(page, (await new SearchAgreementsQueryHandler(reader).Handle(query, Ct)).Data);
+    }
+
+    [Fact]
+    public async Task ListAgreementPlacesQueryHandler_lists_the_parts_of_a_property()
+    {
+        var reader = Substitute.For<IAgreementPlaceReader>();
+        AgreementPlaceDto[] places = [new(Id, AgreementCoverage.Floor, OwnerName, 3, null)];
+        reader.ListAsync(OtherId, Ct).Returns(places);
+        Assert.Same(places, (await new ListAgreementPlacesQueryHandler(reader).Handle(new ListAgreementPlacesQuery(OtherId), Ct)).Data);
+    }
+
     [Fact]
     public async Task ListAgreementsQueryHandler_lists_one_property()
     {
         var reader = Substitute.For<IAgreementReader>();
-        OwnershipAgreementDto[] agreements = [new(Id, OtherId, OwnerName, AgreementType.MasterLease, "AG-1", Samples.Day, null, AgreementStatus.Draft, 1)];
+        OwnershipAgreementDto[] agreements = [Agreement];
         reader.ListAsync(Id, Ct).Returns(agreements);
         Assert.Same(agreements, (await new ListAgreementsQueryHandler(reader).Handle(new ListAgreementsQuery(Id), Ct)).Data);
     }
@@ -99,7 +122,7 @@ public class OwnershipHandlerTests
     [Fact]
     public async Task DraftAgreementCommandHandler_answers_with_the_new_id()
     {
-        var command = new DraftAgreementCommand(OtherId, OtherId, AgreementType.MasterLease, "AG-1", Samples.Day, null);
+        var command = new DraftAgreementCommand(OtherId, OtherId, AgreementType.Lease, AgreementCoverage.Property, null, "AG-1", Samples.Day, null);
         _agreements.DraftAsync(command, Ct).Returns(Id);
         Answer.IsCreated(Id, await new DraftAgreementCommandHandler(_agreements).Handle(command, Ct));
     }

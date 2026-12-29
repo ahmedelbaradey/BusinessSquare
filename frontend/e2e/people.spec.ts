@@ -136,7 +136,7 @@ test("someone manages one branch and only looks at another", async ({ page, brow
   const branch = async (nameEn: string) => create(page, "organizations", { code: unique("BR"), nameAr: "فرع", nameEn, parentOrganizationId: company.id });
   const property = async (operatorOrganizationId: string, nameEn: string) => {
     const details = { nameAr: "برج", nameEn, governorate: "Cairo", city: "Cairo", addressAr: "شارع", addressEn: "Street" };
-    return create(page, "properties", { operatorOrganizationId, code: unique("P"), operatingModel: "CompanyOwned", details });
+    return create(page, "properties", { operatorOrganizationId, code: unique("P"), details });
   };
   const [cairo, giza] = [unique("Cairo"), unique("Giza")];
   const [cairoId, gizaId] = [await branch(cairo), await branch(giza)];
@@ -165,14 +165,14 @@ test("each role finds its own pages in the menu", async ({ page, browser }) => {
   const menu = (theirs: Page) => theirs.locator(".sidebar nav a").allTextContents();
 
   const finance = await open("Finance");
-  expect(await menu(finance)).toEqual(["Dashboard", "Tenants", "Owners", "Organizations"]);
+  expect(await menu(finance)).toEqual(["Dashboard", "Tenants", "Owners", "Agreements", "Organizations"]);
 
   const sales = await open("Sales");
   await expect(sales).toHaveURL(/organizations/);
   expect(await menu(sales)).toEqual(["Organizations"]);
 
   const management = await open("Management");
-  expect(await menu(management)).toEqual(["Dashboard", "Properties", "Units", "Tenants", "Owners", "Organizations", "Users", "Roles"]);
+  expect(await menu(management)).toEqual(["Dashboard", "Properties", "Units", "Tenants", "Owners", "Agreements", "Organizations", "Users", "Roles"]);
   const main = management.getByRole("main");
   await management.goto("/users");
   await expect(main.getByRole("row")).toHaveCount(4); // The heading and the three people of this company.

@@ -14,7 +14,7 @@ async function expectNoBarriers(page: Page, where: string) {
 for (const language of ["en", "ar"] as const)
   for (const [screen, size] of [["desktop", { width: 1280, height: 800 }], ["phone", { width: 375, height: 800 }]] as const)
     test(`the pages meet WCAG 2.2 AA where a tool can tell: ${language}, ${screen}`, async ({ page }) => {
-      test.slow(); // Ten pages in one sign-in.
+      test.slow(); // A dozen pages in one sign-in.
       await page.setViewportSize(size);
       await useLanguage(page.context(), language);
       await page.goto("/sign-in");
@@ -23,11 +23,11 @@ for (const language of ["en", "ar"] as const)
       await signIn(page, language);
       const organization = await create(page, "organizations", { code: unique("ORG"), nameAr: "شركة", nameEn: unique("Company") });
       const details = { nameAr: "ساحة", nameEn: "Plaza", governorate: "Giza", city: "Giza", addressAr: "شارع", addressEn: "Street" };
-      const property = await create(page, "properties", { operatorOrganizationId: organization, code: unique("P"), operatingModel: "CompanyOwned", details });
+      const property = await create(page, "properties", { operatorOrganizationId: organization, code: unique("P"), details });
       const building = await create(page, `properties/${property}/buildings`, { code: "B1", nameAr: "مبنى", nameEn: "Building" });
       const floor = await create(page, `properties/${property}/buildings/${building}/floors`, { number: 1 });
       const unit = await create(page, "units", { floorId: floor, code: unique("U"), details: { type: "DayOffice", areaSqm: 20 } });
-      for (const path of ["/", "/units", `/units/${unit}`, "/units/new", `/properties/${property}`, "/users", "/roles", "/roles/new", "/account"]) {
+      for (const path of ["/", "/units", `/units/${unit}`, "/units/new", `/properties/${property}`, "/agreements", `/agreements?property=${property}`, "/users", "/roles", "/roles/new", "/account"]) {
         await page.goto(path);
         await expectNoBarriers(page, path);
       }

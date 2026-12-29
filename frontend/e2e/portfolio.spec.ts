@@ -38,7 +38,6 @@ test("from an empty system to an occupied, owned unit", async ({ page }) => {
   await page.getByRole("link", { name: "Add property" }).click();
   await page.getByLabel("Operator").selectOption({ label: company });
   await page.getByLabel("Code").fill(unique("P"));
-  await page.getByLabel("Operating model").selectOption("MasterLease");
   await page.getByLabel("Name in Arabic").fill("برج");
   await page.getByLabel("Name in English").fill(property);
   await page.getByLabel("Governorate").fill("Cairo");
@@ -70,6 +69,7 @@ test("from an empty system to an occupied, owned unit", async ({ page }) => {
   await expect(page.getByRole("cell", { name: "60%" })).toBeVisible();
   await page.getByRole("button", { name: "Draft agreement" }).click();
   await dialog.getByLabel("Owner").selectOption({ label: owner });
+  await dialog.getByLabel("Type").selectOption({ label: "Lease from owner" });
   await dialog.getByLabel("Reference number").fill("AG-1");
   await dialog.getByLabel("Start date").fill("2026-02-01");
   await confirm();
@@ -122,6 +122,8 @@ test("from an empty system to an occupied, owned unit", async ({ page }) => {
 
   await page.getByRole("link", { name: "Dashboard" }).click();
   await expect(page.getByTestId("occupancy-rate")).toBeVisible();
+  await expect(page.getByText(/of .* m² is occupied/)).toBeVisible();
+  await expect(page.getByText(/of .* units are occupied/)).toBeVisible();
   const actual = (await (await page.request.get("/api/v1/dashboard/summary")).json()).data;
   expect(actual.occupiedUnits).toBeGreaterThanOrEqual(1);
   // Other tests add records meanwhile, so compare what only this test changes.

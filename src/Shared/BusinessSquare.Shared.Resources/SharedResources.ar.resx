@@ -66,7 +66,8 @@
   <data name="ownership.exceeds_100" xml:space="preserve"><value>ستتجاوز الحصص 100%. المتبقي في هذه الفترة {0:0.####}% كحد أقصى.</value></data>
   <data name="agreement.not_found" xml:space="preserve"><value>الاتفاقية غير موجودة.</value></data>
   <data name="agreement.invalid_period" xml:space="preserve"><value>تواريخ الاتفاقية غير صحيحة.</value></data>
-  <data name="agreement.type_does_not_match_property" xml:space="preserve"><value>يجب أن يطابق نوع الاتفاقية نموذج تشغيل العقار.</value></data>
+  <data name="agreement.place_not_found" xml:space="preserve"><value>لا يوجد مبنى أو طابق أو وحدة بهذا الاختيار في العقار.</value></data>
+  <data name="agreement.still_covers" xml:space="preserve"><value>تشمله اتفاقية. أنهِ الاتفاقية أولًا.</value></data>
   <data name="agreement.party_is_not_owner" xml:space="preserve"><value>المالك المحدد لا يملك العقار في تاريخ البداية.</value></data>
   <data name="agreement.invalid_transition" xml:space="preserve"><value>لا يمكن تغيير حالة الاتفاقية بهذا الشكل.</value></data>
   <data name="common.in_use" xml:space="preserve"><value>ما زالت سجلات أخرى مرتبطة بهذا السجل.</value></data>

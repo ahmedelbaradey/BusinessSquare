@@ -1,4 +1,3 @@
-import type { Schemas } from "@bs/api-client";
 import { usePermissionIn } from "@bs/auth/client";
 import { useLocale } from "@bs/localization";
 import { Card, DataTable, EmptyState } from "@bs/ui";
@@ -8,9 +7,10 @@ import { QueryView } from "@/shared/query-view";
 import { useText } from "@/shared/use-text";
 import { AssignOwnershipForm } from "./assign-ownership-form";
 import { EndOwnershipForm } from "./end-ownership-form";
+import type { OperatedProperty } from "./operated-property";
 import { useOwnerships } from "./use-ownerships";
 
-export function OwnershipsCard({ property }: { property: Schemas["PropertyDto"] }) {
+export function OwnershipsCard({ property }: { property: OperatedProperty }) {
   const propertyId = property.id;
   const t = useText();
   const { format } = useLocale();

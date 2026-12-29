@@ -9,7 +9,7 @@ internal sealed class PropertyDirectory(PropertyDbContext db) : IPropertyDirecto
 {
     public Task<PropertySummary?> FindPropertyAsync(Guid propertyId, CancellationToken ct) =>
         db.Properties.Where(x => x.Id == propertyId)
-            .Select(x => new PropertySummary(x.Id, x.OperatorOrganizationId, x.OperatingModel.ToString())).SingleOrDefaultAsync(ct);
+            .Select(x => new PropertySummary(x.Id, x.OperatorOrganizationId)).SingleOrDefaultAsync(ct);
 
     public Task<FloorLocation?> FindFloorAsync(Guid floorId, CancellationToken ct) =>
         db.Floors.Where(x => x.Id == floorId)
@@ -24,6 +24,12 @@ internal sealed class PropertyDirectory(PropertyDbContext db) : IPropertyDirecto
                     new LocalizedName(x.Building.Property.NameAr, x.Building.Property.NameEn))
             })
             .ToDictionaryAsync(x => x.Id, x => x.Label, ct);
+
+    public async Task<IReadOnlyList<BuildingPlace>> GetBuildingsAsync(IReadOnlyCollection<Guid> propertyIds, CancellationToken ct) =>
+        await db.Buildings.Where(x => propertyIds.Contains(x.PropertyId)).OrderBy(x => x.Code)
+            .Select(x => new BuildingPlace(x.Id, x.PropertyId, new LocalizedName(x.NameAr, x.NameEn),
+                x.Floors.OrderBy(f => f.Number).Select(f => new FloorPlace(f.Id, f.Number)).ToList()))
+            .ToListAsync(ct);
 
     public async Task<IReadOnlyDictionary<Guid, LocalizedName>> GetNamesAsync(IReadOnlyCollection<Guid> propertyIds, CancellationToken ct) =>
         await db.Properties.Where(x => propertyIds.Contains(x.Id)).ToDictionaryAsync(x => x.Id, x => new LocalizedName(x.NameAr, x.NameEn), ct);

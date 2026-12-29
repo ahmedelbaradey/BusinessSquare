@@ -5,6 +5,7 @@ using BusinessSquare.Modules.Properties.Application.Features.Properties.Commands
 using BusinessSquare.Modules.Properties.Application.Features.Properties.Commands.UpdateProperty;
 using BusinessSquare.Modules.Properties.Application.Features.Properties.Queries.GetProperty;
 using BusinessSquare.Modules.Properties.Application.Features.Properties.Queries.ListProperties;
+using BusinessSquare.Modules.Properties.Application.Features.Properties.Queries.ListPropertyNames;
 using BusinessSquare.Modules.Properties.Domain;
 using BusinessSquare.Shared.Contracts;
 using Xunit;
@@ -16,8 +17,15 @@ public class PropertiesControllerTests : ControllerTests<PropertiesController>
     [Fact]
     public Task List()
     {
-        var query = new ListPropertiesQuery(2, 10, "tower", OperatingModel.MasterLease, OtherId, true);
+        var query = new ListPropertiesQuery(2, 10, "tower", OtherId, true);
         return Sends(query, Permissions.Properties.View, x => x.List(query));
+    }
+
+    [Fact]
+    public Task ListNames()
+    {
+        var query = new ListPropertyNamesQuery(2, 10, "tower", OtherId);
+        return Sends(query, Permissions.Agreements.View, x => x.ListNames(query));
     }
 
     [Fact]
@@ -26,7 +34,7 @@ public class PropertiesControllerTests : ControllerTests<PropertiesController>
     [Fact]
     public Task Create()
     {
-        var command = new CreatePropertyCommand(OtherId, "NC-90", OperatingModel.MasterLease, Samples.Property);
+        var command = new CreatePropertyCommand(OtherId, "NC-90", Samples.Property);
         return Sends(command, Permissions.Properties.Create, x => x.Create(command));
     }
 

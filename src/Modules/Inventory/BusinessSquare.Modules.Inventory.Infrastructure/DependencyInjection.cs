@@ -26,6 +26,7 @@ public static class DependencyInjection
         services.AddScoped<IUnitMediaReader, UnitMediaReader>();
         services.AddScoped<IUnitMediaWriter, UnitMediaWriter>();
         services.AddScoped<IUnitDirectory, UnitDirectory>();
+        services.AddScoped<IOccupancyDirectory, OccupancyDirectory>();
         return services;
     }
 

@@ -145,6 +145,14 @@
     {
       "key": "userToken",
       "value": ""
+    },
+    {
+      "key": "fillAgreementId",
+      "value": ""
+    },
+    {
+      "key": "fillAgreementVersion",
+      "value": ""
     }
   ],
   "item": [
@@ -858,7 +866,7 @@
             "description": "Create a property",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"operatorOrganizationId\": \"{{organizationId}}\",\n  \"code\": \"NC-{{run}}\",\n  \"operatingModel\": \"MasterLease\",\n  \"details\": {\n    \"nameAr\": \"برج التسعين\",\n    \"nameEn\": \"Ninety Tower\",\n    \"governorate\": \"Cairo\",\n    \"city\": \"New Cairo\",\n    \"addressAr\": \"شارع التسعين\",\n    \"addressEn\": \"North 90th Street\",\n    \"latitude\": 30.0271,\n    \"longitude\": 31.4727\n  }\n}",
+              "raw": "{\n  \"operatorOrganizationId\": \"{{organizationId}}\",\n  \"code\": \"NC-{{run}}\",\n  \"details\": {\n    \"nameAr\": \"برج التسعين\",\n    \"nameEn\": \"Ninety Tower\",\n    \"governorate\": \"Cairo\",\n    \"city\": \"New Cairo\",\n    \"addressAr\": \"شارع التسعين\",\n    \"addressEn\": \"North 90th Street\",\n    \"latitude\": 30.0271,\n    \"longitude\": 31.4727\n  }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -899,7 +907,7 @@
             "description": "Create a property",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"operatorOrganizationId\": \"{{organizationId}}\",\n  \"code\": \"X\",\n  \"operatingModel\": \"MasterLease\",\n  \"details\": {\n    \"nameAr\": \"\",\n    \"nameEn\": \"\",\n    \"governorate\": \"Cairo\",\n    \"city\": \"New Cairo\",\n    \"addressAr\": \"شارع التسعين\",\n    \"addressEn\": \"North 90th Street\",\n    \"latitude\": 30.0271,\n    \"longitude\": 31.4727\n  }\n}",
+              "raw": "{\n  \"operatorOrganizationId\": \"{{organizationId}}\",\n  \"code\": \"X\",\n  \"details\": {\n    \"nameAr\": \"\",\n    \"nameEn\": \"\",\n    \"governorate\": \"Cairo\",\n    \"city\": \"New Cairo\",\n    \"addressAr\": \"شارع التسعين\",\n    \"addressEn\": \"North 90th Street\",\n    \"latitude\": 30.0271,\n    \"longitude\": 31.4727\n  }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -929,7 +937,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/properties?Search=NC-{{run}}&OperatingModel=MasterLease",
+              "raw": "{{baseUrl}}/api/v1/properties?Search=NC-{{run}}",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -942,10 +950,6 @@
                 {
                   "key": "Search",
                   "value": "NC-{{run}}"
-                },
-                {
-                  "key": "OperatingModel",
-                  "value": "MasterLease"
                 }
               ]
             },
@@ -2550,6 +2554,82 @@
           "response": []
         },
         {
+          "name": "Find the property by name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"finds the property\", () => pm.expect(result.items.map(x => x.id)).to.include(pm.collectionVariables.get(\"propertyId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/properties/names?Search=NC-{{run}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "properties",
+                "names"
+              ],
+              "query": [
+                {
+                  "key": "Search",
+                  "value": "NC-{{run}}"
+                }
+              ]
+            },
+            "description": "Search the names of the properties whose agreements you may see"
+          },
+          "response": []
+        },
+        {
+          "name": "What an agreement can cover",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"lists the building\", () => pm.expect(result.map(x => x.id)).to.include(pm.collectionVariables.get(\"buildingId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/properties/{{propertyId}}/agreements/places",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "properties",
+                "{{propertyId}}",
+                "agreements",
+                "places"
+              ]
+            },
+            "description": "List the buildings, floors and units an agreement can cover"
+          },
+          "response": []
+        },
+        {
           "name": "Draft an agreement",
           "event": [
             {
@@ -2580,10 +2660,10 @@
                 "agreements"
               ]
             },
-            "description": "Draft an agreement with an owner of the property",
+            "description": "Draft an agreement for a property, building, floor or unit",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"ownerId\": \"{{ownerId}}\",\n  \"type\": \"MasterLease\",\n  \"referenceNumber\": \"AG-{{run}}\",\n  \"startDate\": \"2026-02-01\"\n}",
+              "raw": "{\n  \"ownerId\": \"{{ownerId}}\",\n  \"type\": \"Lease\",\n  \"coverage\": \"Property\",\n  \"referenceNumber\": \"AG-{{run}}\",\n  \"startDate\": \"2026-02-01\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2603,7 +2683,7 @@
                 "exec": [
                   "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
                   "const result = pm.response.json().data;",
-                  "pm.collectionVariables.set(\"agreementVersion\", result[0].version);"
+                  "pm.collectionVariables.set(\"agreementVersion\", result.find(x => x.id === pm.collectionVariables.get(\"agreementId\")).version);"
                 ]
               }
             }
@@ -2624,7 +2704,7 @@
                 "agreements"
               ]
             },
-            "description": "List the operating agreements of a property"
+            "description": "List the agreements of a property"
           },
           "response": []
         },
@@ -2679,6 +2759,136 @@
                 }
               ]
             }
+          },
+          "response": []
+        },
+        {
+          "name": "Draft a Fill agreement for one building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 201\", () => pm.response.to.have.status(201));",
+                  "const result = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"fillAgreementId\", result);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/properties/{{propertyId}}/agreements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "properties",
+                "{{propertyId}}",
+                "agreements"
+              ]
+            },
+            "description": "Draft an agreement for a property, building, floor or unit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ownerId\": \"{{ownerId}}\",\n  \"type\": \"Fill\",\n  \"coverage\": \"Building\",\n  \"placeId\": \"{{buildingId}}\",\n  \"referenceNumber\": \"FILL-{{run}}\",\n  \"startDate\": \"2026-02-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Draft an agreement for an unknown building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"agreement.place_not_found\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/properties/{{propertyId}}/agreements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "properties",
+                "{{propertyId}}",
+                "agreements"
+              ]
+            },
+            "description": "Draft an agreement for a property, building, floor or unit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ownerId\": \"{{ownerId}}\",\n  \"type\": \"Fill\",\n  \"coverage\": \"Building\",\n  \"placeId\": \"{{propertyId}}\",\n  \"referenceNumber\": \"NONE-{{run}}\",\n  \"startDate\": \"2026-02-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search every agreement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "pm.test(\"finds the Fill agreement\", () => pm.expect(result.items.map(x => x.id)).to.eql([pm.collectionVariables.get(\"fillAgreementId\")]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/agreements?Search={{run}}&Type=Fill",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "agreements"
+              ],
+              "query": [
+                {
+                  "key": "Search",
+                  "value": "{{run}}"
+                },
+                {
+                  "key": "Type",
+                  "value": "Fill"
+                }
+              ]
+            },
+            "description": "Search the agreements of every property"
           },
           "response": []
         },
@@ -3700,7 +3910,8 @@
                 "exec": [
                   "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
                   "const result = pm.response.json().data;",
-                  "pm.test(\"counts the new units\", () => pm.expect(result.totalUnits).to.be.at.least(2));"
+                  "pm.test(\"counts the new units\", () => pm.expect(result.totalUnits).to.be.at.least(2));",
+                  "pm.test(\"measures occupancy by area\", () => pm.expect(result.occupancy).to.include.all.keys(\"rate\", \"occupiedAreaSqm\", \"lettableAreaSqm\", \"occupiedUnits\", \"lettableUnits\"));"
                 ]
               }
             }
@@ -3863,6 +4074,196 @@
           "response": []
         },
         {
+          "name": "Delete a building that an agreement covers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"agreement.still_covers\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/properties/{{propertyId}}/buildings/{{buildingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "properties",
+                "{{propertyId}}",
+                "buildings",
+                "{{buildingId}}"
+              ]
+            },
+            "description": "Delete a building without floors"
+          },
+          "response": []
+        },
+        {
+          "name": "Agreements that are left",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json().data;",
+                  "const versionOf = id => result.find(x => x.id === pm.collectionVariables.get(id)).version;",
+                  "pm.collectionVariables.set(\"fillAgreementVersion\", versionOf(\"fillAgreementId\"));",
+                  "pm.collectionVariables.set(\"agreementVersion\", versionOf(\"agreementId\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/properties/{{propertyId}}/agreements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "properties",
+                "{{propertyId}}",
+                "agreements"
+              ]
+            },
+            "description": "List the agreements of a property",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{managerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Terminate the Fill agreement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/properties/{{propertyId}}/agreements/{{fillAgreementId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "properties",
+                "{{propertyId}}",
+                "agreements",
+                "{{fillAgreementId}}",
+                "status"
+              ]
+            },
+            "description": "Activate or terminate an agreement",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Terminated\",\n  \"version\": {{fillAgreementVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{managerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Terminate the lease",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/properties/{{propertyId}}/agreements/{{agreementId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "properties",
+                "{{propertyId}}",
+                "agreements",
+                "{{agreementId}}",
+                "status"
+              ]
+            },
+            "description": "Activate or terminate an agreement",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Terminated\",\n  \"version\": {{agreementVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{managerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Delete the building",
           "event": [
             {
@@ -3924,7 +4325,7 @@
                 "{{propertyId}}"
               ]
             },
-            "description": "Delete a property that has no buildings"
+            "description": "Delete a property that has no buildings or agreements"
           },
           "response": []
         },

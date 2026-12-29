@@ -36,7 +36,8 @@ public class StatusTransitionTests
     {
         var (property, owner) = (Guid.NewGuid(), Guid.NewGuid());
         var held = PropertyOwnership.Assign(property, Guid.NewGuid(), owner, 100, Samples.Day, null, []);
-        var agreement = OwnershipAgreement.Draft(property, Guid.NewGuid(), owner, AgreementType.MasterLease, "R", Samples.Day, null, "MasterLease", [held]);
+        var agreement = OwnershipAgreement.Draft(
+            property, Guid.NewGuid(), new AgreementTerms(owner, AgreementType.Lease, AgreementCoverage.Property, property, "R", Samples.Day, null), [held]);
         if (from != AgreementStatus.Draft) agreement.MoveTo(from);
         Check(allowed, "agreement.invalid_transition", () => agreement.MoveTo(to));
     }

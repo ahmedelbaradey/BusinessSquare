@@ -40,16 +40,16 @@ public abstract class Journey(TestedSystem system, ITestOutputHelper output)
         return new Employee(await system.SignInAsync(email, password), id, email, password);
     }
 
-    protected static Task<Guid> AddPropertyAsync(ApiClient api, Guid operatedBy, string code, string model = "MasterLease") => api.CreateAsync("properties", new
+    protected static Task<Guid> AddPropertyAsync(ApiClient api, Guid operatedBy, string code) => api.CreateAsync("properties", new
     {
-        operatorOrganizationId = operatedBy, code, operatingModel = model,
+        operatorOrganizationId = operatedBy, code,
         details = new { nameAr = "برج النيل", nameEn = "Nile Tower", governorate = "Giza", city = "Giza", addressAr = "كورنيش النيل", addressEn = "Nile Corniche" }
     });
 
-    protected static async Task<Guid> AddFloorAsync(ApiClient api, Guid property)
+    protected static async Task<Guid> AddFloorAsync(ApiClient api, Guid property, string building = "B1")
     {
-        var building = await api.CreateAsync($"properties/{property}/buildings", new { code = "B1", nameAr = "المبنى الرئيسي", nameEn = "Main building" });
-        return await api.CreateAsync($"properties/{property}/buildings/{building}/floors", new { number = 3, grossAreaSqm = 850.5 });
+        var id = await api.CreateAsync($"properties/{property}/buildings", new { code = building, nameAr = "المبنى الرئيسي", nameEn = "Main building" });
+        return await api.CreateAsync($"properties/{property}/buildings/{id}/floors", new { number = 3, grossAreaSqm = 850.5 });
     }
 
     protected static Task<Guid> AddUnitAsync(ApiClient api, Guid floor, string code, decimal area = 45.5m) =>

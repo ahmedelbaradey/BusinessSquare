@@ -60,7 +60,7 @@ public static class RequestSamples
                 contactPhone = "0100", status = "Active", version
             },
             ["POST tenants/{id}/members"] = new { email = w.UserEmail, role = "Employee" },
-            ["POST properties"] = new { operatorOrganizationId = w.Company, code, operatingModel = "MasterLease", details = property },
+            ["POST properties"] = new { operatorOrganizationId = w.Company, code, details = property },
             ["PUT properties/{id}"] = new { details = property, isActive = true, version },
             ["POST properties/{id}/buildings"] = new { code, nameAr = "مبنى", nameEn = "Building" },
             ["PUT properties/{id}/buildings/{buildingId}"] = new { nameAr = "مبنى", nameEn = "Building", version },
@@ -78,7 +78,7 @@ public static class RequestSamples
             ["PUT owners/{id}"] = new { details = owner, version },
             ["POST properties/{propertyId}/ownerships"] = new { ownerId = w.Owner, sharePercentage = 10, effectiveFrom = "2025-01-01", effectiveTo = "2025-06-30" },
             ["POST properties/{propertyId}/ownerships/{ownershipId}/end"] = new { lastDay = "2026-12-31", version },
-            ["POST properties/{propertyId}/agreements"] = new { ownerId = w.Owner, type = "MasterLease", referenceNumber = code, startDate = "2026-01-01", endDate = "2026-12-31" },
+            ["POST properties/{propertyId}/agreements"] = new { ownerId = w.Owner, type = "Lease", coverage = "Floor", placeId = w.Floor, referenceNumber = code, startDate = "2026-01-01", endDate = "2026-12-31" },
             ["PUT properties/{propertyId}/agreements/{agreementId}/status"] = new { status = "Active", version }
         };
     }

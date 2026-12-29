@@ -7,6 +7,7 @@ using BusinessSquare.Modules.Properties.Application.Features.Properties.Commands
 using BusinessSquare.Modules.Properties.Application.Features.Properties.Dtos;
 using BusinessSquare.Modules.Properties.Application.Features.Properties.Queries.GetProperty;
 using BusinessSquare.Modules.Properties.Application.Features.Properties.Queries.ListProperties;
+using BusinessSquare.Modules.Properties.Application.Features.Properties.Queries.ListPropertyNames;
 using BusinessSquare.Shared.Contracts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -20,6 +21,10 @@ public sealed class PropertiesController : ApiControllerBase
     [EndpointSummary("Search and filter properties")]
     [HttpGet, Authorize(Permissions.Properties.View)]
     public Task<ActionResult<BaseResponse<PaginatedResult<PropertyListItemDto>>>> List([FromQuery] ListPropertiesQuery query) => Send(query);
+
+    [EndpointSummary("Search the names of the properties whose agreements you may see")]
+    [HttpGet("names"), Authorize(Permissions.Agreements.View)]
+    public Task<ActionResult<BaseResponse<PaginatedResult<PropertyNameDto>>>> ListNames([FromQuery] ListPropertyNamesQuery query) => Send(query);
 
     [EndpointSummary("Get a property with its buildings and floors")]
     [HttpGet("{id:guid}"), Authorize(Permissions.Properties.View)]
@@ -35,7 +40,7 @@ public sealed class PropertiesController : ApiControllerBase
     public Task<ActionResult<BaseResponse<bool>>> Update(Guid id, UpdatePropertyRequest r) =>
         Send(new UpdatePropertyCommand(id, r.Details, r.IsActive, r.Version));
 
-    [EndpointSummary("Delete a property that has no buildings")]
+    [EndpointSummary("Delete a property that has no buildings or agreements")]
     [HttpDelete("{id:guid}"), Authorize(Permissions.Properties.Delete)]
     public Task<ActionResult<BaseResponse<bool>>> Delete(Guid id) => Send(new DeletePropertyCommand(id));
 }

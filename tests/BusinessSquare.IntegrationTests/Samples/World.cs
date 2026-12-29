@@ -16,7 +16,7 @@ public sealed record World(
         var owner = await api.NewOwnerAsync(company);
         var ownership = await api.Admin.CreateAsync($"properties/{property}/ownerships", new { ownerId = owner, sharePercentage = 40, effectiveFrom = "2026-01-01" });
         var agreement = await api.Admin.CreateAsync($"properties/{property}/agreements",
-            new { ownerId = owner, type = "MasterLease", referenceNumber = api.Unique("REF"), startDate = "2026-01-01" });
+            new { ownerId = owner, type = "Lease", coverage = "Property", referenceNumber = api.Unique("REF"), startDate = "2026-01-01" });
         var tenant = await api.Admin.CreateAsync("tenants", new { servicingOrganizationId = company, nameAr = "مستأجر", nameEn = "Tenant" });
         var (_, member, memberEmail) = await api.NewUserAsync("TenantEmployee");
         await api.Admin.PostAsync($"tenants/{tenant}/members", new { email = memberEmail, role = "Employee" });
