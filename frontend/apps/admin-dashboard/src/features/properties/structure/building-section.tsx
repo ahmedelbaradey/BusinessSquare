@@ -1,5 +1,5 @@
 import type { Schemas } from "@bs/api-client";
-import { usePermission } from "@bs/auth/client";
+import { usePermissionIn } from "@bs/auth/client";
 import { useLocale } from "@bs/localization";
 import { ConfirmButton } from "@/shared/confirm-button";
 import { DialogButton } from "@/shared/dialog-button";
@@ -10,13 +10,14 @@ import { EditBuildingForm } from "./edit-building-form";
 import { FloorTable } from "./floor-table";
 import { useDeleteBuilding } from "./use-delete-building";
 
-type Props = { propertyId: string; building: Schemas["BuildingDto"] };
+type Props = { property: Schemas["PropertyDto"]; building: Schemas["BuildingDto"] };
 
-export function BuildingSection({ propertyId, building }: Props) {
+export function BuildingSection({ property, building }: Props) {
   const t = useText();
   const { format } = useLocale();
+  const propertyId = property.id;
   const remove = useDeleteBuilding(propertyId, building.id);
-  const canEdit = usePermission(permissions.properties.edit);
+  const canEdit = usePermissionIn(permissions.properties.edit)(property.operatorOrganizationId);
   const name = format.text({ ar: building.nameAr, en: building.nameEn });
   return (
     <section className="building" aria-label={name}>
@@ -32,7 +33,7 @@ export function BuildingSection({ propertyId, building }: Props) {
           </div>
         )}
       </header>
-      {building.floors.length === 0 ? <p>{t("structure.noFloors")}</p> : <FloorTable propertyId={propertyId} floors={building.floors} caption={name} />}
+      {building.floors.length === 0 ? <p>{t("structure.noFloors")}</p> : <FloorTable property={property} floors={building.floors} caption={name} />}
     </section>
   );
 }

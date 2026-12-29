@@ -1,5 +1,5 @@
 import type { Schemas } from "@bs/api-client";
-import { usePermission } from "@bs/auth/client";
+import { usePermissionIn } from "@bs/auth/client";
 import { Card, EmptyState } from "@bs/ui";
 import { DialogButton } from "@/shared/dialog-button";
 import { permissions } from "@/shared/permissions";
@@ -9,7 +9,7 @@ import { BuildingSection } from "./building-section";
 
 export function StructureCard({ property }: { property: Schemas["PropertyDto"] }) {
   const t = useText();
-  const canEdit = usePermission(permissions.properties.edit);
+  const canEdit = usePermissionIn(permissions.properties.edit)(property.operatorOrganizationId);
   return (
     <Card
       icon="floor"
@@ -18,7 +18,7 @@ export function StructureCard({ property }: { property: Schemas["PropertyDto"] }
     >
       {property.buildings.length === 0 && <EmptyState icon="building" title={t("structure.noBuildings")} />}
       {property.buildings.map((x) => (
-        <BuildingSection key={x.id} propertyId={property.id} building={x} />
+        <BuildingSection key={x.id} property={property} building={x} />
       ))}
     </Card>
   );

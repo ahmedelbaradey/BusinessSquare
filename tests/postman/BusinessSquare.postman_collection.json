@@ -2453,7 +2453,7 @@
             "description": "Create a user",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"fullName\": \"Postman User\",\n  \"email\": \"user-{{run}}@example.com\",\n  \"preferredLanguage\": \"en\",\n  \"password\": \"{{userPassword}}\",\n  \"roles\": [\n    \"Finance\"\n  ],\n  \"organizationIds\": []\n}",
+              "raw": "{\n  \"fullName\": \"Postman User\",\n  \"email\": \"user-{{run}}@example.com\",\n  \"preferredLanguage\": \"en\",\n  \"password\": \"{{userPassword}}\",\n  \"roles\": [],\n  \"organizationRoles\": [\n    {\n      \"organizationId\": \"{{organizationId}}\",\n      \"roles\": [\n        \"Finance\"\n      ]\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2605,52 +2605,10 @@
                 "roles"
               ]
             },
-            "description": "Replace a user's roles",
+            "description": "Replace a user's roles in companies and branches",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"roles\": [\n    \"Operations\"\n  ]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Change where they work",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/users/{{userId}}/memberships",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "users",
-                "{{userId}}",
-                "memberships"
-              ]
-            },
-            "description": "Replace the organizations a user works for",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"organizationIds\": [\n    \"{{organizationId}}\"\n  ]\n}",
+              "raw": "{\n  \"roles\": [],\n  \"organizationRoles\": [\n    {\n      \"organizationId\": \"{{organizationId}}\",\n      \"roles\": [\n        \"Operations\",\n        \"Finance\"\n      ]\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"

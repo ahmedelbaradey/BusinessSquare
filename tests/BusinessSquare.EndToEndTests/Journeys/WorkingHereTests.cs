@@ -25,16 +25,20 @@ public class WorkingHereTests(TestedSystem system, ITestOutputHelper output) : J
         Is(200, await sara.Api.PostAsync("auth/change-password", new { currentPassword = sara.Password, newPassword = password }));
         Is(401, await phone.GetAsync("auth/me"));
 
-        Step("They move to Cairo, which takes effect at once");
-        Is(200, await Admin.PutAsync($"users/{sara.Id}/memberships", new { organizationIds = new[] { cairo } }));
-        Is(404, await sara.Api.GetAsync($"properties/{gizaTower}"));
-        Is(200, await sara.Api.GetAsync($"properties/{cairoTower}"));
-
-        Step("Promoted to branch manager, they sign in again and can add units");
-        Is(200, await Admin.PutAsync($"users/{sara.Id}/roles", new { roles = new[] { "BranchManager" } }));
+        Step("They move to Cairo, sign in again and no longer see Giza");
+        Is(200, await Admin.PutAsync($"users/{sara.Id}/roles", RoleChoice.Only("Operations", cairo)));
         Is(401, await sara.Api.GetAsync("auth/me"));
+        var moved = await System.SignInAsync(sara.Email, password);
+        Is(404, await moved.GetAsync($"properties/{gizaTower}"));
+        Is(200, await moved.GetAsync($"properties/{cairoTower}"));
+
+        Step("Promoted to manager of Cairo, with Finance in Giza, they add units in Cairo and only look at Giza");
+        Is(200, await Admin.PutAsync($"users/{sara.Id}/roles", RoleChoice.Only(RoleChoice.In(cairo, "BranchManager"), RoleChoice.In(giza, "Finance"))));
         var promoted = await System.SignInAsync(sara.Email, password);
         await AddUnitAsync(promoted, await AddFloorAsync(Admin, cairoTower), "101");
+        var gizaFloor = await AddFloorAsync(Admin, gizaTower);
+        Is(200, await promoted.GetAsync($"properties/{gizaTower}"));
+        Refused("floor.not_found", await promoted.PostAsync("units", new { floorId = gizaFloor, code = "101", details = new { type = "PrivateOffice", areaSqm = 40 } }));
 
         Step("The access token is renewed during a long day");
         var renewed = await System.Anonymous().PostAsync("auth/refresh", new { refreshToken = promoted.RefreshToken });

@@ -2,12 +2,15 @@ import type { Schemas } from "@bs/api-client";
 import { Card, Field, Input, Select } from "@bs/ui";
 import { useOrganizationOptions } from "@/features/organizations/use-organization-options";
 import { FormActions } from "@/shared/form-actions";
+import { permissions } from "@/shared/permissions";
 import { SearchableSelect } from "@/shared/searchable-select";
 import { useApiForm } from "@/shared/use-api-form";
 import { useRules } from "@/shared/use-rules";
 import { useText } from "@/shared/use-text";
 
 const statuses = ["Active", "Suspended"] as const;
+
+const useOptions = (search: string) => useOrganizationOptions(search, permissions.tenants.manage);
 
 export type TenantValues = Schemas["CreateTenantCommand"] & { status: Schemas["TenantStatus"] };
 type Props = { existing?: Schemas["TenantDetailsDto"]; onSave: (values: TenantValues) => Promise<unknown>; onCancel: () => void };
@@ -37,7 +40,7 @@ export function TenantForm({ existing, onSave, onCancel }: Props) {
               label={t("tenants.servedBy")}
               value={form.watch("servicingOrganizationId")}
               onChange={(value) => form.setValue("servicingOrganizationId", value)}
-              useOptions={useOrganizationOptions}
+              useOptions={useOptions}
               error={form.errorOf("servicingOrganizationId")}
               required
             />

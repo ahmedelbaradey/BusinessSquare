@@ -116,7 +116,7 @@ public class AuthenticationTests(ApiFactory api) : IClassFixture<ApiFactory>
     public async Task The_last_super_admin_cannot_be_demoted()
     {
         var me = (await api.Admin.GetAsync("auth/me")).Data.GetProperty("id").GetGuid();
-        Assert.Equal("user.last_super_admin", (await api.Admin.PutAsync($"users/{me}/roles", new { roles = new[] { "Finance" } })).Code);
+        Assert.Equal("user.last_super_admin", (await api.Admin.PutAsync($"users/{me}/roles", RoleChoice.Only("Finance", await api.NewCompanyAsync()))).Code);
     }
 
     [Fact]

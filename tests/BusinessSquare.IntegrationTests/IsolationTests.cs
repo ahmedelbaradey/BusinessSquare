@@ -91,26 +91,6 @@ public class IsolationTests(ApiFactory api) : IClassFixture<ApiFactory>
     }
 
     [Fact]
-    public async Task Losing_a_membership_takes_effect_with_the_token_still_valid()
-    {
-        var company = await api.NewCompanyAsync();
-        var property = await api.NewPropertyAsync(company);
-        var (user, id, _) = await api.NewUserAsync("Management", company);
-        Assert.Equal(200, (await user.GetAsync($"properties/{property}")).Status);
-        await api.Admin.PutAsync($"users/{id}/memberships", new { organizationIds = Array.Empty<Guid>() });
-        Assert.Equal(404, (await user.GetAsync($"properties/{property}")).Status);
-    }
-
-    [Fact]
-    public async Task A_user_without_memberships_sees_nothing()
-    {
-        await api.NewPropertyAsync(await api.NewCompanyAsync());
-        var (user, _, _) = await api.NewUserAsync("Management");
-        Assert.Equal(0, (await user.GetAsync("properties")).Total);
-        Assert.Equal(0, (await user.GetAsync("organizations")).Total);
-    }
-
-    [Fact]
     public async Task Roles_limit_what_can_be_done_inside_your_own_organization()
     {
         var company = await api.NewCompanyAsync();
@@ -139,6 +119,6 @@ public class IsolationTests(ApiFactory api) : IClassFixture<ApiFactory>
         var (manager, id, _) = await api.NewUserAsync("Management", await api.NewCompanyAsync());
         Assert.Equal(403, (await manager.GetAsync("users")).Status);
         Assert.Equal(403, (await manager.GetAsync("roles")).Status);
-        Assert.Equal(403, (await manager.PutAsync($"users/{id}/roles", new { roles = new[] { "SuperAdmin" } })).Status);
+        Assert.Equal(403, (await manager.PutAsync($"users/{id}/roles", RoleChoice.Only("SuperAdmin"))).Status);
     }
 }

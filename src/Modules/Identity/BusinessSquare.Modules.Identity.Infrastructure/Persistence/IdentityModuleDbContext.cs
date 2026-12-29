@@ -14,7 +14,7 @@ public sealed class IdentityModuleDbContext(DbContextOptions<IdentityModuleDbCon
     public const string Schema = "identity";
 
     public DbSet<Permission> Permissions => Set<Permission>();
-    public DbSet<OrganizationMembership> OrganizationMemberships => Set<OrganizationMembership>();
+    public DbSet<OrganizationRole> OrganizationRoles => Set<OrganizationRole>();
     public DbSet<UserSession> Sessions => Set<UserSession>();
     public DbSet<UserRefreshToken> RefreshTokens => Set<UserRefreshToken>();
     public DbSet<UserAuditHistory> AuditHistory => Set<UserAuditHistory>();
@@ -57,11 +57,13 @@ public sealed class IdentityModuleDbContext(DbContextOptions<IdentityModuleDbCon
             b.Property(x => x.Code).HasMaxLength(100);
             b.Property(x => x.Module).HasMaxLength(50);
         });
-        builder.Entity<OrganizationMembership>(b =>
+        builder.Entity<OrganizationRole>(b =>
         {
+            b.ToTable("OrganizationRoles");
             b.Property(x => x.Id).ValueGeneratedNever();
-            b.HasOne<User>().WithMany(x => x.Memberships).HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
-            b.HasIndex(x => new { x.UserId, x.OrganizationId }).IsUnique();
+            b.HasOne(x => x.User).WithMany(x => x.OrganizationRoles).HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+            b.HasOne(x => x.Role).WithMany().HasForeignKey(x => x.RoleId).OnDelete(DeleteBehavior.Restrict);
+            b.HasIndex(x => new { x.UserId, x.OrganizationId, x.RoleId }).IsUnique();
             b.HasIndex(x => x.OrganizationId);
         });
         builder.Entity<UserSession>(b =>

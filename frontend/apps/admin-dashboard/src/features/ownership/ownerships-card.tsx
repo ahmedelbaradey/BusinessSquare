@@ -1,4 +1,5 @@
-import { usePermission } from "@bs/auth/client";
+import type { Schemas } from "@bs/api-client";
+import { usePermissionIn } from "@bs/auth/client";
 import { useLocale } from "@bs/localization";
 import { Card, DataTable, EmptyState } from "@bs/ui";
 import { DialogButton } from "@/shared/dialog-button";
@@ -9,10 +10,11 @@ import { AssignOwnershipForm } from "./assign-ownership-form";
 import { EndOwnershipForm } from "./end-ownership-form";
 import { useOwnerships } from "./use-ownerships";
 
-export function OwnershipsCard({ propertyId }: { propertyId: string }) {
+export function OwnershipsCard({ property }: { property: Schemas["PropertyDto"] }) {
+  const propertyId = property.id;
   const t = useText();
   const { format } = useLocale();
-  const canManage = usePermission(permissions.owners.manage);
+  const canManage = usePermissionIn(permissions.owners.manage)(property.operatorOrganizationId);
   return (
     <Card
       icon="key"

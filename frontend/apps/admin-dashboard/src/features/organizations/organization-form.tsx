@@ -2,11 +2,14 @@ import type { Schemas } from "@bs/api-client";
 import { useCurrentUser } from "@bs/auth/client";
 import { Card, Checkbox, Field, Input } from "@bs/ui";
 import { FormActions } from "@/shared/form-actions";
+import { permissions } from "@/shared/permissions";
 import { SearchableSelect } from "@/shared/searchable-select";
 import { useApiForm } from "@/shared/use-api-form";
 import { useRules } from "@/shared/use-rules";
 import { useText } from "@/shared/use-text";
 import { useOrganizationOptions } from "./use-organization-options";
+
+const useOptions = (search: string) => useOrganizationOptions(search, permissions.organizations.manage);
 
 export type OrganizationValues = Schemas["CreateOrganizationCommand"] & { isActive: boolean };
 type Props = { existing?: Schemas["OrganizationDto"]; onSave: (values: OrganizationValues) => Promise<unknown>; onCancel: () => void };
@@ -37,7 +40,7 @@ export function OrganizationForm({ existing, onSave, onCancel }: Props) {
                 label={t(isSuperAdmin ? "organizations.parentOptional" : "organizations.parent")}
                 value={form.watch("parentOrganizationId") ?? ""}
                 onChange={(value) => form.setValue("parentOrganizationId", value || null)}
-                useOptions={useOrganizationOptions}
+                useOptions={useOptions}
                 error={form.errorOf("parentOrganizationId")}
                 required={!isSuperAdmin}
               />

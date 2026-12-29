@@ -1620,7 +1620,7 @@
         "tags": [
           "Users"
         ],
-        "summary": "Replace a user's roles",
+        "summary": "Replace a user's roles in companies and branches",
         "operationId": "Users_SetRoles",
         "parameters": [
           {
@@ -1648,153 +1648,6 @@
             "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SetRolesRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BaseResponseOfboolean"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "The request cannot be read.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Not signed in, or the credentials or token are not valid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Your roles do not allow this.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "It does not exist, or is outside your organizations.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "It was changed by someone else, or the code is already in use.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "415": {
-            "description": "The content type is not supported.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "A field is not valid, or a business rule forbids it.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Unexpected error.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "The database or file storage is temporarily unavailable.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "Bearer": [ ]
-          }
-        ]
-      }
-    },
-    "/api/v1/users/{id}/memberships": {
-      "put": {
-        "tags": [
-          "Users"
-        ],
-        "summary": "Replace the organizations a user works for",
-        "operationId": "Users_SetMemberships",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SetMembershipsRequest"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SetMembershipsRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/SetMembershipsRequest"
               }
             }
           },
@@ -9058,7 +8911,7 @@
           "preferredLanguage",
           "password",
           "roles",
-          "organizationIds"
+          "organizationRoles"
         ],
         "type": "object",
         "properties": {
@@ -9086,11 +8939,10 @@
               "type": "string"
             }
           },
-          "organizationIds": {
+          "organizationRoles": {
             "type": "array",
             "items": {
-              "type": "string",
-              "format": "uuid"
+              "$ref": "#/components/schemas/RolesInOrganization"
             }
           }
         }
@@ -9333,7 +9185,7 @@
           "isSuperAdmin",
           "roles",
           "permissions",
-          "organizationIds"
+          "organizationPermissions"
         ],
         "type": "object",
         "properties": {
@@ -9365,11 +9217,10 @@
               "type": "string"
             }
           },
-          "organizationIds": {
+          "organizationPermissions": {
             "type": "array",
             "items": {
-              "type": "string",
-              "format": "uuid"
+              "$ref": "#/components/schemas/OrganizationPermissionsDto"
             }
           }
         }
@@ -9438,6 +9289,55 @@
           "version": {
             "type": "integer",
             "format": "uint32"
+          }
+        }
+      },
+      "OrganizationPermissionsDto": {
+        "required": [
+          "organizationId",
+          "permissions"
+        ],
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "OrganizationRolesDto": {
+        "required": [
+          "organizationId",
+          "organizationName",
+          "roles"
+        ],
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organizationName": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/LocalizedName"
+              }
+            ]
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -10114,6 +10014,7 @@
           "id",
           "name",
           "isSystem",
+          "needsOrganization",
           "permissions"
         ],
         "type": "object",
@@ -10128,7 +10029,29 @@
           "isSystem": {
             "type": "boolean"
           },
+          "needsOrganization": {
+            "type": "boolean"
+          },
           "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "RolesInOrganization": {
+        "required": [
+          "organizationId",
+          "roles"
+        ],
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "roles": {
             "type": "array",
             "items": {
               "type": "string"
@@ -10177,21 +10100,6 @@
           }
         }
       },
-      "SetMembershipsRequest": {
-        "required": [
-          "organizationIds"
-        ],
-        "type": "object",
-        "properties": {
-          "organizationIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        }
-      },
       "SetPermissionsRequest": {
         "required": [
           "permissions"
@@ -10208,7 +10116,8 @@
       },
       "SetRolesRequest": {
         "required": [
-          "roles"
+          "roles",
+          "organizationRoles"
         ],
         "type": "object",
         "properties": {
@@ -10216,6 +10125,12 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "organizationRoles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RolesInOrganization"
             }
           }
         }
@@ -10478,6 +10393,7 @@
           "nameEn",
           "descriptionAr",
           "descriptionEn",
+          "operatorOrganizationId",
           "propertyId",
           "buildingId",
           "floorId",
@@ -10538,6 +10454,10 @@
               "null",
               "string"
             ]
+          },
+          "operatorOrganizationId": {
+            "type": "string",
+            "format": "uuid"
           },
           "propertyId": {
             "type": "string",
@@ -10966,7 +10886,7 @@
           "accountStatus",
           "lastStatusReason",
           "roles",
-          "organizations",
+          "organizationRoles",
           "createdAt"
         ],
         "type": "object",
@@ -11005,10 +10925,10 @@
               "type": "string"
             }
           },
-          "organizations": {
+          "organizationRoles": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserOrganizationDto"
+              "$ref": "#/components/schemas/OrganizationRolesDto"
             }
           },
           "createdAt": {
@@ -11026,7 +10946,6 @@
           "preferredLanguage",
           "accountStatus",
           "roles",
-          "organizationIds",
           "createdAt"
         ],
         "type": "object",
@@ -11059,39 +10978,9 @@
               "type": "string"
             }
           },
-          "organizationIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
-          }
-        }
-      },
-      "UserOrganizationDto": {
-        "required": [
-          "id",
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/LocalizedName"
-              }
-            ]
           }
         }
       },

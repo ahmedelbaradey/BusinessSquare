@@ -50,12 +50,16 @@ public class FieldsNobodyMaySetTests(ApiFactory api) : IClassFixture<ApiFactory>
         var role = (await api.Admin.GetAsync("roles")).Data.EnumerateArray().Single(x => Text(x, "name") == name);
         Assert.False(role.GetProperty("isSystem").GetBoolean());
 
-        var body = RequestSamples.Body("POST users", World.Missing() with { Company = await api.NewCompanyAsync() }, api.Unique("extra"));
+        var company = await api.NewCompanyAsync();
+        var body = RequestSamples.Body("POST users", World.Missing() with { Company = company }, api.Unique("extra"));
         body["isSuperAdmin"] = true;
         body["permissions"] = JsonSerializer.SerializeToNode(new[] { "Units.Delete" });
         body["accessFailedCount"] = -1000;
         var user = (await api.Admin.GetAsync($"users/{await api.Admin.CreateAsync("users", body)}")).Data;
-        Assert.Equal(["Finance"], user.GetProperty("roles").EnumerateArray().Select(x => x.GetString()));
+        Assert.Empty(user.GetProperty("roles").EnumerateArray());
+        var place = Assert.Single(user.GetProperty("organizationRoles").EnumerateArray());
+        Assert.Equal(company, place.GetProperty("organizationId").GetGuid());
+        Assert.Equal(["Finance"], place.GetProperty("roles").EnumerateArray().Select(x => x.GetString()));
     }
 
     [Fact]

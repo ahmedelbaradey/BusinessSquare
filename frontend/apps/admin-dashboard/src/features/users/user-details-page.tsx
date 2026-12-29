@@ -6,7 +6,6 @@ import { QueryView } from "@/shared/query-view";
 import { SectionHeader } from "@/shared/section-header";
 import { useText } from "@/shared/use-text";
 import { useUser } from "./use-user";
-import { UserOrganizationsCard } from "./user-organizations-card";
 import { UserRolesCard } from "./user-roles-card";
 import { UserStatusButton } from "./user-status-button";
 import { UserSummaryCard } from "./user-summary-card";
@@ -31,7 +30,6 @@ export function UserDetailsPage({ id }: { id: string }) {
           />
           <UserSummaryCard user={user} />
           <UserRolesCard user={user} />
-          <UserOrganizationsCard user={user} />
         </>
       )}
     </QueryView>

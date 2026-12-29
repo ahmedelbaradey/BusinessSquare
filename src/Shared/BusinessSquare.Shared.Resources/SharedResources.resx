@@ -27,6 +27,8 @@
   <data name="role.super_admin_is_fixed" xml:space="preserve"><value>The super admin role always has every permission.</value></data>
   <data name="role.system_role" xml:space="preserve"><value>System roles cannot be deleted.</value></data>
   <data name="role.in_use" xml:space="preserve"><value>This role is assigned to users.</value></data>
+  <data name="role.needs_organization" xml:space="preserve"><value>This role is held in a company or branch. Choose where.</value></data>
+  <data name="role.belongs_to_no_organization" xml:space="preserve"><value>This role is not held in a company or branch.</value></data>
   <data name="organization.not_found" xml:space="preserve"><value>Organization not found.</value></data>
   <data name="organization.branch_parent_must_be_company" xml:space="preserve"><value>A branch can only belong to an operating company.</value></data>
   <data name="organization.only_super_admin_creates_companies" xml:space="preserve"><value>Only a super admin can create an operating company.</value></data>
@@ -96,4 +98,5 @@
   <data name="validation.file_size" xml:space="preserve"><value>The file must not be empty or larger than 10 MB.</value></data>
   <data name="validation.ends_before_start" xml:space="preserve"><value>The end date cannot be before the start date.</value></data>
   <data name="validation.both_coordinates" xml:space="preserve"><value>Enter both latitude and longitude, or neither.</value></data>
+  <data name="validation.organization_listed_twice" xml:space="preserve"><value>Each company or branch can be listed once.</value></data>
 </root>

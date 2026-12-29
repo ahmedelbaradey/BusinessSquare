@@ -2,12 +2,15 @@ import type { Schemas } from "@bs/api-client";
 import { Card, Field, Input, Select } from "@bs/ui";
 import { useOrganizationOptions } from "@/features/organizations/use-organization-options";
 import { FormActions } from "@/shared/form-actions";
+import { permissions } from "@/shared/permissions";
 import { SearchableSelect } from "@/shared/searchable-select";
 import { useApiForm } from "@/shared/use-api-form";
 import { useRules } from "@/shared/use-rules";
 import { useText } from "@/shared/use-text";
 
 const ownerTypes = ["Individual", "Company"] as const;
+
+const useOptions = (search: string) => useOrganizationOptions(search, permissions.owners.manage);
 
 export type OwnerValues = Schemas["CreateOwnerCommand"];
 type Props = { existing?: Schemas["OwnerDto"]; onSave: (values: OwnerValues) => Promise<unknown>; onCancel: () => void };
@@ -38,7 +41,7 @@ export function OwnerForm({ existing, onSave, onCancel }: Props) {
               label={t("owners.registeredBy")}
               value={form.watch("organizationId")}
               onChange={(value) => form.setValue("organizationId", value)}
-              useOptions={useOrganizationOptions}
+              useOptions={useOptions}
               error={form.errorOf("organizationId")}
               required
             />

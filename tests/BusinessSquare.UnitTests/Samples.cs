@@ -1,6 +1,5 @@
 using BusinessSquare.BuildingBlocks.Application;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.CreateUser;
-using BusinessSquare.Modules.Identity.Domain;
 using BusinessSquare.Modules.Inventory.Domain;
 using BusinessSquare.Modules.Ownership.Domain;
 using BusinessSquare.Modules.Properties.Domain;
@@ -17,7 +16,7 @@ internal static class Samples
     public static readonly string TooLong = new('x', 5000);
 
     public static readonly CreateUserCommand User =
-        new("Sara Adel", "sara@example.com", null, "ar", "Test-Passw0rd!", ["Finance"], [Guid.NewGuid()]);
+        new("Sara Adel", "sara@example.com", null, "ar", "Test-Passw0rd!", [], [new(Guid.NewGuid(), ["Finance"])]);
 
     public static Unit Unit() => BusinessSquare.Modules.Inventory.Domain.Unit.Create("A-101", new UnitLocation(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid()), UnitDetails);
 

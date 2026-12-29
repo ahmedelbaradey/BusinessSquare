@@ -10,7 +10,10 @@ internal sealed class GetUserQueryHandler(IUserReader users, IOrganizationDirect
     public async Task<BaseResponse<UserDetailsDto>> Handle(GetUserQuery request, CancellationToken ct)
     {
         var user = await users.GetAsync(request.Id, ct);
-        var names = await organizations.GetNamesAsync([.. user.Organizations.Select(x => x.Id)], ct);
-        return Response.Success(user with { Organizations = [.. user.Organizations.Select(x => x with { Name = names.GetValueOrDefault(x.Id) })] });
+        var names = await organizations.GetNamesAsync([.. user.OrganizationRoles.Select(x => x.OrganizationId)], ct);
+        return Response.Success(user with
+        {
+            OrganizationRoles = [.. user.OrganizationRoles.Select(x => x with { OrganizationName = names.GetValueOrDefault(x.OrganizationId) })]
+        });
     }
 }

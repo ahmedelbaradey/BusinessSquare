@@ -1,16 +1,13 @@
 import type { Schemas } from "@bs/api-client";
-import { usePermission } from "@bs/auth/client";
 import { ConfirmButton } from "@/shared/confirm-button";
-import { permissions } from "@/shared/permissions";
 import { useText } from "@/shared/use-text";
 import { useDeleteMedia } from "./use-delete-media";
 
-type Props = { unitId: string; media: Schemas["UnitMediaDto"] };
+type Props = { unitId: string; media: Schemas["UnitMediaDto"]; canEdit: boolean };
 
-export function MediaItem({ unitId, media }: Props) {
+export function MediaItem({ unitId, media, canEdit }: Props) {
   const t = useText();
   const remove = useDeleteMedia(unitId, media.id);
-  const canEdit = usePermission(permissions.units.edit);
   const href = `/api/v1/units/${unitId}/media/${media.id}`;
   return (
     <li>

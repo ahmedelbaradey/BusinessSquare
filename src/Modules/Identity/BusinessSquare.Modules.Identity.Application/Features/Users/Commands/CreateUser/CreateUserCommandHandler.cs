@@ -9,7 +9,7 @@ internal sealed class CreateUserCommandHandler(IUserCreator users, IOrganization
 {
     public async Task<BaseResponse<Guid>> Handle(CreateUserCommand request, CancellationToken ct)
     {
-        await organizations.EnsureActiveAsync(request.OrganizationIds, ct);
+        await organizations.EnsureActiveAsync(request.OrganizationRoles.Select(x => x.OrganizationId), ct);
         return Response.Created(await users.CreateAsync(request, ct));
     }
 }

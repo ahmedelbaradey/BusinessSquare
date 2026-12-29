@@ -1,6 +1,6 @@
 "use client";
 
-import { usePermission } from "@bs/auth/client";
+import { usePermission, usePermissionIn } from "@bs/auth/client";
 import { useLocale } from "@bs/localization";
 import { Card } from "@bs/ui";
 import Link from "next/link";
@@ -18,14 +18,15 @@ export function OwnerListPage() {
   const t = useText();
   const { format } = useLocale();
   const filters = useUrlFilters();
-  const canManage = usePermission(permissions.owners.manage);
+  const canCreate = usePermission(permissions.owners.manage);
+  const canManage = usePermissionIn(permissions.owners.manage);
   const query = useOwners({ page: filters.page, search: filters.get("search") });
   return (
     <>
       <SectionHeader
         section="owners"
         subtitle={t("owners.subtitle")}
-        actions={canManage && <LinkButton href="/owners/new" icon="plus">{t("owners.create")}</LinkButton>}
+        actions={canCreate && <LinkButton href="/owners/new" icon="plus">{t("owners.create")}</LinkButton>}
       />
       <Card>
         <SearchBox value={filters.get("search")} onChange={(x) => filters.update("search", x)} />
@@ -41,7 +42,7 @@ export function OwnerListPage() {
                   header: t("form.name"), icon: "key",
                   cell: (x) => {
                     const name = format.text({ ar: x.nameAr, en: x.nameEn });
-                    return canManage ? <Link href={`/owners/${x.id}/edit`}>{name}</Link> : name;
+                    return canManage(x.registeredByOrganizationId) ? <Link href={`/owners/${x.id}/edit`}>{name}</Link> : name;
                   },
                 },
                 { header: t("form.type"), icon: "unit", cell: (x) => t(`ownerType.${x.type}`) },

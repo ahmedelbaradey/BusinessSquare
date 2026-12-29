@@ -10,9 +10,9 @@ public class PrivilegeTests(ApiFactory api) : IClassFixture<ApiFactory>
     {
         var (former, id, email) = await api.NewUserAsync("SuperAdmin");
         Assert.Equal(200, (await former.GetAsync("users")).Status);
-        Assert.Equal(200, (await api.Admin.PutAsync($"users/{id}/roles", new { roles = new[] { "Finance" } })).Status);
+        Assert.Equal(200, (await api.Admin.PutAsync($"users/{id}/roles", RoleChoice.Only("Finance", await api.NewCompanyAsync()))).Status);
 
-        Assert.Equal(401, (await former.PutAsync($"users/{id}/roles", new { roles = new[] { "SuperAdmin" } })).Status);
+        Assert.Equal(401, (await former.PutAsync($"users/{id}/roles", RoleChoice.Only("SuperAdmin"))).Status);
         Assert.Equal(401, (await api.Anonymous().PostAsync("auth/refresh", new { refreshToken = former.RefreshToken })).Status);
         Assert.Equal(403, (await (await api.SignInAsync(email)).GetAsync("users")).Status);
     }
@@ -47,7 +47,7 @@ public class PrivilegeTests(ApiFactory api) : IClassFixture<ApiFactory>
         var id = await api.Admin.CreateAsync("roles", new { name, permissions = Array.Empty<string>() });
         var (_, user, _) = await api.NewUserAsync(name);
         Assert.Equal("role.in_use", (await api.Admin.DeleteAsync($"roles/{id}")).Code);
-        await api.Admin.PutAsync($"users/{user}/roles", new { roles = new[] { "Finance" } });
+        await api.Admin.PutAsync($"users/{user}/roles", RoleChoice.Only("Finance", await api.NewCompanyAsync()));
         Assert.Equal(200, (await api.Admin.DeleteAsync($"roles/{id}")).Status);
     }
 
@@ -69,7 +69,7 @@ public class PrivilegeTests(ApiFactory api) : IClassFixture<ApiFactory>
             if (results[0].Status == 200) continue;
             // The second one won; it reactivates the first for the next round.
             await second.PutAsync($"users/{me}/status", new { status = "Active" });
-            await second.PutAsync($"users/{id}/roles", new { roles = new[] { "Finance" } });
+            await second.PutAsync($"users/{id}/roles", RoleChoice.Only("Finance", await alone.NewCompanyAsync()));
             return;
         }
     }

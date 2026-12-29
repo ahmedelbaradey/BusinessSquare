@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace BusinessSquare.Modules.Identity.Infrastructure.Services.Users;
 
-internal sealed class UserCreator(UserManager<User> users, IUserRoleAssigner roles, IUserMembershipAssigner memberships) : IUserCreator
+internal sealed class UserCreator(UserManager<User> users, IUserRoleAssigner roles, IOrganizationRoleAssigner organizationRoles) : IUserCreator
 {
     public async Task<Guid> CreateAsync(CreateUserCommand command, CancellationToken ct)
     {
@@ -30,7 +30,7 @@ internal sealed class UserCreator(UserManager<User> users, IUserRoleAssigner rol
             throw new BusinessRuleException(result.Errors.Any(x => x.Code.StartsWith("Password", StringComparison.Ordinal)) ? AuthErrorCodes.WeakPassword : UserErrorCodes.Invalid);
 
         await roles.SetAsync(user.Id, command.Roles, ct);
-        await memberships.SetAsync(user.Id, command.OrganizationIds, ct);
+        await organizationRoles.SetAsync(user.Id, command.OrganizationRoles, ct);
         return user.Id;
     }
 }

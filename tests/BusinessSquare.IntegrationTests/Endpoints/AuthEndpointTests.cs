@@ -31,7 +31,7 @@ public class AuthEndpointTests(ApiFactory api)
         var (client, id, email) = await api.NewUserAsync("Finance", company);
         var me = (await client.GetAsync("auth/me")).Data;
         Assert.Equal((id, email, false), (me.GetProperty("id").GetGuid(), me.GetProperty("email").GetString(), me.GetProperty("isSuperAdmin").GetBoolean()));
-        Assert.Equal(company, Assert.Single(me.GetProperty("organizationIds").EnumerateArray()).GetGuid());
+        Assert.Equal(company, Assert.Single(me.GetProperty("organizationPermissions").EnumerateArray()).GetProperty("organizationId").GetGuid());
         Assert.Contains("Units.View", me.GetProperty("permissions").EnumerateArray().Select(x => x.GetString()));
     }
 

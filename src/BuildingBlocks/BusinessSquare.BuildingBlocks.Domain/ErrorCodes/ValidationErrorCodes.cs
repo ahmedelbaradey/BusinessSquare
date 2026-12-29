@@ -23,4 +23,5 @@ public static class ValidationErrorCodes
     public const string FileSize = "validation.file_size";
     public const string EndsBeforeStart = "validation.ends_before_start";
     public const string BothCoordinates = "validation.both_coordinates";
+    public const string OrganizationListedTwice = "validation.organization_listed_twice";
 }

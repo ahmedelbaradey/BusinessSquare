@@ -33,7 +33,8 @@ internal sealed class RoleWriter(IdentityModuleDbContext db, RoleManager<Role> r
     {
         var role = await FindAsync(id);
         if (role.IsSystem) throw new BusinessRuleException(RoleErrorCodes.SystemRole);
-        if (await db.UserRoles.AnyAsync(x => x.RoleId == id, ct)) throw new BusinessRuleException(RoleErrorCodes.InUse);
+        if (await db.UserRoles.AnyAsync(x => x.RoleId == id, ct) || await db.OrganizationRoles.AnyAsync(x => x.RoleId == id, ct))
+            throw new BusinessRuleException(RoleErrorCodes.InUse);
         await roles.DeleteAsync(role);
         audit.RecordAdministration(null, "RoleDeleted", role.Name!);
     }

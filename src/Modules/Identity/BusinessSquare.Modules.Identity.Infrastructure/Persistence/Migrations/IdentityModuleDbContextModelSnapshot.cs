@@ -23,7 +23,7 @@ namespace BusinessSquare.Modules.Identity.Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("BusinessSquare.Modules.Identity.Domain.OrganizationMembership", b =>
+            modelBuilder.Entity("BusinessSquare.Modules.Identity.Domain.OrganizationRole", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
@@ -35,6 +35,9 @@ namespace BusinessSquare.Modules.Identity.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<Guid>("OrganizationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("RoleId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset?>("UpdatedAt")
@@ -50,10 +53,12 @@ namespace BusinessSquare.Modules.Identity.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("OrganizationId");
 
-                    b.HasIndex("UserId", "OrganizationId")
+                    b.HasIndex("RoleId");
+
+                    b.HasIndex("UserId", "OrganizationId", "RoleId")
                         .IsUnique();
 
-                    b.ToTable("OrganizationMemberships", "identity");
+                    b.ToTable("OrganizationRoles", "identity");
                 });
 
             modelBuilder.Entity("BusinessSquare.Modules.Identity.Domain.Permission", b =>
@@ -405,13 +410,23 @@ namespace BusinessSquare.Modules.Identity.Infrastructure.Persistence.Migrations
                     b.ToTable("UserTokens", "identity");
                 });
 
-            modelBuilder.Entity("BusinessSquare.Modules.Identity.Domain.OrganizationMembership", b =>
+            modelBuilder.Entity("BusinessSquare.Modules.Identity.Domain.OrganizationRole", b =>
                 {
-                    b.HasOne("BusinessSquare.Modules.Identity.Domain.User", null)
-                        .WithMany("Memberships")
+                    b.HasOne("BusinessSquare.Modules.Identity.Domain.Role", "Role")
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BusinessSquare.Modules.Identity.Domain.User", "User")
+                        .WithMany("OrganizationRoles")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Role");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("BusinessSquare.Modules.Identity.Domain.UserRefreshToken", b =>
@@ -491,7 +506,7 @@ namespace BusinessSquare.Modules.Identity.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("BusinessSquare.Modules.Identity.Domain.User", b =>
                 {
-                    b.Navigation("Memberships");
+                    b.Navigation("OrganizationRoles");
 
                     b.Navigation("UserRoles");
                 });

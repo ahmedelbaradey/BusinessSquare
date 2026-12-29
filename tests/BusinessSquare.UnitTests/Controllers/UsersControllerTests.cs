@@ -1,9 +1,9 @@
 using BusinessSquare.Modules.Identity.Api.Controllers;
 using BusinessSquare.Modules.Identity.Api.Requests;
-using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserMemberships;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserRoles;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.SetUserStatus;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Commands.UpdateUser;
+using BusinessSquare.Modules.Identity.Application.Features.Users.Dtos;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Queries.GetUser;
 using BusinessSquare.Modules.Identity.Application.Features.Users.Queries.ListUsers;
 using BusinessSquare.Modules.Identity.Domain;
@@ -34,15 +34,8 @@ public class UsersControllerTests : ControllerTests<UsersController>
     [Fact]
     public Task SetRoles()
     {
-        string[] roles = ["Finance"];
-        return Sends(new SetUserRolesCommand(Id, roles), Policies.SuperAdminOnly, x => x.SetRoles(Id, new SetRolesRequest(roles)));
-    }
-
-    [Fact]
-    public Task SetMemberships()
-    {
-        Guid[] organizations = [OtherId];
-        return Sends(new SetUserMembershipsCommand(Id, organizations), Policies.SuperAdminOnly, x => x.SetMemberships(Id, new SetMembershipsRequest(organizations)));
+        var (roles, places) = (new[] { "Owner" }, new RolesInOrganization[] { new(Id, ["Finance"]) });
+        return Sends(new SetUserRolesCommand(Id, roles, places), Policies.SuperAdminOnly, x => x.SetRoles(Id, new SetRolesRequest(roles, places)));
     }
 
     [Fact]

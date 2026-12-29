@@ -236,25 +236,8 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Replace a user's roles */
+        /** Replace a user's roles in companies and branches */
         put: operations["Users_SetRoles"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/users/{id}/memberships": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /** Replace the organizations a user works for */
-        put: operations["Users_SetMemberships"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1074,7 +1057,7 @@ export interface components {
             preferredLanguage: string;
             password: string;
             roles: string[];
-            organizationIds: string[];
+            organizationRoles: components["schemas"]["RolesInOrganization"][];
         };
         DashboardSummary: {
             /** Format: int32 */
@@ -1155,7 +1138,7 @@ export interface components {
             isSuperAdmin: boolean;
             roles: string[];
             permissions: string[];
-            organizationIds: string[];
+            organizationPermissions: components["schemas"]["OrganizationPermissionsDto"][];
         };
         /** @enum {unknown} */
         OperatingModel: "CompanyOwned" | "ThirdPartyManagement" | "MasterLease" | "RevenueShare";
@@ -1173,6 +1156,17 @@ export interface components {
             isActive: boolean;
             /** Format: uint32 */
             version: number;
+        };
+        OrganizationPermissionsDto: {
+            /** Format: uuid */
+            organizationId: string;
+            permissions: string[];
+        };
+        OrganizationRolesDto: {
+            /** Format: uuid */
+            organizationId: string;
+            organizationName: null | components["schemas"]["LocalizedName"];
+            roles: string[];
         };
         /** @enum {unknown} */
         OrganizationType: "OperatingCompany" | "Branch";
@@ -1371,7 +1365,13 @@ export interface components {
             id: string;
             name: string;
             isSystem: boolean;
+            needsOrganization: boolean;
             permissions: string[];
+        };
+        RolesInOrganization: {
+            /** Format: uuid */
+            organizationId: string;
+            roles: string[];
         };
         SessionDto: {
             /** Format: uuid */
@@ -1385,14 +1385,12 @@ export interface components {
             ipAddress: null | string;
             userAgent: null | string;
         };
-        SetMembershipsRequest: {
-            organizationIds: string[];
-        };
         SetPermissionsRequest: {
             permissions: string[];
         };
         SetRolesRequest: {
             roles: string[];
+            organizationRoles: components["schemas"]["RolesInOrganization"][];
         };
         SetStatusRequest: {
             status: components["schemas"]["AccountStatus"];
@@ -1464,6 +1462,8 @@ export interface components {
             nameEn: null | string;
             descriptionAr: null | string;
             descriptionEn: null | string;
+            /** Format: uuid */
+            operatorOrganizationId: string;
             /** Format: uuid */
             propertyId: string;
             /** Format: uuid */
@@ -1586,7 +1586,7 @@ export interface components {
             accountStatus: components["schemas"]["AccountStatus"];
             lastStatusReason: null | string;
             roles: string[];
-            organizations: components["schemas"]["UserOrganizationDto"][];
+            organizationRoles: components["schemas"]["OrganizationRolesDto"][];
             /** Format: date-time */
             createdAt: string;
         };
@@ -1599,14 +1599,8 @@ export interface components {
             preferredLanguage: string;
             accountStatus: components["schemas"]["AccountStatus"];
             roles: string[];
-            organizationIds: string[];
             /** Format: date-time */
             createdAt: string;
-        };
-        UserOrganizationDto: {
-            /** Format: uuid */
-            id: string;
-            name: null | components["schemas"]["LocalizedName"];
         };
         UserProfile: {
             fullName: string;
@@ -2909,115 +2903,6 @@ export interface operations {
                 "application/json": components["schemas"]["SetRolesRequest"];
                 "text/json": components["schemas"]["SetRolesRequest"];
                 "application/*+json": components["schemas"]["SetRolesRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BaseResponseOfboolean"];
-                };
-            };
-            /** @description The request cannot be read. */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not signed in, or the credentials or token are not valid. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Your roles do not allow this. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description It does not exist, or is outside your organizations. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description It was changed by someone else, or the code is already in use. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description The content type is not supported. */
-            415: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description A field is not valid, or a business rule forbids it. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unexpected error. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description The database or file storage is temporarily unavailable. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    Users_SetMemberships: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SetMembershipsRequest"];
-                "text/json": components["schemas"]["SetMembershipsRequest"];
-                "application/*+json": components["schemas"]["SetMembershipsRequest"];
             };
         };
         responses: {
