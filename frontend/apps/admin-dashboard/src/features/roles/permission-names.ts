@@ -20,5 +20,7 @@ export const actionNames: Record<string, MessageKey> = {
   Edit: "permission.Edit",
   Delete: "permission.Delete",
   Publish: "permission.Publish",
+  ChangeCondition: "permission.ChangeCondition",
+  ChangeAvailability: "permission.ChangeAvailability",
   Approve: "permission.Approve",
 };

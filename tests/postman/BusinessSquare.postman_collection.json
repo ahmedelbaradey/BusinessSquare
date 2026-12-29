@@ -1441,7 +1441,7 @@
                   "pm.test(\"answers 200\", () => pm.response.to.have.status(200));",
                   "const result = pm.response.json().data;",
                   "pm.collectionVariables.set(\"unitVersion\", result.version);",
-                  "pm.test(\"starts unpublished\", () => pm.expect(result.publicationStatus).to.eql(\"Draft\"));"
+                  "pm.test(\"starts unpublished\", () => pm.expect(result.publicationStatus).to.eql(\"Hidden\"));"
                 ]
               }
             }
@@ -1541,7 +1541,7 @@
                 "publish"
               ]
             },
-            "description": "Publish an available, offered unit",
+            "description": "Publish a unit that is ready, open and vacant and has an image",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"version\": {{unitVersion}}\n}",
@@ -1555,7 +1555,7 @@
           "response": []
         },
         {
-          "name": "Start the fit-out",
+          "name": "Pass the inspection",
           "event": [
             {
               "listen": "test",
@@ -1583,49 +1583,7 @@
                 "physical-status"
               ]
             },
-            "description": "Record the fit-out progress of a unit",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"UnderFitOut\",\n  \"version\": {{unitVersion}}\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Finish the fit-out",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/units/{{unitId}}/physical-status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "units",
-                "{{unitId}}",
-                "physical-status"
-              ]
-            },
-            "description": "Record the fit-out progress of a unit",
+            "description": "Record whether a unit is ready, under maintenance or awaiting inspection",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"Ready\",\n  \"version\": {{unitVersion}}\n}",
@@ -1639,7 +1597,91 @@
           "response": []
         },
         {
-          "name": "Make it available",
+          "name": "Block it without an end date",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"is refused\", () => pm.expect(pm.response.code).to.be.oneOf([400, 422]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/units/{{unitId}}/block",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "units",
+                "{{unitId}}",
+                "block"
+              ]
+            },
+            "description": "Block a unit until a date, with a reason",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Painting\",\n  \"version\": {{unitVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Block it",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/units/{{unitId}}/block",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "units",
+                "{{unitId}}",
+                "block"
+              ]
+            },
+            "description": "Block a unit until a date, with a reason",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Painting\",\n  \"until\": \"2099-12-31\",\n  \"version\": {{unitVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Open it for leasing",
           "event": [
             {
               "listen": "test",
@@ -1667,10 +1709,10 @@
                 "availability"
               ]
             },
-            "description": "Change whether a unit is available, reserved or occupied",
+            "description": "Open a unit for leasing or take it off the market",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"status\": \"Available\",\n  \"version\": {{unitVersion}}\n}",
+              "raw": "{\n  \"status\": \"Open\",\n  \"version\": {{unitVersion}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1681,23 +1723,24 @@
           "response": []
         },
         {
-          "name": "Offer it",
+          "name": "Publish it without a photo",
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                  "pm.test(\"answers 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"unit.photo_required\"));"
                 ]
               }
             }
           ],
           "request": {
-            "method": "PUT",
+            "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/units/{{unitId}}/commercial-status",
+              "raw": "{{baseUrl}}/api/v1/units/{{unitId}}/publish",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -1706,18 +1749,66 @@
                 "v1",
                 "units",
                 "{{unitId}}",
-                "commercial-status"
+                "publish"
               ]
             },
-            "description": "Move a unit through offer, negotiation and lease",
+            "description": "Publish a unit that is ready, open and vacant and has an image",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"status\": \"Offered\",\n  \"version\": {{unitVersion}}\n}",
+              "raw": "{\n  \"version\": {{unitVersion}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add a photo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/units/{{unitId}}/media",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "units",
+                "{{unitId}}",
+                "media"
+              ]
+            },
+            "description": "Upload an image or floor plan, up to 10 MB",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "kind",
+                  "value": "Image",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "files/room.png"
+                }
+              ]
             }
           },
           "response": []
@@ -1751,7 +1842,7 @@
                 "publish"
               ]
             },
-            "description": "Publish an available, offered unit",
+            "description": "Publish a unit that is ready, open and vacant and has an image",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"version\": {{unitVersion}}\n}",
@@ -1797,6 +1888,133 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"version\": {{unitVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reserve it",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/units/{{unitId}}/commercial-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "units",
+                "{{unitId}}",
+                "commercial-status"
+              ]
+            },
+            "description": "Record that a unit is reserved, signed, occupied or vacant again",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Reserved\",\n  \"version\": {{unitVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Take a reserved unit off the market",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"explains why\", () => pm.expect(pm.response.json().code).to.eql(\"unit.must_be_vacant_first\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/units/{{unitId}}/availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "units",
+                "{{unitId}}",
+                "availability"
+              ]
+            },
+            "description": "Open a unit for leasing or take it off the market",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"OffMarket\",\n  \"version\": {{unitVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Release it",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/units/{{unitId}}/commercial-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "units",
+                "{{unitId}}",
+                "commercial-status"
+              ]
+            },
+            "description": "Record that a unit is reserved, signed, occupied or vacant again",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Vacant\",\n  \"version\": {{unitVersion}}\n}",
               "options": {
                 "raw": {
                   "language": "json"

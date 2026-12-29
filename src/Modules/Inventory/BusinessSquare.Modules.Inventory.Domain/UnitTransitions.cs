@@ -7,25 +7,24 @@ public static class UnitTransitions
 {
     public static readonly StateMachine<PhysicalStatus> Physical = new(UnitErrorCodes.InvalidPhysicalTransition, new Dictionary<PhysicalStatus, PhysicalStatus[]>
     {
-        [PhysicalStatus.CoreAndShell] = [PhysicalStatus.UnderFitOut],
-        [PhysicalStatus.UnderFitOut] = [PhysicalStatus.Ready, PhysicalStatus.CoreAndShell],
-        [PhysicalStatus.Ready] = [PhysicalStatus.UnderMaintenance, PhysicalStatus.UnderFitOut],
-        [PhysicalStatus.UnderMaintenance] = [PhysicalStatus.Ready, PhysicalStatus.UnderFitOut]
+        [PhysicalStatus.AwaitingInspection] = [PhysicalStatus.Ready, PhysicalStatus.UnderMaintenance],
+        [PhysicalStatus.Ready] = [PhysicalStatus.UnderMaintenance, PhysicalStatus.AwaitingInspection],
+        [PhysicalStatus.UnderMaintenance] = [PhysicalStatus.Ready, PhysicalStatus.AwaitingInspection]
     });
 
+    /// <summary>Blocked can also follow Blocked, to correct the reason or move the end date.</summary>
     public static readonly StateMachine<AvailabilityStatus> Availability = new(UnitErrorCodes.InvalidAvailabilityTransition, new Dictionary<AvailabilityStatus, AvailabilityStatus[]>
     {
-        [AvailabilityStatus.Unavailable] = [AvailabilityStatus.Available],
-        [AvailabilityStatus.Available] = [AvailabilityStatus.Reserved, AvailabilityStatus.Unavailable],
-        [AvailabilityStatus.Reserved] = [AvailabilityStatus.Available, AvailabilityStatus.Occupied],
-        [AvailabilityStatus.Occupied] = [AvailabilityStatus.Unavailable]
+        [AvailabilityStatus.Open] = [AvailabilityStatus.Blocked, AvailabilityStatus.OffMarket],
+        [AvailabilityStatus.Blocked] = [AvailabilityStatus.Open, AvailabilityStatus.OffMarket, AvailabilityStatus.Blocked],
+        [AvailabilityStatus.OffMarket] = [AvailabilityStatus.Open, AvailabilityStatus.Blocked]
     });
 
     public static readonly StateMachine<CommercialStatus> Commercial = new(UnitErrorCodes.InvalidCommercialTransition, new Dictionary<CommercialStatus, CommercialStatus[]>
     {
-        [CommercialStatus.NotOffered] = [CommercialStatus.Offered],
-        [CommercialStatus.Offered] = [CommercialStatus.UnderNegotiation, CommercialStatus.NotOffered],
-        [CommercialStatus.UnderNegotiation] = [CommercialStatus.Leased, CommercialStatus.Offered],
-        [CommercialStatus.Leased] = [CommercialStatus.Offered, CommercialStatus.NotOffered]
+        [CommercialStatus.Vacant] = [CommercialStatus.Reserved],
+        [CommercialStatus.Reserved] = [CommercialStatus.Signed, CommercialStatus.Vacant],
+        [CommercialStatus.Signed] = [CommercialStatus.Occupied, CommercialStatus.Vacant],
+        [CommercialStatus.Occupied] = [CommercialStatus.Vacant]
     });
 }

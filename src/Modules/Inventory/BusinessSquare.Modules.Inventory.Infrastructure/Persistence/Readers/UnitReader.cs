@@ -29,7 +29,8 @@ internal sealed class UnitReader(InventoryDbContext db) : IUnitReader
         }
         return source.OrderByDescending(x => x.CreatedAt).ThenBy(x => x.Id)
             .Select(x => new UnitListItemDto(x.Id, x.Code, x.Type, x.AreaSqm, x.Capacity, x.PropertyId, x.FloorId, null,
-                x.PhysicalStatus, x.AvailabilityStatus, x.CommercialStatus, x.PublicationStatus))
+                x.PhysicalStatus, x.AvailabilityStatus, x.CommercialStatus, x.PublicationStatus,
+                UnitLabels.For(x.PhysicalStatus, x.AvailabilityStatus, x.CommercialStatus)))
             .ToPageAsync(query, ct);
     }
 
@@ -37,7 +38,8 @@ internal sealed class UnitReader(InventoryDbContext db) : IUnitReader
         await db.Units.AsNoTracking().Where(x => x.Id == id).Select(x => new UnitDto(
             x.Id, x.Code, x.Type, x.AreaSqm, x.Capacity, x.NameAr, x.NameEn, x.DescriptionAr, x.DescriptionEn,
             x.OperatorOrganizationId, x.PropertyId, x.BuildingId, x.FloorId, null,
-            x.PhysicalStatus, x.AvailabilityStatus, x.CommercialStatus, x.PublicationStatus, null,
+            x.PhysicalStatus, x.AvailabilityStatus, x.CommercialStatus, x.PublicationStatus,
+            UnitLabels.For(x.PhysicalStatus, x.AvailabilityStatus, x.CommercialStatus), x.BlockReason, x.BlockedUntil, null,
             x.Media.OrderBy(m => m.CreatedAt).Select(m => new UnitMediaDto(m.Id, m.Kind, m.FileName, m.ContentType, m.SizeBytes)).ToList(),
             x.CreatedAt, x.UpdatedAt, x.Version)).SingleOrDefaultAsync(ct)
             ?? throw new NotFoundException(UnitErrorCodes.NotFound);

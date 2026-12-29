@@ -43,18 +43,18 @@
   <data name="floor.not_empty" xml:space="preserve"><value>Delete or move the floor's units first.</value></data>
   <data name="unit.not_found" xml:space="preserve"><value>Unit not found.</value></data>
   <data name="unit.cannot_change_property" xml:space="preserve"><value>A unit can only move to a floor of the same property.</value></data>
-  <data name="unit.invalid_physical_transition" xml:space="preserve"><value>The fit-out status cannot change this way.</value></data>
+  <data name="unit.invalid_physical_transition" xml:space="preserve"><value>The condition cannot change this way.</value></data>
   <data name="unit.invalid_availability_transition" xml:space="preserve"><value>The availability cannot change this way.</value></data>
   <data name="unit.invalid_commercial_transition" xml:space="preserve"><value>The commercial status cannot change this way.</value></data>
-  <data name="unit.must_be_unavailable_first" xml:space="preserve"><value>Set the unit to unavailable first.</value></data>
-  <data name="unit.must_be_ready_first" xml:space="preserve"><value>The unit's fit-out must be ready first.</value></data>
-  <data name="unit.must_be_leased_first" xml:space="preserve"><value>The unit must be leased before it is occupied.</value></data>
-  <data name="unit.must_be_reserved_first" xml:space="preserve"><value>Reserve the unit before marking it leased.</value></data>
-  <data name="unit.lease_must_end_first" xml:space="preserve"><value>The unit is still leased. Change its commercial status first.</value></data>
-  <data name="unit.must_be_vacated_first" xml:space="preserve"><value>The unit is occupied. It must be vacated first.</value></data>
-  <data name="unit.not_marketable" xml:space="preserve"><value>Only units that are available and offered can be published.</value></data>
+  <data name="unit.block_needs_reason" xml:space="preserve"><value>To block a unit, give a reason and an end date.</value></data>
+  <data name="unit.block_end_passed" xml:space="preserve"><value>The block must end today or later.</value></data>
+  <data name="unit.must_be_open_first" xml:space="preserve"><value>The unit is blocked or off the market. Open it first.</value></data>
+  <data name="unit.must_be_vacant_first" xml:space="preserve"><value>Only a vacant unit can be blocked or taken off the market.</value></data>
+  <data name="unit.must_be_ready_first" xml:space="preserve"><value>The unit must be ready before it is handed over.</value></data>
+  <data name="unit.not_marketable" xml:space="preserve"><value>Only a unit that is ready, open and vacant can be published.</value></data>
+  <data name="unit.photo_required" xml:space="preserve"><value>Add at least one image before publishing the unit.</value></data>
   <data name="unit.not_published" xml:space="preserve"><value>The unit is not published.</value></data>
-  <data name="unit.in_use" xml:space="preserve"><value>A reserved, leased or occupied unit cannot be deleted.</value></data>
+  <data name="unit.in_use" xml:space="preserve"><value>A reserved, signed or occupied unit cannot be deleted.</value></data>
   <data name="unit.too_many_files" xml:space="preserve"><value>A unit can have at most {0} files.</value></data>
   <data name="unit.unsupported_file" xml:space="preserve"><value>Images must be JPEG, PNG or WebP. Floor plans may also be PDF.</value></data>
   <data name="unit.file_not_found" xml:space="preserve"><value>File not found.</value></data>

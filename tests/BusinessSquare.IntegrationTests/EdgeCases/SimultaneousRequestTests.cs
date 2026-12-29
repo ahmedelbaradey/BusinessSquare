@@ -35,7 +35,8 @@ public class SimultaneousRequestTests(ApiFactory api) : IClassFixture<ApiFactory
     [InlineData("PUT properties/{id}/floors/{floorId}")]
     [InlineData("PUT units/{id}")]
     [InlineData("PUT units/{id}/physical-status")]
-    [InlineData("PUT units/{id}/commercial-status")]
+    [InlineData("PUT units/{id}/availability")]
+    [InlineData("POST units/{id}/block")]
     [InlineData("POST properties/{propertyId}/ownerships/{ownershipId}/end")]
     [InlineData("PUT properties/{propertyId}/agreements/{agreementId}/status")]
     public async Task A_change_based_on_an_old_or_missing_version_is_refused(string operation)
@@ -54,9 +55,23 @@ public class SimultaneousRequestTests(ApiFactory api) : IClassFixture<ApiFactory
         var unit = await api.NewUnitAsync((await api.NewFloorAsync(await api.NewCompanyAsync())).Floor);
         await api.MoveUnitAsync(unit, ApiFactory.MakeAvailable);
         var version = (await api.Admin.GetAsync($"units/{unit}")).Version;
-        var results = await Task.WhenAll(Enumerable.Range(0, 5).Select(_ => api.Admin.PutAsync($"units/{unit}/availability", new { status = "Reserved", version })));
+        var results = await Task.WhenAll(Enumerable.Range(0, 5).Select(_ => api.Admin.PutAsync($"units/{unit}/commercial-status", new { status = "Reserved", version })));
         Assert.Single(results, x => x.Status == 200);
-        Assert.All(results.Where(x => x.Status != 200), x => Assert.Contains(x.Code, new[] { "common.concurrency_conflict", "unit.invalid_availability_transition" }));
+        Assert.All(results.Where(x => x.Status != 200), x => Assert.Contains(x.Code, new[] { "common.concurrency_conflict", "unit.invalid_commercial_transition" }));
+    }
+
+    [Fact]
+    public async Task A_unit_is_not_published_while_its_only_image_is_deleted()
+    {
+        for (var round = 0; round < 5; round++)
+        {
+            var unit = await api.NewUnitAsync((await api.NewFloorAsync(await api.NewCompanyAsync())).Floor);
+            await api.MoveUnitAsync(unit, ApiFactory.MakeAvailable);
+            var photo = await api.AddPhotoAsync(unit);
+            var version = (await api.Admin.GetAsync($"units/{unit}")).Version;
+            await Task.WhenAll(api.Admin.PostAsync($"units/{unit}/publish", new { version }), api.Admin.DeleteAsync($"units/{unit}/media/{photo}"));
+            Assert.Equal("Hidden", (await api.Admin.GetAsync($"units/{unit}")).Data.GetProperty("publicationStatus").GetString());
+        }
     }
 
     [Fact]

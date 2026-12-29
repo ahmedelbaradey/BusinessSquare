@@ -19,6 +19,7 @@ internal sealed class UnitConfiguration : IEntityTypeConfiguration<Unit>
         builder.Property(x => x.DescriptionEn).HasMaxLength(4000);
         builder.Property(x => x.PhysicalStatus).HasEnumText();
         builder.Property(x => x.AvailabilityStatus).HasEnumText();
+        builder.Property(x => x.BlockReason).HasMaxLength(Unit.MaxBlockReason);
         builder.Property(x => x.CommercialStatus).HasEnumText();
         builder.Property(x => x.PublicationStatus).HasEnumText();
 
@@ -26,11 +27,11 @@ internal sealed class UnitConfiguration : IEntityTypeConfiguration<Unit>
         builder.ToTable(t =>
         {
             t.HasCheckConstraint("CK_Units_Area", "\"AreaSqm\" > 0");
-            t.HasCheckConstraint("CK_Units_UsableIsReady", "\"AvailabilityStatus\" = 'Unavailable' OR \"PhysicalStatus\" = 'Ready'");
-            t.HasCheckConstraint("CK_Units_OccupiedIsLeased", "\"AvailabilityStatus\" <> 'Occupied' OR \"CommercialStatus\" = 'Leased'");
-            t.HasCheckConstraint("CK_Units_LeasedIsNotAvailable", "\"AvailabilityStatus\" <> 'Available' OR \"CommercialStatus\" <> 'Leased'");
-            t.HasCheckConstraint("CK_Units_PublishedIsMarketable",
-                "\"PublicationStatus\" <> 'Published' OR (\"AvailabilityStatus\" = 'Available' AND \"CommercialStatus\" = 'Offered')");
+            t.HasCheckConstraint("CK_Units_TakenIsOpen", "\"CommercialStatus\" = 'Vacant' OR \"AvailabilityStatus\" = 'Open'");
+            t.HasCheckConstraint("CK_Units_BlockIsExplained",
+                "(\"AvailabilityStatus\" = 'Blocked') = (\"BlockReason\" IS NOT NULL) AND (\"BlockReason\" IS NULL) = (\"BlockedUntil\" IS NULL)");
+            t.HasCheckConstraint("CK_Units_PublishedIsLettable",
+                "\"PublicationStatus\" <> 'Published' OR (\"PhysicalStatus\" = 'Ready' AND \"AvailabilityStatus\" = 'Open' AND \"CommercialStatus\" = 'Vacant')");
         });
 
         builder.HasIndex(x => new { x.PropertyId, x.Code }).IsUnique().HasFilter("\"IsDeleted\" = false");

@@ -18,12 +18,12 @@ public class FieldsNobodyMaySetTests(ApiFactory api) : IClassFixture<ApiFactory>
         body["operatorOrganizationId"] = other;
         body["propertyId"] = Guid.NewGuid();
         body["publicationStatus"] = "Published";
-        body["availabilityStatus"] = "Occupied";
+        body["availabilityStatus"] = "Open";
         body["isDeleted"] = true;
         var id = await api.Admin.CreateAsync("units", body);
         Assert.NotEqual(Chosen, id);
         var unit = (await api.Admin.GetAsync($"units/{id}")).Data;
-        Assert.Equal(("Draft", "Unavailable", world.Property),
+        Assert.Equal(("Hidden", "OffMarket", world.Property),
             (Text(unit, "publicationStatus"), Text(unit, "availabilityStatus"), unit.GetProperty("propertyId").GetGuid()));
         Assert.Equal(world.Company, await api.ScalarAsync<Guid>($"SELECT \"OperatorOrganizationId\" FROM inventory.\"Units\" WHERE \"Id\" = '{id}'"));
     }

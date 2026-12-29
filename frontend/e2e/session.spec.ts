@@ -4,12 +4,12 @@ import { stack } from "./stack";
 
 test("a visitor is sent to sign-in and back to the page they wanted", async ({ page, context }) => {
   await useLanguage(context, "en");
-  await page.goto("/units?availability=Available");
+  await page.goto("/units?availability=Open");
   await expect(page).toHaveURL(/\/sign-in\?next=/);
   await page.getByLabel("Email").fill(stack.admin.email);
   await page.getByLabel("Password").fill(stack.admin.password);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/\/units\?availability=Available$/);
+  await expect(page).toHaveURL(/\/units\?availability=Open$/);
 });
 
 test("a wrong password is explained in the user's language", async ({ page, context }) => {

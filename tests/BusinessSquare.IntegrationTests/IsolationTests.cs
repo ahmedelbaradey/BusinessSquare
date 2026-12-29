@@ -27,7 +27,7 @@ public class IsolationTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         Assert.Equal(404, (await user.DeleteAsync($"units/{unit}")).Status);
         Assert.Equal(404, (await user.DeleteAsync($"properties/{property}/floors/{floor}")).Status);
-        Assert.Equal(404, (await user.PutAsync($"units/{unit}/physical-status", new { status = "UnderFitOut", version = 1 })).Status);
+        Assert.Equal(404, (await user.PutAsync($"units/{unit}/physical-status", new { status = "Ready", version = 1 })).Status);
         Assert.Equal(404, (await user.PostAsync($"properties/{property}/buildings/{building}/floors", new { number = 9 })).Status);
 
         var summary = (await user.GetAsync("dashboard/summary")).Data;

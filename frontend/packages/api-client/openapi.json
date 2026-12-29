@@ -2919,7 +2919,7 @@
         "tags": [
           "UnitStatus"
         ],
-        "summary": "Record the fit-out progress of a unit",
+        "summary": "Record whether a unit is ready, under maintenance or awaiting inspection",
         "operationId": "UnitStatus_ChangePhysicalStatus",
         "parameters": [
           {
@@ -3066,7 +3066,7 @@
         "tags": [
           "UnitStatus"
         ],
-        "summary": "Change whether a unit is available, reserved or occupied",
+        "summary": "Open a unit for leasing or take it off the market",
         "operationId": "UnitStatus_ChangeAvailability",
         "parameters": [
           {
@@ -3208,12 +3208,159 @@
         ]
       }
     },
+    "/api/v1/units/{id}/block": {
+      "post": {
+        "tags": [
+          "UnitStatus"
+        ],
+        "summary": "Block a unit until a date, with a reason",
+        "operationId": "UnitStatus_Block",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlockUnitRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlockUnitRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlockUnitRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponseOfboolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request cannot be read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the credentials or token are not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Your roles do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "It does not exist, or is outside your organizations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "It was changed by someone else, or the code is already in use.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The content type is not supported.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is not valid, or a business rule forbids it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The database or file storage is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/v1/units/{id}/commercial-status": {
       "put": {
         "tags": [
           "UnitStatus"
         ],
-        "summary": "Move a unit through offer, negotiation and lease",
+        "summary": "Record that a unit is reserved, signed, occupied or vacant again",
         "operationId": "UnitStatus_ChangeCommercialStatus",
         "parameters": [
           {
@@ -3360,7 +3507,7 @@
         "tags": [
           "UnitStatus"
         ],
-        "summary": "Publish an available, offered unit",
+        "summary": "Publish a unit that is ready, open and vacant and has an image",
         "operationId": "UnitStatus_Publish",
         "parameters": [
           {
@@ -7785,10 +7932,9 @@
       },
       "AvailabilityStatus": {
         "enum": [
-          "Unavailable",
-          "Available",
-          "Reserved",
-          "Occupied"
+          "Open",
+          "Blocked",
+          "OffMarket"
         ]
       },
       "BaseResponseOfAuthTokens": {
@@ -8741,6 +8887,27 @@
           }
         }
       },
+      "BlockUnitRequest": {
+        "required": [
+          "reason",
+          "until",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "until": {
+            "type": "string",
+            "format": "date"
+          },
+          "version": {
+            "type": "integer",
+            "format": "uint32"
+          }
+        }
+      },
       "BuildingDto": {
         "required": [
           "id",
@@ -8858,10 +9025,10 @@
       },
       "CommercialStatus": {
         "enum": [
-          "NotOffered",
-          "Offered",
-          "UnderNegotiation",
-          "Leased"
+          "Vacant",
+          "Reserved",
+          "Signed",
+          "Occupied"
         ]
       },
       "CreateOrganizationCommand": {
@@ -9834,8 +10001,7 @@
       },
       "PhysicalStatus": {
         "enum": [
-          "CoreAndShell",
-          "UnderFitOut",
+          "AwaitingInspection",
           "Ready",
           "UnderMaintenance"
         ]
@@ -10128,9 +10294,8 @@
       },
       "PublicationStatus": {
         "enum": [
-          "Draft",
-          "Published",
-          "Unpublished"
+          "Hidden",
+          "Published"
         ]
       },
       "RefreshTokenCommand": {
@@ -10530,6 +10695,9 @@
           "availabilityStatus",
           "commercialStatus",
           "publicationStatus",
+          "label",
+          "blockReason",
+          "blockedUntil",
           "next",
           "media",
           "createdAt",
@@ -10621,6 +10789,22 @@
           "publicationStatus": {
             "$ref": "#/components/schemas/PublicationStatus"
           },
+          "label": {
+            "$ref": "#/components/schemas/UnitLabel"
+          },
+          "blockReason": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "blockedUntil": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
           "next": {
             "oneOf": [
               {
@@ -10654,6 +10838,16 @@
           }
         }
       },
+      "UnitLabel": {
+        "enum": [
+          "Available",
+          "NotReady",
+          "Blocked",
+          "OffMarket",
+          "Reserved",
+          "Occupied"
+        ]
+      },
       "UnitListItemDto": {
         "required": [
           "id",
@@ -10667,7 +10861,8 @@
           "physicalStatus",
           "availabilityStatus",
           "commercialStatus",
-          "publicationStatus"
+          "publicationStatus",
+          "label"
         ],
         "type": "object",
         "properties": {
@@ -10721,6 +10916,9 @@
           },
           "publicationStatus": {
             "$ref": "#/components/schemas/PublicationStatus"
+          },
+          "label": {
+            "$ref": "#/components/schemas/UnitLabel"
           }
         }
       },

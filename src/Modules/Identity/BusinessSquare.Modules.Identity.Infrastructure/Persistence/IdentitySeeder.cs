@@ -28,19 +28,19 @@ internal sealed class IdentitySeeder(
         ],
         [SystemRoles.BranchManager] =
         [
-            P.Dashboard.View, P.Organizations.View, P.Properties.View, P.Properties.Edit, P.Units.View, P.Units.Edit, P.Units.Publish,
+            P.Dashboard.View, P.Organizations.View, P.Properties.View, P.Properties.Edit, P.Units.View, P.Units.Edit, P.Units.Publish, P.Units.ChangeAvailability,
             P.Owners.View, P.Tenants.View, P.PortalUsers.View, P.PortalUsers.Manage
         ],
         [SystemRoles.LeasingManager] =
         [
-            P.Dashboard.View, P.Organizations.View, P.Properties.View, P.Properties.Edit, P.Units.View, P.Units.Edit, P.Units.Publish,
+            P.Dashboard.View, P.Organizations.View, P.Properties.View, P.Properties.Edit, P.Units.View, P.Units.Edit, P.Units.Publish, P.Units.ChangeAvailability,
             P.Owners.View, P.Owners.Manage, P.Tenants.View, P.Tenants.Manage
         ],
         // Sales employees work with their own leads, viewings, offers and commissions, which are still to come.
         [SystemRoles.Sales] = [P.Organizations.View],
         [SystemRoles.OperationsManager] =
         [
-            P.Dashboard.View, P.Organizations.View, P.Properties.View, P.Properties.Edit, P.Units.View, P.Units.Edit, P.Owners.View, P.Tenants.View
+            P.Dashboard.View, P.Organizations.View, P.Properties.View, P.Properties.Edit, P.Units.View, P.Units.Edit, P.Units.ChangeCondition, P.Owners.View, P.Tenants.View
         ],
         [SystemRoles.Finance] =
         [

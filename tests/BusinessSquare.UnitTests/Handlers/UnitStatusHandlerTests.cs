@@ -1,5 +1,7 @@
+using System.Globalization;
 using BusinessSquare.BuildingBlocks.Domain;
 using BusinessSquare.Modules.Inventory.Application.Abstractions;
+using BusinessSquare.Modules.Inventory.Application.Features.UnitStatuses.Commands.BlockUnit;
 using BusinessSquare.Modules.Inventory.Application.Features.UnitStatuses.Commands.ChangeAvailability;
 using BusinessSquare.Modules.Inventory.Application.Features.UnitStatuses.Commands.ChangeCommercialStatus;
 using BusinessSquare.Modules.Inventory.Application.Features.UnitStatuses.Commands.ChangePhysicalStatus;
@@ -25,23 +27,36 @@ public class UnitStatusHandlerTests
     [Fact]
     public async Task ChangePhysicalStatusCommandHandler_changes_the_physical_status()
     {
-        Answer.IsDone(await new ChangePhysicalStatusCommandHandler(_changer).Handle(new ChangePhysicalStatusCommand(Id, PhysicalStatus.UnderFitOut, 7), Ct));
-        Assert.Equal(PhysicalStatus.UnderFitOut, _unit.PhysicalStatus);
+        Answer.IsDone(await new ChangePhysicalStatusCommandHandler(_changer).Handle(new ChangePhysicalStatusCommand(Id, PhysicalStatus.Ready, 7), Ct));
+        Assert.Equal(PhysicalStatus.Ready, _unit.PhysicalStatus);
     }
 
     [Fact]
     public async Task ChangeAvailabilityCommandHandler_changes_the_availability()
     {
-        MakeReady();
-        Answer.IsDone(await new ChangeAvailabilityCommandHandler(_changer).Handle(new ChangeAvailabilityCommand(Id, AvailabilityStatus.Available, 7), Ct));
-        Assert.Equal(AvailabilityStatus.Available, _unit.AvailabilityStatus);
+        Answer.IsDone(await new ChangeAvailabilityCommandHandler(_changer).Handle(new ChangeAvailabilityCommand(Id, AvailabilityStatus.Open, 7), Ct));
+        Assert.Equal(AvailabilityStatus.Open, _unit.AvailabilityStatus);
+    }
+
+    [Theory]
+    [InlineData("2026-06-30T20:59:00Z", true)]  // still 30 June in Cairo, which is three hours ahead in summer
+    [InlineData("2026-06-30T21:00:00Z", false)] // 1 July there
+    public async Task BlockUnitCommandHandler_goes_by_the_date_in_Egypt(string now, bool accepted)
+    {
+        var clock = Substitute.For<TimeProvider>();
+        clock.GetUtcNow().Returns(DateTimeOffset.Parse(now, CultureInfo.InvariantCulture));
+        var block = () => new BlockUnitCommandHandler(_changer, clock).Handle(new BlockUnitCommand(Id, "Works", new DateOnly(2026, 6, 30), 7), Ct);
+        if (accepted) Answer.IsDone(await block());
+        else Assert.Equal("unit.block_end_passed", (await Assert.ThrowsAsync<BusinessRuleException>(block)).Code);
+        Assert.Equal(accepted ? "Works" : null, _unit.BlockReason);
     }
 
     [Fact]
     public async Task ChangeCommercialStatusCommandHandler_changes_the_commercial_status()
     {
-        Answer.IsDone(await new ChangeCommercialStatusCommandHandler(_changer).Handle(new ChangeCommercialStatusCommand(Id, CommercialStatus.Offered, 7), Ct));
-        Assert.Equal(CommercialStatus.Offered, _unit.CommercialStatus);
+        _unit.ChangeAvailability(AvailabilityStatus.Open);
+        Answer.IsDone(await new ChangeCommercialStatusCommandHandler(_changer).Handle(new ChangeCommercialStatusCommand(Id, CommercialStatus.Reserved, 7), Ct));
+        Assert.Equal(CommercialStatus.Reserved, _unit.CommercialStatus);
     }
 
     [Fact]
@@ -60,19 +75,13 @@ public class UnitStatusHandlerTests
         MakeMarketable();
         _unit.Publish();
         Answer.IsDone(await new UnpublishUnitCommandHandler(_changer).Handle(new UnpublishUnitCommand(Id, 7), Ct));
-        Assert.Equal(PublicationStatus.Unpublished, _unit.PublicationStatus);
-    }
-
-    private void MakeReady()
-    {
-        _unit.ChangePhysicalStatus(PhysicalStatus.UnderFitOut);
-        _unit.ChangePhysicalStatus(PhysicalStatus.Ready);
+        Assert.Equal(PublicationStatus.Hidden, _unit.PublicationStatus);
     }
 
     private void MakeMarketable()
     {
-        MakeReady();
-        _unit.ChangeAvailability(AvailabilityStatus.Available);
-        _unit.ChangeCommercialStatus(CommercialStatus.Offered);
+        _unit.ChangePhysicalStatus(PhysicalStatus.Ready);
+        _unit.ChangeAvailability(AvailabilityStatus.Open);
+        _unit.AddMedia(UnitMediaKind.Image, "k", "a.png", "image/png", 1);
     }
 }

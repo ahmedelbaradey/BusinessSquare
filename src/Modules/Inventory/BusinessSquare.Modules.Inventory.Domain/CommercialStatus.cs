@@ -1,4 +1,4 @@
 namespace BusinessSquare.Modules.Inventory.Domain;
 
-/// <summary>Where the space stands in the sales process.</summary>
-public enum CommercialStatus { NotOffered, Offered, UnderNegotiation, Leased }
+/// <summary>Whether someone has the space. Signed means a signed contract, before the handover.</summary>
+public enum CommercialStatus { Vacant, Reserved, Signed, Occupied }

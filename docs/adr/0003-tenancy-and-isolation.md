@@ -50,6 +50,8 @@ states it a second time, so a change has to be made on purpose.
   own companies.
 - Finance drafts owner agreements and records who owns what. Management approves and ends agreements. Finance opens no
   properties or units.
+- The Operations Manager says what condition a unit is in. The Branch and Leasing Managers open, block or withdraw it and, until
+  offers and contracts do so, record who has it.
 - Who may use the Tenant Portal is separate from the tenant's record, with a permission of its own.
 - Sales will work with their own leads, viewings, offers and commissions. Until those exist they see their branch and nothing else.
 

@@ -43,18 +43,18 @@
   <data name="floor.not_empty" xml:space="preserve"><value>احذف وحدات الطابق أو انقلها أولًا.</value></data>
   <data name="unit.not_found" xml:space="preserve"><value>الوحدة غير موجودة.</value></data>
   <data name="unit.cannot_change_property" xml:space="preserve"><value>يمكن نقل الوحدة إلى طابق في العقار نفسه فقط.</value></data>
-  <data name="unit.invalid_physical_transition" xml:space="preserve"><value>لا يمكن تغيير حالة التجهيز بهذا الشكل.</value></data>
+  <data name="unit.invalid_physical_transition" xml:space="preserve"><value>لا يمكن تغيير الحالة الفعلية بهذا الشكل.</value></data>
   <data name="unit.invalid_availability_transition" xml:space="preserve"><value>لا يمكن تغيير حالة الإتاحة بهذا الشكل.</value></data>
   <data name="unit.invalid_commercial_transition" xml:space="preserve"><value>لا يمكن تغيير الحالة التجارية بهذا الشكل.</value></data>
-  <data name="unit.must_be_unavailable_first" xml:space="preserve"><value>اجعل الوحدة غير متاحة أولًا.</value></data>
-  <data name="unit.must_be_ready_first" xml:space="preserve"><value>يجب أن يكون تجهيز الوحدة مكتملًا أولًا.</value></data>
-  <data name="unit.must_be_leased_first" xml:space="preserve"><value>يجب تأجير الوحدة قبل إشغالها.</value></data>
-  <data name="unit.must_be_reserved_first" xml:space="preserve"><value>احجز الوحدة قبل تسجيلها كمؤجرة.</value></data>
-  <data name="unit.lease_must_end_first" xml:space="preserve"><value>الوحدة ما زالت مؤجرة. غيّر حالتها التجارية أولًا.</value></data>
-  <data name="unit.must_be_vacated_first" xml:space="preserve"><value>الوحدة مشغولة. يجب إخلاؤها أولًا.</value></data>
-  <data name="unit.not_marketable" xml:space="preserve"><value>يمكن نشر الوحدات المتاحة والمعروضة فقط.</value></data>
+  <data name="unit.block_needs_reason" xml:space="preserve"><value>لحجب الوحدة، اكتب السبب وتاريخ الانتهاء.</value></data>
+  <data name="unit.block_end_passed" xml:space="preserve"><value>يجب أن ينتهي الحجب اليوم أو بعده.</value></data>
+  <data name="unit.must_be_open_first" xml:space="preserve"><value>الوحدة محجوبة أو غير مطروحة. افتحها للتأجير أولًا.</value></data>
+  <data name="unit.must_be_vacant_first" xml:space="preserve"><value>يمكن حجب الوحدات الشاغرة فقط أو سحبها من السوق.</value></data>
+  <data name="unit.must_be_ready_first" xml:space="preserve"><value>يجب أن تكون الوحدة جاهزة قبل تسليمها.</value></data>
+  <data name="unit.not_marketable" xml:space="preserve"><value>يمكن نشر الوحدات الجاهزة والمفتوحة للتأجير والشاغرة فقط.</value></data>
+  <data name="unit.photo_required" xml:space="preserve"><value>أضف صورة واحدة على الأقل قبل نشر الوحدة.</value></data>
   <data name="unit.not_published" xml:space="preserve"><value>الوحدة غير منشورة.</value></data>
-  <data name="unit.in_use" xml:space="preserve"><value>لا يمكن حذف وحدة محجوزة أو مؤجرة أو مشغولة.</value></data>
+  <data name="unit.in_use" xml:space="preserve"><value>لا يمكن حذف وحدة محجوزة أو موقّعة أو مشغولة.</value></data>
   <data name="unit.too_many_files" xml:space="preserve"><value>الحد الأقصى لملفات الوحدة هو {0}.</value></data>
   <data name="unit.unsupported_file" xml:space="preserve"><value>يجب أن تكون الصور بصيغة JPEG أو PNG أو WebP. ويمكن أن يكون المخطط بصيغة PDF.</value></data>
   <data name="unit.file_not_found" xml:space="preserve"><value>الملف غير موجود.</value></data>

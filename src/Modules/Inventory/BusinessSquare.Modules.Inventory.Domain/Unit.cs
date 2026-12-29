@@ -4,13 +4,14 @@ using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 namespace BusinessSquare.Modules.Inventory.Domain;
 
 /// <summary>
-/// A rentable space. Its four statuses are independent, but always hold together:
-/// usable (available, reserved or occupied) requires Ready; occupied requires Leased; leased is never Available;
-/// published requires Available and Offered.
+/// A rentable space. Its four statuses answer separate questions, but always hold together:
+/// only a vacant unit can be blocked or off the market; a blocked one has a reason and an end date;
+/// a published one is ready, open and vacant, and has an image.
 /// </summary>
 public sealed class Unit : AuditedEntity
 {
     public const int MaxMedia = 30;
+    public const int MaxBlockReason = 500;
 
     private readonly List<UnitMedia> _media = [];
     private Unit() { }
@@ -30,10 +31,12 @@ public sealed class Unit : AuditedEntity
     public string? DescriptionAr { get; private set; }
     public string? DescriptionEn { get; private set; }
 
-    public PhysicalStatus PhysicalStatus { get; private set; } = PhysicalStatus.CoreAndShell;
-    public AvailabilityStatus AvailabilityStatus { get; private set; } = AvailabilityStatus.Unavailable;
-    public CommercialStatus CommercialStatus { get; private set; } = CommercialStatus.NotOffered;
-    public PublicationStatus PublicationStatus { get; private set; } = PublicationStatus.Draft;
+    public PhysicalStatus PhysicalStatus { get; private set; } = PhysicalStatus.AwaitingInspection;
+    public AvailabilityStatus AvailabilityStatus { get; private set; } = AvailabilityStatus.OffMarket;
+    public string? BlockReason { get; private set; }
+    public DateOnly? BlockedUntil { get; private set; }
+    public CommercialStatus CommercialStatus { get; private set; } = CommercialStatus.Vacant;
+    public PublicationStatus PublicationStatus { get; private set; } = PublicationStatus.Hidden;
     public IReadOnlyCollection<UnitMedia> Media => _media;
 
     public static Unit Create(string code, UnitLocation location, UnitDetails details)
@@ -58,51 +61,55 @@ public sealed class Unit : AuditedEntity
     public void ChangePhysicalStatus(PhysicalStatus next)
     {
         UnitTransitions.Physical.EnsureCanMove(PhysicalStatus, next);
-        if (next != PhysicalStatus.Ready && AvailabilityStatus != AvailabilityStatus.Unavailable)
-            throw new BusinessRuleException(UnitErrorCodes.MustBeUnavailableFirst);
         PhysicalStatus = next;
+        HideIfNotLettable();
     }
 
+    /// <summary>Opens the unit or takes it off the market. To block it, use <see cref="Block"/>.</summary>
     public void ChangeAvailability(AvailabilityStatus next)
     {
-        UnitTransitions.Availability.EnsureCanMove(AvailabilityStatus, next);
-        if (next != AvailabilityStatus.Unavailable && PhysicalStatus != PhysicalStatus.Ready)
-            throw new BusinessRuleException(UnitErrorCodes.MustBeReadyFirst);
-        if (next == AvailabilityStatus.Occupied && CommercialStatus != CommercialStatus.Leased)
-            throw new BusinessRuleException(UnitErrorCodes.MustBeLeasedFirst);
-        if (next == AvailabilityStatus.Available && CommercialStatus == CommercialStatus.Leased)
-            throw new BusinessRuleException(UnitErrorCodes.LeaseMustEndFirst);
-        AvailabilityStatus = next;
-        WithdrawIfNotMarketable();
+        if (next == AvailabilityStatus.Blocked) throw new BusinessRuleException(UnitErrorCodes.BlockNeedsReason);
+        MoveAvailability(next);
+        (BlockReason, BlockedUntil) = (null, null);
     }
 
+    public void Block(string reason, DateOnly until, DateOnly today)
+    {
+        if (until < today) throw new BusinessRuleException(UnitErrorCodes.BlockEndPassed);
+        MoveAvailability(AvailabilityStatus.Blocked);
+        (BlockReason, BlockedUntil) = (reason, until);
+    }
+
+    /// <summary>A unit someone has left waits for an inspection before it can be let again.</summary>
     public void ChangeCommercialStatus(CommercialStatus next)
     {
         UnitTransitions.Commercial.EnsureCanMove(CommercialStatus, next);
-        if (AvailabilityStatus == AvailabilityStatus.Occupied)
-            throw new BusinessRuleException(UnitErrorCodes.MustBeVacatedFirst);
-        if (next == CommercialStatus.Leased && AvailabilityStatus == AvailabilityStatus.Available)
-            throw new BusinessRuleException(UnitErrorCodes.MustBeReservedFirst);
+        if (next != CommercialStatus.Vacant && AvailabilityStatus != AvailabilityStatus.Open)
+            throw new BusinessRuleException(UnitErrorCodes.MustBeOpenFirst);
+        if (next == CommercialStatus.Occupied && PhysicalStatus != PhysicalStatus.Ready)
+            throw new BusinessRuleException(UnitErrorCodes.MustBeReadyFirst);
+        if (CommercialStatus == CommercialStatus.Occupied) PhysicalStatus = PhysicalStatus.AwaitingInspection;
         CommercialStatus = next;
-        WithdrawIfNotMarketable();
+        HideIfNotLettable();
     }
 
+    /// <summary>Needs the unit's files to be loaded.</summary>
     public void Publish()
     {
-        if (!IsMarketable) throw new BusinessRuleException(UnitErrorCodes.NotMarketable);
+        if (!IsLettable) throw new BusinessRuleException(UnitErrorCodes.NotMarketable);
+        if (!Images.Any()) throw new BusinessRuleException(UnitErrorCodes.PhotoRequired);
         PublicationStatus = PublicationStatus.Published;
     }
 
     public void Unpublish()
     {
         if (PublicationStatus != PublicationStatus.Published) throw new BusinessRuleException(UnitErrorCodes.NotPublished);
-        PublicationStatus = PublicationStatus.Unpublished;
+        PublicationStatus = PublicationStatus.Hidden;
     }
 
     public void EnsureCanBeDeleted()
     {
-        if (AvailabilityStatus is AvailabilityStatus.Occupied or AvailabilityStatus.Reserved || CommercialStatus == CommercialStatus.Leased)
-            throw new BusinessRuleException(UnitErrorCodes.InUse);
+        if (CommercialStatus != CommercialStatus.Vacant) throw new BusinessRuleException(UnitErrorCodes.InUse);
     }
 
     public UnitMedia AddMedia(UnitMediaKind kind, string storageKey, string fileName, string contentType, long sizeBytes)
@@ -113,13 +120,30 @@ public sealed class Unit : AuditedEntity
         return media;
     }
 
-    private bool IsMarketable => AvailabilityStatus == AvailabilityStatus.Available && CommercialStatus == CommercialStatus.Offered;
-
-    /// <summary>A unit that can no longer be rented leaves the public website at once.</summary>
-    private void WithdrawIfNotMarketable()
+    /// <summary>Returns the file to delete. A published unit that loses its last image is hidden. Needs the unit's files to be loaded.</summary>
+    public UnitMedia ReleaseMedia(Guid mediaId)
     {
-        if (PublicationStatus == PublicationStatus.Published && !IsMarketable)
-            PublicationStatus = PublicationStatus.Unpublished;
+        var media = _media.SingleOrDefault(x => x.Id == mediaId) ?? throw new NotFoundException(UnitErrorCodes.FileNotFound);
+        if (Images.All(x => x == media)) PublicationStatus = PublicationStatus.Hidden;
+        return media;
+    }
+
+    private IEnumerable<UnitMedia> Images => _media.Where(x => x.Kind == UnitMediaKind.Image);
+
+    private bool IsLettable => UnitLabels.For(PhysicalStatus, AvailabilityStatus, CommercialStatus) == UnitLabel.Available;
+
+    private void MoveAvailability(AvailabilityStatus next)
+    {
+        UnitTransitions.Availability.EnsureCanMove(AvailabilityStatus, next);
+        if (CommercialStatus != CommercialStatus.Vacant) throw new BusinessRuleException(UnitErrorCodes.MustBeVacantFirst);
+        AvailabilityStatus = next;
+        HideIfNotLettable();
+    }
+
+    /// <summary>A unit that can no longer be let leaves the public website at once. It returns only when someone publishes it again.</summary>
+    private void HideIfNotLettable()
+    {
+        if (!IsLettable) PublicationStatus = PublicationStatus.Hidden;
     }
 
     private void ChangeDetails(UnitDetails details)

@@ -26,49 +26,50 @@ public class LeasingAnOfficeTests(TestedSystem system, ITestOutputHelper output)
         await AddUnitAsync(Admin, floor, "303");
         Refused("common.duplicate", await Admin.PostAsync("units", new { floorId = floor, code = "301", details = new { type = "DayOffice", areaSqm = 10 } }));
 
-        Step("Nobody can let an office that is not finished");
-        Refused("unit.must_be_ready_first", await TryMoveAsync(leasing.Api, office, "availability", "Available"));
-        Refused("unit.invalid_physical_transition", await TryMoveAsync(operations.Api, office, "physical-status", "Ready"));
-
-        Step("Operations finishes the fit-out");
-        await MoveAsync(operations.Api, office, "physical-status", "UnderFitOut");
+        Step("A new office is off the market, and only operations says whether it is ready");
+        Refused("unit.must_be_open_first", await TryMoveAsync(leasing.Api, office, "commercial-status", "Reserved"));
+        Is(403, await TryMoveAsync(leasing.Api, office, "physical-status", "Ready"));
+        Is(403, await TryMoveAsync(operations.Api, office, "availability", "Open"));
         await MoveAsync(operations.Api, office, "physical-status", "Ready");
 
-        Step("Leasing offers and publishes it; operations may not publish");
-        await MoveAsync(leasing.Api, office, "availability", "Available");
-        Refused("unit.not_marketable", await TryMoveAsync(leasing.Api, office, "publish"));
-        await MoveAsync(leasing.Api, office, "commercial-status", "Offered");
+        Step("Leasing blocks it for the painters, which takes a reason and an end date, and then opens it");
+        Refused("unit.block_needs_reason", await TryMoveAsync(leasing.Api, office, "availability", "Blocked"));
+        Is(200, await leasing.Api.PostAsync($"units/{office}/block", new { reason = "Painting", until = "2099-12-31", version = (await leasing.Api.GetAsync($"units/{office}")).Version }));
+        Assert.Equal("Blocked", (await UnitAsync(leasing.Api, office)).GetProperty("label").GetString());
+        await MoveAsync(leasing.Api, office, "availability", "Open");
+
+        Step("It is published once it has a photo; operations may not publish");
+        Refused("unit.photo_required", await TryMoveAsync(leasing.Api, office, "publish"));
+        await AddPhotoAsync(leasing.Api, office);
         Is(403, await TryMoveAsync(operations.Api, office, "publish"));
         await MoveAsync(leasing.Api, office, "publish");
         Assert.Equal(1, (await leasing.Api.GetAsync($"units?propertyId={property}&publicationStatus=Published")).Total);
 
-        Step("Negotiating takes it off the website by itself");
-        await MoveAsync(leasing.Api, office, "commercial-status", "UnderNegotiation");
-        Assert.Equal("Unpublished", (await UnitAsync(leasing.Api, office)).GetProperty("publicationStatus").GetString());
+        Step("A reservation takes it off the website by itself");
+        await MoveAsync(leasing.Api, office, "commercial-status", "Reserved");
+        Assert.Equal("Hidden", (await UnitAsync(leasing.Api, office)).GetProperty("publicationStatus").GetString());
 
-        Step("It is reserved, leased and occupied, in that order only");
-        Refused("unit.must_be_reserved_first", await TryMoveAsync(leasing.Api, office, "commercial-status", "Leased"));
-        await MoveAsync(leasing.Api, office, "availability", "Reserved");
-        Refused("unit.must_be_leased_first", await TryMoveAsync(leasing.Api, office, "availability", "Occupied"));
-        await MoveAsync(leasing.Api, office, "commercial-status", "Leased");
-        await MoveAsync(leasing.Api, office, "availability", "Occupied");
+        Step("It is signed and then occupied, in that order only");
+        Refused("unit.invalid_commercial_transition", await TryMoveAsync(leasing.Api, office, "commercial-status", "Occupied"));
+        await MoveAsync(leasing.Api, office, "commercial-status", "Signed");
+        await MoveAsync(leasing.Api, office, "commercial-status", "Occupied");
 
         Step("Finance sees that one of three offices is occupied, but may not open the offices");
         var summary = (await finance.Api.GetAsync("dashboard/summary")).Data;
         Assert.Equal((1, 3, 1), (summary.GetProperty("totalProperties").GetInt32(), summary.GetProperty("totalUnits").GetInt32(), summary.GetProperty("occupiedUnits").GetInt32()));
         foreach (var path in new[] { "units", $"units/{office}", "properties", $"properties/{property}" }) Is(403, await finance.Api.GetAsync(path));
 
-        Step("An occupied office cannot be deleted, renegotiated or refitted");
+        Step("An occupied office cannot be deleted, reserved again or taken off the market");
         Refused("unit.in_use", await Admin.DeleteAsync($"units/{office}"));
-        Refused("unit.must_be_vacated_first", await TryMoveAsync(leasing.Api, office, "commercial-status", "Offered"));
-        Refused("unit.must_be_unavailable_first", await TryMoveAsync(operations.Api, office, "physical-status", "UnderMaintenance"));
+        Refused("unit.invalid_commercial_transition", await TryMoveAsync(leasing.Api, office, "commercial-status", "Reserved"));
+        Refused("unit.must_be_vacant_first", await TryMoveAsync(leasing.Api, office, "availability", "OffMarket"));
 
-        Step("The tenant leaves, the office is refreshed and goes back on the market");
-        await MoveAsync(leasing.Api, office, "availability", "Unavailable");
-        await MoveAsync(leasing.Api, office, "commercial-status", "Offered");
+        Step("The tenant leaves; the office is inspected and refreshed before it goes back on the website");
+        await MoveAsync(leasing.Api, office, "commercial-status", "Vacant");
+        Assert.Equal("AwaitingInspection", (await UnitAsync(leasing.Api, office)).GetProperty("physicalStatus").GetString());
+        Refused("unit.not_marketable", await TryMoveAsync(leasing.Api, office, "publish"));
         await MoveAsync(operations.Api, office, "physical-status", "UnderMaintenance");
         await MoveAsync(operations.Api, office, "physical-status", "Ready");
-        await MoveAsync(leasing.Api, office, "availability", "Available");
         await MoveAsync(leasing.Api, office, "publish");
         Assert.Equal(0, (await finance.Api.GetAsync("dashboard/summary")).Data.GetProperty("occupiedUnits").GetInt32());
     }
@@ -80,14 +81,14 @@ public class LeasingAnOfficeTests(TestedSystem system, ITestOutputHelper output)
         var company = await OpenCompanyAsync();
         var property = await AddPropertyAsync(Admin, company, $"P-{Run}");
         var office = await AddUnitAsync(Admin, await AddFloorAsync(Admin, property), "301");
-        foreach (var (what, status) in new[] { ("physical-status", "UnderFitOut"), ("physical-status", "Ready"), ("availability", "Available"), ("commercial-status", "Offered") })
+        foreach (var (what, status) in new[] { ("physical-status", "Ready"), ("availability", "Open") })
             await MoveAsync(Admin, office, what, status);
         var (first, second) = (await HireAsync("LeasingManager", company), await HireAsync("LeasingManager", company));
         var version = (await first.Api.GetAsync($"units/{office}")).Version;
 
         Step("Both reserve it from the page they have open; one is told to reload");
-        Is(200, await first.Api.PutAsync($"units/{office}/availability", new { status = "Reserved", version }));
-        Refused("common.concurrency_conflict", await second.Api.PutAsync($"units/{office}/availability", new { status = "Unavailable", version }));
-        Assert.Equal("Reserved", (await UnitAsync(second.Api, office)).GetProperty("availabilityStatus").GetString());
+        Is(200, await first.Api.PutAsync($"units/{office}/commercial-status", new { status = "Reserved", version }));
+        Refused("common.concurrency_conflict", await second.Api.PutAsync($"units/{office}/availability", new { status = "OffMarket", version }));
+        Assert.Equal("Reserved", (await UnitAsync(second.Api, office)).GetProperty("commercialStatus").GetString());
     }
 }

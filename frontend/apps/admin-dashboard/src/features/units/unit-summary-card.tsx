@@ -3,6 +3,7 @@ import { useLocale } from "@bs/localization";
 import { Card, DetailsList } from "@bs/ui";
 import Link from "next/link";
 import { useText } from "@/shared/use-text";
+import { UnitLabel } from "./unit-label";
 
 export function UnitSummaryCard({ unit }: { unit: Schemas["UnitDto"] }) {
   const t = useText();
@@ -11,6 +12,7 @@ export function UnitSummaryCard({ unit }: { unit: Schemas["UnitDto"] }) {
     <Card icon="file" title={t("common.details")}>
       <DetailsList
         items={[
+          { label: t("common.status"), value: <UnitLabel value={unit.label} /> },
           { label: t("units.publicName"), value: format.text({ ar: unit.nameAr ?? "", en: unit.nameEn ?? "" }) || "—" },
           { label: t("form.type"), value: t(`unitType.${unit.type}`) },
           { label: t("units.area"), value: format.number(unit.areaSqm) },

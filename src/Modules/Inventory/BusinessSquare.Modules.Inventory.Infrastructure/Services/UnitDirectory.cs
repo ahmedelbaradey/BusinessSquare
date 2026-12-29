@@ -15,8 +15,9 @@ internal sealed class UnitDirectory(InventoryDbContext db) : IUnitDirectory
 
     public async Task<UnitCounts> CountAsync(CancellationToken ct)
     {
-        var counts = await db.Units.GroupBy(x => x.AvailabilityStatus).Select(x => new { x.Key, Count = x.Count() }).ToDictionaryAsync(x => x.Key, x => x.Count, ct);
-        return new UnitCounts(counts.Values.Sum(), counts.GetValueOrDefault(AvailabilityStatus.Available), counts.GetValueOrDefault(AvailabilityStatus.Occupied));
+        var groups = await db.Units.GroupBy(x => new { x.PhysicalStatus, x.AvailabilityStatus, x.CommercialStatus }).Select(x => new { x.Key, Count = x.Count() }).ToListAsync(ct);
+        int Labelled(UnitLabel label) => groups.Where(x => UnitLabels.For(x.Key.PhysicalStatus, x.Key.AvailabilityStatus, x.Key.CommercialStatus) == label).Sum(x => x.Count);
+        return new UnitCounts(groups.Sum(x => x.Count), Labelled(UnitLabel.Available), Labelled(UnitLabel.Occupied));
     }
 
     private Task<bool> AnyAsync(Expression<Func<Unit, bool>> predicate, CancellationToken ct) =>

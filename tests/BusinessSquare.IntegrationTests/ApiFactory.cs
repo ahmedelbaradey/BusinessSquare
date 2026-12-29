@@ -136,11 +136,16 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     public Task<Guid> NewOwnerAsync(Guid organization) =>
         Admin.CreateAsync("owners", new { organizationId = organization, details = new { type = "Individual", nameAr = "مالك", nameEn = "Owner" } });
 
-    /// <summary>Moves a unit along, one status change at a time: "physical-status:Ready", "availability:Available", "publish".</summary>
+    /// <summary>Moves a unit along, one step at a time: "physical-status:Ready", "availability:Open", "photo", "publish".</summary>
     public async Task MoveUnitAsync(Guid unit, params string[] steps)
     {
         foreach (var step in steps)
         {
+            if (step == "photo")
+            {
+                await AddPhotoAsync(unit);
+                continue;
+            }
             var parts = step.Split(':');
             var version = (await Admin.GetAsync($"units/{unit}")).Data.GetProperty("version").GetUInt32();
             var result = parts.Length == 1
@@ -151,10 +156,17 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     }
 
     public static readonly string[] MakeAvailable =
-        ["physical-status:UnderFitOut", "physical-status:Ready", "availability:Available", "commercial-status:Offered"];
+        ["physical-status:Ready", "availability:Open"];
+
+    public static readonly string[] Publish = [.. MakeAvailable, "photo", "publish"];
 
     public static readonly string[] Occupy =
-        ["commercial-status:UnderNegotiation", "availability:Reserved", "commercial-status:Leased", "availability:Occupied"];
+        ["commercial-status:Reserved", "commercial-status:Signed", "commercial-status:Occupied"];
+
+    public Task<Guid> AddPhotoAsync(Guid unit) => Admin.CreateAsync($"units/{unit}/media", new MultipartFormDataContent
+    {
+        { new StringContent("Image"), "kind" }, { new ByteArrayContent([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3, 4]), "file", "room.png" }
+    });
 
     public async Task<T> ScalarAsync<T>(string sql)
     {

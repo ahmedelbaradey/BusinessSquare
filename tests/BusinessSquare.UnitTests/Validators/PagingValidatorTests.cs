@@ -45,7 +45,7 @@ public class PagingValidatorTests
     [Fact]
     public void ListUnitsQueryValidator_bounds_the_page_and_knows_the_statuses()
     {
-        Check.Accepts(new ListUnitsQueryValidator(), new ListUnitsQuery(AvailabilityStatus: AvailabilityStatus.Available));
+        Check.Accepts(new ListUnitsQueryValidator(), new ListUnitsQuery(AvailabilityStatus: AvailabilityStatus.Open));
         Check.Refuses(new ListUnitsQueryValidator(),
             new ListUnitsQuery(1, 101, null, null, null, (UnitType)99, (PhysicalStatus)99, (AvailabilityStatus)99, (CommercialStatus)99, (PublicationStatus)99),
             "PageSize", "Type", "PhysicalStatus", "AvailabilityStatus", "CommercialStatus", "PublicationStatus");
