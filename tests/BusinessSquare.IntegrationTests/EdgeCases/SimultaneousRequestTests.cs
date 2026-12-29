@@ -39,6 +39,9 @@ public class SimultaneousRequestTests(ApiFactory api) : IClassFixture<ApiFactory
     [InlineData("POST units/{id}/block")]
     [InlineData("POST properties/{propertyId}/ownerships/{ownershipId}/end")]
     [InlineData("PUT properties/{propertyId}/agreements/{agreementId}/status")]
+    [InlineData("PUT viewings/{id}/appointment")]
+    [InlineData("PUT viewings/{id}/cancellation")]
+    [InlineData("PUT my-viewings/{id}/appointment")]
     public async Task A_change_based_on_an_old_or_missing_version_is_refused(string operation)
     {
         var world = await World.CreateAsync(api);

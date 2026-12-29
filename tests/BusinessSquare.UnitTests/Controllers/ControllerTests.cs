@@ -50,5 +50,5 @@ public abstract class ControllerTests<TController> where TController : ApiContro
         (action.GetCustomAttribute<AllowAnonymousAttribute>() ?? typeof(TController).GetCustomAttribute<AllowAnonymousAttribute>()) is not null
             ? Anyone
             : action.GetCustomAttributes<AuthorizeAttribute>().Concat(typeof(TController).GetCustomAttributes<AuthorizeAttribute>())
-                .Select(x => x.Policy!).SingleOrDefault() ?? SignedIn;
+                .Select(x => x.Policy!).ToList() is { Count: > 0 } policies ? string.Join(" + ", policies) : SignedIn;
 }

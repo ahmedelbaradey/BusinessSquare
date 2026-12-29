@@ -77,7 +77,7 @@ test("a visitor asks for a viewing, and it reaches the right sales employee", as
   await expect(hers).toHaveURL(/my-leads/);
   await hers.getByRole("link", { name }).click();
   await expect(hers.getByRole("link", { name: `+20${number.slice(1)}` })).toBeVisible();
-  await expect(hers.getByRole("main").getByRole("button")).toHaveCount(0);
+  await expect(hers.getByRole("main").getByRole("button")).toHaveText(["Schedule viewing"]);
   const his = await signInAs(browser, omar.email);
   await expect(his.getByText("Nothing found")).toBeVisible();
   await his.goto(hers.url());

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { newCompany, newUser, signInAs } from "./people";
 import { create, signIn, unique, workIn } from "./session";
 
 async function newFloor(page: import("@playwright/test").Page) {
@@ -34,6 +35,25 @@ test("units are searched, filtered and paged by the server, and the address reme
   await expect(page.locator("tbody tr")).toHaveCount(1);
   await page.getByLabel("Search", { exact: true }).fill("no-such-unit");
   await expect(page.getByText("Nothing found")).toBeVisible();
+});
+
+test("a result opens even when it is clicked before the search has run", async ({ page, browser }) => {
+  await signIn(page);
+  const company = await newCompany(page);
+  const user = await newUser(page, { places: { [company.id]: ["Management"] } });
+  const theirs = await signInAs(browser, user.email);
+  // The page of the person opens slowly, so the search would have time to run after the click.
+  await theirs.route(new RegExp(`/users/${user.id}`), async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.continue();
+  });
+  await theirs.goto("/users");
+  const person = theirs.getByRole("main").getByRole("link", { name: user.fullName });
+  await expect(person).toBeVisible();
+  await theirs.getByLabel("Search", { exact: true }).fill(user.email);
+  await person.click();
+  await expect(theirs).toHaveURL(`/users/${user.id}`);
+  await expect(theirs.getByRole("heading", { level: 1, name: user.fullName })).toBeVisible();
 });
 
 test("a stale edit and a refused delete are explained", async ({ page }) => {

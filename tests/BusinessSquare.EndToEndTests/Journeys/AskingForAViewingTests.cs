@@ -48,6 +48,22 @@ public class AskingForAViewingTests(TestedSystem system, ITestOutputHelper outpu
         Is(404, await colleague.Api.GetAsync($"my-leads/{lead}"));
         Is(403, await sales.Api.GetAsync("leads"));
 
+        Step("They call the visitor and agree on a time, and the Branch Manager knows whom to expect");
+        var viewing = await sales.Api.CreateAsync($"my-leads/{lead}/viewings", new { startsAt = DateTimeOffset.UtcNow.AddDays(1) });
+        var reception = (await HireAsync("BranchManager", branch)).Api;
+        Assert.Equal($"منى {Run}", (await reception.GetAsync($"viewings/{viewing}")).Data.GetProperty("visitorName").GetString());
+        Is(403, await reception.GetAsync($"leads/{lead}"));
+        Is(404, await colleague.Api.GetAsync($"my-viewings/{viewing}"));
+        Refused("viewing.not_started", await sales.Api.PutAsync($"my-viewings/{viewing}/outcome", new { outcome = "Interested", version = await VersionAsync() }));
+
+        Step("The visitor is early, sees the office and likes it");
+        var soon = DateTimeOffset.UtcNow.AddSeconds(2);
+        Is(200, await sales.Api.PutAsync($"my-viewings/{viewing}/appointment", new { startsAt = soon, version = await VersionAsync() }));
+        await Task.Delay(TimeSpan.FromSeconds(3));
+        Is(200, await sales.Api.PutAsync($"my-viewings/{viewing}/outcome", new { outcome = "Interested", version = await VersionAsync() }));
+        Assert.Equal("Interested", (await leasing.GetAsync($"leads/{lead}/viewings")).Data[0].GetProperty("outcome").GetString());
+        async Task<uint> VersionAsync() => (await sales.Api.GetAsync($"my-viewings/{viewing}")).Version;
+
         Step("The visitor asks again for the same office, and it goes to the same employee");
         submission = Guid.NewGuid();
         Is(201, await visitor.PostAsync("public/viewing-requests", Form("+20" + phone[1..])));

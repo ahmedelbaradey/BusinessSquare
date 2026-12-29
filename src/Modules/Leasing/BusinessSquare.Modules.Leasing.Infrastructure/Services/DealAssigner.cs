@@ -6,15 +6,19 @@ using BusinessSquare.Shared.Contracts;
 namespace BusinessSquare.Modules.Leasing.Infrastructure.Services;
 
 /// <summary>The CRM keeps one employee per deal, so all requests in a deal belong to the same person.</summary>
-internal sealed class DealAssigner(LeadRepository leads, LeadEmployees employees, IUserDirectory users, ICrmDeals deals)
+internal sealed class DealAssigner(LeadRepository leads, LeadEmployees employees, ViewingHandOver viewings, IUserDirectory users, ICrmDeals deals)
 {
     /// <summary>The CRM hears about it first, and only then does the assignment count here (R37).</summary>
     public async Task AssignAsync(Lead lead, string dealId, Guid employeeId, CancellationToken ct)
     {
         var employee = (await users.GetProfilesAsync([employeeId], ct))[employeeId];
         await deals.AssignAsync(dealId, employee, ct);
-        lead.ConfirmEmployee(employeeId);
-        foreach (var other in await leads.ListOthersOfDealAsync(lead.Id, dealId, ct)) other.ConfirmEmployee(employeeId);
+        var others = await leads.ListOthersOfDealAsync(lead.Id, dealId, ct);
+        foreach (var request in others.Prepend(lead))
+        {
+            await viewings.MoveAsync(request, employeeId, ct);
+            request.ConfirmEmployee(employeeId);
+        }
     }
 
     /// <summary>A request that joins a deal goes to whoever already has it, as long as they still work there.</summary>

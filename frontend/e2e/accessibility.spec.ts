@@ -18,7 +18,7 @@ for (const language of ["en", "ar"] as const)
       const building = await create(page, `properties/${property}/buildings`, { code: "B1", nameAr: "مبنى", nameEn: "Building" });
       const floor = await create(page, `properties/${property}/buildings/${building}/floors`, { number: 1 });
       const unit = await create(page, "units", { floorId: floor, code: unique("U"), details: { type: "DayOffice", areaSqm: 20 } });
-      for (const path of ["/", "/units", `/units/${unit}`, "/units/new", "/leads", `/properties/${property}`, "/agreements", `/agreements?property=${property}`, "/users", "/roles", "/roles/new", "/account"]) {
+      for (const path of ["/", "/units", `/units/${unit}`, "/units/new", "/leads", "/viewings", `/properties/${property}`, "/agreements", `/agreements?property=${property}`, "/users", "/roles", "/roles/new", "/account"]) {
         await page.goto(path);
         await expectNoBarriers(page, path);
       }

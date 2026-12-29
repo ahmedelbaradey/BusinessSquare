@@ -1,5 +1,6 @@
 using System.Text.Json;
 using BusinessSquare.Modules.Leasing.Application.Abstractions;
+using BusinessSquare.Modules.Leasing.Domain;
 using BusinessSquare.Shared.Contracts;
 using Microsoft.EntityFrameworkCore;
 
@@ -30,6 +31,16 @@ internal sealed class StandInCrmDeals(StandInCrmDatabase database) : ICrmDeals
     {
         if (await db.Activities.AnyAsync(x => x.Reference == request.Reference, ct)) return;
         db.Add(new StandInActivity { Reference = request.Reference, DealId = dealId, SentAt = request.SentAt, Request = JsonSerializer.Serialize(request) });
+    }, ct);
+
+    public Task RecordViewingAsync(string dealId, CrmViewing viewing, CancellationToken ct) => database.SaveAsync(async db =>
+    {
+        var known = await db.Viewings.SingleOrDefaultAsync(x => x.Id == viewing.ViewingId, ct);
+        if (known is null) db.Add(known = new StandInViewing { Id = viewing.ViewingId, DealId = dealId, StartsAt = viewing.StartsAt, Status = viewing.Status });
+        (known.StartsAt, known.EmployeeEmail, known.Status, known.Outcome) = (viewing.StartsAt, viewing.EmployeeEmail, viewing.Status, viewing.Outcome);
+
+        var deal = await db.Deals.SingleAsync(x => x.Id == dealId, ct);
+        if (viewing.Status != ViewingStatus.Cancelled && deal.Stage is StandInDealStage.New or StandInDealStage.Qualified) deal.Stage = StandInDealStage.Visit;
     }, ct);
 
     public Task AssignAsync(string dealId, UserProfile employee, CancellationToken ct) =>

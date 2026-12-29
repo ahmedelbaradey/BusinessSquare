@@ -12,6 +12,6 @@ internal sealed class StandInDeal
     public string? UtmSource { get; init; }
     public string? UtmMedium { get; init; }
     public string? UtmCampaign { get; init; }
-    public required StandInDealStage Stage { get; init; }
+    public required StandInDealStage Stage { get; set; }
     public string? EmployeeEmail { get; set; }
 }

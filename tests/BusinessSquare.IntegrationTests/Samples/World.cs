@@ -5,7 +5,7 @@ namespace BusinessSquare.IntegrationTests.Samples;
 /// <summary>One of every kind of record, all belonging to the same company.</summary>
 public sealed record World(
     Guid Company, Guid Property, Guid Building, Guid Floor, Guid Unit, Guid Media, Guid Owner, Guid Ownership, Guid Agreement, Guid Tenant,
-    Guid Member, Guid User, Guid Role, Guid PublishedUnit, Guid Lead, string UserEmail)
+    Guid Member, Guid User, Guid Role, Guid PublishedUnit, Guid Lead, Guid Viewing, Guid Employee, string UserEmail)
 {
     public static async Task<World> CreateAsync(ApiFactory api)
     {
@@ -24,11 +24,14 @@ public sealed record World(
         var role = await api.Admin.CreateAsync("roles", new { name = api.Unique("Role"), permissions = new[] { "Units.View" } });
         var published = await api.NewPublishedUnitAsync(floor);
         var lead = await api.NewLeadAsync(published);
-        return new World(company, property, building, floor, unit, media, owner, ownership, agreement, tenant, member, user, role, published, lead, userEmail);
+        var viewing = await api.NewViewingAsync(await api.NewLeadAsync(published));
+        // So that the requests are also the admin's own.
+        await api.ExecuteAsync($"UPDATE leasing.\"Leads\" SET \"EmployeeId\" = '{await api.AdminIdAsync()}' WHERE \"OrganizationId\" = '{company}'");
+        return new World(company, property, building, floor, unit, media, owner, ownership, agreement, tenant, member, user, role, published, lead, viewing, await api.AdminIdAsync(), userEmail);
     }
 
     /// <summary>The same shape, but none of the records exist.</summary>
-    public static World Missing() => new(New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), "nobody@test.local");
+    public static World Missing() => new(New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), New(), "nobody@test.local");
 
     public static MultipartFormDataContent File(string kind, byte[] bytes, string name, string claimedType = "application/octet-stream")
     {
@@ -43,12 +46,12 @@ public sealed record World(
         var main = template.Split('/')[0] switch
         {
             "organizations" => Company, "properties" => Property, "units" => Unit, "owners" => Owner, "tenants" => Tenant, "users" => User, "roles" => Role,
-            "leads" or "my-leads" => Lead, "public" => Unit,
+            "leads" or "my-leads" => Lead, "viewings" or "my-viewings" => Viewing, "public" => Unit,
             _ => Guid.Empty
         };
         return template.Replace("{id}", $"{main}").Replace("{propertyId}", $"{Property}").Replace("{buildingId}", $"{Building}")
             .Replace("{floorId}", $"{Floor}").Replace("{mediaId}", $"{Media}").Replace("{ownershipId}", $"{Ownership}")
-            .Replace("{agreementId}", $"{Agreement}").Replace("{userId}", $"{Member}");
+            .Replace("{agreementId}", $"{Agreement}").Replace("{userId}", $"{Member}").Replace("{leadId}", $"{Lead}");
     }
 
     private static Guid New() => Guid.NewGuid();

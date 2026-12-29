@@ -222,6 +222,15 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     public async Task<ApiResult> AssignAsync(ApiClient manager, Guid lead, Guid employee) =>
         await manager.PutAsync($"leads/{lead}/employee", new { employeeId = employee, version = (await manager.GetAsync($"leads/{lead}")).Version });
 
+    /// <summary>Plans a viewing for tomorrow. The admin shows the unit unless somebody else is named.</summary>
+    public async Task<Guid> NewViewingAsync(Guid lead, Guid? employee = null, DateTimeOffset? startsAt = null) =>
+        await Admin.CreateAsync($"leads/{lead}/viewings", new { startsAt = startsAt ?? DateTimeOffset.UtcNow.AddDays(1), employeeId = employee ?? await AdminIdAsync() });
+
+    public Task<Guid> AdminIdAsync() => ScalarAsync<Guid>($"SELECT \"Id\" FROM identity.\"Users\" WHERE \"Email\" = '{AdminEmail}'");
+
+    /// <summary>As if the time of the viewing had come an hour ago.</summary>
+    public Task BeginAsync(Guid viewing) => ExecuteAsync($"UPDATE leasing.\"Viewings\" SET \"StartsAt\" = now() - interval '1 hour' WHERE \"Id\" = '{viewing}'");
+
     public async Task<T> ScalarAsync<T>(string sql)
     {
         await using var connection = new NpgsqlConnection(ConnectionString);

@@ -108,4 +108,11 @@
   <data name="lead.nothing_to_send" xml:space="preserve"><value>Everything about this request has already been sent.</value></data>
   <data name="lead.crm_unavailable" xml:space="preserve"><value>The customer system cannot be reached. Try again in a few minutes.</value></data>
   <data name="validation.phone_number" xml:space="preserve"><value>Enter an 11-digit mobile number that starts with 010, 011, 012 or 015, or an international number that starts with +.</value></data>
+  <data name="viewing.not_found" xml:space="preserve"><value>Viewing not found.</value></data>
+  <data name="viewing.not_in_the_future" xml:space="preserve"><value>Choose a time that is still to come.</value></data>
+  <data name="viewing.already_planned" xml:space="preserve"><value>A viewing is already planned for this request. Change its time or cancel it first.</value></data>
+  <data name="viewing.employee_cannot_show_it" xml:space="preserve"><value>Choose an active employee who works with viewings in this branch or its company.</value></data>
+  <data name="viewing.closed" xml:space="preserve"><value>This viewing was cancelled or already has an outcome, so it can no longer be changed.</value></data>
+  <data name="viewing.not_started" xml:space="preserve"><value>The outcome can be recorded once the viewing has begun.</value></data>
+  <data name="validation.period_too_long" xml:space="preserve"><value>Choose at most 31 days.</value></data>
 </root>

@@ -28,6 +28,15 @@ public sealed class LeadDelivery
     public string? PhoneContactId { get; private set; }
     public string? EmailContactId { get; private set; }
 
+    /// <summary>The CRM has yet to hear about a change to the viewings.</summary>
+    public bool HasViewingsToReport { get; private set; }
+
+    public void ReportViewings(DateTimeOffset now)
+    {
+        HasViewingsToReport = true;
+        Wake(now);
+    }
+
     /// <summary>There is something new to send, or someone asks to try again now.</summary>
     public void Wake(DateTimeOffset now)
     {
@@ -57,5 +66,5 @@ public sealed class LeadDelivery
 
     public void Deliver(string contactId, string dealId) => (Status, ContactId, DealId) = (DeliveryStatus.Delivered, contactId, dealId);
 
-    public void Rest() => (Attempts, Problem, NextTryAt) = (0, null, null);
+    public void Rest() => (Attempts, Problem, NextTryAt, HasViewingsToReport) = (0, null, null, false);
 }
