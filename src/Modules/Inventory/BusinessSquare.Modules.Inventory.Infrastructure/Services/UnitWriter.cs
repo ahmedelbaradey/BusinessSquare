@@ -6,10 +6,11 @@ using BusinessSquare.Modules.Inventory.Application.Features.Units.Commands.Creat
 using BusinessSquare.Modules.Inventory.Application.Features.Units.Commands.UpdateUnit;
 using BusinessSquare.Modules.Inventory.Domain;
 using BusinessSquare.Modules.Inventory.Infrastructure.Persistence.Repositories;
+using BusinessSquare.Shared.Contracts;
 
 namespace BusinessSquare.Modules.Inventory.Infrastructure.Services;
 
-internal sealed class UnitWriter(UnitRepository repository, FloorReservation floors) : IUnitWriter
+internal sealed class UnitWriter(UnitRepository repository, FloorReservation floors, IAgreementDirectory agreements) : IUnitWriter
 {
     public async Task<Guid> CreateAsync(CreateUnitCommand command, CancellationToken ct)
     {
@@ -28,7 +29,9 @@ internal sealed class UnitWriter(UnitRepository repository, FloorReservation flo
     public async Task DeleteAsync(Guid id, CancellationToken ct)
     {
         var unit = await FindAsync(id, ct);
+        await repository.LockStructureAsync(unit.PropertyId, ct);
         unit.EnsureCanBeDeleted();
+        if (await agreements.AnyCoversAsync(id, ct)) throw new BusinessRuleException(AgreementErrorCodes.StillCovers);
         repository.Remove(unit);
     }
 

@@ -1,6 +1,5 @@
 using BusinessSquare.BuildingBlocks.Domain;
 using BusinessSquare.Modules.Ownership.Domain;
-using BusinessSquare.Modules.Properties.Domain;
 using Xunit;
 
 namespace BusinessSquare.UnitTests.Domain;
@@ -9,22 +8,17 @@ public class AgreementRuleTests
 {
     private static readonly Guid Property = Guid.NewGuid(), Owner = Guid.NewGuid();
     private static readonly PropertyOwnership Held = PropertyOwnership.Assign(Property, Guid.NewGuid(), Owner, 50, Samples.Day, Samples.Day.AddDays(10), []);
+    private static readonly AgreementTerms Whole = new(Owner, AgreementType.Lease, AgreementCoverage.Property, Property, "R", Samples.Day, null);
 
-    public static TheoryData<AgreementType, OperatingModel> Pairs()
+    [Theory]
+    [InlineData(AgreementType.Management)]
+    [InlineData(AgreementType.Lease)]
+    [InlineData(AgreementType.RevenueSharing)]
+    [InlineData(AgreementType.Fill)]
+    public void Any_type_fits_any_property(AgreementType type)
     {
-        var pairs = new TheoryData<AgreementType, OperatingModel>();
-        foreach (var type in Enum.GetValues<AgreementType>())
-        foreach (var model in Enum.GetValues<OperatingModel>())
-            pairs.Add(type, model);
-        return pairs;
-    }
-
-    /// <summary>A property the company owns itself needs no agreement, so no type fits it.</summary>
-    [Theory, MemberData(nameof(Pairs))]
-    public void The_type_must_match_how_the_property_is_operated(AgreementType type, OperatingModel model)
-    {
-        if (type.ToString() == model.ToString()) Assert.Equal(AgreementStatus.Draft, Draft(type, model).Status);
-        else Assert.Equal("agreement.type_does_not_match_property", Assert.Throws<BusinessRuleException>(() => Draft(type, model)).Code);
+        var agreement = Draft(Whole with { Type = type });
+        Assert.Equal((type, AgreementStatus.Draft, Property), (agreement.Type, agreement.Status, agreement.PlaceId));
     }
 
     [Theory]
@@ -32,16 +26,27 @@ public class AgreementRuleTests
     [InlineData(10, true)]
     [InlineData(-1, false)]
     [InlineData(11, false)]
-    public void The_party_must_own_a_share_on_the_first_day(int day, bool accepted)
+    public void Whoever_signs_for_the_whole_property_owns_a_share_on_the_first_day(int day, bool accepted)
     {
-        var error = Record.Exception(() => Draft(AgreementType.MasterLease, OperatingModel.MasterLease, day));
+        var error = Record.Exception(() => Draft(Whole with { StartDate = Samples.Day.AddDays(day) }));
         Assert.Equal(accepted ? null : "agreement.party_is_not_owner", (error as BusinessRuleException)?.Code);
     }
 
-    [Fact]
-    public void It_cannot_end_before_it_starts() => Assert.Equal("agreement.invalid_period", Assert.Throws<BusinessRuleException>(() =>
-        OwnershipAgreement.Draft(Property, Guid.NewGuid(), Owner, AgreementType.MasterLease, "R", Samples.Day, Samples.Day.AddDays(-1), "MasterLease", [Held])).Code);
+    /// <summary>Shares are recorded for whole properties. The owner of one office in a tower has none.</summary>
+    [Theory]
+    [InlineData(AgreementCoverage.Building)]
+    [InlineData(AgreementCoverage.Floor)]
+    [InlineData(AgreementCoverage.Unit)]
+    public void Whoever_signs_for_a_part_needs_no_share_of_the_property(AgreementCoverage coverage)
+    {
+        var place = Guid.NewGuid();
+        var agreement = Draft(Whole with { OwnerId = Guid.NewGuid(), Coverage = coverage, PlaceId = place });
+        Assert.Equal((Property, coverage, place), (agreement.PropertyId, agreement.Coverage, agreement.PlaceId));
+    }
 
-    private static OwnershipAgreement Draft(AgreementType type, OperatingModel model, int day = 0) =>
-        OwnershipAgreement.Draft(Property, Guid.NewGuid(), Owner, type, "R", Samples.Day.AddDays(day), null, model.ToString(), [Held]);
+    [Fact]
+    public void It_cannot_end_before_it_starts() => Assert.Equal("agreement.invalid_period",
+        Assert.Throws<BusinessRuleException>(() => Draft(Whole with { EndDate = Samples.Day.AddDays(-1) })).Code);
+
+    private static OwnershipAgreement Draft(AgreementTerms terms) => OwnershipAgreement.Draft(Property, Guid.NewGuid(), terms, [Held]);
 }

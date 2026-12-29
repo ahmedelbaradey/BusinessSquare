@@ -35,10 +35,9 @@ public class FieldsNobodyMaySetTests(ApiFactory api) : IClassFixture<ApiFactory>
         var body = RequestSamples.Body("PUT properties/{id}", world, "X", (await api.Admin.GetAsync($"properties/{world.Property}")).Version);
         body["operatorOrganizationId"] = other;
         body["code"] = "TAKEN-OVER";
-        body["operatingModel"] = "CompanyOwned";
         Assert.Equal(200, (await api.Admin.PutAsync($"properties/{world.Property}", body)).Status);
         var after = (await api.Admin.GetAsync($"properties/{world.Property}")).Data;
-        Assert.Equal((world.Company, "MasterLease"), (after.GetProperty("operatorOrganizationId").GetGuid(), Text(after, "operatingModel")));
+        Assert.Equal(world.Company, after.GetProperty("operatorOrganizationId").GetGuid());
         Assert.NotEqual("TAKEN-OVER", Text(after, "code"));
     }
 

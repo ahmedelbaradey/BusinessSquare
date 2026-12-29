@@ -12,13 +12,14 @@ using BusinessSquare.Shared.Contracts;
 namespace BusinessSquare.Modules.Properties.Infrastructure.Services;
 
 internal sealed class PropertyWriter(
-    PropertyRepository repository, PropertyStructureLock structureLock, IOrganizationDirectory organizations, IUnitDirectory units) : IPropertyWriter
+    PropertyRepository repository, PropertyStructureLock structureLock, IOrganizationDirectory organizations, IUnitDirectory units,
+    IAgreementDirectory agreements) : IPropertyWriter
 {
     public async Task<Guid> CreateAsync(CreatePropertyCommand command, CancellationToken ct)
     {
         // The directory only knows organizations inside the caller's scope, so this is the access check too.
         if (!await organizations.IsActiveAsync(command.OperatorOrganizationId, ct)) throw new NotFoundException(OrganizationErrorCodes.NotFound);
-        var property = Property.Create(command.OperatorOrganizationId, command.Code, command.OperatingModel, command.Details);
+        var property = Property.Create(command.OperatorOrganizationId, command.Code, command.Details);
         repository.Add(property);
         return property.Id;
     }
@@ -35,6 +36,7 @@ internal sealed class PropertyWriter(
         var property = await FindAsync(id, ct);
         await structureLock.AcquireAsync(id, ct);
         if (await repository.HasBuildingsAsync(id, ct) || await units.AnyInPropertyAsync(id, ct)) throw new BusinessRuleException(PropertyErrorCodes.NotEmpty);
+        if (await agreements.AnyCoversAsync(id, ct)) throw new BusinessRuleException(AgreementErrorCodes.StillCovers);
         repository.Remove(property);
     }
 

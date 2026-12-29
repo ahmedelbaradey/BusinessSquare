@@ -10,7 +10,7 @@ enforce the links with foreign keys.
 ## Decision
 
 - The module being changed asks the other through a contract, for example "does this floor exist?" or "is this property in use?".
-- Operations that could conflict, such as adding a unit while its floor is being deleted, take the same PostgreSQL advisory lock
+- Operations that could conflict, such as adding a unit or drafting an agreement while its floor is being deleted, take the same PostgreSQL advisory lock
   on the property for the length of the transaction.
 - A unit keeps a copy of its property, building and operating organization. A unit cannot move to another property.
 - Records people edit carry a version. Saving over someone else's change is refused with 409.

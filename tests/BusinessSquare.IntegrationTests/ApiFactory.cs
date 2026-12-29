@@ -118,8 +118,8 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         nameAr = "برج", nameEn = name, governorate = "Cairo", city = "New Cairo", addressAr = "شارع التسعين", addressEn = "90th Street"
     };
 
-    public Task<Guid> NewPropertyAsync(Guid organization, string model = "MasterLease") => Admin.CreateAsync("properties",
-        new { operatorOrganizationId = organization, code = Unique("P"), operatingModel = model, details = PropertyDetails() });
+    public Task<Guid> NewPropertyAsync(Guid organization) => Admin.CreateAsync("properties",
+        new { operatorOrganizationId = organization, code = Unique("P"), details = PropertyDetails() });
 
     public async Task<(Guid Property, Guid Building, Guid Floor)> NewFloorAsync(Guid organization)
     {
@@ -135,6 +135,22 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
     public Task<Guid> NewOwnerAsync(Guid organization) =>
         Admin.CreateAsync("owners", new { organizationId = organization, details = new { type = "Individual", nameAr = "مالك", nameEn = "Owner" } });
+
+    /// <summary>An active agreement for a part of a property, with an owner who has no share of the property.</summary>
+    public async Task<Guid> NewAgreementAsync(Guid organization, Guid property, string type, string coverage, Guid place, string start = "2026-01-01", string? end = null)
+    {
+        var body = new { ownerId = await NewOwnerAsync(organization), type, coverage, placeId = place, referenceNumber = Unique("AG"), startDate = start, endDate = end };
+        var id = await Admin.CreateAsync($"properties/{property}/agreements", body);
+        await SetAgreementStatusAsync(property, id, "Active");
+        return id;
+    }
+
+    public async Task SetAgreementStatusAsync(Guid property, Guid agreement, string status)
+    {
+        var listed = (await Admin.GetAsync($"properties/{property}/agreements")).Data.EnumerateArray().Single(x => x.GetProperty("id").GetGuid() == agreement);
+        var result = await Admin.PutAsync($"properties/{property}/agreements/{agreement}/status", new { status, version = listed.GetProperty("version").GetUInt32() });
+        if (result.Status != 200) throw new InvalidOperationException($"{result.Status} {result.Code}");
+    }
 
     /// <summary>Moves a unit along, one step at a time: "physical-status:Ready", "availability:Open", "photo", "publish".</summary>
     public async Task MoveUnitAsync(Guid unit, params string[] steps)

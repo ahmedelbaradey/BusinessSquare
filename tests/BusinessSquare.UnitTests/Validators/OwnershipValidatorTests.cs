@@ -56,9 +56,21 @@ public class OwnershipValidatorTests
     [Fact]
     public void DraftAgreementCommandValidator_checks_the_reference_and_the_dates()
     {
-        var valid = new DraftAgreementCommand(Property, Owner, AgreementType.MasterLease, "AG-1", Samples.Day, null);
+        var valid = new DraftAgreementCommand(Property, Owner, AgreementType.Lease, AgreementCoverage.Property, null, "AG-1", Samples.Day, null);
         Check.Accepts(new DraftAgreementCommandValidator(), valid);
         Check.Refuses(new DraftAgreementCommandValidator(), valid with { ReferenceNumber = "", EndDate = Samples.Day.AddDays(-1) }, "ReferenceNumber", "EndDate");
+    }
+
+    [Fact]
+    public void DraftAgreementCommandValidator_asks_which_part_is_covered_unless_it_is_everything()
+    {
+        var (validator, valid) = (new DraftAgreementCommandValidator(), new DraftAgreementCommand(Property, Owner, AgreementType.Fill, AgreementCoverage.Unit, Guid.NewGuid(), "AG-1", Samples.Day, null));
+        Check.Accepts(validator, valid);
+        foreach (var coverage in new[] { AgreementCoverage.Building, AgreementCoverage.Floor, AgreementCoverage.Unit })
+        foreach (var place in new Guid?[] { null, Guid.Empty })
+            Check.Refuses(validator, valid with { Coverage = coverage, PlaceId = place }, "PlaceId");
+        Check.Refuses(validator, valid with { Coverage = AgreementCoverage.Property }, "PlaceId");
+        Check.Refuses(validator, valid with { Type = (AgreementType)99, Coverage = (AgreementCoverage)99 }, "Type", "Coverage");
     }
 
     [Fact]

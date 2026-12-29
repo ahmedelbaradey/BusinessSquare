@@ -4,6 +4,7 @@ using BusinessSquare.Modules.Ownership.Infrastructure.Persistence;
 using BusinessSquare.Modules.Ownership.Infrastructure.Persistence.Readers;
 using BusinessSquare.Modules.Ownership.Infrastructure.Persistence.Repositories;
 using BusinessSquare.Modules.Ownership.Infrastructure.Services;
+using BusinessSquare.Shared.Contracts;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -26,6 +27,9 @@ public static class DependencyInjection
         services.AddScoped<IPropertyOwnershipWriter, PropertyOwnershipWriter>();
         services.AddScoped<IAgreementReader, AgreementReader>();
         services.AddScoped<IAgreementWriter, AgreementWriter>();
+        services.AddScoped<AgreementPlaces>();
+        services.AddScoped<IAgreementPlaceReader>(x => x.GetRequiredService<AgreementPlaces>());
+        services.AddScoped<IAgreementDirectory, AgreementDirectory>();
         return services;
     }
 

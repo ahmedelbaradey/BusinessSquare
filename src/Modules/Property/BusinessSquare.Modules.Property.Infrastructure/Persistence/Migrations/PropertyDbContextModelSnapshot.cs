@@ -242,11 +242,6 @@ namespace BusinessSquare.Modules.Properties.Infrastructure.Persistence.Migration
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
-                    b.Property<string>("OperatingModel")
-                        .IsRequired()
-                        .HasMaxLength(40)
-                        .HasColumnType("character varying(40)");
-
                     b.Property<Guid>("OperatorOrganizationId")
                         .HasColumnType("uuid");
 

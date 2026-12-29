@@ -6,13 +6,25 @@ namespace BusinessSquare.IntegrationTests.Endpoints;
 public class PropertyEndpointTests(ApiFactory api)
 {
     [Fact, Covers("GET properties")]
-    public async Task List_filters_by_organization_and_model()
+    public async Task List_filters_by_organization()
     {
         var company = await api.NewCompanyAsync();
-        await api.NewPropertyAsync(company, "MasterLease");
-        await api.NewPropertyAsync(company, "RevenueShare");
+        await api.NewPropertyAsync(company);
+        await api.NewPropertyAsync(company);
         Assert.Equal(2, (await api.Admin.GetAsync($"properties?organizationId={company}")).Total);
-        Assert.Equal(1, (await api.Admin.GetAsync($"properties?organizationId={company}&operatingModel=RevenueShare")).Total);
+    }
+
+    [Fact, Covers("GET properties/names")]
+    public async Task Names_are_for_people_who_see_agreements_but_not_properties()
+    {
+        var company = await api.NewCompanyAsync();
+        var (first, second) = (await api.NewPropertyAsync(company), await api.NewPropertyAsync(company));
+        await api.NewPropertyAsync(await api.NewCompanyAsync());
+        var (finance, _, _) = await api.NewUserAsync("Finance", company);
+        Assert.Equal(403, (await finance.GetAsync($"properties/{first}")).Status);
+        Assert.Equal(2, (await finance.GetAsync("properties/names")).Total);
+        Assert.Equal(1, (await finance.GetAsync($"properties/names?propertyId={second}")).Total);
+        Assert.Equal((2, 0), ((await finance.GetAsync("properties/names?search=tow")).Total, (await finance.GetAsync("properties/names?search=t_w")).Total));
     }
 
     [Fact, Covers("GET properties/{id}")]
@@ -27,7 +39,7 @@ public class PropertyEndpointTests(ApiFactory api)
     {
         var id = await api.NewPropertyAsync(await api.NewCompanyAsync());
         Assert.True((await api.Admin.GetAsync($"properties/{id}")).Data.GetProperty("isActive").GetBoolean());
-        Assert.Equal(422, (await api.Admin.PostAsync("properties", new { code = "", details = ApiFactory.PropertyDetails(), operatingModel = "MasterLease" })).Status);
+        Assert.Equal(422, (await api.Admin.PostAsync("properties", new { code = "", details = ApiFactory.PropertyDetails() })).Status);
     }
 
     [Fact, Covers("PUT properties/{id}")]

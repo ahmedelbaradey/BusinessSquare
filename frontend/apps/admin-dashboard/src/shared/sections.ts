@@ -10,6 +10,7 @@ export const sections = {
   units: { href: "/units", text: "nav.units", icon: "door" },
   tenants: { href: "/tenants", text: "nav.tenants", icon: "users" },
   owners: { href: "/owners", text: "nav.owners", icon: "key" },
+  agreements: { href: "/agreements", text: "nav.agreements", icon: "file" },
   organizations: { href: "/organizations", text: "nav.organizations", icon: "case" },
   users: { href: "/users", text: "nav.users", icon: "user" },
   roles: { href: "/roles", text: "nav.roles", icon: "shield" },

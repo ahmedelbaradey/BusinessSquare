@@ -30,7 +30,7 @@ export function DashboardPage() {
                 <StatTile key={x.name} label={t(`dashboard.${x.name}`)} icon={x.icon} value={format.number(summary[x.name])} />
               ))}
             </dl>
-            <OccupancyCard summary={summary} />
+            <OccupancyCard occupancy={summary.occupancy} />
           </>
         )}
       </QueryView>

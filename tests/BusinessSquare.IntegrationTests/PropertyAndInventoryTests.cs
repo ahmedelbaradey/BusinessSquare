@@ -38,7 +38,7 @@ public class PropertyAndInventoryTests(ApiFactory api) : IClassFixture<ApiFactor
     {
         var (a, b) = (await api.NewCompanyAsync(), await api.NewCompanyAsync());
         Task<ApiResult> Create(Guid organization) => api.Admin.PostAsync("properties",
-            new { operatorOrganizationId = organization, code = "SAME", operatingModel = "CompanyOwned", details = ApiFactory.PropertyDetails() });
+            new { operatorOrganizationId = organization, code = "SAME", details = ApiFactory.PropertyDetails() });
 
         var first = await Create(a);
         Assert.Equal(201, first.Status);
@@ -119,7 +119,6 @@ public class PropertyAndInventoryTests(ApiFactory api) : IClassFixture<ApiFactor
         var data = (await user.GetAsync("dashboard/summary")).Data;
         int Read(string name) => data.GetProperty(name).GetInt32();
         Assert.Equal((2, 1, 3, 1, 1), (Read("totalProperties"), Read("totalBuildings"), Read("totalUnits"), Read("availableUnits"), Read("occupiedUnits")));
-        Assert.Equal(33.3m, data.GetProperty("occupancyRate").GetDecimal());
 
         Assert.Equal(1, (await user.GetAsync("units?commercialStatus=Occupied")).Total);
         Assert.Equal(3, (await user.GetAsync("units?pageSize=2")).Total);
@@ -200,9 +199,9 @@ public class PropertyAndInventoryTests(ApiFactory api) : IClassFixture<ApiFactor
     public async Task An_agreement_is_drafted_with_an_owner_and_activated()
     {
         var company = await api.NewCompanyAsync();
-        var property = await api.NewPropertyAsync(company, "RevenueShare");
+        var property = await api.NewPropertyAsync(company);
         var owner = await api.NewOwnerAsync(company);
-        var body = new { ownerId = owner, type = "RevenueShare", referenceNumber = "AG-1", startDate = "2026-02-01", endDate = "2028-01-31" };
+        var body = new { ownerId = owner, type = "RevenueSharing", coverage = "Property", referenceNumber = "AG-1", startDate = "2026-02-01", endDate = "2028-01-31" };
         Assert.Equal("agreement.party_is_not_owner", (await api.Admin.PostAsync($"properties/{property}/agreements", body)).Code);
 
         await api.Admin.CreateAsync($"properties/{property}/ownerships", new { ownerId = owner, sharePercentage = 100, effectiveFrom = "2026-01-01" });

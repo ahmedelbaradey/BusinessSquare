@@ -59,7 +59,7 @@ public class ListTests(ApiFactory api) : IClassFixture<ApiFactory>
     public async Task Search_takes_every_character_literally(string name, string search, bool found)
     {
         var company = await api.NewCompanyAsync();
-        await api.Admin.CreateAsync("properties", new { operatorOrganizationId = company, code = "P", operatingModel = "CompanyOwned", details = ApiFactory.PropertyDetails(name) });
+        await api.Admin.CreateAsync("properties", new { operatorOrganizationId = company, code = "P", details = ApiFactory.PropertyDetails(name) });
         Assert.Equal(found ? 1 : 0, (await api.Admin.GetAsync($"properties?organizationId={company}&search={Uri.EscapeDataString(search)}")).Total);
     }
 

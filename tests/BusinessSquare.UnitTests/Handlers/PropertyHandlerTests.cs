@@ -5,6 +5,7 @@ using BusinessSquare.Modules.Properties.Application.Features.Properties.Commands
 using BusinessSquare.Modules.Properties.Application.Features.Properties.Dtos;
 using BusinessSquare.Modules.Properties.Application.Features.Properties.Queries.GetProperty;
 using BusinessSquare.Modules.Properties.Application.Features.Properties.Queries.ListProperties;
+using BusinessSquare.Modules.Properties.Application.Features.Properties.Queries.ListPropertyNames;
 using BusinessSquare.Modules.Properties.Domain;
 using BusinessSquare.Shared.Contracts;
 using NSubstitute;
@@ -24,9 +25,17 @@ public class PropertyHandlerTests
     public async Task ListPropertiesQueryHandler_returns_the_page()
     {
         var query = new ListPropertiesQuery();
-        var page = Samples.Page(new PropertyListItemDto(Id, "NC-90", "برج", "Tower", OperatingModel.MasterLease, OtherId, "Cairo", "New Cairo", true, 1));
+        var page = Samples.Page(new PropertyListItemDto(Id, "NC-90", "برج", "Tower", OtherId, "Cairo", "New Cairo", true, 1));
         _reader.ListAsync(query, Ct).Returns(page);
         Assert.Same(page, (await new ListPropertiesQueryHandler(_reader).Handle(query, Ct)).Data);
+    }
+
+    [Fact]
+    public async Task ListPropertyNamesQueryHandler_returns_the_page()
+    {
+        var (query, page) = (new ListPropertyNamesQuery(), Samples.Page(new PropertyNameDto(Id, "NC-90", "برج", "Tower", OtherId)));
+        _reader.ListNamesAsync(query, Ct).Returns(page);
+        Assert.Same(page, (await new ListPropertyNamesQueryHandler(_reader).Handle(query, Ct)).Data);
     }
 
     [Fact]
@@ -35,7 +44,7 @@ public class PropertyHandlerTests
         var organizations = Substitute.For<IOrganizationDirectory>();
         var name = new LocalizedName("شركة", "Company");
         _reader.GetAsync(Id, Ct).Returns(new PropertyDto(
-            Id, "NC-90", "برج", "Tower", null, null, OperatingModel.MasterLease, OtherId, null, "Cairo", "New Cairo", "أ", "A", null, null, true, [], default, null, 1));
+            Id, "NC-90", "برج", "Tower", null, null, OtherId, null, "Cairo", "New Cairo", "أ", "A", null, null, true, [], default, null, 1));
         organizations.GetNamesAsync(Arg.Is<IReadOnlyCollection<Guid>>(x => x.Single() == OtherId), Ct).Returns(new Dictionary<Guid, LocalizedName> { [OtherId] = name });
         Assert.Equal(name, (await new GetPropertyQueryHandler(_reader, organizations).Handle(new GetPropertyQuery(Id), Ct)).Data!.OperatorName);
     }
@@ -43,7 +52,7 @@ public class PropertyHandlerTests
     [Fact]
     public async Task CreatePropertyCommandHandler_answers_with_the_new_id()
     {
-        var command = new CreatePropertyCommand(OtherId, "NC-90", OperatingModel.MasterLease, Samples.Property);
+        var command = new CreatePropertyCommand(OtherId, "NC-90", Samples.Property);
         _writer.CreateAsync(command, Ct).Returns(Id);
         Answer.IsCreated(Id, await new CreatePropertyCommandHandler(_writer).Handle(command, Ct));
     }

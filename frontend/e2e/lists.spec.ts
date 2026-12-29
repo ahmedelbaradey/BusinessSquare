@@ -6,7 +6,7 @@ async function newFloor(page: import("@playwright/test").Page) {
   const nameEn = unique("Plaza");
   const nameAr = `ساحة ${nameEn}`;
   const details = { nameAr, nameEn, governorate: "Giza", city: "Giza", addressAr: "شارع", addressEn: "Street" };
-  const property = await create(page, "properties", { operatorOrganizationId: organization, code: unique("P"), operatingModel: "CompanyOwned", details });
+  const property = await create(page, "properties", { operatorOrganizationId: organization, code: unique("P"), details });
   const building = await create(page, `properties/${property}/buildings`, { code: "B1", nameAr: "مبنى", nameEn: "Building" });
   const floor = await create(page, `properties/${property}/buildings/${building}/floors`, { number: 1 });
   return { organization, property, floor, nameEn, nameAr };
@@ -82,7 +82,7 @@ test("no page scrolls sideways on a phone", async ({ page }) => {
   const me = (await (await page.request.get("/api/v1/auth/me")).json()).data.id;
   const role = (await (await page.request.get("/api/v1/roles")).json()).data.find((x: { name: string }) => x.name === "Finance").id;
   const people = ["/users", "/users/new", `/users/${me}`, `/users/${me}/edit`, "/roles", "/roles/new", `/roles/${role}/edit`, "/tenants", "/tenants/new", `/tenants/${tenant}`, `/tenants/${tenant}/edit`, "/account"];
-  for (const path of [...people, "/", "/properties", "/units", "/owners", "/organizations", `/properties/${property}`, `/units/${unit}`, `/units/${unit}/edit`, "/properties/new"]) {
+  for (const path of [...people, "/", "/properties", "/units", "/owners", "/agreements", `/agreements?property=${property}`, "/organizations", `/properties/${property}`, `/units/${unit}`, `/units/${unit}/edit`, "/properties/new"]) {
     await page.goto(path);
     await expect(page.locator("h1")).toBeVisible();
     await expect(page.locator(".spinner")).toHaveCount(0);

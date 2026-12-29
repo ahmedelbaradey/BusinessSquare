@@ -25,12 +25,14 @@ These always hold, in the domain and, except for the image, as database constrai
 
 A unit that is vacated waits for an inspection. It cannot be handed over before it is ready.
 
-**Occupancy rate** is occupied units divided by all units, by count. With no units there is no rate, rather than 0%. On
-29 December 2026 the project owner chose to measure by area instead (R30), which replaces this in the next change.
+**Occupancy rate** is the occupied area divided by the lettable area (R30), with the number of units beside it. Every unit is
+lettable except those under a Fill agreement ([ADR 11](0011-owner-agreements.md)), off the market, and meeting rooms and day
+offices. Blocked units count. With nothing lettable there is no rate, rather than 0%.
 
 ## Not there yet
 
-- The statuses only a Fill owner sets (leased or paused by owner, and leased) come with the Fill agreements.
+- The statuses only a Fill owner sets (leased or paused by owner, and leased) come with the Owner Portal,
+  where that owner sets them.
 - R01 also asks for a price choice, and lets a unit with a known free date be published. Both wait for prices and contracts.
 
 ## Existing data

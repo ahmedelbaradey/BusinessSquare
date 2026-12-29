@@ -8,4 +8,5 @@ public interface IUnitDirectory
     Task<bool> AnyInBuildingAsync(Guid buildingId, CancellationToken ct);
     Task<bool> AnyOnFloorAsync(Guid floorId, CancellationToken ct);
     Task<UnitCounts> CountAsync(CancellationToken ct);
+    Task<IReadOnlyList<UnitPlace>> GetPlacesAsync(IReadOnlyCollection<Guid> propertyIds, CancellationToken ct);
 }

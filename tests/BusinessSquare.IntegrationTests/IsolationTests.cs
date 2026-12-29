@@ -46,7 +46,7 @@ public class IsolationTests(ApiFactory api) : IClassFixture<ApiFactory>
         user.Http.DefaultRequestHeaders.Add("X-Tenant-Id", theirs.ToString());
         user.Http.DefaultRequestHeaders.Add("X-Organization-Id", theirs.ToString());
 
-        Assert.Equal(404, (await user.PostAsync("properties", new { operatorOrganizationId = theirs, code = "X", operatingModel = "MasterLease", details = ApiFactory.PropertyDetails() })).Status);
+        Assert.Equal(404, (await user.PostAsync("properties", new { operatorOrganizationId = theirs, code = "X", details = ApiFactory.PropertyDetails() })).Status);
         Assert.Equal(404, (await user.PostAsync("units", new { floorId = theirFloor, code = "X", details = ApiFactory.UnitDetails() })).Status);
         Assert.Equal(404, (await user.PostAsync("tenants", new { servicingOrganizationId = theirs, nameAr = "x", nameEn = "x" })).Status);
         Assert.Equal(404, (await user.PostAsync("owners", new { organizationId = theirs, details = new { type = "Company", nameAr = "x", nameEn = "x" } })).Status);

@@ -20,6 +20,9 @@ internal sealed class UnitDirectory(InventoryDbContext db) : IUnitDirectory
         return new UnitCounts(groups.Sum(x => x.Count), Labelled(UnitLabel.Available), Labelled(UnitLabel.Occupied));
     }
 
+    public async Task<IReadOnlyList<UnitPlace>> GetPlacesAsync(IReadOnlyCollection<Guid> propertyIds, CancellationToken ct) =>
+        await db.Units.Where(x => propertyIds.Contains(x.PropertyId)).OrderBy(x => x.Code).Select(x => new UnitPlace(x.Id, x.FloorId, x.Code)).ToListAsync(ct);
+
     private Task<bool> AnyAsync(Expression<Func<Unit, bool>> predicate, CancellationToken ct) =>
         db.Units.IgnoreQueryFilters([ModuleDbContext.ScopeFilter]).AnyAsync(predicate, ct);
 }

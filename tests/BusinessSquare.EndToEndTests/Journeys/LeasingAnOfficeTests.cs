@@ -57,6 +57,7 @@ public class LeasingAnOfficeTests(TestedSystem system, ITestOutputHelper output)
         Step("Finance sees that one of three offices is occupied, but may not open the offices");
         var summary = (await finance.Api.GetAsync("dashboard/summary")).Data;
         Assert.Equal((1, 3, 1), (summary.GetProperty("totalProperties").GetInt32(), summary.GetProperty("totalUnits").GetInt32(), summary.GetProperty("occupiedUnits").GetInt32()));
+        Assert.Equal((100m, 1), summary.GetProperty("occupancy") is var x ? (x.GetProperty("rate").GetDecimal(), x.GetProperty("lettableUnits").GetInt32()) : default); // The other two are still off the market.
         foreach (var path in new[] { "units", $"units/{office}", "properties", $"properties/{property}" }) Is(403, await finance.Api.GetAsync(path));
 
         Step("An occupied office cannot be deleted, reserved again or taken off the market");

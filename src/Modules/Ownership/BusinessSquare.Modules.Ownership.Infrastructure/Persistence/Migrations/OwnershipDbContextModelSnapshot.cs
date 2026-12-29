@@ -132,6 +132,11 @@ namespace BusinessSquare.Modules.Ownership.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("Coverage")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -154,6 +159,9 @@ namespace BusinessSquare.Modules.Ownership.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<Guid>("OwnerId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("PlaceId")
                         .HasColumnType("uuid");
 
                     b.Property<Guid>("PropertyId")
@@ -193,13 +201,18 @@ namespace BusinessSquare.Modules.Ownership.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("OwnerId");
 
+                    b.HasIndex("PlaceId");
+
                     b.HasIndex("PropertyId");
 
                     b.HasIndex("OperatorOrganizationId", "ReferenceNumber")
                         .IsUnique()
                         .HasFilter("\"IsDeleted\" = false");
 
-                    b.ToTable("Agreements", "ownership");
+                    b.ToTable("Agreements", "ownership", t =>
+                        {
+                            t.HasCheckConstraint("CK_Agreements_WholeIsTheProperty", "(\"Coverage\" = 'Property') = (\"PlaceId\" = \"PropertyId\")");
+                        });
                 });
 
             modelBuilder.Entity("BusinessSquare.Modules.Ownership.Domain.PropertyOwnership", b =>

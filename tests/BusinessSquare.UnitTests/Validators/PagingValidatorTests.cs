@@ -3,8 +3,11 @@ using BusinessSquare.Modules.Identity.Application.Features.Users.Queries.ListUse
 using BusinessSquare.Modules.Inventory.Application.Features.Units.Queries.ListUnits;
 using BusinessSquare.Modules.Inventory.Domain;
 using BusinessSquare.Modules.Organizations.Application.Features.Organizations.Queries.ListOrganizations;
+using BusinessSquare.Modules.Ownership.Application.Features.Agreements.Queries.SearchAgreements;
 using BusinessSquare.Modules.Ownership.Application.Features.Owners.Queries.ListOwners;
+using BusinessSquare.Modules.Ownership.Domain;
 using BusinessSquare.Modules.Properties.Application.Features.Properties.Queries.ListProperties;
+using BusinessSquare.Modules.Properties.Application.Features.Properties.Queries.ListPropertyNames;
 using BusinessSquare.Modules.Properties.Domain;
 using BusinessSquare.Modules.Tenancy.Application.Features.Tenants.Queries.ListTenants;
 using Xunit;
@@ -36,10 +39,16 @@ public class PagingValidatorTests
     public void ListOwnersQueryValidator_bounds_the_page() => Check.Refuses(new ListOwnersQueryValidator(), new ListOwnersQuery(1, 101), "PageSize");
 
     [Fact]
-    public void ListPropertiesQueryValidator_bounds_the_page_and_knows_the_models()
+    public void ListPropertiesQueryValidator_bounds_the_page() => Check.Refuses(new ListPropertiesQueryValidator(), new ListPropertiesQuery(1, 101), "PageSize");
+
+    [Fact]
+    public void ListPropertyNamesQueryValidator_bounds_the_page() => Check.Refuses(new ListPropertyNamesQueryValidator(), new ListPropertyNamesQuery(1, 101), "PageSize");
+
+    [Fact]
+    public void SearchAgreementsQueryValidator_bounds_the_page_and_knows_the_types()
     {
-        Check.Accepts(new ListPropertiesQueryValidator(), new ListPropertiesQuery(OperatingModel: OperatingModel.MasterLease));
-        Check.Refuses(new ListPropertiesQueryValidator(), new ListPropertiesQuery(1, 101, OperatingModel: (OperatingModel)99), "PageSize", "OperatingModel");
+        Check.Accepts(new SearchAgreementsQueryValidator(), new SearchAgreementsQuery(Type: AgreementType.Fill, Status: AgreementStatus.Active));
+        Check.Refuses(new SearchAgreementsQueryValidator(), new SearchAgreementsQuery(1, 101, null, (AgreementType)99, (AgreementStatus)99), "PageSize", "Type", "Status");
     }
 
     [Fact]

@@ -11,6 +11,7 @@ const isShown: Record<SectionName, (user: CurrentUser) => boolean> = {
   units: holds(permissions.units.view),
   tenants: holds(permissions.tenants.view),
   owners: holds(permissions.owners.view),
+  agreements: holds(permissions.agreements.view),
   organizations: holds(permissions.organizations.view),
   users: holds(permissions.users.view),
   roles: holds(permissions.users.view),

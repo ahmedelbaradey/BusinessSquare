@@ -12,7 +12,8 @@ using BusinessSquare.Shared.Contracts;
 namespace BusinessSquare.Modules.Properties.Infrastructure.Services;
 
 internal sealed class BuildingWriter(
-    BuildingRepository repository, PropertyRepository properties, PropertyStructureLock structureLock, IUnitDirectory units) : IBuildingWriter
+    BuildingRepository repository, PropertyRepository properties, PropertyStructureLock structureLock, IUnitDirectory units,
+    IAgreementDirectory agreements) : IBuildingWriter
 {
     public async Task<Guid> AddAsync(AddBuildingCommand command, CancellationToken ct)
     {
@@ -35,6 +36,7 @@ internal sealed class BuildingWriter(
         await structureLock.AcquireAsync(propertyId, ct);
         var building = await FindAsync(propertyId, buildingId, ct);
         if (await repository.HasFloorsAsync(buildingId, ct) || await units.AnyInBuildingAsync(buildingId, ct)) throw new BusinessRuleException(BuildingErrorCodes.NotEmpty);
+        if (await agreements.AnyCoversAsync(buildingId, ct)) throw new BusinessRuleException(AgreementErrorCodes.StillCovers);
         repository.Remove(building);
     }
 

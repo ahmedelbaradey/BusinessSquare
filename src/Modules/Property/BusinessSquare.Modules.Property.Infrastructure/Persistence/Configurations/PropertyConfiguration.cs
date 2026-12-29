@@ -11,7 +11,6 @@ internal sealed class PropertyConfiguration : IEntityTypeConfiguration<Property>
     {
         builder.ConfigureAudited();
         builder.Property(x => x.Code).HasMaxLength(30);
-        builder.Property(x => x.OperatingModel).HasEnumText();
         builder.Property(x => x.NameAr).HasMaxLength(200);
         builder.Property(x => x.NameEn).HasMaxLength(200);
         builder.Property(x => x.DescriptionAr).HasMaxLength(4000);

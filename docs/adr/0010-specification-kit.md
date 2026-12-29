@@ -15,7 +15,7 @@ The kit sets the scope, and its phases are built in small parts on the code that
 | Question | Decision |
 |---|---|
 | Leads, offers and contracts | In scope, in the kit's order. They were excluded at first. |
-| Occupancy rate | By area (rule R30), with the unit count beside it. Not built yet; [ADR 6](0006-unit-statuses.md) describes today's rate by count. |
+| Occupancy rate | By area (rule R30), with the unit count beside it. See [ADR 6](0006-unit-statuses.md). |
 | Other systems | HubSpot for leads and deals, Zoho Books for invoices and payments. |
 | "Hybrid multi-tenancy" | One shared database with access checked on every request, as in [ADR 3](0003-tenancy-and-isolation.md). |
 | Employee sign-in | Google. Passwords stay until it works. |

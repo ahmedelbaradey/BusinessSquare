@@ -4,8 +4,8 @@ using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 namespace BusinessSquare.Modules.Ownership.Domain;
 
 /// <summary>
-/// The basis on which an owner lets the operator run a property. Records the parties, type, period and state only;
-/// fees, rent and revenue shares belong to the finance phase.
+/// The basis on which an owner lets the operator run a property or a part of it. Records the parties, type, place, period and state
+/// only; fees, rent, shares and commissions belong to the finance phase.
 /// </summary>
 public sealed class OwnershipAgreement : AuditedEntity
 {
@@ -22,24 +22,27 @@ public sealed class OwnershipAgreement : AuditedEntity
     public Guid OwnerId { get; private init; }
     public Owner Owner { get; private init; } = null!;
     public AgreementType Type { get; private init; }
+    public AgreementCoverage Coverage { get; private init; }
+    /// <summary>The covered property, building, floor or unit. The property itself is always in <see cref="PropertyId"/> too.</summary>
+    public Guid PlaceId { get; private init; }
     public string ReferenceNumber { get; private init; } = "";
     public DateOnly StartDate { get; private init; }
     public DateOnly? EndDate { get; private init; }
     public AgreementStatus Status { get; private set; } = AgreementStatus.Draft;
 
-    /// <param name="operatingModel">How the property is operated; the agreement must be of the matching type.</param>
-    /// <param name="ownerships">Every ownership of the property.</param>
+    /// <param name="ownerships">
+    /// Every ownership of the property. Shares are recorded for whole properties, so they say nothing about who owns one part of it.
+    /// </param>
     public static OwnershipAgreement Draft(
-        Guid propertyId, Guid operatorOrganizationId, Guid ownerId, AgreementType type, string referenceNumber, DateOnly start, DateOnly? end,
-        string operatingModel, IReadOnlyCollection<PropertyOwnership> ownerships)
+        Guid propertyId, Guid operatorOrganizationId, AgreementTerms terms, IReadOnlyCollection<PropertyOwnership> ownerships)
     {
-        if (end < start) throw new BusinessRuleException(AgreementErrorCodes.InvalidPeriod);
-        if (type.ToString() != operatingModel) throw new BusinessRuleException(AgreementErrorCodes.TypeDoesNotMatchProperty);
-        if (!ownerships.Any(x => x.OwnerId == ownerId && x.Covers(start))) throw new BusinessRuleException(AgreementErrorCodes.PartyIsNotOwner);
+        if (terms.EndDate < terms.StartDate) throw new BusinessRuleException(AgreementErrorCodes.InvalidPeriod);
+        if (terms.Coverage == AgreementCoverage.Property && !ownerships.Any(x => x.OwnerId == terms.OwnerId && x.Covers(terms.StartDate)))
+            throw new BusinessRuleException(AgreementErrorCodes.PartyIsNotOwner);
         return new OwnershipAgreement
         {
-            PropertyId = propertyId, OperatorOrganizationId = operatorOrganizationId, OwnerId = ownerId, Type = type,
-            ReferenceNumber = referenceNumber, StartDate = start, EndDate = end
+            PropertyId = propertyId, OperatorOrganizationId = operatorOrganizationId, OwnerId = terms.OwnerId, Type = terms.Type,
+            Coverage = terms.Coverage, PlaceId = terms.PlaceId, ReferenceNumber = terms.ReferenceNumber, StartDate = terms.StartDate, EndDate = terms.EndDate
         };
     }
 
