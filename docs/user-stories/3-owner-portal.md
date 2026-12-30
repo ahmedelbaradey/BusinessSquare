@@ -1,7 +1,7 @@
 # Owner Portal stories
 
 Property owners sign in here. What they see depends on their agreement. The portal keeps the look of the prototype.
-How to read a story, and what every story must also meet: [README](README.md). Questions (Q1, Q2 …): [changes-and-questions](changes-and-questions.md).
+How to read a story, and what every story must also meet: [README](README.md). Questions (Q1, Q5 …): [changes-and-questions](changes-and-questions.md).
 
 Two rules hold for every story on this page:
 
@@ -69,7 +69,7 @@ Phase 2 · Screen: share · Rules: R18 R19 R21 R29 R76 · Status: Not built
 
 As an owner with a management or sharing agreement, I want to decide on large repairs and changes, so that nothing important happens without me.
 
-Phase 2 · Screen: oappr · Rules: R17 R60 · Status: Not built
+Phase 2 · Screen: oappr · Rules: R17 R60 · Client: O4 · Status: Not built
 
 - Requests: repairs above my agreement's limit, fit-out changes, signs and early termination.
 - Rejecting needs a reason. I can ask a question first.
@@ -80,15 +80,16 @@ Phase 2 · Screen: oappr · Rules: R17 R60 · Status: Not built
 
 As an owner with a management or sharing agreement, I want to see repairs, cost and who paid, so that I understand the deductions.
 
-Phase 2 · Screen: omnt · Rules: R17 R61 R76 · Status: Not built
+Phase 2 · Screen: omnt · Rules: R17 R61 R76 · Client: O5 · Status: Not built
 
+- Number and type of repairs, cost of each, and who pays.
 - The cost of a month equals the maintenance line in that statement. No tenant name appears.
 
 ### OWN-09 Contracts and deposits
 
 As an owner with a management or sharing agreement, I want start, end and deposit of each unit, so that I can plan ahead.
 
-Phase 2 · Screen: olease · Rules: R17 R61 · Status: Not built
+Phase 2 · Screen: olease · Rules: R17 R61 · Client: O6 O7 · Status: Not built
 
 - An alert appears 90 days before a contract ends. No tenant name appears.
 - Kit test: *Names hidden from an owner*.
@@ -97,7 +98,7 @@ Phase 2 · Screen: olease · Rules: R17 R61 · Status: Not built
 
 As an owner with a management or sharing agreement, I want reports with photos for moving in and out, so that I know the state of my unit.
 
-Phase 2 · Screen: ohand · Rules: R17 R29 R61 · Status: Not built
+Phase 2 · Screen: ohand · Rules: R17 R29 R61 · Client: O8 · Status: Not built
 
 - The report can be downloaded without the tenant's name.
 
@@ -105,7 +106,7 @@ Phase 2 · Screen: ohand · Rules: R17 R29 R61 · Status: Not built
 
 As an owner with a management or sharing agreement, I want views, clicks, enquiries and viewings of each unit, so that I see that it is being marketed.
 
-Phase 2 · Screen: mstat · Rules: R49 R62 R78 · Status: Not built
+Phase 2 · Screen: mstat · Rules: R49 R62 R78 · Client: O9 · Status: Not built
 
 - Figures by unit and by week, as numbers without names.
 
@@ -158,18 +159,19 @@ Phase 2 · Screen: lpay · Rules: R17 R26 · Status: Not built
 
 ### OWN-17 Overview for a Fill owner
 
-As a Fill owner or mall manager, I want to see free units, interest and offers, so that I know what needs my answer.
+As a Fill owner, I want to see free units, interest and offers, so that I know what needs my answer.
 
-Phase 2 · Screen: fown · Rules: R42 R78 · Client: O10 · Status: Not built · Waits for: Q7
+Phase 2 · Screen: fown · Rules: R42 R78 · Client: O10 · Status: Not built
 
 - Available units, enquiries, viewings, offers waiting and commission due.
+- All owners use the same portal. It is separate from Admin, because Admin holds price ranges and names that an owner must never receive.
 - Collections and settlements do not appear, because I collect the rent.
 
 ### OWN-18 Mark a unit as leased or paused
 
 As a Fill owner, I want to close a unit that I let myself, so that nobody visits it in vain.
 
-Phase 2 · Screen: fprop · Rules: R42 R45 R78 · Status: Not built
+Phase 2 · Screen: fprop · Rules: R42 R45 R78 · Client: O10 · Status: Not built
 
 - The unit leaves the website at once, and Sales is told. A booked viewing is named in that message.
 - After I open it again, it stays hidden until an employee publishes it.
@@ -179,7 +181,7 @@ Phase 2 · Screen: fprop · Rules: R42 R45 R78 · Status: Not built
 
 As a Fill owner, I want to ask for a new price, so that my unit matches the market.
 
-Phase 2 · Screen: fprop · Rules: R33 R45 · Status: Not built
+Phase 2 · Screen: fprop · Rules: R33 R45 · Client: O10 · Status: Not built
 
 - The old price stays until Management approves. I am told the decision. I am never told the price range.
 
@@ -187,9 +189,9 @@ Phase 2 · Screen: fprop · Rules: R33 R45 · Status: Not built
 
 As a landlord, I want to send a unit with photos and price, so that Business Square can let it.
 
-Phase 2 · Screen: fnew · Rules: R40 R47 · Client: W11, remove Premium and Standard · Status: Not built · Waits for: text and signing of the listing terms, and whether every landlord needs a Fill agreement
+Phase 2 · Screen: fnew · Rules: R40 R47 · Client: W11 W15, remove Premium and Standard · Status: Not built · Waits for: text and signing of the listing terms, and whether every landlord needs a Fill agreement
 
-- Name, area, delivery level (four values, with Core & Shell) and price are required. Floor and photos can follow.
+- Name, area, at least one delivery level (of four, with Core & Shell) and a price for each are required. Floor and photos can follow.
 - Without signed terms the unit cannot be sent.
 - I see whether it waits, was published, or came back with a comment. No class is shown.
 - Kit test: *Unsigned terms*.
@@ -228,7 +230,7 @@ Phase 2 · Screen: fact · Rules: R27 R44 · Client: O10 · Status: Not built ·
 
 As a Fill owner, I want to upload the contract I signed, so that my unit is closed.
 
-Phase 2 · Screen: fact · Rules: R58 · Status: Not built · Waits for: who prepares this contract
+Phase 2 · Screen: fact · Rules: R58 · Client: O1 O2 · Status: Not built · Waits for: who prepares this contract
 
 - Length and file are required. The unit becomes Leased and my commission appears at once.
 
@@ -236,7 +238,7 @@ Phase 2 · Screen: fact · Rules: R58 · Status: Not built · Waits for: who pre
 
 As a Fill owner, I want to see commission rules, client protection and dates, so that I know what I agreed to.
 
-Phase 2 · Screen: fagr · Rules: R29 R42 R46 R59 · Status: Not built
+Phase 2 · Screen: fagr · Rules: R29 R42 R46 R59 · Client: O3 · Status: Not built
 
 - Both commission rules, the protection period and the documents.
 
@@ -244,7 +246,7 @@ Phase 2 · Screen: fagr · Rules: R29 R42 R46 R59 · Status: Not built
 
 As a Fill owner, I want to see each commission with its due date, so that I pay on time.
 
-Phase 2 · Screen: fcom · Rules: R26 R42 R46 R58 R59 · Status: Not built
+Phase 2 · Screen: fcom · Rules: R26 R42 R46 R58 R59 · Client: O2 · Status: Not built
 
 - Unit, client, amount, due date and status. I can ask about a commission.
 - Kit test: *Fill contract of 12 months*.
@@ -253,10 +255,22 @@ Phase 2 · Screen: fcom · Rules: R26 R42 R46 R58 R59 · Status: Not built
 
 As a landlord, I want views, clicks, WhatsApp clicks, enquiries and viewings by week and by day, so that I can judge the price.
 
-Phase 2 · Screen: fstat · Rules: R42 R49 R62 R78 · Status: Not built
+Phase 2 · Screen: fstat · Rules: R42 R49 R62 R78 · Client: O9 · Status: Not built
 
 - Only my own units. Another landlord's unit answers "not found". The figures can be downloaded.
 - Kit test: *Own statistics*.
+
+### OWN-29 The owner's leasing team
+
+As a member of a Fill owner's leasing team, I want my own sign-in, so that I can follow offers and keep units up to date without the owner's password.
+
+Phase 2 · Screen: fown, fprop, fnew, fact · Rules: R27 R42 R45 · Client: O10 · Status: Not built
+
+- I see the units, enquiries, viewings and offers of the buildings I have access to.
+- I update units: mark as leased or paused, ask for a new price, and send a new unit.
+- I cannot accept or refuse an offer unless Management gave me that permission (OWN-23). The server refuses it.
+- The agreement and the commissions do not reach me. They are not on the client's list for this role.
+- Management gives and removes my access (ADM-74).
 
 ## Every owner
 
@@ -264,6 +278,6 @@ Phase 2 · Screen: fstat · Rules: R42 R49 R62 R78 · Status: Not built
 
 As an owner, I want to see my details, choose my language and ask for help, so that I can manage alone.
 
-Phase 2 · Screen: acct · Rules: R31 · Status: Not built · Waits for: Q15
+Phase 2 · Screen: acct · Rules: R31 · Status: Not built
 
 - Bank details cannot be changed here. The page explains that an employee confirms them by phone.

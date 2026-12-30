@@ -1,7 +1,7 @@
 # Shared stories
 
 What all four platforms need: signing in, access, connections with other systems, and messages.
-How to read a story, and what every story must also meet: [README](README.md). Questions (Q1, Q2 …): [changes-and-questions](changes-and-questions.md).
+How to read a story, and what every story must also meet: [README](README.md). Questions (Q1, Q5 …): [changes-and-questions](changes-and-questions.md).
 
 ## Signing in
 
@@ -44,9 +44,9 @@ Phase 2 · Screen: signin · Rules: R28 · Status: Partly built · Missing: rese
 
 As Business Square, I want the server to check role, place and agreement on every request, so that no address or tool can go around it.
 
-Phase 1 · Screen: none · Rules: R17 R27 R65 · Client: O10 · Status: Partly built · Missing: portals, single permissions (ADM-74)
+Phase 1 · Screen: none · Rules: R17 R27 R65 · Client: O10 · Status: Partly built · Missing: portals, access for owners' people (ADM-74)
 
-- One dashboard and one back end serve everyone. Each person has a user with their own permissions.
+- One back end serves all four platforms, and all owners use one portal. Each person has their own user.
 - A record that is not allowed answers "not found". A field that is not allowed is left out.
 - Kit tests: *Role limits*, *Sales sees own records*, *Lease owner*.
 
@@ -160,3 +160,13 @@ Phase 1 · Screen: none · Rules: R52 · Status: Not built
 
 - The repository, hosting, domain, analytics and connected accounts belong to Business Square.
 - Data is backed up every day, restoring is tried before launch, and access is logged.
+
+### SYS-17 Data for all phases
+
+As Business Square, I want the data structure of all three phases ready now, so that the portals and later tools need no rebuilding.
+
+Phase 1 · Screen: none · Rules: R18 · Client: phases, section 5 of the document · Status: Partly built · Missing: the kit's structure with the additions below, agreed as one plan
+
+- The plan holds the kit's data structure for all three phases, and the "Data to add" of the [added pages](6-added-pages.md).
+- It adds what this document changes: several delivery levels for each unit, each with a price and a handover time, an Arabic and an English file for each contract, and users of an owner's leasing team.
+- A later phase adds tables. It does not change the meaning of data that is already in use.

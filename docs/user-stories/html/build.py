@@ -1,7 +1,7 @@
 """Checks the user stories against the kit and writes index.html and the counts in README.md.
 
 Run from anywhere: python -X utf8 docs/user-stories/html/build.py
-It stops with an error, and writes nothing, when a screen, rule or test has no story or a reference is wrong.
+It stops with an error, and writes nothing, when a screen, rule, test or client's change has no story or a reference is wrong.
 """
 import base64, csv, html, re, sys
 from functools import lru_cache
@@ -15,7 +15,9 @@ PLATFORMS = [('1-website.md', 'Website'), ('2-admin.md', 'Admin'), ('3-owner-por
 STATUSES = ['Built', 'Partly built', 'Started', 'Not built']
 BADGE = {'Built': 'ok', 'Partly built': 'wait', 'Started': 'wait', 'Not built': 'off'}
 STORY_ID = r'\b(?:WEB|ADM|OWN|TEN|SYS)-\d+\b'
-VIEWS = [('stories', 'Stories'), ('added', 'Added pages'), ('screens', 'Screens'), ('rules', 'Rules'),
+RTL = ' dir="rtl" lang="ar"'
+CLIENT_CODE = r'\b[WOAT]\d{1,2}\b'
+VIEWS = [('stories', 'Stories'), ('client', "Client's changes"), ('added', 'Added pages'), ('screens', 'Screens'), ('rules', 'Rules'),
          ('tests', 'Tests'), ('questions', 'Questions'), ('roles', 'Roles')]
 
 read = lambda path: path.read_text(encoding='utf-8-sig')
@@ -55,6 +57,18 @@ def read_stories():
     return found
 
 
+def read_client_changes():
+    """The client's numbered changes, as (code, change, details)."""
+    found = [[c.strip() for c in line.strip('|').split('|')] for line in read(STORIES / 'client-changes.md').split('\n')
+             if re.match(r'\| [WOAT]\d+ \|', line)]
+    assert len(found) == len({c[0] for c in found}) > 0, 'a client code is used twice, or none was found'
+    return found
+
+
+def client_codes(story):
+    return set(re.findall(CLIENT_CODE, story['facts'].get('Client', '')))
+
+
 def read_added_pages():
     found = []
     for part in re.split(r'\n(?=###? )', read(STORIES / '6-added-pages.md')):
@@ -65,7 +79,7 @@ def read_added_pages():
     return found
 
 
-def check(stories, added, screens, rules, tests):
+def check(stories, added, screens, rules, tests, changes):
     problems = []
     ids = [s['id'] for s in stories]
     known = {s['id'] for s in screens} | {p['id'] for p in added}
@@ -79,6 +93,9 @@ def check(stories, added, screens, rules, tests):
     say('Unknown rule', used('rules') - {r['id'] for r in rules})
     say('Test without a story', {t['test'] for t in tests} - used('tests'))
     say('Unknown test', used('tests') - {t['test'] for t in tests})
+    asked_by_client, answered = {c[0] for c in changes}, {c for s in stories for c in client_codes(s)}
+    say("Client's change without a story", asked_by_client - answered)
+    say("Unknown client's change", answered - asked_by_client)
     for screen in screens:
         own = [s for s in stories if screen['id'] in s['screens']]
         say(f'Rules of screen {screen["id"]} missing in its stories',
@@ -113,7 +130,7 @@ def inline(text, links=True):
 
 
 def link(label, target):
-    views = {'roles.md': 'roles', 'changes-and-questions.md': 'questions', '6-added-pages.md': 'added', 'index.html': 'added'}
+    views = {'roles.md': 'roles', 'changes-and-questions.md': 'questions', 'client-changes.md': 'client', '6-added-pages.md': 'added', 'index.html': 'added'}
     return f'<a href="#{views[target]}">{label}</a>' if target in views else label
 
 
@@ -151,7 +168,7 @@ def markdown(text, level=0):
 
 def grid(head, body, ids=None):
     head = ''.join(f'<th scope="col">{inline(h)}</th>' for h in head)
-    body = ''.join(f'<tr{f" id={chr(34)}{ids[n]}{chr(34)}" if ids else ""}>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for n, r in enumerate(body))
+    body = ''.join(f'<tr{f" id={chr(34)}{ids[n]}{chr(34)}" if ids else ""}>' + ''.join(f'<td{RTL if re.match("[\u0600-\u06ff]", c) else ""}>{c}</td>' for c in r) + '</tr>' for n, r in enumerate(body))
     return f'<div class="wide" tabindex="0" role="region" aria-label="Table"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
@@ -163,7 +180,8 @@ def badge(status):
 
 def story_html(story, names):
     facts = story['facts']
-    seen = ''.join(f'<div><dt>{k}</dt><dd>{inline(facts[k])}</dd></div>' for k in ('Client', 'Missing', 'Waits for') if k in facts)
+    value = lambda k: re.sub(CLIENT_CODE, r'<a class="ref" href="#client-\g<0>">\g<0></a>', inline(facts[k])) if k == 'Client' else inline(facts[k])
+    seen = ''.join(f'<div><dt>{k}</dt><dd>{value(k)}</dd></div>' for k in ('Client', 'Missing', 'Waits for') if k in facts)
     screens = ', '.join(f'<a href="#screen-{s}">{esc(names[s])}</a>' for s in story['screens'] if s != 'none') or 'No page of its own'
     return (f'<details class="story" id="{story["id"]}" data-platform="{story["platform"]}" data-phase="{story["phase"]}" data-status="{story["status"]}">'
             f'<summary><span class="code">{story["id"]}</span><span class="name">{esc(story["title"])}</span><span class="phase">Phase {story["phase"]}</span>{badge(story["status"])}</summary>'
@@ -221,6 +239,15 @@ def added_html(added):
     return ''.join(out)
 
 
+def client_html(stories, changes):
+    """The client's document as received, with a column of stories in the tables of changes."""
+    own = {c[0]: ' '.join(f'<a class="ref" href="#{s["id"]}">{s["id"]}</a>' for s in stories if c[0] in client_codes(s)) for c in changes}
+    text = markdown(read(STORIES / 'client-changes.md').split('\n', 1)[1], 1)
+    text = re.sub(r'<th scope="col">Details</th></tr>', '<th scope="col">Details</th><th scope="col">Stories</th></tr>', text)
+    text = re.sub(r'<tr><td>([WOAT]\d+)</td>(.*?)</tr>', lambda m: f'<tr id="client-{m[1]}"><td><b>{m[1]}</b></td>{m[2]}<td>{own[m[1]]}</td></tr>', text)
+    return re.sub(r'<h(\d) id="[^"]*"', r'<h\1', text)  # Headings repeat, and nothing links to them.
+
+
 def counts(stories):
     line = lambda name, some: [name, len(some)] + [sum(s['phase'] == p for s in some) for p in '123'] + [sum(s['status'] == x for s in some) for x in STATUSES]
     return [line(platform, [s for s in stories if s['platform'] == platform]) for _, platform in PLATFORMS] + [line('Total', stories)]
@@ -240,9 +267,9 @@ def fonts():
 
 
 def main():
-    stories, added = read_stories(), read_added_pages()
+    stories, added, changes = read_stories(), read_added_pages(), read_client_changes()
     screens, rules, tests = rows('screens.csv'), rows('rules.csv'), rows('acceptance-tests.csv')
-    problems, asked = check(stories, added, screens, rules, tests)
+    problems, asked = check(stories, added, screens, rules, tests, changes)
     if problems:
         sys.exit('\n'.join(problems))
 
@@ -260,6 +287,7 @@ def main():
         'notincluded': markdown(section('Not included')),
         'counts': grid(['Platform', 'Stories', 'Phase 1', 'Phase 2', 'Phase 3', *STATUSES], [[str(c) for c in r] for r in table]),
         'added': added_html(added),
+        'client': client_html(stories, changes),
         'screens': grid(['Page', 'Platform', 'Phase', 'Who', 'Shows', 'Stories'],
                         [[f'<b>{esc(s["screen"])}</b>', s['product'], s['phase'], esc(s['who']), esc(s['shows']), by('screens', s['id'])] for s in screens],
                         [f'screen-{s["id"]}' for s in screens]),
@@ -271,7 +299,7 @@ def main():
         'css': read(HERE / 'page.css'), 'js': read(HERE / 'page.js'), 'logo': logo('logo-horizontal-white', 'Business Square'),
         'tabs': ''.join(f'<a href="#{key}">{label}</a>' for key, label in VIEWS),
         'platforms': ''.join(f'<option>{p}</option>' for _, p in PLATFORMS), 'statuses': ''.join(f'<option>{s}</option>' for s in STATUSES),
-        'nstories': len(stories), 'nadded': len(added), 'nscreens': len(screens), 'nrules': len(rules), 'ntests': len(tests), 'nquestions': len(asked),
+        'nstories': len(stories), 'nadded': len(added), 'nscreens': len(screens), 'nrules': len(rules), 'ntests': len(tests), 'nquestions': len(asked), 'nchanges': len(changes),
     }
     page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(parts[m[1]]), read(HERE / 'page.html'))
     targets, ids = set(re.findall(r'href="#([^"]+)"', page)), re.findall(r'\bid="([^"]+)"', page)
@@ -280,7 +308,7 @@ def main():
         sys.exit(f'Links that lead nowhere: {sorted(broken)}. Ids used twice: {sorted({i for i in ids if ids.count(i) > 1})}')
     (STORIES / 'README.md').write_text(guide, encoding='utf-8', newline='\n')
     (STORIES / 'index.html').write_text(page, encoding='utf-8', newline='\n')
-    print(f'{len(stories)} stories, {len(screens)} screens, {len(added)} added pages, {len(rules)} rules, {len(tests)} tests, {len(asked)} questions. index.html {len(page) // 1024} KB')
+    print(f'{len(stories)} stories, {len(screens)} screens, {len(added)} added pages, {len(rules)} rules, {len(tests)} tests, {len(changes)} client changes, {len(asked)} questions. index.html {len(page) // 1024} KB')
 
 
 if __name__ == '__main__':
