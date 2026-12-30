@@ -1,27 +1,28 @@
 # User stories for all platforms
 
-Written on 29 December 2026 and changed on 30 December 2026, before more building starts. They cover all 85 screens, 78 rules and 51 acceptance tests of the [kit](../business-square-claude-code-kit/business-square-platform/CLAUDE.md), and the changes in the client's message of 29 December 2026.
+Written on 29 December 2026 and changed on 30 December 2026, before more building starts. They cover all 85 screens, 78 rules and 51 acceptance tests of the [kit](../business-square-claude-code-kit/business-square-platform/CLAUDE.md), and all 50 changes in the [client's document](client-changes.md).
 
-**To read or send them, open [index.html](index.html) in a browser.** It holds the stories, the added pages with drawings, the screens, rules and tests, the questions and the roles in one file.
+**To read or send them, open [index.html](index.html) in a browser.** It holds the stories, the client's changes, the added pages with drawings, the screens, rules and tests, the questions and the roles in one file.
 
-**Not final yet.** The linked document with the new website design could not be opened, and 17 questions are open. Both are in [changes-and-questions.md](changes-and-questions.md).
+**Not final yet.** The pictures of the new website design are missing, and 12 questions are open. Both are in [changes-and-questions.md](changes-and-questions.md).
 
 | Platform | Stories | Phase 1 | Phase 2 | Phase 3 | Built | Partly built | Started | Not built |
 |---|---|---|---|---|---|---|---|---|
-| [Website](1-website.md) | 24 | 24 | 0 | 0 | 2 | 8 | 2 | 12 |
-| [Admin](2-admin.md) | 80 | 50 | 27 | 3 | 7 | 14 | 0 | 59 |
-| [Owner Portal](3-owner-portal.md) | 28 | 0 | 28 | 0 | 0 | 0 | 0 | 28 |
+| [Website](1-website.md) | 25 | 25 | 0 | 0 | 2 | 8 | 2 | 13 |
+| [Admin](2-admin.md) | 80 | 49 | 28 | 3 | 7 | 14 | 0 | 59 |
+| [Owner Portal](3-owner-portal.md) | 29 | 0 | 29 | 0 | 0 | 0 | 0 | 29 |
 | [Tenant Portal](4-tenant-portal.md) | 20 | 0 | 18 | 2 | 0 | 0 | 0 | 20 |
-| [Shared](5-shared.md) | 16 | 13 | 3 | 0 | 1 | 5 | 0 | 10 |
-| **Total** | 168 | 87 | 76 | 5 | 10 | 27 | 2 | 129 |
+| [Shared](5-shared.md) | 17 | 14 | 3 | 0 | 1 | 6 | 0 | 10 |
+| **Total** | 171 | 88 | 78 | 5 | 10 | 28 | 2 | 131 |
 
 - [6-added-pages.md](6-added-pages.md): 14 pages that the kit does not draw but the stories need.
 - [roles.md](roles.md): what each role sees and does.
-- [changes-and-questions.md](changes-and-questions.md): the client's changes, contradictions between the documents, questions with a recommendation, and values that only Business Square can give.
+- [client-changes.md](client-changes.md): the client's document, as received.
+- [changes-and-questions.md](changes-and-questions.md): what the client changes, contradictions between the documents, questions with a recommendation, and values that only Business Square can give.
 
 ## How to read a story
 
-- **WEB, ADM, OWN, TEN, SYS** are our numbers. **W, A, O** with a number are the client's items.
+- **WEB, ADM, OWN, TEN, SYS** are our numbers. **W, O, A, T** with a number are the client's changes.
 - **Screen** is the screen's id in the kit or in [6-added-pages.md](6-added-pages.md). "none" means that the kit has no screen for the story and that no drawing is needed.
 - **Rules** are the kit's rules, R01 to R78. **Kit test** names an acceptance test of the kit that must pass.
 - **Waits for** names a question or a value. The story can be prepared, but not finished, before the answer.
@@ -51,7 +52,7 @@ These are not repeated in each story. A story is done when they hold too.
 
 ## After a change
 
-The text files are the source. After changing one, run this from the root of the repository. It checks that every screen, rule and test still has a story, and writes the counts above and index.html again.
+The text files are the source. After changing one, run this from the root of the repository. It checks that every screen, rule, test and client's change still has a story, and writes the counts above and index.html again.
 
 ```
 python -X utf8 docs/user-stories/html/build.py

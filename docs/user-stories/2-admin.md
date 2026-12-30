@@ -1,7 +1,7 @@
 # Admin stories
 
 Employees of Business Square work here. Admin keeps the look it has now.
-How to read a story, and what every story must also meet: [README](README.md). Questions (Q1, Q2 …): [changes-and-questions](changes-and-questions.md).
+How to read a story, and what every story must also meet: [README](README.md). Questions (Q1, Q5 …): [changes-and-questions](changes-and-questions.md).
 
 ## Dashboard
 
@@ -9,18 +9,18 @@ How to read a story, and what every story must also meet: [README](README.md). Q
 
 As an employee, I want a start page with my own work and figures, so that I know what to do first.
 
-Phase 1 · Screen: dash · Rules: R30 R64 R65 · Status: Partly built · Missing: figures by role, viewings of today, leads by source
+Phase 1 · Screen: dash · Rules: R30 R64 R65 · Client: A1 A4 · Status: Partly built · Missing: figures by role, viewings of today, leads by source
 
-- Each role sees only what it can open. Sales sees own leads, viewings, offers and commissions. Finance sees invoiced, collected, outstanding and deposits.
+- Sales, Leasing Manager, Branch Manager, Finance and Management each get their own view. Each role sees only what it can open. Sales sees own leads, viewings, offers and commissions. Finance sees invoiced, collected, outstanding and deposits.
 - Occupancy is occupied area divided by lettable area, with the number of units beside it.
-- Management and the Leasing Manager see leads by source, with a link to the cost of each (ADM-27).
+- Management and the Leasing Manager see leads by source (website, WhatsApp, campaign, broker, referral, walk-in), with a link to the cost of each (ADM-27).
 - Every total opens the records behind it.
 
 ### ADM-02 Alerts
 
 As a manager, I want to see what is late or at risk, so that nothing is forgotten.
 
-Phase 1 · Screen: dash · Rules: R63 R77 · Status: Not built
+Phase 1 · Screen: dash · Rules: R63 R77 · Client: A3 · Status: Not built
 
 - Alerts: leads not contacted within 2 hours, overdue rent, late maintenance, contracts ending in 90 days, waiting approvals, a missing campaign month, and leads not sent to HubSpot.
 - Each opens its list. Each role sees only the alerts it can act on.
@@ -61,10 +61,10 @@ Phase 1 · Screen: units · Rules: R01 R08 R78 · Status: Partly built · Missin
 
 As an employee, I want one page with everything about a unit, so that I can answer questions and act.
 
-Phase 1 · Screen: aunit · Rules: R08 R33 R40 R78 · Client: W11 · Status: Partly built · Missing: Core & Shell, price and range, history, linked offer and contract
+Phase 1 · Screen: aunit · Rules: R08 R33 R40 R78 · Client: W11 W15 · Status: Partly built · Missing: Core & Shell, several delivery levels, price and range, history, linked offer and contract
 
-- The page shows area, floor, delivery level, four statuses, agreement, photos, history and linked records.
-- Delivery level is required and has four values, including Core & Shell.
+- The page shows area, floor, the delivery levels offered, four statuses, agreement, photos, history and linked records.
+- At least one delivery level is required, of four: Core & Shell, fully finished, furnished and serviced. Each level offered has its own handover time.
 - The price range appears only to roles that may see it.
 - When two people edit at once, the older version is refused and the newer data is shown.
 
@@ -90,7 +90,7 @@ Phase 1 · Screen: aunit · Rules: R10 · Status: Built
 
 As a Leasing Manager, I want to add real photos and choose the cover, so that visitors see the actual space.
 
-Phase 1 · Screen: aunit · Rules: R32 · Status: Partly built · Missing: description of each photo in Arabic and English · Waits for: photographs, file types and sizes
+Phase 1 · Screen: aunit · Rules: R32 · Client: W10 · Status: Partly built · Missing: description of each photo in Arabic and English · Waits for: photographs, file types and sizes
 
 - The first photo is the cover. Each photo has a description in both languages for people who cannot see it.
 - No photo from the prototype goes live.
@@ -109,7 +109,7 @@ Phase 1 · Screen: aunit, offer · Rules: R09 · Status: Not built
 
 As Management, I want a lowest and a highest price for each unit, so that nobody offers below what we accept.
 
-Phase 1 · Screen: prices · Rules: R33 R78 · Status: Not built · Waits for: the prices, Q11
+Phase 1 · Screen: prices · Rules: R33 R78 · Client: W15 · Status: Not built · Waits for: the prices, Q11 Q21
 
 - Only Management changes a range. The highest price is above the lowest, and the listed price stays inside.
 - The old range stays in the history.
@@ -119,9 +119,9 @@ Phase 1 · Screen: prices · Rules: R33 R78 · Status: Not built · Waits for: t
 
 As a Leasing Manager, I want to set the price that visitors see, so that the website is right.
 
-Phase 1 · Screen: aunit, prices · Rules: R02 R33 · Status: Not built
+Phase 1 · Screen: aunit, prices · Rules: R02 R33 · Client: W15 · Status: Not built
 
-- For each unit I choose a starting price or "Price on request".
+- For each delivery level offered, I set the price per m², or "Price on request". The page shows the monthly total at once.
 - A price outside the range is refused. Management approves a change before visitors see it.
 
 ### ADM-13 Occupancy map
@@ -137,7 +137,7 @@ Phase 1 · Screen: occ · Rules: R08 · Status: Not built
 
 As Management, I want to switch the badge and each service on or off for a building, so that we only promise what exists.
 
-Phase 1 · Screen: svcs · Rules: R24 R56 R69 · Status: Not built
+Phase 1 · Screen: svcs · Rules: R24 R56 R69 · Client: A5 W4 W5 · Status: Not built
 
 - Only Management and Super Admin change it. Operations and Customer Service can look.
 - Switching the badge off removes the service icons too. A service that is off disappears from the website and the Tenant Portal.
@@ -188,7 +188,7 @@ Phase 1 · Screen: leads · Rules: R07 · Status: Built
 
 As a Sales Employee, I want to see only my own leads, so that I can focus and clients stay private.
 
-Phase 1 · Screen: leads · Rules: R65 · Status: Built
+Phase 1 · Screen: leads · Rules: R65 · Client: A4 · Status: Built
 
 - A colleague's lead answers "not found", also with its direct address. The unit list is refused.
 - Kit test: *Sales sees own records*.
@@ -226,7 +226,7 @@ Phase 1 · Screen: chat · Rules: R36 · Client: A4 · Status: Not built · Wait
 
 As a Branch Manager, I want to see the viewings of each day, so that I can receive every client.
 
-Phase 1 · Screen: view · Rules: R13 R37 R65 · Status: Built · Note: a message to the visitor (SYS-14)
+Phase 1 · Screen: view · Rules: R13 R37 R65 · Client: A4 · Status: Built · Note: a message to the visitor (SYS-14)
 
 - A viewing has a unit, a time and an employee, and can be planned, moved and cancelled.
 - A Sales Employee sees their own viewings. A Branch Manager sees their own branch.
@@ -251,7 +251,7 @@ Phase 1 · Screen: brok · Rules: R34 · Status: Not built
 
 As a Finance employee, I want to type the cost of each campaign once a month, so that cost per client is right.
 
-Phase 1 · Screen: cost · Rules: R77 · Status: Not built
+Phase 1 · Screen: cost · Rules: R77 · Client: A2 · Status: Not built
 
 - A month counts only when every campaign has an amount. 0 is a valid amount.
 - The page names the missing month. A correction keeps the old amount in the history.
@@ -261,7 +261,7 @@ Phase 1 · Screen: cost · Rules: R77 · Status: Not built
 
 As Management, I want the cost per lead and per signed deal, so that I know which campaign pays off.
 
-Phase 1 · Screen: cost · Rules: R34 R64 · Status: Not built
+Phase 1 · Screen: cost · Rules: R34 R64 · Client: A2 · Status: Not built
 
 - Cost per lead is cost divided by leads. Cost per deal is cost divided by signed deals.
 - Without a signed deal the page says so and shows no number.
@@ -274,9 +274,9 @@ Phase 1 · Screen: cost · Rules: R34 R64 · Status: Not built
 
 As a Sales Employee, I want to prepare an offer for my client, so that it can be approved quickly.
 
-Phase 1 · Screen: offer · Rules: R09 R11 R33 R65 R66 R78 · Status: Not built · Waits for: how Sales chooses a unit, Q11
+Phase 1 · Screen: offer · Rules: R09 R11 R33 R65 R66 R78 · Client: W15 · Status: Not built · Waits for: how Sales chooses a unit, Q11 Q21
 
-- The offer has price, term, deposit and end date. The unit must still be free.
+- The offer names one delivery level, with its price, handover time, term, deposit and end date. The unit must still be free.
 - A price outside the range is refused, with the allowed range. After Management changes the range, the same offer can be sent.
 - A discount inside the range goes to the role that decides discounts (ADM-31).
 - When someone else reserved the unit, the page says so.
@@ -305,7 +305,7 @@ Phase 1 · Screen: offer · Rules: R09 · Status: Not built
 
 As a manager, I want each kind of exception to reach the right person, so that decisions are clear.
 
-Phase 1 · Screen: inap · Rules: R12 R33 R60 R66 · Status: Not built
+Phase 1 · Screen: inap · Rules: R12 R33 R60 R66 · Client: A8 · Status: Not built
 
 - Discounts go to the Leasing Manager. Fee waivers and contract exceptions go to Management. This is a setting.
 - A discount never passes the price range. Returning needs a comment.
@@ -393,7 +393,7 @@ Phase 1 · Screen: tax · Rules: R38 · Status: Not built · Waits for: the acco
 
 As Management, I want to approve each commission before it is paid, so that every payment is justified.
 
-Phase 1 · Screen: comm · Rules: R35 R46 R59 R65 · Status: Not built · Waits for: commission rates
+Phase 1 · Screen: comm · Rules: R35 R46 R59 R65 · Client: A4 · Status: Not built · Waits for: commission rates
 
 - Each signed contract records the broker's and the employee's commission: amount, approval and payment. The system never assumes a rate.
 - Finance checks, Management approves, and the amount is locked and sent to Zoho Books.
@@ -443,7 +443,7 @@ Phase 1 · Screen: none · Rules: R42 R43 R44 · Client: O10 · Status: Not buil
 
 As a Leasing Manager, I want to upload the contract that the owner signed, so that the unit closes and our commission is recorded.
 
-Phase 2 · Screen: regs · Rules: R58 R59 · Status: Not built · Waits for: who prepares this contract
+Phase 2 · Screen: regs · Rules: R58 R59 · Client: O1 O2 · Status: Not built · Waits for: who prepares this contract
 
 - Length and file are required. The unit becomes Leased.
 - The commission follows the owner's rule and appears for us and for the owner in the same step. It stays the same if the rule changes later.
@@ -475,7 +475,7 @@ Phase 2 · Screen: owns · Rules: R17 R18 · Status: Partly built · Missing: fe
 
 As a Finance employee, I want two commission rules in each Fill agreement, so that the system calculates the right amount.
 
-Phase 2 · Screen: owns · Rules: R46 R59 · Status: Not built
+Phase 2 · Screen: owns · Rules: R46 R59 · Client: O3 · Status: Not built
 
 - One rule is for contracts longer than a year, one for a year or less. Twelve months counts as a year or less.
 - They start at one month's rent and half a month's rent, due 30 days after signing.
@@ -506,7 +506,7 @@ Phase 2 · Screen: settle · Rules: R20 R21 · Status: Not built
 
 As an Operations Manager, I want to ask the owner before a large repair, so that the work is agreed.
 
-Phase 2 · Screen: oask · Rules: R60 · Status: Not built
+Phase 2 · Screen: oask · Rules: R60 · Client: O4 · Status: Not built
 
 - Needed for repairs above the agreement's limit, which starts at EGP 10,000, and for fit-out changes, signs and early termination.
 - The request has a text in both languages, a cost and documents. Work above the limit cannot start before the answer.
@@ -515,7 +515,7 @@ Phase 2 · Screen: oask · Rules: R60 · Status: Not built
 
 As Management, I want to compare our lease with each tenant's contract, so that we never promise more than we have.
 
-Phase 2 · Screen: b2b · Rules: R67 · Status: Not built
+Phase 2 · Screen: b2b · Rules: R67 · Client: A6 · Status: Not built
 
 - End date, yearly increase and termination notice stand side by side, and every difference is marked in words.
 - Only Management, the Leasing Manager and Finance see the page.
@@ -544,7 +544,7 @@ Phase 2 · Screen: tens, contract · Rules: R12 R16 · Status: Not built
 
 As a Finance employee, I want to see every deposit and when it is due back, so that we return it on time.
 
-Phase 2 · Screen: deps · Rules: R26 R68 · Status: Not built
+Phase 2 · Screen: deps · Rules: R26 R68 · Client: A7 · Status: Not built
 
 - Each deposit has tenant, unit, amount and due date: 30 days after the end unless the contract says otherwise.
 - The money itself is recorded in Zoho Books.
@@ -584,7 +584,7 @@ Phase 2 · Screen: work · Rules: R22 · Status: Not built
 
 As an Operations Manager, I want a checklist with photos, meter readings and keys, so that nobody argues at the end.
 
-Phase 2 · Screen: hand · Rules: R15 R61 · Status: Not built
+Phase 2 · Screen: hand · Rules: R15 R61 · Client: O8 · Status: Not built
 
 - It works on a phone or tablet for moving in and moving out, and keeps entries without a connection.
 - Tenant and Business Square both confirm. The owner's copy leaves out the tenant's name.
@@ -593,7 +593,7 @@ Phase 2 · Screen: hand · Rules: R15 R61 · Status: Not built
 
 As a Customer Service employee, I want visitors, access and concierge requests in one list, so that nothing waits.
 
-Phase 2 · Screen: desk · Rules: R69 R70 · Status: Not built · Waits for: door system of each building
+Phase 2 · Screen: desk · Rules: R69 R70 · Client: T1 T2 T3 · Status: Not built · Waits for: door system of each building
 
 - I start a request and mark it as done, and the tenant is told.
 - Reception marks a visitor as arrived. The code then stops working.
@@ -602,15 +602,15 @@ Phase 2 · Screen: desk · Rules: R69 R70 · Status: Not built · Waits for: doo
 
 As a Leasing Manager, I want to answer renewal, size and move requests, so that good tenants stay.
 
-Phase 2 · Screen: desk · Rules: R71 · Status: Not built
+Phase 2 · Screen: desk · Rules: R71 · Client: T4 · Status: Not built
 
 - A request never changes the contract. My answer reaches the tenant.
 
 ### ADM-62 Shared spaces calendar
 
-As a Branch Manager, I want to see every room booking by hour, so that I can plan the day.
+As an Operations Manager, I want to see the room bookings of all locations by hour, so that I can plan the day.
 
-Phase 2 · Screen: rooms · Rules: R23 R74 · Status: Not built
+Phase 2 · Screen: rooms · Rules: R23 R74 · Client: A9 · Status: Not built
 
 - The page shows bookings and how much each room is used. A branch manager sees their own branch.
 
@@ -626,8 +626,9 @@ Phase 2 · Screen: rset · Rules: R23 · Status: Not built · Waits for: hourly 
 
 As an Operations Manager, I want suppliers with contract and response time, so that I see who keeps their promise.
 
-Phase 2 · Screen: supp · Rules: R74 · Status: Not built
+Phase 2 · Screen: supp · Rules: R74 · Client: A10 · Status: Not built
 
+- Kinds: cleaning, security, maintenance and IT.
 - The average response comes from the supplier's own work orders and stands beside the agreed time.
 
 ### ADM-65 Buffet orders
@@ -651,7 +652,7 @@ Phase 2 · Screen: hosp · Rules: R24 R41 · Status: Not built · Waits for: wha
 
 As a Branch Manager, I want to keep hours, rules, emergency numbers, Wi-Fi and announcements up to date, so that tenants do not have to call.
 
-Phase 2 · Screen: bset · Rules: R69 · Status: Not built · Waits for: the details of each building
+Phase 2 · Screen: bset · Rules: R69 · Client: T6 · Status: Not built · Waits for: the details of each building
 
 - Texts are in both languages. An announcement has a start and an end.
 
@@ -659,7 +660,7 @@ Phase 2 · Screen: bset · Rules: R69 · Status: Not built · Waits for: the det
 
 As a Customer Service employee, I want to add parcels, events, surveys and approved offers, so that tenants see them.
 
-Phase 3 · Screen: news · Rules: R69 · Status: Not built
+Phase 3 · Screen: news · Rules: R69 · Client: T9 · Status: Not built
 
 - A parcel notifies its company. An event has a number of places. An offer appears only after approval.
 
@@ -704,27 +705,30 @@ Phase 1 · Screen: integ · Rules: R50 · Status: Not built
 
 As a Super Admin, I want to invite employees and give them roles in a company or branch, so that each person sees their own work.
 
-Phase 1 · Screen: roles · Rules: R27 R28 · Client: O10 · Status: Partly built · Missing: invitation by email, second step shown · Waits for: Q6
+Phase 1 · Screen: roles · Rules: R27 R28 · Status: Partly built · Missing: invitation by email, second step shown
 
 - A person can hold one or more roles in each branch, or in the whole company.
+- Super Admin manages employees, and Management looks, as in the access table. Nobody changes their own role.
 - Changing a role or removing access signs the person out at once. The last Super Admin cannot be removed.
 - Kit tests: *Revoked person*, *Role limits*.
 
-### ADM-74 Give or remove one permission
+### ADM-74 Access for Fill owners and their leasing teams
 
-As Management, I want to give or remove a permission for one person, so that access fits the person and not only the role.
+As Management, I want to give and remove access for each Fill owner and each member of the owner's leasing team, so that every person sees only what belongs to them.
 
-Phase 1 · Screen: roles · Rules: R27 R65 · Client: O10 · Status: Not built · Waits for: Q6 Q8
+Phase 2 · Screen: roles · Rules: R27 R65 · Client: O10 · Status: Not built · Waits for: Q8
 
-- Management sees what each person can do, and adds or removes single permissions, for a place and with an optional end date.
-- Nobody changes their own permissions.
+- The owner and each member of the leasing team have their own user. Nobody shares a sign-in.
+- Access depends on the role (owner or leasing team), the building and the type of agreement.
+- Accepting and refusing offers belongs to the owner. Management can give this permission to someone else, with an optional end date, and take it back.
+- Removing access ends the open sessions at once.
 - Every change is in the history: who, for whom, what and when. It works from the next request.
 
 ### ADM-75 Website content
 
 As a Leasing Manager, I want to edit pages, services and proof figures, so that the website stays correct without a developer.
 
-Phase 1 · Screen: cms · Rules: R24 R57 · Status: Not built
+Phase 1 · Screen: cms · Rules: R24 R57 · Client: W8 W9 · Status: Not built
 
 - Both languages are edited side by side, with a preview. Management approves before it goes live.
 - Figures, logos and testimonials stay hidden until they are approved.
@@ -741,7 +745,7 @@ Phase 1 · Screen: hist · Rules: R27 R29 · Status: Partly built · Missing: th
 
 As Management, I want to follow buildings under negotiation, so that no opportunity is forgotten.
 
-Phase 3 · Screen: pipe · Rules: R75 · Status: Not built
+Phase 3 · Screen: pipe · Rules: R75 · Client: A11 · Status: Not built
 
 - Each has stage, area, proposed agreement, next step and responsible person. Only Management opens the page.
 
@@ -749,7 +753,7 @@ Phase 3 · Screen: pipe · Rules: R75 · Status: Not built
 
 As an Operations Manager, I want budget beside actual cost, so that I see an overrun early.
 
-Phase 3 · Screen: fit · Rules: R75 · Status: Not built
+Phase 3 · Screen: fit · Rules: R75 · Client: A12 · Status: Not built
 
 - A project has steps, contractor, planned finish, budget and costs. An overrun is marked at once.
 

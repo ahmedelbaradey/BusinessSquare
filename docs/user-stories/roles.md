@@ -31,10 +31,10 @@ The table comes from the approved access table of the kit. Lines marked * change
 | Rent and collections | – | View | – | – | – | – | View | – |
 | Owner settlements | – | Approve | – | – | – | – | Edit | – |
 | Tenant and owner records | View | View | View | Edit | – | View | Edit | Edit |
-| Portal users | Manage | View | Edit | – | – | – | – | Edit |
+| Portal users* | Manage | View | Edit | – | – | – | – | Edit |
 | Website content | Manage | Approve | – | Edit | – | – | – | – |
 | Reports | View | View | – | View | – | View | View | – |
-| Employees and roles* | Manage | View | – | – | – | – | – | – |
+| Employees and roles | Manage | View | – | – | – | – | – | – |
 | Integrations | Manage | View | – | – | – | – | – | – |
 | Audit log | View | View | – | – | – | – | – | – |
 | Building services | Manage | Manage | – | – | – | View | – | View |
@@ -51,7 +51,7 @@ The table comes from the approved access table of the kit. Lines marked * change
 
 ### What the client's message changes
 
-- **Employees and roles:** Management gives and removes permissions, also a single permission for one person. The table still shows the old state, until Q6 is answered.
+- **Portal users:** Management gives and removes access for Fill owners and their leasing teams (O10). For them, read "Manage" instead of "View". Employees stay with Super Admin.
 - **WhatsApp conversations:** the kit has no line for them. This line follows item A4 and the kit's screen list: Sales sees only the conversations of their own clients.
 - **Price range:** Sales has no access, but the offer page shows the range. See Q11.
 
@@ -63,6 +63,7 @@ The table comes from the approved access table of the kit. Lines marked * change
 | Revenue sharing | The same, with totals instead of rent for each unit, unless the agreement says more | The same |
 | Lease to Business Square | The leased place, the lease and its payments. Nothing about tenants or occupancy | Downloads, asks about a payment |
 | Fill | Own units, enquiries, viewings, offers, signed contracts, commissions due, listing results. A client's name only after registration | Accepts or refuses offers, lists a unit, marks it as leased or paused, asks for a new price, uploads the signed contract |
+| Leasing team of a Fill owner (O10) | Units, enquiries, viewings and offers of the buildings they have access to. No agreement and no commissions | Updates units: marks them as leased or paused, asks for a new price, lists a unit. Cannot accept or refuse an offer |
 | Someone who answers for a Fill owner (O10) | What Management allows | Answers offers, only while Management allows it. See Q8 |
 
 No owner ever receives the price range, internal notes, or the commissions of brokers and employees.

@@ -1,7 +1,7 @@
 # Tenant Portal stories
 
 A tenant is a company that rents space. Its administrator and employees sign in here. The portal keeps the look of the prototype.
-How to read a story, and what every story must also meet: [README](README.md). Questions (Q1, Q2 …): [changes-and-questions](changes-and-questions.md).
+How to read a story, and what every story must also meet: [README](README.md). Questions (Q1, Q5 …): [changes-and-questions](changes-and-questions.md).
 
 Two rules hold for every story on this page:
 
@@ -73,7 +73,7 @@ Phase 2 · Screen: track · Rules: R22 · Status: Not built
 
 As a tenant employee, I want to rate the work from 1 to 5, so that Business Square knows how it went.
 
-Phase 2 · Screen: track · Rules: R73 · Status: Not built
+Phase 2 · Screen: track · Rules: R73 · Client: T7 · Status: Not built
 
 - The rating can be given after closing and stays on the work order.
 
@@ -101,7 +101,7 @@ Phase 2 · Screen: users · Rules: R27 R28 R72 · Status: Not built
 
 As a company administrator, I want to choose who can book, order, send requests or see invoices, so that costs stay under control.
 
-Phase 2 · Screen: users · Rules: R72 · Status: Not built
+Phase 2 · Screen: users · Rules: R72 · Client: T8 · Status: Not built
 
 - A new person starts without invoices. A change works from the next request.
 
@@ -109,7 +109,7 @@ Phase 2 · Screen: users · Rules: R72 · Status: Not built
 
 As a tenant employee, I want to register a visitor in advance, so that they enter without waiting.
 
-Phase 2 · Screen: visit · Rules: R69 R70 R72 · Status: Not built · Waits for: door system of each building
+Phase 2 · Screen: visit · Rules: R69 R70 R72 · Client: T1 · Status: Not built · Waits for: door system of each building
 
 - Name, phone, day and time. The visitor gets a QR code or a message, and reception is told at once.
 - The code works for one visit. Cancelling stops it. I am told when the visitor arrives.
@@ -118,7 +118,7 @@ Phase 2 · Screen: visit · Rules: R69 R70 R72 · Status: Not built · Waits for
 
 As a tenant employee, I want to ask for cards, parking and access after hours, so that our team can work.
 
-Phase 2 · Screen: accs · Rules: R69 R72 · Status: Not built · Waits for: door system of each building
+Phase 2 · Screen: accs · Rules: R69 R72 · Client: T2 · Status: Not built · Waits for: door system of each building
 
 - New, replaced or cancelled card, visitor parking, access after hours, air conditioning after hours. I see the status.
 
@@ -126,7 +126,7 @@ Phase 2 · Screen: accs · Rules: R69 R72 · Status: Not built · Waits for: doo
 
 As a tenant employee, I want to ask the concierge for help, so that small tasks are done for us.
 
-Phase 2 · Screen: conc · Rules: R69 R72 · Status: Not built
+Phase 2 · Screen: conc · Rules: R69 R72 · Client: T3 · Status: Not built
 
 - I write what I need and follow its status.
 
@@ -136,7 +136,7 @@ Phase 2 · Screen: conc · Rules: R69 R72 · Status: Not built
 
 As a company administrator, I want to ask for a renewal, another size or another location, so that we can plan in time.
 
-Phase 2 · Screen: creq · Rules: R16 R71 · Status: Not built · Waits for: Q16
+Phase 2 · Screen: creq · Rules: R16 R71 · Client: T4 · Status: Not built · Waits for: Q16
 
 - We are reminded 90 days before the end. The request never changes the contract. The Leasing Manager answers it.
 
@@ -144,7 +144,7 @@ Phase 2 · Screen: creq · Rules: R16 R71 · Status: Not built · Waits for: Q16
 
 As a person who may see invoices, I want to view and download our invoices, so that we can pay on time.
 
-Phase 2 · Screen: inv · Rules: R26 R29 R72 · Status: Not built
+Phase 2 · Screen: inv · Rules: R26 R29 R72 · Client: T5 · Status: Not built
 
 - Outstanding, overdue and each invoice, from Zoho Books, with the time of the last update.
 - There is no payment online. I can ask about an invoice.
@@ -153,7 +153,7 @@ Phase 2 · Screen: inv · Rules: R26 R29 R72 · Status: Not built
 
 As a person who may see invoices, I want our statement of account, receipts, e-invoices and deposit, so that our accountant has everything.
 
-Phase 2 · Screen: tacc · Rules: R26 R29 R68 R72 · Status: Not built · Waits for: electronic invoicing duties
+Phase 2 · Screen: tacc · Rules: R26 R29 R68 R72 · Client: T5 · Status: Not built · Waits for: electronic invoicing duties
 
 - Each can be downloaded. The deposit shows its amount and state.
 
@@ -163,7 +163,7 @@ Phase 2 · Screen: tacc · Rules: R26 R29 R68 R72 · Status: Not built · Waits 
 
 As a tenant employee, I want hours, emergency numbers, rules, Wi-Fi and announcements, so that I do not have to ask.
 
-Phase 2 · Screen: binfo · Rules: R69 · Status: Not built · Waits for: the details of each building
+Phase 2 · Screen: binfo · Rules: R69 · Client: T6 · Status: Not built · Waits for: the details of each building
 
 - The Wi-Fi password shows only when I ask for it.
 
@@ -171,7 +171,7 @@ Phase 2 · Screen: binfo · Rules: R69 · Status: Not built · Waits for: the de
 
 As a tenant employee, I want to know when a parcel has arrived and what to do when we move, so that nothing is missed.
 
-Phase 3 · Screen: extra · Rules: R69 · Status: Not built
+Phase 3 · Screen: extra · Rules: R69 · Client: T9 · Status: Not built
 
 - A parcel shows until it is collected. The lists for moving in and out can be ticked off.
 
@@ -179,7 +179,7 @@ Phase 3 · Screen: extra · Rules: R69 · Status: Not built
 
 As a tenant employee, I want to join events, answer short surveys and see offers, so that we benefit from the community.
 
-Phase 3 · Screen: extra · Rules: R69 · Status: Not built
+Phase 3 · Screen: extra · Rules: R69 · Client: T9 · Status: Not built
 
 - Saving a place stops when the event is full. Only approved offers appear.
 

@@ -48,6 +48,6 @@ dl{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:1
 .admin{grid-template-columns:minmax(0,1fr)}.admin .bs-side{display:none}.story summary{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.name{grid-column:1/-1;grid-row:2}.phase{justify-self:end}.story summary .bs-badge{grid-row:3}.bs .content{padding:16px}h1{font-size:28px}}
 @media print{header,.filters,.found,.skip{display:none}.js .view:not(.on){display:block}.view{break-before:page}body{background:#fff}.story,.added figure,tr{break-inside:avoid}}
 /* room for the texts */
-.ref{white-space:nowrap}#stories>.wide table{min-width:760px}#screens table,#rules table,#tests table{min-width:960px}#questions table{min-width:680px}
+.ref{white-space:nowrap}#stories>.wide table{min-width:760px}#screens table,#rules table,#tests table{min-width:960px}#questions table{min-width:680px}#client table{min-width:720px}#client td:first-child{white-space:nowrap}#client td:nth-child(2){min-width:170px}#client td:nth-child(4){min-width:190px}
 .bs .bs-tabs button{flex:none}.bs .bs-list>div{flex-wrap:wrap}.bs .bs-table td{white-space:normal}.bs .bs-table .num,.bs .bs-badge,.bs .bs-btn{white-space:nowrap}.bs .bs-table td,.bs .bs-table th{padding-inline:10px}.bs .bs-table{min-width:460px}
 @container (max-width:639px){.bs .bs-note:has(.bs-btn){flex-wrap:wrap}.bs .bs-note:has(.bs-btn)>div{flex:1 1 70%}.bs .end{margin-inline-start:32px}.bs .bs-table{min-width:560px}}
