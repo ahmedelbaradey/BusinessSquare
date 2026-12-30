@@ -96,6 +96,7 @@ tests                 unit, architecture and integration tests
 frontend/apps         public-website, admin-dashboard; the portals are placeholders
 frontend/packages     api-client (generated), auth, localization, ui
 docs/adr              why things are the way they are
+docs/user-stories     what each platform must do, with open questions. Open index.html in a browser
 ```
 
 ## Add a feature
