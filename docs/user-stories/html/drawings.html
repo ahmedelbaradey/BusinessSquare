@@ -1,0 +1,163 @@
+<!-- Drawings of the added pages. build.py puts them into index.html. {i:name} is an icon of the kit. -->
+<template id="nlead" data-nav="Leads" data-icon="target">
+<div class="top"><div class="bs-title"><span class="ic">{i:target}</span><h1 class="bs-h1">Record a lead</h1><p class="bs-muted">For walk-ins, referrals and clients of a broker</p></div></div>
+<div class="bs-note wait">{i:info}<div><b>This phone number is already known.</b> Client A has an open deal with Employee B. The new request will join it.<br><a>Open the deal</a></div></div>
+<div class="g2">
+<section class="bs-panel"><h2 class="bs-h3">Client</h2>
+<label class="bs-field">Name<input value="Client A"></label>
+<label class="bs-field">Phone<input value="010 0000 0000"><small>Egyptian mobile, or international with +</small></label>
+<label class="bs-field">Email (optional)<input></label><label class="bs-field">Company (optional)<input></label></section>
+<section class="bs-panel"><h2 class="bs-h3">Request</h2>
+<label class="bs-field">What is it about?<select><option>A viewing of a unit</option></select></label>
+<label class="bs-field">Unit or building (optional)<input value="Unit A-101"></label>
+<div class="g2 in"><label class="bs-field">Area, m² (optional)<input></label><label class="bs-field">Move-in date (optional)<input type="date"></label></div>
+<label class="bs-field">Delivery level (optional)<select><option>Any</option></select></label></section>
+<section class="bs-panel"><h2 class="bs-h3">Source</h2>
+<label class="bs-field">Where did the client come from?<select><option>Broker</option><option>Walk-in</option><option>Referral</option></select></label>
+<label class="bs-field err">Broker<select><option>Choose a broker</option></select><small>Choose the broker who sent this client.</small></label></section>
+<section class="bs-panel"><h2 class="bs-h3">Follow-up</h2>
+<label class="bs-field">Employee<select><option>Share out automatically</option></select></label>
+<p class="bs-muted">The lead goes to HubSpot after saving.</p></section></div>
+<div class="bs-row"><button class="bs-btn red">Save lead</button><button class="bs-btn line">{i:calendar}Save and plan a viewing</button><button class="bs-btn text">Cancel</button></div>
+</template>
+
+<template id="bill" data-nav="Billing requests" data-icon="receipt">
+<div class="top"><div class="bs-title"><span class="ic">{i:receipt}</span><h1 class="bs-h1">Billing requests</h1><p class="bs-muted">After approval, Zoho Books makes the invoice</p></div><button class="bs-btn line">{i:download}Export</button></div>
+<div class="bs-tabs"><button aria-selected="true">Waiting (2)</button><button>Failed (1)</button><button>Approved</button><button>All</button></div>
+<div class="wide"><table class="bs-table"><thead><tr><th><span class="box on"></span></th><th>Number</th><th>Tenant</th><th>For</th><th>Period</th><th class="num">Amount</th><th class="num">Tax</th><th>Due</th><th>Status</th></tr></thead><tbody>
+<tr><td><span class="box on"></span></td><td><a>BR-001</a></td><td>Company A</td><td>Rent, unit A-101</td><td>First month</td><td class="num">EGP 00,000</td><td class="num">00%</td><td>Day 1</td><td><span class="bs-badge wait">Waiting</span></td></tr>
+<tr><td><span class="box on"></span></td><td><a>BR-002</a></td><td>Company B</td><td>Meeting room 1</td><td>One booking</td><td class="num">EGP 000</td><td class="num">00%</td><td>Day 5</td><td><span class="bs-badge wait">Waiting</span></td></tr></tbody></table></div>
+<div class="bs-row"><button class="bs-btn red">Approve 2 requests</button><span class="bs-muted">Total EGP 00,000</span></div>
+<div class="bs-note bad">{i:alert}<div><b>BR-003 for Company C failed.</b> Zoho Books refused it: the tax number of the customer is missing.<br><a>Open the tenant record</a></div><button class="bs-btn line end">{i:sync}Try again</button></div>
+</template>
+
+<template id="sets" data-nav="Agreed values" data-icon="settings">
+<div class="top"><div class="bs-title"><span class="ic">{i:settings}</span><h1 class="bs-h1">Agreed values</h1><p class="bs-muted">A new value never changes what is already signed or approved</p></div></div>
+<div class="bs-tabs"><button aria-selected="true">All</button><button>Website</button><button>Offers and approvals</button><button>Contracts and deposits</button><button>Owners</button><button>Service times</button></div>
+<div class="split"><div class="wide"><table class="bs-table"><thead><tr><th>Value</th><th>Now</th><th>Since</th><th></th></tr></thead><tbody>
+<tr><td>Large space, from</td><td><b>500 m²</b></td><td>Launch</td><td><a>Change</a></td></tr>
+<tr><td>Reservation after an offer</td><td><b>7 days</b></td><td>Launch</td><td><a>Change</a></td></tr>
+<tr><td>Who decides discounts</td><td><b>Leasing Manager</b></td><td>Launch</td><td><a>Change</a></td></tr>
+<tr><td>Owner approves repairs above</td><td><b>EGP 10,000</b></td><td>Launch</td><td><a>Change</a></td></tr>
+<tr><td>Deposit due back</td><td><b>30 days</b></td><td>Launch</td><td><a>Change</a></td></tr>
+<tr><td>Free cancellation of a room</td><td><b>24 hours before</b></td><td>Launch</td><td><a>Change</a></td></tr></tbody></table></div>
+<section class="bs-dialog"><h2 class="bs-h3">Change “Large space, from”</h2>
+<label class="bs-field">New value, m²<input value="400"></label><label class="bs-field">Starts on<input type="date"></label>
+<label class="bs-field">Reason<input></label>
+<div class="bs-note">{i:info}<div>Units from 400 to 499 m² move to “Large spaces” on the website.</div></div>
+<div class="bs-row"><button class="bs-btn red">Change value</button><button class="bs-btn text">Cancel</button></div></section></div>
+</template>
+
+<template id="cms" data-nav="Website content" data-icon="globe">
+<div class="top"><div class="bs-title"><span class="ic">{i:globe}</span><h1 class="bs-h1">Website content</h1><p class="bs-muted">Visitors see the last approved version</p></div><div class="bs-row"><button class="bs-btn line">{i:screen}Preview</button></div></div>
+<div class="bs-tabs"><button aria-selected="true">Pages</button><button>Services</button><button>Proof and logos</button><button>Privacy and terms</button></div>
+<div class="split rev"><section class="bs-panel"><h2 class="bs-h3">Pages</h2><div class="bs-list">
+<div><a>Home</a><span class="bs-badge ok">Live</span></div><div><a>For property owners</a><span class="bs-badge ok">Live</span></div><div><a><b>About</b></a><span class="bs-badge off">Draft</span></div><div><a>Virtual office</a><span class="bs-badge wait">Waiting</span></div></div></section>
+<section class="bs-panel"><h2 class="bs-h3">About</h2><div class="g2 in">
+<label class="bs-field">Title, English<input value="Title of the page"></label><label class="bs-field" dir="rtl" lang="ar">العنوان بالعربية<input value="عنوان الصفحة"></label>
+<label class="bs-field">Text, English<textarea rows="5">Text of the page</textarea></label><label class="bs-field err" dir="rtl" lang="ar">النص بالعربية<textarea rows="5"></textarea><small>اكتب النص بالعربية قبل الإرسال.</small></label></div>
+<div class="bs-row"><button class="bs-btn red">Send for approval</button><button class="bs-btn line">Save draft</button><button class="bs-btn text">{i:history}Earlier versions</button></div></section></div>
+</template>
+
+<template id="hist" data-nav="History of changes" data-icon="history">
+<div class="top"><div class="bs-title"><span class="ic">{i:history}</span><h1 class="bs-h1">History of changes</h1><p class="bs-muted">Nobody can change or delete a line</p></div><button class="bs-btn line">{i:download}Export</button></div>
+<div class="bs-panel g4"><label class="bs-field">Person<select><option>Everyone</option></select></label><label class="bs-field">Record<select><option>All records</option></select></label><label class="bs-field">Action<select><option>All actions</option></select></label><label class="bs-field">Period<select><option>Last 7 days</option></select></label></div>
+<div class="wide"><table class="bs-table"><thead><tr><th>When</th><th>Person</th><th>Action</th><th>Record</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>Today, 11:20</td><td>Employee A</td><td>Changed the price range</td><td><a>Unit A-101</a></td><td>EGP 00,000 to 00,000</td><td><b>EGP 00,000 to 00,000</b></td></tr>
+<tr><td>Today, 10:05</td><td>Employee B</td><td>Downloaded a document</td><td><a>Contract C-001</a></td><td>–</td><td>–</td></tr>
+<tr><td>Yesterday, 16:40</td><td>Employee A</td><td>Gave a permission</td><td><a>Employee C</a></td><td>–</td><td><b>Approve offers, Branch 1</b></td></tr>
+<tr><td>Yesterday, 09:15</td><td>System</td><td>Released a unit</td><td><a>Unit B-204</a></td><td>Reserved</td><td><b>Available</b></td></tr></tbody></table></div>
+<nav class="bs-pages"><button aria-current="page">1</button><button>2</button><button>3</button></nav>
+</template>
+
+<template id="priv" data-shell="site">
+<div class="bs-title"><span class="ic">{i:shield}</span><h1 class="bs-h1">Privacy and terms</h1><p class="bs-muted">Last changed: date of approval</p></div>
+<div class="bs-tabs"><button aria-selected="true">Privacy</button><button>Terms</button></div>
+<div class="split rev"><section class="bs-panel"><h2 class="bs-h3">On this page</h2><div class="bs-list"><div><a>What we collect</a></div><div><a>Why we need it</a></div><div><a>Who receives it</a></div><div><a>How long we keep it</a></div><div><a>Your rights</a></div></div></section>
+<div class="stack"><section class="bs-panel"><h2 class="bs-h2">What we collect</h2><p class="wait-text">The lawyer's text goes here.</p><h2 class="bs-h2">Why we need it</h2><p class="wait-text">The lawyer's text goes here.</p></section>
+<section class="bs-panel"><h2 class="bs-h3">Measuring visits</h2><p>Allow us to measure how visitors use the website?</p><div class="bs-row"><button class="bs-btn line">Allow</button><button class="bs-btn line">Refuse</button></div><p class="bs-muted">Now: refused</p></section></div></div>
+</template>
+
+<template id="oask" data-nav="Owner approvals" data-icon="hands">
+<div class="top"><div class="bs-title"><span class="ic">{i:hands}</span><h1 class="bs-h1">Owner approvals</h1><p class="bs-muted">Work above the limit waits for the owner's answer</p></div><button class="bs-btn red">{i:plus}New request</button></div>
+<div class="split"><div class="wide"><table class="bs-table"><thead><tr><th>Owner</th><th>Unit</th><th>Kind</th><th class="num">Cost</th><th>Sent</th><th>Status</th></tr></thead><tbody>
+<tr><td>Owner A</td><td><a>A-101</a></td><td>Repair</td><td class="num">EGP 00,000</td><td>2 days ago</td><td><span class="bs-badge wait">Waiting</span></td></tr>
+<tr><td>Owner B</td><td><a>B-204</a></td><td>Sign</td><td class="num">–</td><td>5 days ago</td><td><span class="bs-badge ok">Approved</span></td></tr>
+<tr><td>Owner C</td><td><a>C-012</a></td><td>Fit-out change</td><td class="num">EGP 00,000</td><td>8 days ago</td><td><span class="bs-badge bad">Rejected</span></td></tr></tbody></table></div>
+<section class="bs-drawer"><h2 class="bs-h3">New request</h2>
+<label class="bs-field">Kind<select><option>Repair</option></select></label><label class="bs-field">Work order<input value="WO-001, unit A-101"></label>
+<label class="bs-field">Cost, EGP<input value="12,000"></label>
+<div class="bs-note wait">{i:info}<div>The agreement of Owner A asks for approval above EGP 10,000.</div></div>
+<label class="bs-field">What and why, English<textarea rows="2"></textarea></label><label class="bs-field" dir="rtl" lang="ar">ماذا ولماذا، بالعربية<textarea rows="2"></textarea></label>
+<div class="bs-upload">{i:upload}<span>Add a quote or photos</span></div>
+<button class="bs-btn red">Send to owner</button></section></div>
+</template>
+
+<template id="hand" data-shell="phone">
+<div class="crumb"><a>Contract C-001</a></div>
+<div><h1 class="bs-h2">Moving in, unit A-101</h1><p class="bs-muted">Company A · Day 1</p></div>
+<div class="bs-note wait">{i:sync}<div><b>No connection.</b> 3 photos are kept on this phone.</div></div>
+<section class="bs-panel"><h2 class="bs-h3">Reception <span class="bs-badge ok">3 of 3</span></h2><div class="bs-list"><div>Walls and floor<span class="bs-badge ok">Good</span></div><div>Lights<span class="bs-badge ok">Good</span></div><div>Glass door<span class="bs-badge bad">Damaged</span></div></div>
+<div class="photos"><span>{i:camera}</span><span>{i:camera}</span><button>{i:plus}<small>Photo</small></button></div><label class="bs-field">Note<textarea rows="2">Scratch at the bottom</textarea></label></section>
+<section class="bs-panel"><h2 class="bs-h3">Meters and keys</h2><div class="g2 in keep"><label class="bs-field">Electricity<input value="00000"></label><label class="bs-field">Water<input value="00000"></label><label class="bs-field">Keys<input value="2"></label><label class="bs-field">Cards<input value="4"></label></div></section>
+<section class="bs-panel"><h2 class="bs-h3">Confirmation</h2><div class="bs-list"><div>Business Square<span class="bs-badge ok">Confirmed</span></div><div>Tenant<span class="bs-badge wait">Waiting</span></div></div><button class="bs-btn red">Hand the phone to the tenant</button><p class="bs-muted">After both confirm, the report is locked and the unit is occupied.</p></section>
+</template>
+
+<template id="rset" data-nav="Rooms and prices" data-icon="desk">
+<div class="top"><div class="bs-title"><span class="ic">{i:desk}</span><h1 class="bs-h1">Meeting rooms and prices</h1><p class="bs-muted">Building 1</p></div><button class="bs-btn red">{i:plus}Add room</button></div>
+<div class="split"><div class="wide"><table class="bs-table"><thead><tr><th>Room</th><th>Places</th><th>Hours</th><th class="num">Per hour</th><th>Status</th></tr></thead><tbody>
+<tr><td><a>Room 1</a></td><td>8</td><td>9:00 to 18:00</td><td class="num">EGP 000</td><td><span class="bs-badge ok">Can be booked</span></td></tr>
+<tr><td><a>Room 2</a></td><td>4</td><td>9:00 to 18:00</td><td class="num">–</td><td><span class="bs-badge wait">Price missing</span></td></tr>
+<tr><td><a>Room 3</a></td><td>12</td><td>9:00 to 18:00</td><td class="num">EGP 000</td><td><span class="bs-badge off">Closed</span></td></tr></tbody></table></div>
+<section class="bs-drawer"><h2 class="bs-h3">Room 1</h2>
+<div class="photos"><span>{i:camera}</span><button>{i:plus}<small>Photo</small></button></div>
+<div class="g2 in keep"><label class="bs-field">Places<input value="8"></label><label class="bs-field">Per hour, EGP<input value="000"></label><label class="bs-field">Opens<input value="9:00"></label><label class="bs-field">Closes<input value="18:00"></label></div>
+<label class="bs-field">New price starts on<input type="date"></label>
+<div><b class="lab">Equipment</b><div class="bs-row chips"><span class="bs-chip on">Screen</span><span class="bs-chip on">Whiteboard</span><span class="bs-chip">Video calls</span></div></div>
+<div class="bs-note">{i:info}<div>4 bookings keep the old price.</div></div>
+<div class="bs-row"><button class="bs-btn red">Save</button><button class="bs-btn danger">Close room</button></div></section></div>
+</template>
+
+<template id="buff" data-nav="Buffet orders" data-icon="coffee">
+<div class="top"><div class="bs-title"><span class="ic">{i:coffee}</span><h1 class="bs-h1">Buffet orders</h1><p class="bs-muted">Branch 1 · New orders appear by themselves</p></div><button class="bs-btn line">{i:bell}Sound on</button></div>
+<div class="bs-tabs"><button aria-selected="true">New (3)</button><button>Delivered</button><button>Cancelled</button></div>
+<div class="g3">
+<section class="bs-panel"><div class="bs-list"><div><b>Unit A-101</b><span class="bs-badge wait">4 min</span></div></div><p>Company A · Person A</p><div class="bs-list"><div>2 × Coffee<span>Included</span></div><div>1 × Tea<span>Included</span></div></div><button class="bs-btn">{i:check}Delivered</button><button class="bs-btn text">Cancel order</button></section>
+<section class="bs-panel"><div class="bs-list"><div><b>Room 1, at 14:00</b><span class="bs-badge">Later</span></div></div><p>Company B · Person B</p><div class="bs-list"><div>8 × Coffee<span>EGP 000</span></div><div>8 × Water<span>Included</span></div></div><button class="bs-btn">{i:check}Delivered</button><button class="bs-btn text">Cancel order</button></section>
+<section class="bs-panel"><div class="bs-list"><div><b>Unit B-204</b><span class="bs-badge bad">22 min</span></div></div><p>Company C · Person C</p><div class="bs-list"><div>3 × Juice<span>EGP 000</span></div></div><button class="bs-btn">{i:check}Delivered</button><button class="bs-btn text">Cancel order</button></section></div>
+</template>
+
+<template id="bset" data-nav="Building information" data-icon="building">
+<div class="top"><div class="bs-title"><span class="ic">{i:building}</span><h1 class="bs-h1">Building information</h1><p class="bs-muted">Building 1</p></div><button class="bs-btn line">{i:eye}See it as a tenant</button></div>
+<div class="g2"><section class="bs-panel"><h2 class="bs-h3">Opening hours</h2><div class="bs-list"><div>Sunday to Thursday<span>0:00 to 0:00</span></div><div>Saturday<span>0:00 to 0:00</span></div><div>Friday<span>Closed</span></div></div><button class="bs-btn line">{i:edit}Change hours</button></section>
+<section class="bs-panel"><h2 class="bs-h3">Emergency numbers and Wi-Fi</h2><div class="bs-list"><div>Security<span>Number missing</span></div><div>Technician<span>Number missing</span></div><div>Wi-Fi network<span>Network name</span></div><div>Password<a>Show</a></div></div><div class="bs-note wait">{i:alert}<div>Tenants see this building after the emergency numbers are filled in.</div></div></section></div>
+<section class="bs-panel"><h2 class="bs-h3">Announcements</h2><div class="wide"><table class="bs-table"><thead><tr><th>Text</th><th>From</th><th>Until</th><th>Status</th><th></th></tr></thead><tbody><tr><td>Lift 2 is being serviced</td><td>Today, 9:00</td><td>Today, 17:00</td><td><span class="bs-badge ok">Visible</span></td><td><a>End now</a></td></tr><tr><td>Water tank cleaning</td><td>Next week</td><td>Next week</td><td><span class="bs-badge">Planned</span></td><td><a>Change</a></td></tr></tbody></table></div>
+<div class="g2 in"><label class="bs-field">New announcement, English<textarea rows="2"></textarea></label><label class="bs-field" dir="rtl" lang="ar">إعلان جديد، بالعربية<textarea rows="2"></textarea></label></div><div class="bs-row"><button class="bs-btn red">Publish announcement</button></div></section>
+</template>
+
+<template id="tme" data-shell="phone">
+<div class="bs-title"><span class="ic">{i:user}</span><h1 class="bs-h2">My account</h1><p class="bs-muted">Person A · Company A</p></div>
+<section class="bs-panel"><h2 class="bs-h3">Details</h2><label class="bs-field">Language<select><option>English</option><option>العربية</option></select></label><label class="bs-field">Phone<input value="010 0000 0000"></label><div class="bs-list"><div>Email<span>person@company.example</span></div></div><p class="bs-muted">Your company administrator can change the email.</p><button class="bs-btn red">Save</button></section>
+<section class="bs-panel"><h2 class="bs-h3">Messages</h2><div class="bs-list"><div>My requests<span class="box on"></span></div><div>Room bookings<span class="box on"></span></div><div>Announcements<span class="box on"></span></div></div></section>
+<section class="bs-panel"><h2 class="bs-h3">Security</h2><div class="bs-list"><div>Password<a>Change</a></div><div>This phone<span>Now</span></div><div>Computer, Chrome<a>Sign out</a></div></div></section>
+<section class="bs-panel"><h2 class="bs-h3">Help</h2><button class="bs-btn line">{i:chat}Write to the building</button><button class="bs-btn line">{i:phone}Call the building</button></section>
+<button class="bs-btn text">{i:out}Sign out</button>
+</template>
+
+<template id="acpt" data-shell="phone">
+<div class="bs-row"><button class="bs-chip on">English</button><button class="bs-chip">العربية</button></div>
+<div><h1 class="bs-h2">Welcome to Business Square</h1><p class="bs-muted">Employee A invited you to join Company A.</p></div>
+<section class="bs-panel"><label class="bs-field">Email<input value="person@company.example" disabled></label><label class="bs-field">New password<input type="password" value="passwordexample"><small>At least 10 characters</small></label><label class="bs-field">Repeat the password<input type="password"></label><div class="bs-row"><span class="box"></span><span>I accept the <a>terms</a></span></div><button class="bs-btn red">Start</button></section>
+<div class="or">If the link was used or has expired</div>
+<div class="bs-note bad">{i:alert}<div><b>This link no longer works.</b> Ask for a new one. We send it to the email that was invited.</div></div><button class="bs-btn line">{i:mail}Send me a new link</button>
+</template>
+
+<template id="news" data-nav="Mail, events and offers" data-icon="mail">
+<div class="top"><div class="bs-title"><span class="ic">{i:mail}</span><h1 class="bs-h1">Mail, events and offers</h1><p class="bs-muted">Building 1</p></div><button class="bs-btn red">{i:plus}Add parcel</button></div>
+<div class="bs-tabs"><button aria-selected="true">Mail (2)</button><button>Events</button><button>Surveys</button><button>Offers</button></div>
+<div class="wide"><table class="bs-table"><thead><tr><th>Company</th><th>Arrived</th><th>Told</th><th>Status</th><th></th></tr></thead><tbody><tr><td>Company A</td><td>Today, 9:30</td><td>Today, 9:30</td><td><span class="bs-badge wait">At reception</span></td><td><a>Mark as collected</a></td></tr><tr><td>Company B</td><td>Yesterday</td><td>Yesterday</td><td><span class="bs-badge wait">At reception</span></td><td><a>Mark as collected</a></td></tr><tr><td>Company C</td><td>Yesterday</td><td>Yesterday</td><td><span class="bs-badge ok">Collected</span></td><td></td></tr></tbody></table></div>
+<p class="or">The other three tabs</p>
+<div class="g3"><section class="bs-panel"><h2 class="bs-h3">Event</h2><p>Name of the event</p><div class="bs-list"><div>Starts<span>Day and time</span></div><div>Places taken<span>12 of 20</span></div></div><button class="bs-btn line">See who comes</button></section>
+<section class="bs-panel"><h2 class="bs-h3">Survey</h2><p>Question for the tenants</p><div class="bs-bars"><div><span>Yes</span><span class="tr"><i style="width:70%"></i></span><b>14</b></div><div><span>No</span><span class="tr"><i style="width:30%"></i></span><b>6</b></div></div><p class="bs-muted">Totals only, no names</p></section>
+<section class="bs-panel"><h2 class="bs-h3">Offer <span class="bs-badge wait">Waiting</span></h2><p>Name of the offer</p><div class="bs-list"><div>Valid until<span>Date</span></div></div><p class="bs-muted">Tenants see it after Management approves it.</p></section></div>
+</template>

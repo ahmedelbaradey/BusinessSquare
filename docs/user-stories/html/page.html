@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Business Square user stories</title>
+<style>{{fonts}}
+{{kitcss}}
+{{css}}</style>
+</head>
+<body>
+<a class="skip" href="#content">Go to the content</a>
+<header><div class="inner">{{logo}}<nav aria-label="Parts">{{tabs}}</nav></div></header>
+<main id="content">
+<section class="view" id="stories">
+<h1>User stories</h1>
+<p class="lead">{{nstories}} stories for the website, Admin, the Owner Portal and the Tenant Portal. They cover all {{nscreens}} screens, {{nrules}} rules and {{ntests}} tests of the kit, and {{nadded}} added pages. <a href="#questions">{{nquestions}} questions</a> are still open.</p>
+{{counts}}
+<details class="extra"><summary>What every story must also meet</summary><div class="body">{{every}}</div></details>
+<details class="extra"><summary>Not included</summary><div class="body">{{notincluded}}</div></details>
+<form class="filters" role="search" onsubmit="return false">
+<label>Search<input type="search" id="q" placeholder="Word or number, such as offer or ADM-35"></label>
+<label>Platform<select id="platform"><option value="">All</option>{{platforms}}</select></label>
+<label>Phase<select id="phase"><option value="">All</option><option>1</option><option>2</option><option>3</option></select></label>
+<label>Status<select id="status"><option value="">All</option>{{statuses}}</select></label>
+</form>
+<div class="found"><p id="count" role="status"></p><button type="button" id="toggle">Open all</button></div>
+{{stories}}
+<p id="none" hidden>No story matches. Remove a filter or search for another word.</p>
+</section>
+<section class="view" id="added"><h1>Added pages</h1>
+<p class="lead">The kit draws {{nscreens}} screens. These {{nadded}} pages were missing, and the stories need them. Names, amounts and dates in the drawings are placeholders.</p>{{added}}</section>
+<section class="view" id="screens"><h1>Screens of the kit</h1><p class="lead">All {{nscreens}} screens, with the stories that build them.</p>{{screens}}</section>
+<section class="view" id="rules"><h1>Rules</h1><p class="lead">All {{nrules}} rules of the kit, with the stories that follow them. The client's newer message changes some of them: see <a href="#questions">the changes</a>.</p>{{rules}}</section>
+<section class="view" id="tests"><h1>Acceptance tests</h1><p class="lead">All {{ntests}} tests of the kit, with the stories they belong to.</p>{{tests}}</section>
+<section class="view text" id="questions"><h1>Changes and questions</h1>{{questions}}</section>
+<section class="view text" id="roles"><h1>Roles</h1>{{roles}}</section>
+</main>
+<script>{{js}}</script>
+</body>
+</html>
