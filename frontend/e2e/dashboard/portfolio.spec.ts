@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { signIn, unique, workIn } from "./session";
-
-const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
+import { workIn } from "../support/people";
+import { photo } from "../support/portfolio";
+import { signIn, unique } from "../support/session";
 
 /** One long journey on purpose: it is the order in which a new customer sets up their portfolio. */
 test("from an empty system to an occupied, owned unit", async ({ page }) => {
@@ -109,7 +109,7 @@ test("from an empty system to an occupied, owned unit", async ({ page }) => {
 
   const chooser = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "Add image" }).click();
-  await (await chooser).setFiles({ name: "room.png", mimeType: "image/png", buffer: png });
+  await (await chooser).setFiles(photo);
   const image = page.getByRole("img", { name: "room.png" });
   await expect(image).toBeVisible();
   expect(await image.evaluate((x: HTMLImageElement) => x.decode().then(() => x.naturalWidth))).toBe(1);

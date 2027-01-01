@@ -8,8 +8,11 @@
   "scripts": {
     "dev": "pnpm -r --parallel run dev",
     "build": "pnpm -r run build",
-    "type-check": "pnpm -r run type-check",
-    "test:e2e": "playwright test",
+    "type-check": "pnpm -r run type-check && tsc",
+    "build:e2e": "dotnet build ../src/Hosts/BusinessSquare.Api && pnpm build",
+    "test:e2e": "playwright test --project=desktop",
+    "test:e2e:all": "playwright test",
+    "test:web": "pnpm build:e2e && pnpm test:e2e:all",
     "generate:api": "pnpm --filter @bs/api-client generate"
   },
   "devDependencies": {

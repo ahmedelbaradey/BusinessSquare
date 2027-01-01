@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { newCompany, newUser, password, signInAs, trySignIn } from "./people";
-import { create, signIn, unique } from "./session";
+import { newCompany, newUser } from "../support/people";
+import { create, password, signIn, signInAs, trySignIn, unique } from "../support/session";
 
 const save = (page: Page) => page.getByRole("button", { name: "Save" }).click();
 

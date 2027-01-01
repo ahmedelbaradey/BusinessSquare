@@ -10,6 +10,7 @@ dist/
 *.tsbuildinfo
 test-results/
 playwright-report/
+blob-report/
 next-env.d.ts
 # secrets and local configuration
 .env
@@ -17,6 +18,6 @@ next-env.d.ts
 !.env.example
 appsettings.*.local.json
 # uploaded files (local storage provider)
-storage/
+/src/Hosts/BusinessSquare.Api/storage/
 logs/
 docs/*.zip

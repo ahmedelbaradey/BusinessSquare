@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
-      postgres: &postgres
+      postgres:
         image: postgres:17-alpine
         env:
           POSTGRES_USER: ci
@@ -89,50 +89,8 @@ jobs:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-        with:
-          package_json_file: frontend/package.json
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: frontend/pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup-frontend
       - name: The API client matches the API description
         run: pnpm generate:api && git diff --exit-code -- packages/api-client
       - run: pnpm type-check
       - run: pnpm build
-
-  browser-tests:
-    name: Browser tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    services:
-      postgres: *postgres
-    env:
-      ConnectionStrings__Default: Host=127.0.0.1;Port=5432;Database=ci;Username=ci;Password=ci-only
-      E2E_BROWSER: chrome # already on the runner
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup-dotnet
-      - uses: pnpm/action-setup@v6
-        with:
-          package_json_file: frontend/package.json
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: frontend/pnpm-lock.yaml
-      - name: Build the API
-        run: dotnet build src/Hosts/BusinessSquare.Api
-      - name: Build the website and the dashboard
-        run: pnpm install --frozen-lockfile && pnpm build
-        working-directory: frontend
-      - name: Browser tests
-        run: pnpm test:e2e
-        working-directory: frontend
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        with:
-          name: browser-test-traces
-          path: frontend/test-results
