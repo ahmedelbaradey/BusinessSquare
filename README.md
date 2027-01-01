@@ -31,6 +31,8 @@ pnpm dev                                # website http://localhost:3000, dashboa
 
 The first administrator's email and password are in `src/Hosts/BusinessSquare.Api/appsettings.Development.local.json`.
 
+A Linux server needs the `tzdata` package: days and appointments follow Egyptian time. Without it, pages with dates answer with an error.
+
 ## Test it
 
 ```powershell
