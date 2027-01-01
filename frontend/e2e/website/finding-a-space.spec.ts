@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../support/test";
 import { newCompany } from "../support/people";
 import { addFile, floorPlan, newProperty, newUnit, publishUnit } from "../support/portfolio";
 import { signIn, unique } from "../support/session";
@@ -11,7 +11,7 @@ test("filters work together, live in the address and survive going back", async 
   const { floor } = await newProperty(page, (await newCompany(page)).id, { city });
   const office = await publishUnit(page, floor, 100);
   const room = await publishUnit(page, floor, 99, { type: "MeetingRoom" });
-  const large = await publishUnit(page, floor, 500, { type: "ServicedOffice" });
+  const large = await publishUnit(page, floor, 500, { type: "ServicedOffice", deliveryLevels: ["CoreAndShell", "Serviced"] });
 
   const visitor = await visit(browser);
   const cards = visitor.locator(".space-card h3");
@@ -20,28 +20,33 @@ test("filters work together, live in the address and survive going back", async 
   await expect(cards).toHaveCount(3);
   await visitor.getByLabel("Space type").selectOption({ label: "Meeting room" });
   await expect(cards).toHaveText([`Meeting room ${room.code}`]);
-  await visitor.getByLabel("Area").selectOption({ label: "500 m² or more" });
+  await visitor.getByLabel("Area").selectOption({ label: "500 to 1,000 m²" });
   await expect(visitor.getByText("No space matches these filters.")).toBeVisible();
 
   await visitor.goBack();
   await expect(cards).toHaveText([`Meeting room ${room.code}`]);
   await expect(visitor.getByLabel("Area")).toHaveValue("");
   await visitor.getByRole("link", { name: "Remove filter: Meeting room" }).click();
-  for (const [area, found] of [["Under 100 m²", `Meeting room ${room.code}`], ["100 to 200 m²", `Private office ${office.code}`], ["500 m² or more", `Serviced office ${large.code}`]] as const) {
+  for (const [area, found] of [["Under 100 m²", `Meeting room ${room.code}`], ["100 to 200 m²", `Private office ${office.code}`], ["500 to 1,000 m²", `Serviced office ${large.code}`]] as const) {
     await visitor.getByLabel("Area").selectOption({ label: area });
     await expect(cards).toHaveText([found]);
   }
+
+  await visitor.getByLabel("Area").selectOption({ label: "Any size" });
+  await visitor.getByLabel("Delivery level").selectOption({ label: "Serviced" }); // Found by one of its two levels.
+  await expect(cards).toHaveText([`Serviced office ${large.code}`]);
+  await expect(visitor.locator(".space-card")).toContainText("Core & Shell, Serviced");
 
   // Somebody opens the address they were sent, and prefers Arabic.
   const friend = await visit(browser);
   await friend.goto(visitor.url());
   await expect(friend.locator(".space-card")).toHaveCount(1);
   await friend.getByRole("link", { name: "العربية" }).click();
-  await expect(friend).toHaveURL(/\/ar\/spaces\?.*area=/);
+  await expect(friend).toHaveURL(/\/ar\/spaces\?.*level=/);
   await expect(friend.locator("html")).toHaveAttribute("lang", "ar");
   await expect(friend.locator(".space-card")).toContainText(large.code);
 
-  await visitor.goto(`/en/spaces?city=${city}&type=Castle&area=7&page=-3`);
+  await visitor.goto(`/en/spaces?city=${city}&type=Castle&area=7&level=Gold&page=-3`);
   await expect(cards).toHaveCount(3); // What the address gets wrong is ignored.
 });
 
@@ -100,7 +105,7 @@ test("the page of an office tells what there is to know, in both languages", asy
   await visitor.goto(`/en/spaces/${office.id}`);
   await expect(visitor).toHaveTitle(`Nile office ${office.code} | Business Square`);
   const main = visitor.getByRole("main");
-  for (const text of ["With a view of the Nile", "1,250.5 m²", "Main building", "Nile Corniche", nameEn]) await expect(main.getByText(text, { exact: false }).first()).toBeVisible();
+  for (const text of ["With a view of the Nile", "1,250.5 m²", "Fully finished", "No commission for tenants", "Main building", "Nile Corniche", nameEn]) await expect(main.getByText(text, { exact: false }).first()).toBeVisible();
   const plan = main.getByRole("link", { name: "Floor plan (opens in a new tab)" });
   const file = await visitor.request.get((await plan.getAttribute("href"))!);
   expect([file.status(), file.headers()["content-type"]]).toEqual([200, "application/pdf"]);

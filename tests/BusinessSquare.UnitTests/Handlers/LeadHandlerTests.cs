@@ -10,6 +10,7 @@ using BusinessSquare.Modules.Leasing.Application.Features.Leads.Queries.ListLead
 using BusinessSquare.Modules.Leasing.Application.Features.Leads.Queries.ListLeadEmployees;
 using BusinessSquare.Modules.Leasing.Application.Features.Leads.Queries.ListLeads;
 using BusinessSquare.Modules.Leasing.Application.Features.Leads.Queries.ListMyLeads;
+using BusinessSquare.Modules.Leasing.Application.Features.SpaceRequests.Commands.RequestSpace;
 using BusinessSquare.Modules.Leasing.Application.Features.ViewingRequests.Commands.RequestViewing;
 using BusinessSquare.Modules.Leasing.Domain;
 using NSubstitute;
@@ -21,8 +22,8 @@ public class LeadHandlerTests
 {
     private static readonly Guid Id = Guid.NewGuid(), Employee = Guid.NewGuid();
     private static readonly CancellationToken Ct = CancellationToken.None;
-    private static readonly LeadListItemDto Item = new(Id, "BS-1", "Sara", null, "A-1", Id, null, default, null, null, null, null, null, default, null, default);
-    private static readonly LeadDto Details = new(Id, "BS-1", "Sara", "+201012345678", null, null, Id, "A-1", Id, null, default, null, null, null, default, "ar",
+    private static readonly LeadListItemDto Item = new(Id, "BS-1", "Sara", null, "A-1", Id, null, null, null, default, null, null, null, null, null, default, null, default);
+    private static readonly LeadDto Details = new(Id, "BS-1", "Sara", "+201012345678", null, null, Id, "A-1", Id, null, null, null, null, default, null, null, null, default, "ar",
         null, null, null, null, null, null, null, null, default, null, null, default, 1);
 
     private readonly ILeadReader _reader = Substitute.For<ILeadReader>();
@@ -44,6 +45,15 @@ public class LeadHandlerTests
         intake.SaveAsync(Samples.ViewingRequest, Ct).Returns("BS-23456789");
         var answer = await new RequestViewingCommandHandler(intake).Handle(Samples.ViewingRequest, Ct);
         Assert.Equal((201, "BS-23456789"), (answer.StatusCode, answer.Data));
+    }
+
+    [Fact]
+    public async Task RequestSpaceCommandHandler_answers_with_the_reference()
+    {
+        var intake = Substitute.For<ISpaceRequestIntake>();
+        intake.SaveAsync(Samples.SpaceRequest, Ct).Returns("BS-98765432");
+        var answer = await new RequestSpaceCommandHandler(intake).Handle(Samples.SpaceRequest, Ct);
+        Assert.Equal((201, "BS-98765432"), (answer.StatusCode, answer.Data));
     }
 
     [Fact]

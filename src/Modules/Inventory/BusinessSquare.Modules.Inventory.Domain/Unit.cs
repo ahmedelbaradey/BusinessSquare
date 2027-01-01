@@ -6,7 +6,7 @@ namespace BusinessSquare.Modules.Inventory.Domain;
 /// <summary>
 /// A rentable space. Its four statuses answer separate questions, but always hold together:
 /// only a vacant unit can be blocked or off the market; a blocked one has a reason and an end date;
-/// a published one is ready, open and vacant, and has an image.
+/// a published one is ready, open and vacant, and has an image and a delivery level.
 /// </summary>
 public sealed class Unit : AuditedEntity
 {
@@ -24,6 +24,9 @@ public sealed class Unit : AuditedEntity
 
     public string Code { get; private init; } = "";
     public UnitType Type { get; private set; }
+
+    /// <summary>What the visitor can choose from (R40), from the barest up.</summary>
+    public IReadOnlyList<DeliveryLevel> DeliveryLevels { get; private set; } = [];
     public decimal AreaSqm { get; private set; }
     public int? Capacity { get; private set; }
     public string? NameAr { get; private set; }
@@ -97,6 +100,7 @@ public sealed class Unit : AuditedEntity
     public void Publish()
     {
         if (!IsLettable) throw new BusinessRuleException(UnitErrorCodes.NotMarketable);
+        if (DeliveryLevels.Count == 0) throw new BusinessRuleException(UnitErrorCodes.DeliveryLevelRequired);
         if (!Images.Any()) throw new BusinessRuleException(UnitErrorCodes.PhotoRequired);
         PublicationStatus = PublicationStatus.Published;
     }
@@ -148,6 +152,9 @@ public sealed class Unit : AuditedEntity
 
     private void ChangeDetails(UnitDetails details)
     {
+        IReadOnlyList<DeliveryLevel> levels = [.. (details.DeliveryLevels ?? []).Distinct().Order()];
+        if (levels.Count == 0 && PublicationStatus == PublicationStatus.Published) throw new BusinessRuleException(UnitErrorCodes.DeliveryLevelRequired);
+        DeliveryLevels = levels;
         Type = details.Type;
         AreaSqm = details.AreaSqm;
         Capacity = details.Capacity;

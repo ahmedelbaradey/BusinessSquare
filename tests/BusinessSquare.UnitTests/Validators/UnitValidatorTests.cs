@@ -1,3 +1,4 @@
+using BusinessSquare.BuildingBlocks.Domain;
 using BusinessSquare.Modules.Inventory.Application.Features.Media.Commands.UploadUnitMedia;
 using BusinessSquare.Modules.Inventory.Application.Features.UnitStatuses.Commands.BlockUnit;
 using BusinessSquare.Modules.Inventory.Application.Features.UnitStatuses.Commands.ChangeAvailability;
@@ -14,11 +15,13 @@ namespace BusinessSquare.UnitTests.Validators;
 public class UnitValidatorTests
 {
     [Fact]
-    public void UnitDetailsValidator_checks_type_area_and_capacity()
+    public void UnitDetailsValidator_checks_type_area_capacity_and_delivery_levels()
     {
         Check.Accepts(new UnitDetailsValidator(), Samples.UnitDetails with { AreaSqm = 0.01m, Capacity = null });
         Check.Refuses(new UnitDetailsValidator(), Samples.UnitDetails with { Type = (UnitType)99, AreaSqm = 0, Capacity = 0 }, "Type", "AreaSqm", "Capacity");
         Check.Refuses(new UnitDetailsValidator(), Samples.UnitDetails with { AreaSqm = 10.123m }, "AreaSqm");
+        Check.Accepts(new UnitDetailsValidator(), Samples.UnitDetails with { DeliveryLevels = null });
+        Check.Refuses(new UnitDetailsValidator(), Samples.UnitDetails with { DeliveryLevels = [DeliveryLevel.Furnished, (DeliveryLevel)99] }, "DeliveryLevels[1]");
     }
 
     [Fact]

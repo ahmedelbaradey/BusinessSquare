@@ -1,4 +1,5 @@
 using BusinessSquare.BuildingBlocks.Infrastructure.Persistence;
+using BusinessSquare.Modules.Organizations.Domain;
 using BusinessSquare.Modules.Organizations.Infrastructure.Persistence;
 using BusinessSquare.Shared.Contracts;
 using Microsoft.EntityFrameworkCore;
@@ -25,6 +26,10 @@ internal sealed class OrganizationDirectory(OrganizationsDbContext db) : IOrgani
             .Where(x => x.Id == organizationId).Select(x => x.ParentOrganizationId).SingleOrDefaultAsync(ct);
         return company is { } parent ? [organizationId, parent] : [organizationId];
     }
+
+    public Task<Guid?> FindCompanyAsync(string? code, CancellationToken ct) =>
+        db.Organizations.IgnoreQueryFilters([ModuleDbContext.ScopeFilter]).Where(x => x.IsActive && x.Type == OrganizationType.OperatingCompany)
+            .OrderByDescending(x => x.Code == code).ThenBy(x => x.CreatedAt).ThenBy(x => x.Id).Select(x => (Guid?)x.Id).FirstOrDefaultAsync(ct);
 
     public Task<bool> IsActiveAsync(Guid organizationId, CancellationToken ct) =>
         db.Organizations.AnyAsync(x => x.Id == organizationId && x.IsActive, ct);

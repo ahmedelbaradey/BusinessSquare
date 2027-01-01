@@ -18,8 +18,11 @@ public sealed class Viewing : AuditedEntity
     public ViewingStatus Status { get; private set; } = ViewingStatus.Confirmed;
     public ViewingOutcome? Outcome { get; private set; }
 
-    public static Viewing Plan(Lead lead, DateTimeOffset startsAt, Guid employeeId, DateTimeOffset now) =>
-        new() { LeadId = lead.Id, OrganizationId = lead.OrganizationId, StartsAt = InTheFuture(startsAt, now), EmployeeId = employeeId };
+    public static Viewing Plan(Lead lead, DateTimeOffset startsAt, Guid employeeId, DateTimeOffset now)
+    {
+        if (lead.UnitId is null) throw new BusinessRuleException(ViewingErrorCodes.UnitNeeded);
+        return new() { LeadId = lead.Id, OrganizationId = lead.OrganizationId, StartsAt = InTheFuture(startsAt, now), EmployeeId = employeeId };
+    }
 
     public void Reschedule(DateTimeOffset startsAt, Guid employeeId, DateTimeOffset now)
     {

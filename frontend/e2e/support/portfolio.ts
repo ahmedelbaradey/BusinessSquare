@@ -23,7 +23,7 @@ export async function newProperty(page: Page, organizationId: string, { nameEn =
 
 /** Every unit of every test is made here, so a new required field is added in one place. */
 export async function newUnit(page: Page, floorId: string, { code = unique("U"), ...details }: { code?: string; [detail: string]: unknown } = {}) {
-  const id = await create(page, "units", { floorId, code, details: { type: "PrivateOffice", areaSqm: 20, capacity: 8, ...details } });
+  const id = await create(page, "units", { floorId, code, details: { type: "PrivateOffice", areaSqm: 20, capacity: 8, deliveryLevels: ["FullyFinished"], ...details } });
   return { id, code };
 }
 

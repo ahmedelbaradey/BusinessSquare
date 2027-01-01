@@ -15,6 +15,7 @@ public static class UnitErrorCodes
     public const string MustBeReadyFirst = "unit.must_be_ready_first";
     public const string NotMarketable = "unit.not_marketable";
     public const string PhotoRequired = "unit.photo_required";
+    public const string DeliveryLevelRequired = "unit.delivery_level_required";
     public const string NotPublished = "unit.not_published";
     public const string NoLongerAvailable = "unit.no_longer_available";
     public const string InUse = "unit.in_use";

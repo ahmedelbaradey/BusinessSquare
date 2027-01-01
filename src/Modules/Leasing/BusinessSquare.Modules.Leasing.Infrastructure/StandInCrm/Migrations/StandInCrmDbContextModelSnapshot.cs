@@ -103,10 +103,9 @@ namespace BusinessSquare.Modules.Leasing.Infrastructure.StandInCrm.Migrations
                         .HasColumnType("character varying(40)");
 
                     b.Property<string>("UnitCode")
-                        .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<Guid>("UnitId")
+                    b.Property<Guid?>("UnitId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("UtmCampaign")

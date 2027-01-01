@@ -52,6 +52,7 @@
   <data name="unit.must_be_vacant_first" xml:space="preserve"><value>Only a vacant unit can be blocked or taken off the market.</value></data>
   <data name="unit.must_be_ready_first" xml:space="preserve"><value>The unit must be ready before it is handed over.</value></data>
   <data name="unit.not_marketable" xml:space="preserve"><value>Only a unit that is ready, open and vacant can be published.</value></data>
+  <data name="unit.delivery_level_required" xml:space="preserve"><value>A unit on the website needs at least one delivery level.</value></data>
   <data name="unit.photo_required" xml:space="preserve"><value>Add at least one image before publishing the unit.</value></data>
   <data name="unit.not_published" xml:space="preserve"><value>The unit is not published.</value></data>
   <data name="unit.in_use" xml:space="preserve"><value>A reserved, signed or occupied unit cannot be deleted.</value></data>
@@ -106,10 +107,12 @@
   <data name="lead.no_contact_to_choose" xml:space="preserve"><value>There is no contact to choose for this request.</value></data>
   <data name="lead.not_one_of_the_contacts" xml:space="preserve"><value>Choose one of the two contacts shown.</value></data>
   <data name="lead.nothing_to_send" xml:space="preserve"><value>Everything about this request has already been sent.</value></data>
+  <data name="lead.no_company_to_take_it" xml:space="preserve"><value>We cannot take requests here at the moment. Please try again later.</value></data>
   <data name="lead.crm_unavailable" xml:space="preserve"><value>The customer system cannot be reached. Try again in a few minutes.</value></data>
   <data name="validation.phone_number" xml:space="preserve"><value>Enter an 11-digit mobile number that starts with 010, 011, 012 or 015, or an international number that starts with +.</value></data>
   <data name="viewing.not_found" xml:space="preserve"><value>Viewing not found.</value></data>
   <data name="viewing.not_in_the_future" xml:space="preserve"><value>Choose a time that is still to come.</value></data>
+  <data name="viewing.unit_needed" xml:space="preserve"><value>This request is for any suitable space, so there is no unit to view yet.</value></data>
   <data name="viewing.already_planned" xml:space="preserve"><value>A viewing is already planned for this request. Change its time or cancel it first.</value></data>
   <data name="viewing.employee_cannot_show_it" xml:space="preserve"><value>Choose an active employee who works with viewings in this branch or its company.</value></data>
   <data name="viewing.closed" xml:space="preserve"><value>This viewing was cancelled or already has an outcome, so it can no longer be changed.</value></data>

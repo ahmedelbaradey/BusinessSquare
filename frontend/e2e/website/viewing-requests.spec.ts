@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "../support/test";
 import { expectNoBarriers } from "../support/barriers";
 import { newCompany, newUser } from "../support/people";
 import { newProperty, publishUnit, setStatus } from "../support/portfolio";
@@ -12,19 +12,18 @@ test("a visitor asks for a viewing, and it reaches the right sales employee", { 
   const company = await newCompany(page);
   const city = unique("City");
   const { floor } = await newProperty(page, company.id, { city });
-  const [small, large] = [await publishUnit(page, floor, 55), await publishUnit(page, floor, 400)];
+  const [small, large] = [await publishUnit(page, floor, 55), await publishUnit(page, floor, 600)];
   const hire = (role: string) => newUser(page, { places: { [company.id]: [role] } });
   const [manager, sara, omar] = [await hire("LeasingManager"), await hire("Sales"), await hire("Sales")];
 
   const visitor = await visit(browser);
   await visitor.goto("/?utm_source=meta&utm_campaign=autumn");
-  await expect(visitor).toHaveURL(/\/ar\/spaces/);
-  await expect(visitor.locator("html")).toHaveAttribute("dir", "rtl");
-  await visitor.getByRole("link", { name: "English" }).click();
+  await expect(visitor).toHaveURL(/\/en\?utm_source/);
+  await visitor.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Find a space" }).click();
   await expect(visitor.getByRole("heading", { level: 1, name: "Find a space" })).toBeVisible();
   await visitor.getByLabel("City").selectOption(city);
   await expect(visitor.getByRole("status")).toHaveText("Spaces found: 2");
-  await expect(visitor.getByRole("heading", { level: 2 })).toHaveText(["Large spaces", "Small private offices"]);
+  await expect(visitor.getByRole("heading", { level: 2 })).toHaveText(["Large spaces", "Smaller offices and spaces", "Not listed here?"]);
   await expect(visitor.locator(".space-card h3")).toHaveText([`Private office ${large.code}`, `Private office ${small.code}`]);
   await visitor.getByLabel("Area").selectOption({ label: "Under 100 m²" });
   await expect(visitor.locator(".space-card")).toHaveCount(1);

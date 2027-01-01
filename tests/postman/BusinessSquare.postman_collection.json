@@ -1295,7 +1295,7 @@
             "description": "Create a unit on a floor",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"floorId\": \"{{floorId}}\",\n  \"code\": \"A-301\",\n  \"details\": {\n    \"type\": \"PrivateOffice\",\n    \"areaSqm\": 44,\n    \"capacity\": 6\n  }\n}",
+              "raw": "{\n  \"floorId\": \"{{floorId}}\",\n  \"code\": \"A-301\",\n  \"details\": {\n    \"type\": \"PrivateOffice\",\n    \"areaSqm\": 44,\n    \"capacity\": 6,\n    \"deliveryLevels\": [\n      \"FullyFinished\",\n      \"Serviced\"\n    ]\n  }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1337,7 +1337,7 @@
             "description": "Create a unit on a floor",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"floorId\": \"{{floorId}}\",\n  \"code\": \"A-302\",\n  \"details\": {\n    \"type\": \"PrivateOffice\",\n    \"areaSqm\": 30,\n    \"capacity\": 6\n  }\n}",
+              "raw": "{\n  \"floorId\": \"{{floorId}}\",\n  \"code\": \"A-302\",\n  \"details\": {\n    \"type\": \"PrivateOffice\",\n    \"areaSqm\": 30,\n    \"capacity\": 6,\n    \"deliveryLevels\": [\n      \"FullyFinished\",\n      \"Serviced\"\n    ]\n  }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1434,7 +1434,7 @@
             "description": "Create a unit on a floor",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"floorId\": \"{{floorId}}\",\n  \"code\": \"bad code!\",\n  \"details\": {\n    \"type\": \"PrivateOffice\",\n    \"areaSqm\": -1,\n    \"capacity\": 6\n  }\n}",
+              "raw": "{\n  \"floorId\": \"{{floorId}}\",\n  \"code\": \"bad code!\",\n  \"details\": {\n    \"type\": \"PrivateOffice\",\n    \"areaSqm\": -1,\n    \"capacity\": 6,\n    \"deliveryLevels\": [\n      \"FullyFinished\",\n      \"Serviced\"\n    ]\n  }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1548,7 +1548,7 @@
             "description": "Edit a unit or move it within its property",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"floorId\": \"{{floorId}}\",\n  \"details\": {\n    \"type\": \"PrivateOffice\",\n    \"areaSqm\": 46.5,\n    \"capacity\": 6\n  },\n  \"version\": {{unitVersion}}\n}",
+              "raw": "{\n  \"floorId\": \"{{floorId}}\",\n  \"details\": {\n    \"type\": \"PrivateOffice\",\n    \"areaSqm\": 46.5,\n    \"capacity\": 6,\n    \"deliveryLevels\": [\n      \"FullyFinished\",\n      \"Serviced\"\n    ]\n  },\n  \"version\": {{unitVersion}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -4463,6 +4463,51 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"submissionId\": \"{{$guid}}\",\n  \"unitId\": \"{{unitId}}\",\n  \"name\": \"سارة عادل\",\n  \"phone\": \"01012345678\",\n  \"email\": \"visitor-{{run}}@example.com\",\n  \"contactBy\": \"WhatsApp\",\n  \"teamSize\": 5,\n  \"language\": \"ar\",\n  \"utmSource\": \"meta\",\n  \"utmCampaign\": \"autumn\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ask for any suitable space",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"gives a reference\", () => pm.expect(pm.response.json().data).to.match(/^BS-/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/public/space-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "public",
+                "space-requests"
+              ]
+            },
+            "description": "Ask for a space that suits, without naming a unit",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"submissionId\": \"{{$guid}}\",\n  \"areaSqm\": 1200,\n  \"city\": \"New Cairo\",\n  \"teamSize\": 150,\n  \"deliveryLevel\": \"CoreAndShell\",\n  \"name\": \"منى سمير\",\n  \"phone\": \"01112345678\",\n  \"company\": \"Studio\",\n  \"language\": \"ar\",\n  \"utmSource\": \"meta\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

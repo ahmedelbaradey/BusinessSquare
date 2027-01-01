@@ -33,6 +33,9 @@ The first administrator's email and password are in `src/Hosts/BusinessSquare.Ap
 
 A Linux server needs the `tzdata` package: days and appointments follow Egyptian time. Without it, pages with dates answer with an error.
 
+Two settings of the website are in `appsettings.json`: `Website:LargeSpaceSqm`, the area from which a space counts as large, and
+`SpaceRequests:CompanyCode`, the company that receives requests without a unit. When it is empty, the first active company does.
+
 ## Test it
 
 ```powershell
@@ -51,7 +54,7 @@ pnpm test:web                                       # builds everything, then te
 
 | Folder | What it follows |
 |---|---|
-| `website` | Visitors: finding a space, asking for a viewing, the keyboard, an API that is away. In Chrome or Edge, Firefox, Safari, an Android phone and an iPhone |
+| `website` | Visitors: the homepage, finding a space, asking for a viewing or for any suitable space, the keyboard, an API that is away. In Chrome or Edge, Firefox, Safari, an Android phone and an iPhone |
 | `dashboard` | Employees: signing in, their records, requests, viewings, roles, and what happens when something fails |
 | `journeys` | One story across both apps, from a visitor to a tenant who has moved in |
 | `support` | What the tests share. Every unit of every test is made in `portfolio.ts` |

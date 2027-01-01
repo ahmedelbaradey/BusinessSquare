@@ -28,13 +28,14 @@ export function SpacePage({ locale, space }: { locale: Locale; space: Schemas["P
           <LinkButton variant="call" icon="calendar" href={`/${locale}/spaces/${space.id}/viewing`}>
             {t("viewing.title")}
           </LinkButton>
-          <p className="field-hint">{t("space.noFee")}</p>
+          <p className="field-hint">{t("space.noCommission")}</p>
         </Card>
         <div className="stack">
           {description && <p className="description">{description}</p>}
           <DetailsList
             items={[
               { label: t("space.areaLabel"), value: t("space.area", { area: format.number(space.areaSqm) }) },
+              ...(space.deliveryLevels.length === 0 ? [] : [{ label: t("filter.level"), value: space.deliveryLevels.map((x) => t(`deliveryLevel.${x}`)).join(t("list.separator")) }]),
               ...(space.capacity === null ? [] : [{ label: t("space.capacityLabel"), value: format.number(space.capacity) }]),
               ...(location ? [{ label: t("space.building"), value: format.text(location.building) }, { label: t("space.floor"), value: format.number(location.floorNumber) }] : []),
               ...(property ? [{ label: t("space.address"), value: format.text(property.address) }] : []),

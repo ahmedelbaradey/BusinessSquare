@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../support/test";
 import { signIn, useLanguage } from "../support/session";
 import { stack } from "../support/stack";
 

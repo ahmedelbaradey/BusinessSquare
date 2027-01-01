@@ -795,6 +795,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/space-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask for a space that suits, without naming a unit; answers with a reference number */
+        post: operations["SpaceRequests_Create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/public/viewing-requests": {
         parameters: {
             query?: never;
@@ -1761,6 +1778,8 @@ export interface components {
             occupancy: components["schemas"]["OccupancyFigures"];
         };
         /** @enum {unknown} */
+        DeliveryLevel: "CoreAndShell" | "FullyFinished" | "Furnished" | "Serviced";
+        /** @enum {unknown} */
         DeliveryProblem: "NotConnected" | "Unavailable" | "Unexpected" | null;
         /** @enum {unknown} */
         DeliveryStatus: "Waiting" | "NeedsContactChoice" | "Delivered";
@@ -1835,11 +1854,15 @@ export interface components {
             email: null | string;
             company: null | string;
             /** Format: uuid */
-            unitId: string;
-            unitCode: string;
+            unitId: null | string;
+            unitCode: null | string;
             /** Format: uuid */
-            propertyId: string;
+            propertyId: null | string;
             property: null | components["schemas"]["LocalizedName"];
+            city: null | string;
+            /** Format: double */
+            areaSqm: null | number;
+            deliveryLevel: null | components["schemas"]["DeliveryLevel"];
             contactBy: components["schemas"]["ContactMethod"];
             /** Format: int32 */
             teamSize: null | number;
@@ -1878,10 +1901,13 @@ export interface components {
             reference: string;
             name: string;
             company: null | string;
-            unitCode: string;
+            unitCode: null | string;
             /** Format: uuid */
-            propertyId: string;
+            propertyId: null | string;
             property: null | components["schemas"]["LocalizedName"];
+            city: null | string;
+            /** Format: double */
+            areaSqm: null | number;
             source: components["schemas"]["LeadSource"];
             campaign: null | string;
             /** Format: uuid */
@@ -2225,6 +2251,7 @@ export interface components {
             id: string;
             code: string;
             type: components["schemas"]["UnitType"];
+            deliveryLevels: components["schemas"]["DeliveryLevel"][];
             /** Format: double */
             areaSqm: number;
             /** Format: int32 */
@@ -2252,6 +2279,7 @@ export interface components {
             id: string;
             code: string;
             type: components["schemas"]["UnitType"];
+            deliveryLevels: components["schemas"]["DeliveryLevel"][];
             /** Format: double */
             areaSqm: number;
             isLarge: boolean;
@@ -2272,6 +2300,26 @@ export interface components {
         };
         RefreshTokenCommand: {
             refreshToken: string;
+        };
+        RequestSpaceCommand: {
+            /** Format: uuid */
+            submissionId: string;
+            /** Format: double */
+            areaSqm: null | number;
+            city: null | string;
+            /** Format: int32 */
+            teamSize: null | number;
+            deliveryLevel: null | components["schemas"]["DeliveryLevel"];
+            /** Format: date */
+            moveInDate: null | string;
+            name: string;
+            phone: string;
+            company: null | string;
+            language: string;
+            page: null | string;
+            utmSource: null | string;
+            utmMedium: null | string;
+            utmCampaign: null | string;
         };
         RequestViewingCommand: {
             /** Format: uuid */
@@ -2395,12 +2443,14 @@ export interface components {
             nameEn: null | string;
             descriptionAr: null | string;
             descriptionEn: null | string;
+            deliveryLevels?: null | components["schemas"]["DeliveryLevel"][];
         };
         UnitDto: {
             /** Format: uuid */
             id: string;
             code: string;
             type: components["schemas"]["UnitType"];
+            deliveryLevels: components["schemas"]["DeliveryLevel"][];
             /** Format: double */
             areaSqm: number;
             /** Format: int32 */
@@ -2442,6 +2492,7 @@ export interface components {
             id: string;
             code: string;
             type: components["schemas"]["UnitType"];
+            deliveryLevels: components["schemas"]["DeliveryLevel"][];
             /** Format: double */
             areaSqm: number;
             /** Format: int32 */
@@ -4100,8 +4151,10 @@ export interface operations {
                 Search?: string;
                 City?: string;
                 Type?: components["schemas"]["UnitType"];
+                DeliveryLevel?: components["schemas"]["DeliveryLevel"];
                 AreaFrom?: number;
                 AreaBelow?: number;
+                IsLarge?: boolean;
                 SimilarTo?: string;
             };
             header?: never;
@@ -7306,6 +7359,113 @@ export interface operations {
             };
             /** @description A field is not valid, or a business rule forbids it. */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The database or file storage is temporarily unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SpaceRequests_Create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestSpaceCommand"];
+                "text/json": components["schemas"]["RequestSpaceCommand"];
+                "application/*+json": components["schemas"]["RequestSpaceCommand"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponseOfstring"];
+                };
+            };
+            /** @description The request cannot be read. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not signed in, or the credentials or token are not valid. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It does not exist, or is outside your organizations. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description It was changed by someone else, or the code is already in use. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The content type is not supported. */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A field is not valid, or a business rule forbids it. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too many attempts; wait a minute. */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

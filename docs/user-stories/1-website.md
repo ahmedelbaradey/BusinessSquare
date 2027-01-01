@@ -9,7 +9,7 @@ How to read a story, and what every story must also meet: [README](README.md). Q
 
 As an office seeker, I want a homepage that shows what Business Square offers, so that I can decide quickly whether to look further.
 
-Phase 1 · Screen: home · Rules: R01 R24 R55 R56 · Client: W1 W2 W12 W13 W14 W16 · Status: Not built · Waits for: Q1
+Phase 1 · Screen: home · Rules: R01 R24 R55 R56 · Client: W1 W2 W12 W13 W14 W16 · Status: Partly built · Missing: the order of the sections in the design, the building photo, WhatsApp, the red band, which comes with WEB-19 · Waits for: Q1
 
 - The first screen is white: the slogan "We Operate Growth", in English in both languages, the headline, the text below it and the buttons.
 - Headline: **"Office space sized to your company, in prime locations"**, in Arabic **"مساحات إدارية على مقاس شركتك، في أهم المواقع"**.
@@ -25,7 +25,7 @@ Phase 1 · Screen: home · Rules: R01 R24 R55 R56 · Client: W1 W2 W12 W13 W14 W
 
 As an office seeker, I want to choose city, area and delivery level on the homepage, so that the list opens with my choices already applied.
 
-Phase 1 · Screen: home · Rules: R01 R54 · Client: W12 · Status: Not built
+Phase 1 · Screen: home · Rules: R01 R54 · Client: W12 · Status: Built
 
 - The choices are the same as the filters on the list (WEB-06).
 - "Find a space" opens the list filtered, and the address of the page holds the choices.
@@ -34,7 +34,7 @@ Phase 1 · Screen: home · Rules: R01 R54 · Client: W12 · Status: Not built
 
 As a large company, I want large spaces shown first, so that I do not search through small offices.
 
-Phase 1 · Screen: home, locs · Rules: R54 · Client: W2 · Status: Partly built · Missing: the limit is still 100 m², the new name of the second section
+Phase 1 · Screen: home, locs · Rules: R54 · Client: W2 · Status: Built
 
 - A space is large from **500 m²**. The kit said 100 m². The limit is a setting.
 - Large spaces come first, on the homepage and in the search results, from the largest down.
@@ -57,7 +57,7 @@ Phase 1 · Screen: home, about · Rules: R57 · Client: W9 · Status: Not built
 
 As an office seeker, I want to see every space I could rent, so that I can compare them.
 
-Phase 1 · Screen: locs · Rules: R01 R02 R53 R78 · Client: W14 · Status: Partly built · Missing: prices, delivery level, spaces with a known free date
+Phase 1 · Screen: locs · Rules: R01 R02 R53 R78 · Client: W14 · Status: Partly built · Missing: prices, floor, spaces with a known free date
 
 - Each photo card shows area, building, floor, the delivery levels offered, price or "Price on request", and availability. The managed badge is under the location. Service icons are not on the cards.
 - The page says how many spaces are available now and how many open later.
@@ -70,7 +70,7 @@ Phase 1 · Screen: locs · Rules: R01 R02 R53 R78 · Client: W14 · Status: Part
 
 As an office seeker, I want to filter by city, area, delivery level and managed buildings, so that I only see spaces that suit us.
 
-Phase 1 · Screen: locs · Rules: R02 R40 R54 R56 · Client: W3 W6 W11 · Status: Partly built · Missing: delivery level (started), managed buildings
+Phase 1 · Screen: locs · Rules: R02 R40 R54 R56 · Client: W3 W6 W11 · Status: Partly built · Missing: managed buildings
 
 - A unit fits a delivery level when that level is one of those it offers.
 - Filters apply at once on desktop and through one button on a phone.
@@ -81,7 +81,7 @@ Phase 1 · Screen: locs · Rules: R02 R40 R54 R56 · Client: W3 W6 W11 · Status
 
 As a large company, I want area steps that fit large spaces, so that I can go straight to our size.
 
-Phase 1 · Screen: locs, home · Rules: R54 · Client: W3 · Status: Partly built · Missing: the two new steps
+Phase 1 · Screen: locs, home · Rules: R54 · Client: W3 · Status: Built
 
 - The steps are: under 100 m², 100 to 200 m², 200 to 500 m², **500 to 1,000 m²** and **more than 1,000 m²**.
 - A unit appears under one step only. Exactly 100, 200 or 500 m² belongs to the higher step. Exactly 1,000 m² belongs to "500 to 1,000", because the last step is "more than 1,000".
@@ -91,7 +91,7 @@ Phase 1 · Screen: locs, home · Rules: R54 · Client: W3 · Status: Partly buil
 
 As an office seeker, I want to know how a space can be delivered, so that I can plan fit-out cost and time.
 
-Phase 1 · Screen: locs, unit, home, space · Rules: R40 · Client: W11 W15 · Status: Started · Missing: Core & Shell, more than one level for a unit · Waits for: Q5
+Phase 1 · Screen: locs, unit, home, space · Rules: R40 · Client: W11 W15 · Status: Built · Waits for: Q5
 
 - There are four levels: **Core & Shell**, fully finished, furnished and serviced.
 - **A unit offers one level or more**, and at least one before it is published. The kit allowed only one.
@@ -114,7 +114,7 @@ Phase 1 · Screen: loc · Rules: R01 R32 R56 R78 · Client: W4 W5 · Status: Not
 
 As an office seeker, I want all facts of a space on one page, so that I can decide to visit it.
 
-Phase 1 · Screen: unit · Rules: R01 R32 R40 R53 R56 R78 · Client: W4 W5 W11 W15 · Status: Partly built · Missing: the new design, price, delivery levels, badge, WhatsApp, new wording · Waits for: Q1 Q22
+Phase 1 · Screen: unit · Rules: R01 R32 R40 R53 R56 R78 · Client: W4 W5 W11 W15 · Status: Partly built · Missing: the new layout, price and handover time of each level, choosing a level, badge, WhatsApp · Waits for: Q1 Q22
 
 - **The delivery levels offered for the unit stand side by side**, each with its price per m² and its handover time.
 - Choosing a level updates the price card. The card shows the total monthly price and stays visible while scrolling, also on a phone, where it covers no text.
@@ -185,7 +185,7 @@ Phase 1 · Screen: req · Rules: R04 R06 R07 R53 · Status: Not built
 
 As a large company, I want to describe the space we need, so that Business Square can look for it.
 
-Phase 1 · Screen: space · Rules: R04 R06 R07 R53 R55 · Client: W1 W11 · Status: Started
+Phase 1 · Screen: space · Rules: R04 R06 R07 R53 R55 · Client: W1 W11 · Status: Built
 
 - Eight fields: area, location, number of employees, delivery level, move-in date, name, phone and company. Only name and phone are required.
 - The visitor gets a reference number and reads what happens next.
@@ -257,7 +257,7 @@ Phase 1 · Screen: priv · Rules: R04 · Status: Not built · Waits for: the law
 
 As Management, I want every website page in the approved new look, so that large companies trust us at first sight.
 
-Phase 1 · Screen: home, locs, loc, unit, serv, virt, owners, about, req, space, priv · Rules: R04 R32 · Client: W10 W12 W13 W17 W18 · Status: Not built · Waits for: Q1
+Phase 1 · Screen: home, locs, loc, unit, serv, virt, owners, about, req, space, priv · Rules: R04 R32 · Client: W10 W12 W13 W17 W18 · Status: Partly built · Missing: the layout of the unit page, and the pages that do not exist yet · Waits for: Q1
 
 - Red is for the main buttons and one band for property owners. The rest is white and navy.
 - More white space, square corners on buttons, photos and boxes, thin lines between rows, and no shadows.

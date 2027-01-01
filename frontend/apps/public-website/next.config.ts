@@ -12,10 +12,10 @@ const config: NextConfig = {
   poweredByHeader: false,
   images: { localPatterns: [{ pathname: "/api/v1/public/units/**" }, { pathname: "/brand/**" }] },
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
-  // The homepage is still to come. Until then the site opens with its spaces.
+  // A first visit opens in the browser's first language when we have it.
   redirects: async () => [
-    { source: "/", destination: `/${defaultLocale}/spaces`, permanent: false },
-    { source: `/:locale(${locales.join("|")})`, destination: "/:locale/spaces", permanent: false },
+    ...locales.map((x) => ({ source: "/", has: [{ type: "header" as const, key: "accept-language", value: `${x}([-,;].*)?` }], destination: `/${x}`, permanent: false })),
+    { source: "/", destination: `/${defaultLocale}`, permanent: false },
   ],
 };
 

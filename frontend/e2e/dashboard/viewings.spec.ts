@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type Page } from "@playwright/test";
+import { expect, test, type Browser, type Page } from "../support/test";
 import { expectNoBarriers, expectToFit } from "../support/barriers";
 import { newCompany, newUser } from "../support/people";
 import { newProperty, publishUnit } from "../support/portfolio";

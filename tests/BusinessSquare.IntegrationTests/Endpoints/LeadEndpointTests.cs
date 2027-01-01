@@ -15,6 +15,19 @@ public class LeadEndpointTests(ApiFactory api)
         Assert.Matches("^BS-[2-9A-HJ-NP-Z]{8}$", answer.Data.GetString());
     }
 
+    [Fact, Covers("POST public/space-requests")]
+    public async Task A_request_for_any_suitable_space_reaches_the_leads_without_a_unit()
+    {
+        await api.NewCompanyAsync(); // Somebody has to take it.
+        var lead = await api.NewSpaceRequestAsync();
+        var data = (await api.Admin.GetAsync($"leads/{lead}")).Data;
+        Assert.Equal((JsonValueKind.Null, JsonValueKind.Null), (data.GetProperty("unitId").ValueKind, data.GetProperty("property").ValueKind));
+        Assert.Equal(("New Cairo", "CoreAndShell", "PhoneCall", 1200m), (Text(data, "city"), Text(data, "deliveryLevel"), Text(data, "contactBy"), data.GetProperty("areaSqm").GetDecimal()));
+        Assert.Contains(lead, Ids(await api.Admin.GetAsync("leads?pageSize=100")));
+        var visit = await api.Admin.PostAsync($"leads/{lead}/viewings", new { startsAt = DateTimeOffset.UtcNow.AddDays(1), employeeId = await api.AdminIdAsync() });
+        Assert.Equal((422, "viewing.unit_needed"), (visit.Status, visit.Code));
+    }
+
     [Fact, Covers("GET leads")]
     public async Task List_finds_requests_by_what_is_known_about_them()
     {

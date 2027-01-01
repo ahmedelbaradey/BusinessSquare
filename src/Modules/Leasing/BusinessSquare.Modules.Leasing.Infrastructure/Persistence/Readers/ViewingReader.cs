@@ -13,7 +13,7 @@ internal sealed class ViewingReader(LeasingDbContext db) : IViewingReader
     private static readonly Expression<Func<ViewingWithLead, ViewingDto>> ToDto = x => new ViewingDto(
         x.Viewing.Id, x.Viewing.StartsAt, x.Viewing.Status, x.Viewing.Outcome, x.Viewing.EmployeeId, null,
         x.Lead.Id, x.Lead.Reference, x.Lead.Name, x.Lead.Phone, x.Lead.Email, x.Lead.Company, x.Lead.Notes,
-        x.Lead.UnitId, x.Lead.UnitCode, x.Lead.PropertyId, null, x.Viewing.Version);
+        x.Lead.UnitId!.Value, x.Lead.UnitCode!, x.Lead.PropertyId!.Value, null, x.Viewing.Version);
 
     public async Task<IReadOnlyList<ViewingDto>> ListAsync(DateOnly from, DateOnly to, Guid? employeeId, CancellationToken ct)
     {

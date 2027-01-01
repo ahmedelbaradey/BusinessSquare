@@ -1,5 +1,5 @@
 import type { Schemas } from "@bs/api-client";
-import { Card, Field, Input, Select, Textarea } from "@bs/ui";
+import { Card, CheckboxGroup, Field, Input, Select, Textarea } from "@bs/ui";
 import { useState } from "react";
 import { usePropertyOptions } from "@/features/properties/use-property-options";
 import { FormActions } from "@/shared/form-actions";
@@ -9,7 +9,7 @@ import { useApiForm } from "@/shared/use-api-form";
 import { useRules } from "@/shared/use-rules";
 import { useText } from "@/shared/use-text";
 import { FloorSelect } from "./floor-select";
-import { unitTypes } from "./unit-values";
+import { deliveryLevels, unitTypes } from "./unit-values";
 
 const useOptions = (search: string) => usePropertyOptions(search, permissions.units.create);
 
@@ -34,6 +34,7 @@ export function UnitForm({ existing, place, onSave, onCancel }: Props) {
         nameEn: existing?.nameEn ?? null,
         descriptionAr: existing?.descriptionAr ?? null,
         descriptionEn: existing?.descriptionEn ?? null,
+        deliveryLevels: existing?.deliveryLevels ?? [],
       },
     },
     onSave,
@@ -83,8 +84,15 @@ export function UnitForm({ existing, place, onSave, onCancel }: Props) {
         <Field label={t("form.descriptionEn")} error={form.errorOf("details.descriptionEn")} wide>
           <Textarea dir="ltr" lang="en" {...form.register("details.descriptionEn", rules.optionalText(4000))} />
         </Field>
-
         </div>
+        <CheckboxGroup
+          label={t("units.deliveryLevels")}
+          hint={t("units.deliveryLevelsHint")}
+          options={deliveryLevels.map((x) => ({ value: x, label: t(`deliveryLevel.${x}`) }))}
+          value={form.watch("details.deliveryLevels") ?? []}
+          onChange={(value) => form.setValue("details.deliveryLevels", value as Schemas["DeliveryLevel"][])}
+          error={form.errorOf("details.deliveryLevels")}
+        />
         <FormActions error={form.formError} busy={form.busy} onCancel={onCancel} />
       </form>
     </Card>

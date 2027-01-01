@@ -138,7 +138,7 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         return (property, building, floor);
     }
 
-    public static object UnitDetails(decimal area = 50) => new { type = "PrivateOffice", areaSqm = area, capacity = 5 };
+    public static object UnitDetails(decimal area = 50) => new { type = "PrivateOffice", areaSqm = area, capacity = 5, deliveryLevels = new[] { "FullyFinished" } };
 
     public Task<Guid> NewUnitAsync(Guid floor) => Admin.CreateAsync("units", new { floorId = floor, code = Unique("U"), details = UnitDetails() });
 
@@ -212,6 +212,19 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     public async Task<Guid> NewLeadAsync(Guid unit, string? phone = null, string? email = null, string name = "Sara Adel", string? campaign = null)
     {
         var answer = await Anonymous().PostAsync("public/viewing-requests", ViewingRequest(unit, phone ?? NewPhone(), email, name, campaign: campaign));
+        Assert.True(answer.Status == 201, $"{answer.Status} {answer.Body}");
+        return await ScalarAsync<Guid>($"SELECT \"Id\" FROM leasing.\"Leads\" WHERE \"Reference\" = '{answer.Data.GetString()}'");
+    }
+
+    public static object SpaceRequest(string phone, Guid? submission = null) => new
+    {
+        submissionId = submission ?? Guid.NewGuid(), areaSqm = 1200, city = "New Cairo", teamSize = 150, deliveryLevel = "CoreAndShell", name = "Sara Adel", phone, company = "Studio", language = "ar"
+    };
+
+    /// <summary>A visitor asks for a space without naming a unit. It goes to the company that was added first.</summary>
+    public async Task<Guid> NewSpaceRequestAsync(string? phone = null)
+    {
+        var answer = await Anonymous().PostAsync("public/space-requests", SpaceRequest(phone ?? NewPhone()));
         Assert.True(answer.Status == 201, $"{answer.Status} {answer.Body}");
         return await ScalarAsync<Guid>($"SELECT \"Id\" FROM leasing.\"Leads\" WHERE \"Reference\" = '{answer.Data.GetString()}'");
     }

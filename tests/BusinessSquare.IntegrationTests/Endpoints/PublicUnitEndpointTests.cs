@@ -18,6 +18,28 @@ public class PublicUnitEndpointTests(ApiFactory api)
         Assert.Equal((JsonValueKind.String, false), (items[published].GetProperty("photoId").ValueKind, items[published].GetProperty("isLarge").GetBoolean()));
     }
 
+    [Fact]
+    public async Task List_can_be_narrowed_to_a_delivery_level_or_to_the_large_spaces()
+    {
+        var (_, _, floor) = await api.NewFloorAsync(await api.NewCompanyAsync());
+        async Task<Guid> AddAsync(decimal areaSqm, params string[] deliveryLevels)
+        {
+            var id = await api.Admin.CreateAsync("units", new { floorId = floor, code = api.Unique("U"), details = new { type = "ServicedOffice", areaSqm, deliveryLevels } });
+            await api.MoveUnitAsync(id, ApiFactory.Publish);
+            return id;
+        }
+        var (small, large) = (await AddAsync(499.99m, "Serviced", "Furnished"), await AddAsync(500, "CoreAndShell", "Furnished"));
+        async Task<List<Guid>> FindAsync(string query) => [.. (await api.Anonymous().GetAsync($"public/units?pageSize=100&{query}")).Data.GetProperty("items").EnumerateArray()
+            .Select(x => x.GetProperty("id").GetGuid()).Where(x => x == small || x == large)];
+        Assert.Equal([large, small], await FindAsync("deliveryLevel=Furnished"));
+        Assert.Equal([small], await FindAsync("deliveryLevel=Serviced"));
+        Assert.Empty(await FindAsync("deliveryLevel=FullyFinished"));
+        Assert.Equal([large], await FindAsync("isLarge=true"));
+        Assert.Equal([small], await FindAsync("isLarge=false"));
+        var unit = (await api.Anonymous().GetAsync($"public/units/{small}")).Data;
+        Assert.Equal(["Furnished", "Serviced"], unit.GetProperty("deliveryLevels").EnumerateArray().Select(x => x.GetString()));
+    }
+
     [Fact, Covers("GET public/units/{id}")]
     public async Task Get_describes_a_unit_until_it_is_taken()
     {

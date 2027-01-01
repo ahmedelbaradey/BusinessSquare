@@ -41,6 +41,19 @@ public class LeadDeliveryTests(ApiFactory api) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task Requests_for_any_suitable_space_share_a_deal_that_no_unit_joins()
+    {
+        var (_, unit, _) = await NewUnitsAsync();
+        var phone = api.NewPhone();
+        var (first, second, forUnit) = (await api.NewSpaceRequestAsync(phone), await api.NewSpaceRequestAsync(phone), await api.NewLeadAsync(unit, phone));
+        await api.DeliverAsync();
+        Assert.Equal(await DealOfAsync(first), await DealOfAsync(second));
+        Assert.NotEqual(await DealOfAsync(first), await DealOfAsync(forUnit));
+        Assert.Equal(1, await CountAsync("Deals", $"\"Id\" = '{await DealOfAsync(first)}' AND \"UnitId\" IS NULL AND \"Property\" IS NULL AND \"Branch\" = 'Company'"));
+        Assert.Equal(2, await CountAsync("Activities", $"\"DealId\" = '{await DealOfAsync(first)}' AND \"Request\"->'Space'->>'City' = 'New Cairo'"));
+    }
+
+    [Fact]
     public async Task The_same_email_is_the_same_contact_even_from_another_phone()
     {
         var (_, unit, _) = await NewUnitsAsync();
@@ -109,6 +122,16 @@ public class LeadDeliveryTests(ApiFactory api) : IClassFixture<ApiFactory>
         // Even when the unit was taken in the meantime, because the request was already accepted.
         await api.MoveUnitAsync(unit, "commercial-status:Reserved");
         Assert.Equal(answers[0].Data.GetString(), (await api.Anonymous().PostAsync("public/viewing-requests", body)).Data.GetString());
+        Assert.Equal(1L, await api.ScalarAsync<long>($"SELECT count(*) FROM leasing.\"Leads\" WHERE \"SubmissionId\" = '{submission}'"));
+    }
+
+    [Fact]
+    public async Task Sending_the_form_for_any_suitable_space_again_makes_no_second_request()
+    {
+        await api.NewCompanyAsync(); // Somebody has to take it.
+        var (submission, phone) = (Guid.NewGuid(), api.NewPhone());
+        var answers = await Task.WhenAll(Enumerable.Range(0, 5).Select(_ => api.Anonymous().PostAsync("public/space-requests", ApiFactory.SpaceRequest(phone, submission))));
+        Assert.Single(answers.Select(x => x.Data.GetString()).Distinct());
         Assert.Equal(1L, await api.ScalarAsync<long>($"SELECT count(*) FROM leasing.\"Leads\" WHERE \"SubmissionId\" = '{submission}'"));
     }
 

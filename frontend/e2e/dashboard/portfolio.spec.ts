@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../support/test";
 import { workIn } from "../support/people";
 import { photo } from "../support/portfolio";
 import { signIn, unique } from "../support/session";
@@ -20,6 +20,7 @@ test("from an empty system to an occupied, owned unit", async ({ page }) => {
   await expect(page.getByText("Use letters, digits and hyphens only.")).toBeVisible();
   await page.getByLabel("Code").fill(unique("ORG"));
   await save();
+  await page.getByLabel("Search").fill(company); // The list has more than one page when other tests add to it.
   await expect(page.getByRole("link", { name: company })).toBeVisible();
   const { items } = (await (await page.request.get(`/api/v1/organizations?search=${company}`)).json()).data;
   await workIn(page, items[0].id);
@@ -31,6 +32,7 @@ test("from an empty system to an occupied, owned unit", async ({ page }) => {
   await page.getByLabel("Name in Arabic").fill("مالك");
   await page.getByLabel("Name in English").fill(owner);
   await save();
+  await page.getByLabel("Search").fill(owner);
   await expect(page.getByRole("link", { name: owner })).toBeVisible();
 
   const property = unique("Tower");
@@ -105,6 +107,12 @@ test("from an empty system to an occupied, owned unit", async ({ page }) => {
   await expect(availability.getByText("Painting")).toBeHidden();
   const publish = page.getByRole("button", { name: "Publish", exact: true });
   await expect(publish).toBeDisabled();
+  await expect(page.getByText("Choose a delivery level first.")).toBeVisible();
+  await page.getByRole("link", { name: "Edit" }).click();
+  await page.getByLabel("Core & Shell").check();
+  await page.getByLabel("Furnished").check();
+  await save();
+  await expect(page.getByText("Core & Shell, Furnished")).toBeVisible();
   await expect(page.getByText("Add an image first.")).toBeVisible();
 
   const chooser = page.waitForEvent("filechooser");

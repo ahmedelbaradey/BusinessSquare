@@ -54,7 +54,7 @@ public abstract class Journey(TestedSystem system, ITestOutputHelper output)
     }
 
     protected static Task<Guid> AddUnitAsync(ApiClient api, Guid floor, string code, decimal area = 45.5m) =>
-        api.CreateAsync("units", new { floorId = floor, code, details = new { type = "PrivateOffice", areaSqm = area, capacity = 6, nameAr = "مكتب", nameEn = "Office" } });
+        api.CreateAsync("units", new { floorId = floor, code, details = new { type = "PrivateOffice", areaSqm = area, capacity = 6, nameAr = "مكتب", nameEn = "Office", deliveryLevels = new[] { "FullyFinished" } } });
 
     protected static async Task<JsonElement> UnitAsync(ApiClient api, Guid unit) => (await api.GetAsync($"units/{unit}")).Data;
 

@@ -8,6 +8,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     <footer className="site-footer">
       <img src="/brand/logo-horizontal-white.svg" alt="" width={190} height={36} />
       <Link href={`/${locale}/spaces`}>{t("spaces.title")}</Link>
+      <Link href={`/${locale}/space-request`}>{t("spaceRequest.title")}</Link>
     </footer>
   );
 }

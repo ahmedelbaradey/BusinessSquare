@@ -12,6 +12,7 @@ internal sealed class UnitConfiguration : IEntityTypeConfiguration<Unit>
         builder.ConfigureAudited();
         builder.Property(x => x.Code).HasMaxLength(30);
         builder.Property(x => x.Type).HasEnumText();
+        builder.PrimitiveCollection(x => x.DeliveryLevels).ElementType().HasConversion<string>();
         builder.Property(x => x.AreaSqm).HasPrecision(10, 2);
         builder.Property(x => x.NameAr).HasMaxLength(200);
         builder.Property(x => x.NameEn).HasMaxLength(200);

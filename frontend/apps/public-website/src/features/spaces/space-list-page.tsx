@@ -5,6 +5,7 @@ import { textFor } from "@/shared/text";
 import type { Filters } from "./filters";
 import { listCities } from "./list-cities";
 import { listSpaces } from "./list-spaces";
+import { NotListed } from "./not-listed";
 import { PageLinks } from "./page-links";
 import { SpaceFilters } from "./space-filters";
 import { SpaceSection } from "./space-section";
@@ -27,6 +28,7 @@ export async function SpaceListPage({ locale, filters }: { locale: Locale; filte
       <SpaceSection locale={locale} title={t("spaces.large")} spaces={spaces.items.filter((x) => x.isLarge)} />
       <SpaceSection locale={locale} title={t("spaces.small")} spaces={spaces.items.filter((x) => !x.isLarge)} />
       <PageLinks locale={locale} filters={filters} totalPages={spaces.totalPages ?? 1} />
+      <NotListed locale={locale} />
     </div>
   );
 }
