@@ -8,6 +8,13 @@ import { publicationTone } from "../unit-status-tones";
 import { usePublishUnit } from "./use-publish-unit";
 import { useUnpublishUnit } from "./use-unpublish-unit";
 
+/** What the unit still needs before it can be published. */
+function whatIsMissing(unit: Schemas["UnitDto"]) {
+  if (unit.label !== "Available") return "units.publishHint";
+  if (unit.deliveryLevels.length === 0) return "units.deliveryLevelHint";
+  return unit.media.some((x) => x.kind === "Image") ? null : "units.photoHint";
+}
+
 export function PublicationRow({ unit }: { unit: Schemas["UnitDto"] }) {
   const t = useText();
   const errorText = useErrorText();
@@ -15,7 +22,7 @@ export function PublicationRow({ unit }: { unit: Schemas["UnitDto"] }) {
   const publish = usePublishUnit(unit.id);
   const unpublish = useUnpublishUnit(unit.id);
   const isPublished = unit.publicationStatus === "Published";
-  const missing = unit.label !== "Available" ? "units.publishHint" : unit.media.some((x) => x.kind === "Image") ? null : "units.photoHint";
+  const missing = whatIsMissing(unit);
   const action = isPublished ? unpublish : publish;
   return (
     <div className="status-row" role="group" aria-label={t("units.publicationStatus")}>

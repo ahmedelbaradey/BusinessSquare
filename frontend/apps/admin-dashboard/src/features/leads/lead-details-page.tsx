@@ -23,7 +23,7 @@ export function LeadDetailsPage({ id }: { id: string }) {
             <LeadRequestCard lead={lead} />
             <div className="stack">
               <LeadEmployeeCard lead={lead} />
-              {canSeeViewings && <LeadViewingsCard scope="all" leadId={lead.id} planForm={canPlan ? (close) => <PlanViewingForm lead={lead} close={close} /> : undefined} />}
+              {canSeeViewings && <LeadViewingsCard scope="all" lead={lead} planForm={canPlan ? (close) => <PlanViewingForm lead={lead} close={close} /> : undefined} />}
               <LeadDeliveryCard lead={lead} />
             </div>
           </div>

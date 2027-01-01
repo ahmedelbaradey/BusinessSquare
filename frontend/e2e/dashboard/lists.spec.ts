@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../support/test";
 import { newCompany, newUser } from "../support/people";
 import { newProperty, newUnit } from "../support/portfolio";
 import { read, signIn, signInAs, unique } from "../support/session";

@@ -19,8 +19,10 @@ internal sealed class PublicUnitReader(InventoryDbContext db, IFileStorage stora
 
     public async Task<PaginatedResult<PublicUnitListItemDto>> ListAsync(ListPublicUnitsQuery query, IReadOnlyCollection<Guid> propertyIds, CancellationToken ct)
     {
+        var large = options.Value.LargeSpaceSqm;
         var source = Published.Where(x => propertyIds.Contains(x.PropertyId));
         if (query.Type is { } type) source = source.Where(x => x.Type == type);
+        if (query.DeliveryLevel is { } level) source = source.Where(x => x.DeliveryLevels.Contains(level));
         if (query.AreaFrom is { } from) source = source.Where(x => x.AreaSqm >= from);
         if (query.AreaBelow is { } below) source = source.Where(x => x.AreaSqm < below);
         if (!string.IsNullOrWhiteSpace(query.Search))
@@ -28,16 +30,16 @@ internal sealed class PublicUnitReader(InventoryDbContext db, IFileStorage stora
             var pattern = query.Search.ToLikePattern();
             source = source.Where(x => EF.Functions.ILike(x.Code, pattern, QueryExtensions.LikeEscape) || EF.Functions.ILike(x.NameAr!, pattern, QueryExtensions.LikeEscape) || EF.Functions.ILike(x.NameEn!, pattern, QueryExtensions.LikeEscape));
         }
-        var large = options.Value.LargeSpaceSqm;
+        if (query.IsLarge is { } isLarge) source = source.Where(x => x.AreaSqm >= large == isLarge);
         return await (await OrderAsync(source, query.SimilarTo, ct)).ThenBy(x => x.Id)
-            .Select(x => new PublicUnitListItemDto(x.Id, x.Code, x.Type, x.AreaSqm, x.AreaSqm >= large, x.Capacity, x.NameAr, x.NameEn, x.PropertyId, null,
+            .Select(x => new PublicUnitListItemDto(x.Id, x.Code, x.Type, x.DeliveryLevels, x.AreaSqm, x.AreaSqm >= large, x.Capacity, x.NameAr, x.NameEn, x.PropertyId, null,
                 x.Media.Where(m => m.Kind == UnitMediaKind.Image).OrderBy(m => m.CreatedAt).Select(m => (Guid?)m.Id).FirstOrDefault()))
             .ToPageAsync(query, ct);
     }
 
     public async Task<PublicUnitDto> GetAsync(Guid id, CancellationToken ct) =>
         await Published.Where(x => x.Id == id).Select(x => new PublicUnitDto(
-            x.Id, x.Code, x.Type, x.AreaSqm, x.Capacity, x.NameAr, x.NameEn, x.DescriptionAr, x.DescriptionEn, x.PropertyId, null, x.FloorId, null,
+            x.Id, x.Code, x.Type, x.DeliveryLevels, x.AreaSqm, x.Capacity, x.NameAr, x.NameEn, x.DescriptionAr, x.DescriptionEn, x.PropertyId, null, x.FloorId, null,
             x.Media.OrderBy(m => m.CreatedAt).Select(m => new PublicUnitFileDto(m.Id, m.Kind, m.ContentType)).ToList())).SingleOrDefaultAsync(ct)
             ?? throw new NotFoundException(UnitErrorCodes.NoLongerAvailable);
 

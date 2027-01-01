@@ -5,8 +5,8 @@ namespace BusinessSquare.Modules.Leasing.Application.Abstractions;
 /// <summary>Deals in the CRM. Every call may throw <see cref="CrmUnavailableException"/>.</summary>
 public interface ICrmDeals
 {
-    /// <summary>The contact's deal about this unit that is neither won nor lost.</summary>
-    Task<string?> FindOpenAsync(string contactId, Guid unitId, CancellationToken ct);
+    /// <summary>The contact's deal about this unit, or about no unit in particular, that is neither won nor lost.</summary>
+    Task<string?> FindOpenAsync(string contactId, Guid? unitId, CancellationToken ct);
     Task<string> CreateAsync(string contactId, CrmDeal deal, CancellationToken ct);
 
     /// <summary>Adds the request to the deal's history. Adding the same reference again changes nothing.</summary>

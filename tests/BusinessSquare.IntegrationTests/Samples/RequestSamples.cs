@@ -30,7 +30,7 @@ public static class RequestSamples
             nameAr = "برج", nameEn = "Tower", descriptionAr = "وصف", descriptionEn = "Text", governorate = "Cairo", city = "New Cairo",
             addressAr = "شارع التسعين", addressEn = "90th Street", latitude = 30.01, longitude = 31.4
         };
-        var unit = new { type = "PrivateOffice", areaSqm = 50, capacity = 5, nameAr = "مكتب", nameEn = "Office", descriptionAr = "وصف", descriptionEn = "Text" };
+        var unit = new { type = "PrivateOffice", areaSqm = 50, capacity = 5, nameAr = "مكتب", nameEn = "Office", descriptionAr = "وصف", descriptionEn = "Text", deliveryLevels = new[] { "FullyFinished", "Serviced" } };
         var owner = new { type = "Company", nameAr = "مالك", nameEn = "Owner", identificationNumber = "123", email = "owner@test.local", phone = "0100" };
         return new Dictionary<string, object>
         {
@@ -79,6 +79,11 @@ public static class RequestSamples
                 submissionId = Guid.NewGuid(), unitId = w.PublishedUnit, name = "Sara", phone = "01012345678", email = "visitor@test.local", company = "Studio",
                 contactBy = "PhoneCall", teamSize = 5, moveInDate = "2027-02-01", notes = "Near the metro", language = "ar", page = "/ar/units/1",
                 utmSource = "meta", utmMedium = "cpc", utmCampaign = "autumn"
+            },
+            ["POST public/space-requests"] = new
+            {
+                submissionId = Guid.NewGuid(), areaSqm = 1200.5, city = "New Cairo", teamSize = 150, deliveryLevel = "CoreAndShell", moveInDate = "2027-02-01",
+                name = "Sara", phone = "01012345678", company = "Studio", language = "ar", page = "/ar/space-request", utmSource = "meta", utmMedium = "cpc", utmCampaign = "autumn"
             },
             ["PUT leads/{id}/employee"] = new { employeeId = w.User, version },
             ["PUT leads/{id}/contact"] = new { contactId = "contact-1" },

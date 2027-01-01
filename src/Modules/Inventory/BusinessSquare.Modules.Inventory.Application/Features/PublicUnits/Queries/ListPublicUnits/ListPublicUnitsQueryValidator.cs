@@ -10,6 +10,7 @@ internal sealed class ListPublicUnitsQueryValidator : AbstractValidator<ListPubl
         Include(new PagedQueryValidator());
         RuleFor(x => x.City).MaximumLength(100);
         RuleFor(x => x.Type).IsInEnum();
+        RuleFor(x => x.DeliveryLevel).IsInEnum();
         RuleFor(x => x.AreaFrom).GreaterThanOrEqualTo(0);
         RuleFor(x => x.AreaBelow).GreaterThanOrEqualTo(0);
     }

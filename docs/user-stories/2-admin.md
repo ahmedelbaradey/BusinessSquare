@@ -61,7 +61,7 @@ Phase 1 · Screen: units · Rules: R01 R08 R78 · Status: Partly built · Missin
 
 As an employee, I want one page with everything about a unit, so that I can answer questions and act.
 
-Phase 1 · Screen: aunit · Rules: R08 R33 R40 R78 · Client: W11 W15 · Status: Partly built · Missing: Core & Shell, several delivery levels, price and range, history, linked offer and contract
+Phase 1 · Screen: aunit · Rules: R08 R33 R40 R78 · Client: W11 W15 · Status: Partly built · Missing: handover time of each delivery level, price and range, history, linked offer and contract
 
 - The page shows area, floor, the delivery levels offered, four statuses, agreement, photos, history and linked records.
 - At least one delivery level is required, of four: Core & Shell, fully finished, furnished and serviced. Each level offered has its own handover time.

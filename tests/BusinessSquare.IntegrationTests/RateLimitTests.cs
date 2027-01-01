@@ -13,10 +13,15 @@ public class RateLimitTests(ThrottledApiFactory api) : IClassFixture<ThrottledAp
     }
 
     [Fact]
-    public async Task So_are_floods_of_viewing_requests()
+    public async Task So_are_floods_of_requests_and_both_forms_count_together()
     {
         var results = new List<int>();
-        for (var i = 0; i < 6; i++) results.Add((await api.Anonymous().PostAsync("public/viewing-requests", ApiFactory.ViewingRequest(Guid.NewGuid(), "01012345678"))).Status);
-        Assert.Equal((3, 3), (results.Count(x => x == 422), results.Count(x => x == 429)));
+        for (var i = 0; i < 3; i++)
+        {
+            results.Add((await api.Anonymous().PostAsync("public/viewing-requests", ApiFactory.ViewingRequest(Guid.NewGuid(), "01012345678"))).Status);
+            results.Add((await api.Anonymous().PostAsync("public/space-requests", ApiFactory.SpaceRequest("12"))).Status);
+        }
+
+        Assert.Equal([422, 422, 422, 429, 429, 429], results);
     }
 }

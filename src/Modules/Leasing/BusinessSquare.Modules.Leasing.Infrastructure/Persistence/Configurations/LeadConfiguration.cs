@@ -16,6 +16,9 @@ internal sealed class LeadConfiguration : IEntityTypeConfiguration<Lead>
         builder.Property(x => x.Email).HasMaxLength(256);
         builder.Property(x => x.Company).HasMaxLength(200);
         builder.Property(x => x.UnitCode).HasMaxLength(30);
+        builder.Property(x => x.City).HasMaxLength(100);
+        builder.Property(x => x.AreaSqm).HasPrecision(10, 2);
+        builder.Property(x => x.DeliveryLevel).HasConversion<string>().HasMaxLength(40);
         builder.Property(x => x.ContactBy).HasEnumText();
         builder.Property(x => x.Notes).HasMaxLength(2000);
         builder.Property(x => x.Source).HasEnumText();
@@ -25,6 +28,8 @@ internal sealed class LeadConfiguration : IEntityTypeConfiguration<Lead>
         builder.Property(x => x.UtmMedium).HasMaxLength(200);
         builder.Property(x => x.UtmCampaign).HasMaxLength(200);
 
+        builder.ToTable(t => t.HasCheckConstraint("CK_Leads_WholeUnitOrNone",
+            "(\"UnitId\" IS NULL) = (\"UnitCode\" IS NULL) AND (\"UnitId\" IS NULL) = (\"PropertyId\" IS NULL)"));
         builder.HasIndex(x => x.SubmissionId).IsUnique();
         builder.HasIndex(x => x.Reference).IsUnique();
         builder.HasIndex(x => new { x.OrganizationId, x.CreatedAt });

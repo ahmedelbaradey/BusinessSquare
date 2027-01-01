@@ -107,6 +107,10 @@ namespace BusinessSquare.Modules.Inventory.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("DeletedBy")
                         .HasColumnType("uuid");
 
+                    b.PrimitiveCollection<string[]>("DeliveryLevels")
+                        .IsRequired()
+                        .HasColumnType("text[]");
+
                     b.Property<string>("DescriptionAr")
                         .HasMaxLength(4000)
                         .HasColumnType("character varying(4000)");

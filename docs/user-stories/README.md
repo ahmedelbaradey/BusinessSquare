@@ -8,12 +8,12 @@ Written on 29 December 2026 and changed on 30 December 2026, before more buildin
 
 | Platform | Stories | Phase 1 | Phase 2 | Phase 3 | Built | Partly built | Started | Not built |
 |---|---|---|---|---|---|---|---|---|
-| [Website](1-website.md) | 25 | 25 | 0 | 0 | 2 | 8 | 2 | 13 |
+| [Website](1-website.md) | 25 | 25 | 0 | 0 | 7 | 8 | 0 | 10 |
 | [Admin](2-admin.md) | 80 | 49 | 28 | 3 | 7 | 14 | 0 | 59 |
 | [Owner Portal](3-owner-portal.md) | 29 | 0 | 29 | 0 | 0 | 0 | 0 | 29 |
 | [Tenant Portal](4-tenant-portal.md) | 20 | 0 | 18 | 2 | 0 | 0 | 0 | 20 |
 | [Shared](5-shared.md) | 17 | 14 | 3 | 0 | 1 | 6 | 0 | 10 |
-| **Total** | 171 | 88 | 78 | 5 | 10 | 28 | 2 | 131 |
+| **Total** | 171 | 88 | 78 | 5 | 15 | 28 | 0 | 128 |
 
 - [6-added-pages.md](6-added-pages.md): 14 pages that the kit does not draw but the stories need.
 - [roles.md](roles.md): what each role sees and does.

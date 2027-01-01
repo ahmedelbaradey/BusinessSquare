@@ -18,7 +18,7 @@ export function MyLeadDetailsPage({ id }: { id: string }) {
           <SectionHeader section="myLeads" title={<bdi>{lead.name}</bdi>} subtitle={<bdi>{lead.reference}</bdi>} />
           <div className="split">
             <LeadRequestCard lead={lead} />
-            {canPlan && <LeadViewingsCard scope="mine" leadId={lead.id} planForm={(close) => <PlanOwnViewingForm leadId={lead.id} close={close} />} />}
+            {canPlan && <LeadViewingsCard scope="mine" lead={lead} planForm={(close) => <PlanOwnViewingForm leadId={lead.id} close={close} />} />}
           </div>
         </>
       )}

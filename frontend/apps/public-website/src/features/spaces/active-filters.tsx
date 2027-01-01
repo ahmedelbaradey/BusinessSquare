@@ -10,10 +10,11 @@ type Props = { filters: Filters; onRemove: (name: keyof Filters) => void };
 export function ActiveFilters({ filters, onRemove }: Props) {
   const t = useText();
   const pathname = usePathname();
-  const { city, type, area } = filters;
+  const { city, type, level, area } = filters;
   const all = [
     { name: "city", label: city },
     { name: "type", label: type && t(`unitType.${type}`) },
+    { name: "level", label: level && t(`deliveryLevel.${level}`) },
     { name: "area", label: area && t(`area.${area}`) },
   ] as const;
   const inUse = all.filter((x) => x.label);

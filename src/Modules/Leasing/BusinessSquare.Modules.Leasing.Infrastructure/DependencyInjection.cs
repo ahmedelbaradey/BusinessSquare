@@ -27,7 +27,10 @@ public static class DependencyInjection
         services.AddScoped<DealAssigner>();
         services.AddScoped<ILeadReader, LeadReader>();
         services.AddScoped<ILeadNames, LeadNames>();
+        services.AddScoped<LeadRegistrar>();
         services.AddScoped<ILeadIntake, LeadIntake>();
+        services.Configure<SpaceRequestOptions>(configuration.GetSection(SpaceRequestOptions.Section));
+        services.AddScoped<ISpaceRequestIntake, SpaceRequestIntake>();
         services.AddScoped<ILeadAssigner, LeadAssigner>();
         services.AddScoped<ILeadContactChooser, LeadContactChooser>();
         services.AddScoped<ILeadDeliverer, LeadDeliverer>();

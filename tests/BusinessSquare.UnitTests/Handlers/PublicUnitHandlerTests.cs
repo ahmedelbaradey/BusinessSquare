@@ -31,7 +31,7 @@ public class PublicUnitHandlerTests
     public async Task ListPublicUnitsQueryHandler_searches_the_properties_of_the_city()
     {
         var query = new ListPublicUnitsQuery(City: " new cairo ");
-        var item = new PublicUnitListItemDto(Id, "A-1", UnitType.PrivateOffice, 50, false, 5, null, null, Cairo, null, null);
+        var item = new PublicUnitListItemDto(Id, "A-1", UnitType.PrivateOffice, [], 50, false, 5, null, null, Cairo, null, null);
         _units.ListAsync(query, Arg.Is<IReadOnlyCollection<Guid>>(x => x.Single() == Cairo), Ct).Returns(Samples.Page(item));
         Assert.Equal("New Cairo", Assert.Single((await new ListPublicUnitsQueryHandler(_units, _properties).Handle(query, Ct)).Data!.Items).Property!.City);
     }
@@ -68,5 +68,5 @@ public class PublicUnitHandlerTests
         Assert.Same(media, (await new DownloadPublicUnitMediaQueryHandler(_units).Handle(new DownloadPublicUnitMediaQuery(Id, Floor), Ct)).Data);
     }
 
-    private static PublicUnitDto Unit(Guid property) => new(Id, "A-1", UnitType.PrivateOffice, 50, 5, null, null, null, null, property, null, Floor, null, []);
+    private static PublicUnitDto Unit(Guid property) => new(Id, "A-1", UnitType.PrivateOffice, [], 50, 5, null, null, null, null, property, null, Floor, null, []);
 }

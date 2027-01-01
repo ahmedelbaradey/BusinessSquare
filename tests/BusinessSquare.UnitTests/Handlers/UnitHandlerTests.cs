@@ -29,7 +29,7 @@ public class UnitHandlerTests
     public async Task ListUnitsQueryHandler_adds_the_location_and_asks_once_per_floor()
     {
         var query = new ListUnitsQuery();
-        var unit = new UnitListItemDto(Id, "A-1", UnitType.PrivateOffice, 50, 5, Id, OtherId, null, default, default, default, default, default);
+        var unit = new UnitListItemDto(Id, "A-1", UnitType.PrivateOffice, [], 50, 5, Id, OtherId, null, default, default, default, default, default);
         _reader.ListAsync(query, Ct).Returns(Samples.Page(unit, unit with { Code = "A-2" }));
         var page = (await new ListUnitsQueryHandler(_reader, _properties).Handle(query, Ct)).Data!;
         Assert.All(page.Items, x => Assert.Equal(Label, x.Location));
@@ -40,7 +40,7 @@ public class UnitHandlerTests
     public async Task GetUnitQueryHandler_adds_the_location_and_the_allowed_next_statuses()
     {
         _reader.GetAsync(Id, Ct).Returns(new UnitDto(
-            Id, "A-1", UnitType.PrivateOffice, 50, 5, null, null, null, null, Id, Id, Id, OtherId, null, PhysicalStatus.AwaitingInspection,
+            Id, "A-1", UnitType.PrivateOffice, [], 50, 5, null, null, null, null, Id, Id, Id, OtherId, null, PhysicalStatus.AwaitingInspection,
             AvailabilityStatus.OffMarket, CommercialStatus.Vacant, PublicationStatus.Hidden, UnitLabel.OffMarket, null, null, null, [], default, null, 1));
         var unit = (await new GetUnitQueryHandler(_reader, _properties).Handle(new GetUnitQuery(Id), Ct)).Data!;
         Assert.Equal(Label, unit.Location);

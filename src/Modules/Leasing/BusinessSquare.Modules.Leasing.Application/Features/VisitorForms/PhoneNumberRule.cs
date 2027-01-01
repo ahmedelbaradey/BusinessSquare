@@ -2,7 +2,7 @@ using BusinessSquare.BuildingBlocks.Domain.ErrorCodes;
 using BusinessSquare.Modules.Leasing.Domain;
 using FluentValidation;
 
-namespace BusinessSquare.Modules.Leasing.Application.Features.ViewingRequests.Common;
+namespace BusinessSquare.Modules.Leasing.Application.Features.VisitorForms;
 
 internal static class PhoneNumberRule
 {

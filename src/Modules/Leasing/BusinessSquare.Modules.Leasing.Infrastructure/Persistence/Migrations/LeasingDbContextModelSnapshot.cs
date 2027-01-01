@@ -63,6 +63,14 @@ namespace BusinessSquare.Modules.Leasing.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
 
+                    b.Property<decimal?>("AreaSqm")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
+
+                    b.Property<string>("City")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
                     b.Property<string>("Company")
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
@@ -83,6 +91,10 @@ namespace BusinessSquare.Modules.Leasing.Infrastructure.Persistence.Migrations
 
                     b.Property<Guid?>("DeletedBy")
                         .HasColumnType("uuid");
+
+                    b.Property<string>("DeliveryLevel")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
 
                     b.Property<string>("Email")
                         .HasMaxLength(256)
@@ -123,7 +135,7 @@ namespace BusinessSquare.Modules.Leasing.Infrastructure.Persistence.Migrations
                         .HasMaxLength(16)
                         .HasColumnType("character varying(16)");
 
-                    b.Property<Guid>("PropertyId")
+                    b.Property<Guid?>("PropertyId")
                         .HasColumnType("uuid");
 
                     b.Property<Guid?>("ProposedEmployeeId")
@@ -146,11 +158,10 @@ namespace BusinessSquare.Modules.Leasing.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer");
 
                     b.Property<string>("UnitCode")
-                        .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
 
-                    b.Property<Guid>("UnitId")
+                    b.Property<Guid?>("UnitId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset?>("UpdatedAt")
@@ -189,7 +200,10 @@ namespace BusinessSquare.Modules.Leasing.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("OrganizationId", "CreatedAt");
 
-                    b.ToTable("Leads", "leasing");
+                    b.ToTable("Leads", "leasing", t =>
+                        {
+                            t.HasCheckConstraint("CK_Leads_WholeUnitOrNone", "(\"UnitId\" IS NULL) = (\"UnitCode\" IS NULL) AND (\"UnitId\" IS NULL) = (\"PropertyId\" IS NULL)");
+                        });
                 });
 
             modelBuilder.Entity("BusinessSquare.Modules.Leasing.Domain.LeadDelivery", b =>

@@ -14,7 +14,7 @@ public class AuthenticationTests(ApiFactory api) : IClassFixture<ApiFactory>
         var endpoints = api.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>().ToList();
         var open = endpoints.Where(x => x.Metadata.GetMetadata<IAllowAnonymous>() is not null).Select(x => x.RoutePattern.RawText!.TrimStart('/')).Order();
         Assert.Equal(["api/v1/auth/refresh", "api/v1/auth/sign-in",
-            "api/v1/public/cities", "api/v1/public/units", "api/v1/public/units/{id:guid}", "api/v1/public/units/{id:guid}/media/{mediaId:guid}", "api/v1/public/viewing-requests",
+            "api/v1/public/cities", "api/v1/public/space-requests", "api/v1/public/units", "api/v1/public/units/{id:guid}", "api/v1/public/units/{id:guid}/media/{mediaId:guid}", "api/v1/public/viewing-requests",
             "health/live", "health/ready"], open);
 
         var http = api.CreateClient();

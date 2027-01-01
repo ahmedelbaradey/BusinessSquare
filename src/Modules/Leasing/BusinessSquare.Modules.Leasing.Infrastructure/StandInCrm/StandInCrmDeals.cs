@@ -8,7 +8,7 @@ namespace BusinessSquare.Modules.Leasing.Infrastructure.StandInCrm;
 
 internal sealed class StandInCrmDeals(StandInCrmDatabase database) : ICrmDeals
 {
-    public Task<string?> FindOpenAsync(string contactId, Guid unitId, CancellationToken ct) => database.AskAsync(db =>
+    public Task<string?> FindOpenAsync(string contactId, Guid? unitId, CancellationToken ct) => database.AskAsync(db =>
         db.Deals.Where(x => x.ContactId == contactId && x.UnitId == unitId && x.Stage != StandInDealStage.Won && x.Stage != StandInDealStage.Lost)
             .OrderBy(x => x.Id).Select(x => x.Id).FirstOrDefaultAsync(ct));
 

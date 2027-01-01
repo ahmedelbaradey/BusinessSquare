@@ -15,6 +15,7 @@ export function UnitSummaryCard({ unit }: { unit: Schemas["UnitDto"] }) {
           { label: t("common.status"), value: <UnitLabel value={unit.label} /> },
           { label: t("units.publicName"), value: format.text({ ar: unit.nameAr ?? "", en: unit.nameEn ?? "" }) || "—" },
           { label: t("form.type"), value: t(`unitType.${unit.type}`) },
+          { label: t("units.deliveryLevels"), value: unit.deliveryLevels.map((x) => t(`deliveryLevel.${x}`)).join(t("common.listSeparator")) || "—" },
           { label: t("units.area"), value: format.number(unit.areaSqm) },
           { label: t("units.capacity"), value: unit.capacity === null ? "—" : format.number(unit.capacity) },
           { label: t("units.property"), value: <Link href={`/properties/${unit.propertyId}`}>{format.text(unit.location?.property)}</Link> },

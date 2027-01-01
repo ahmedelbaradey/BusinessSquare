@@ -27,6 +27,10 @@ public class ViewingRuleTests
     }
 
     [Fact]
+    public void There_is_nothing_to_view_without_a_unit() =>
+        Refuses(ViewingErrorCodes.UnitNeeded, () => Viewing.Plan(Samples.LeadWithoutUnit(), Later, Omar, Now));
+
+    [Fact]
     public void The_time_and_the_person_can_change()
     {
         var viewing = Planned();

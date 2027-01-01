@@ -16,6 +16,14 @@ public class LeadRuleTests
         Assert.Equal((LeadSource.Website, LeadSource.Campaign), (Samples.Lead().Source, Samples.Lead("autumn").Source));
 
     [Fact]
+    public void A_request_without_a_unit_keeps_the_space_that_is_wanted()
+    {
+        var lead = Samples.LeadWithoutUnit();
+        Assert.Equal((null, null, null), (lead.UnitId, lead.UnitCode, lead.PropertyId));
+        Assert.Equal(("New Cairo", 1200m, DeliveryLevel.CoreAndShell, 150), (lead.City, lead.AreaSqm, lead.DeliveryLevel, lead.TeamSize));
+    }
+
+    [Fact]
     public void An_employee_counts_once_the_CRM_confirms()
     {
         var lead = Samples.Lead();

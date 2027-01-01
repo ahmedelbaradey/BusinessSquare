@@ -28,7 +28,7 @@ internal sealed class UnitReader(InventoryDbContext db) : IUnitReader
             source = source.Where(x => EF.Functions.ILike(x.Code, pattern, QueryExtensions.LikeEscape) || EF.Functions.ILike(x.NameAr!, pattern, QueryExtensions.LikeEscape) || EF.Functions.ILike(x.NameEn!, pattern, QueryExtensions.LikeEscape));
         }
         return source.OrderByDescending(x => x.CreatedAt).ThenBy(x => x.Id)
-            .Select(x => new UnitListItemDto(x.Id, x.Code, x.Type, x.AreaSqm, x.Capacity, x.PropertyId, x.FloorId, null,
+            .Select(x => new UnitListItemDto(x.Id, x.Code, x.Type, x.DeliveryLevels, x.AreaSqm, x.Capacity, x.PropertyId, x.FloorId, null,
                 x.PhysicalStatus, x.AvailabilityStatus, x.CommercialStatus, x.PublicationStatus,
                 UnitLabels.For(x.PhysicalStatus, x.AvailabilityStatus, x.CommercialStatus)))
             .ToPageAsync(query, ct);
@@ -36,7 +36,7 @@ internal sealed class UnitReader(InventoryDbContext db) : IUnitReader
 
     public async Task<UnitDto> GetAsync(Guid id, CancellationToken ct) =>
         await db.Units.AsNoTracking().Where(x => x.Id == id).Select(x => new UnitDto(
-            x.Id, x.Code, x.Type, x.AreaSqm, x.Capacity, x.NameAr, x.NameEn, x.DescriptionAr, x.DescriptionEn,
+            x.Id, x.Code, x.Type, x.DeliveryLevels, x.AreaSqm, x.Capacity, x.NameAr, x.NameEn, x.DescriptionAr, x.DescriptionEn,
             x.OperatorOrganizationId, x.PropertyId, x.BuildingId, x.FloorId, null,
             x.PhysicalStatus, x.AvailabilityStatus, x.CommercialStatus, x.PublicationStatus,
             UnitLabels.For(x.PhysicalStatus, x.AvailabilityStatus, x.CommercialStatus), x.BlockReason, x.BlockedUntil, null,

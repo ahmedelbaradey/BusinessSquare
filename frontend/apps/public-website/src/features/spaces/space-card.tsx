@@ -3,8 +3,10 @@ import { createFormatter, type Locale } from "@bs/localization";
 import { Badge, Icon } from "@bs/ui";
 import Link from "next/link";
 import { textFor } from "@/shared/text";
+import { DeliveryLevels } from "./delivery-levels";
 import { Fact } from "./fact";
 import { SpacePhoto } from "./space-photo";
+import { SpacePlace } from "./space-place";
 import { spaceTitle } from "./space-title";
 
 type Props = { locale: Locale; space: Schemas["PublicUnitListItemDto"] };
@@ -22,15 +24,10 @@ export function SpaceCard({ locale, space }: Props) {
           <Link href={`/${locale}/spaces/${space.id}`}>{spaceTitle(locale, space)}</Link>
         </h3>
         <ul className="facts">
-          {space.property && (
-            <Fact icon="map">
-              {format.text(space.property.name)}
-              {t("list.separator")}
-              <bdi>{space.property.city}</bdi>
-            </Fact>
-          )}
+          <SpacePlace locale={locale} property={space.property} />
           <Fact icon="size">{t("space.area", { area: format.number(space.areaSqm) })}</Fact>
           {space.capacity !== null && <Fact icon="users">{t("space.capacity", { count: format.number(space.capacity) })}</Fact>}
+          <DeliveryLevels locale={locale} levels={space.deliveryLevels} />
         </ul>
         <p className="price">{t("space.priceOnRequest")}</p>
         <div>

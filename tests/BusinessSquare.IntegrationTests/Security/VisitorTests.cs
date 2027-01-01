@@ -27,7 +27,7 @@ public class VisitorTests(ApiFactory api) : IClassFixture<ApiFactory>
         var (_, _, floor) = await api.NewFloorAsync(await api.NewCompanyAsync());
         async Task<Guid> AddAsync(string type, decimal area)
         {
-            var id = await api.Admin.CreateAsync("units", new { floorId = floor, code = api.Unique("U"), details = new { type, areaSqm = area } });
+            var id = await api.Admin.CreateAsync("units", new { floorId = floor, code = api.Unique("U"), details = new { type, areaSqm = area, deliveryLevels = new[] { "Furnished" } } });
             await api.MoveUnitAsync(id, ApiFactory.Publish);
             return id;
         }

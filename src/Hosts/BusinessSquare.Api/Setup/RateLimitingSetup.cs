@@ -18,7 +18,7 @@ internal static class RateLimitingSetup
         {
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
             options.AddPolicy(AuthenticationController.RateLimitPolicy, context => PerMinute(context, "RateLimits:AuthPerMinute", 10));
-            options.AddPolicy(ViewingRequestsController.RateLimitPolicy, context => PerMinute(context, "RateLimits:VisitorRequestsPerMinute", 10));
+            options.AddPolicy(VisitorRateLimit.Policy, context => PerMinute(context, "RateLimits:VisitorRequestsPerMinute", 10));
             options.OnRejected = async (context, ct) =>
             {
                 var localizer = context.HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResources>>();

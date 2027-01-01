@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../support/test";
 import { expectNoBarriers, expectToFit } from "../support/barriers";
 import { addressOf, pagesOf } from "../support/pages";
 import { newCompany } from "../support/people";
@@ -10,6 +10,9 @@ import { visit } from "../support/visitors";
 
 const missing = "/[...missing]";
 const routes = pagesOf("public-website/src/app/[locale]").filter((x) => x !== missing);
+
+/** Lists show the spaces of other tests too, and a photo goes the moment its space is taken. */
+const isPhotoOfAnother = (trouble: string, unitId: string) => trouble.includes("404") && trouble.includes("%2Fmedia%2F") && !trouble.includes(unitId);
 
 for (const language of ["en", "ar"] as const)
   for (const width of [1280, 360])
@@ -31,7 +34,7 @@ for (const language of ["en", "ar"] as const)
         await expect(visitor.locator("html")).toHaveAttribute("dir", language === "ar" ? "rtl" : "ltr");
         await expectNoBarriers(visitor, path);
         await expectToFit(visitor, path);
-        expect(trouble, path).toEqual([]);
+        expect(trouble.filter((x) => !isPhotoOfAnother(x, unit.id)), path).toEqual([]);
       }
       await visitor.goto(`/${language}/spaces/${unit.id}/viewing`);
       await visitor.locator("form button[type=submit]").click();

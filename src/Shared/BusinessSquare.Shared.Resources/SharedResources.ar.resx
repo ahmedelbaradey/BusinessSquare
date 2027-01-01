@@ -52,6 +52,7 @@
   <data name="unit.must_be_vacant_first" xml:space="preserve"><value>يمكن حجب الوحدات الشاغرة فقط أو سحبها من السوق.</value></data>
   <data name="unit.must_be_ready_first" xml:space="preserve"><value>يجب أن تكون الوحدة جاهزة قبل تسليمها.</value></data>
   <data name="unit.not_marketable" xml:space="preserve"><value>يمكن نشر الوحدات الجاهزة والمفتوحة للتأجير والشاغرة فقط.</value></data>
+  <data name="unit.delivery_level_required" xml:space="preserve"><value>الوحدة المعروضة على الموقع تحتاج إلى مستوى تسليم واحد على الأقل.</value></data>
   <data name="unit.photo_required" xml:space="preserve"><value>أضف صورة واحدة على الأقل قبل نشر الوحدة.</value></data>
   <data name="unit.not_published" xml:space="preserve"><value>الوحدة غير منشورة.</value></data>
   <data name="unit.in_use" xml:space="preserve"><value>لا يمكن حذف وحدة محجوزة أو موقّعة أو مشغولة.</value></data>
@@ -106,10 +107,12 @@
   <data name="lead.no_contact_to_choose" xml:space="preserve"><value>لا توجد جهة اتصال للاختيار في هذا الطلب.</value></data>
   <data name="lead.not_one_of_the_contacts" xml:space="preserve"><value>اختر إحدى جهتي الاتصال المعروضتين.</value></data>
   <data name="lead.nothing_to_send" xml:space="preserve"><value>تم إرسال كل ما يخص هذا الطلب.</value></data>
+  <data name="lead.no_company_to_take_it" xml:space="preserve"><value>لا يمكننا استقبال الطلبات هنا الآن. يرجى المحاولة لاحقًا.</value></data>
   <data name="lead.crm_unavailable" xml:space="preserve"><value>تعذر الوصول إلى نظام العملاء. حاول مرة أخرى بعد بضع دقائق.</value></data>
   <data name="validation.phone_number" xml:space="preserve"><value>اكتب رقم موبايل من 11 رقمًا يبدأ بـ 010 أو 011 أو 012 أو 015، أو رقمًا دوليًا يبدأ بـ +.</value></data>
   <data name="viewing.not_found" xml:space="preserve"><value>المعاينة غير موجودة.</value></data>
   <data name="viewing.not_in_the_future" xml:space="preserve"><value>اختر موعدًا لم يأتِ بعد.</value></data>
+  <data name="viewing.unit_needed" xml:space="preserve"><value>هذا الطلب لأي مساحة مناسبة، فلا توجد وحدة لمعاينتها بعد.</value></data>
   <data name="viewing.already_planned" xml:space="preserve"><value>توجد معاينة محددة لهذا الطلب بالفعل. غيّر موعدها أو ألغها أولًا.</value></data>
   <data name="viewing.employee_cannot_show_it" xml:space="preserve"><value>اختر موظفًا نشطًا يعمل على المعاينات في هذا الفرع أو في شركته.</value></data>
   <data name="viewing.closed" xml:space="preserve"><value>أُلغيت هذه المعاينة أو سُجلت نتيجتها، ولا يمكن تغييرها.</value></data>

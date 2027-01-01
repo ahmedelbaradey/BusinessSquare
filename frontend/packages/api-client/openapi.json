@@ -1955,6 +1955,13 @@
             }
           },
           {
+            "name": "DeliveryLevel",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DeliveryLevel"
+            }
+          },
+          {
             "name": "AreaFrom",
             "in": "query",
             "schema": {
@@ -1968,6 +1975,13 @@
             "schema": {
               "type": "number",
               "format": "double"
+            }
+          },
+          {
+            "name": "IsLarge",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -6305,6 +6319,137 @@
             "Bearer": [ ]
           }
         ]
+      }
+    },
+    "/api/v1/public/space-requests": {
+      "post": {
+        "tags": [
+          "SpaceRequests"
+        ],
+        "summary": "Ask for a space that suits, without naming a unit; answers with a reference number",
+        "operationId": "SpaceRequests_Create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestSpaceCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestSpaceCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestSpaceCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponseOfstring"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request cannot be read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the credentials or token are not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "It does not exist, or is outside your organizations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "It was changed by someone else, or the code is already in use.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The content type is not supported.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is not valid, or a business rule forbids it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many attempts; wait a minute.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The database or file storage is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/public/viewing-requests": {
@@ -13525,6 +13670,14 @@
           }
         }
       },
+      "DeliveryLevel": {
+        "enum": [
+          "CoreAndShell",
+          "FullyFinished",
+          "Furnished",
+          "Serviced"
+        ]
+      },
       "DeliveryProblem": {
         "enum": [
           "NotConnected",
@@ -13774,6 +13927,9 @@
           "unitCode",
           "propertyId",
           "property",
+          "city",
+          "areaSqm",
+          "deliveryLevel",
           "contactBy",
           "teamSize",
           "moveInDate",
@@ -13822,14 +13978,23 @@
             ]
           },
           "unitId": {
-            "type": "string",
+            "type": [
+              "null",
+              "string"
+            ],
             "format": "uuid"
           },
           "unitCode": {
-            "type": "string"
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "propertyId": {
-            "type": "string",
+            "type": [
+              "null",
+              "string"
+            ],
             "format": "uuid"
           },
           "property": {
@@ -13839,6 +14004,29 @@
               },
               {
                 "$ref": "#/components/schemas/LocalizedName"
+              }
+            ]
+          },
+          "city": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "areaSqm": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "deliveryLevel": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/DeliveryLevel"
               }
             ]
           },
@@ -13976,6 +14164,8 @@
           "unitCode",
           "propertyId",
           "property",
+          "city",
+          "areaSqm",
           "source",
           "campaign",
           "employeeId",
@@ -14005,10 +14195,16 @@
             ]
           },
           "unitCode": {
-            "type": "string"
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "propertyId": {
-            "type": "string",
+            "type": [
+              "null",
+              "string"
+            ],
             "format": "uuid"
           },
           "property": {
@@ -14020,6 +14216,19 @@
                 "$ref": "#/components/schemas/LocalizedName"
               }
             ]
+          },
+          "city": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "areaSqm": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "source": {
             "$ref": "#/components/schemas/LeadSource"
@@ -15217,6 +15426,7 @@
           "id",
           "code",
           "type",
+          "deliveryLevels",
           "areaSqm",
           "capacity",
           "nameAr",
@@ -15240,6 +15450,12 @@
           },
           "type": {
             "$ref": "#/components/schemas/UnitType"
+          },
+          "deliveryLevels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeliveryLevel"
+            }
           },
           "areaSqm": {
             "type": "number",
@@ -15337,6 +15553,7 @@
           "id",
           "code",
           "type",
+          "deliveryLevels",
           "areaSqm",
           "isLarge",
           "capacity",
@@ -15357,6 +15574,12 @@
           },
           "type": {
             "$ref": "#/components/schemas/UnitType"
+          },
+          "deliveryLevels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeliveryLevel"
+            }
           },
           "areaSqm": {
             "type": "number",
@@ -15431,6 +15654,107 @@
         "properties": {
           "refreshToken": {
             "type": "string"
+          }
+        }
+      },
+      "RequestSpaceCommand": {
+        "required": [
+          "submissionId",
+          "areaSqm",
+          "city",
+          "teamSize",
+          "deliveryLevel",
+          "moveInDate",
+          "name",
+          "phone",
+          "company",
+          "language",
+          "page",
+          "utmSource",
+          "utmMedium",
+          "utmCampaign"
+        ],
+        "type": "object",
+        "properties": {
+          "submissionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "areaSqm": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "city": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "teamSize": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "deliveryLevel": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/DeliveryLevel"
+              }
+            ]
+          },
+          "moveInDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "company": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "language": {
+            "type": "string"
+          },
+          "page": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "utmSource": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "utmMedium": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "utmCampaign": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -15934,6 +16258,15 @@
               "null",
               "string"
             ]
+          },
+          "deliveryLevels": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/DeliveryLevel"
+            }
           }
         }
       },
@@ -15942,6 +16275,7 @@
           "id",
           "code",
           "type",
+          "deliveryLevels",
           "areaSqm",
           "capacity",
           "nameAr",
@@ -15977,6 +16311,12 @@
           },
           "type": {
             "$ref": "#/components/schemas/UnitType"
+          },
+          "deliveryLevels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeliveryLevel"
+            }
           },
           "areaSqm": {
             "type": "number",
@@ -16115,6 +16455,7 @@
           "id",
           "code",
           "type",
+          "deliveryLevels",
           "areaSqm",
           "capacity",
           "propertyId",
@@ -16137,6 +16478,12 @@
           },
           "type": {
             "$ref": "#/components/schemas/UnitType"
+          },
+          "deliveryLevels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeliveryLevel"
+            }
           },
           "areaSqm": {
             "type": "number",
@@ -16769,6 +17116,9 @@
     },
     {
       "name": "MyViewings"
+    },
+    {
+      "name": "SpaceRequests"
     },
     {
       "name": "ViewingRequests"
