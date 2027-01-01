@@ -128,7 +128,7 @@ test("an ownership and its agreement come to an end", async ({ page }) => {
   const { id } = await newProperty(page, company.id);
   const ownerId = await create(page, "owners", { organizationId: company.id, details: { type: "Individual", nameAr: "مالك", nameEn: unique("Owner") } });
   await create(page, `properties/${id}/ownerships`, { ownerId, sharePercentage: 100, effectiveFrom: "2026-01-01", effectiveTo: null });
-  await create(page, `properties/${id}/agreements`, { ownerId, type: "Lease", coverage: "WholeProperty", referenceNumber: "AG-7", startDate: "2026-02-01", endDate: null });
+  await create(page, `properties/${id}/agreements`, { ownerId, type: "Lease", coverage: "Property", placeId: null, referenceNumber: "AG-7", startDate: "2026-02-01", endDate: null });
   await page.goto(`/agreements?property=${id}`);
   const dialog = page.getByRole("dialog");
 
