@@ -10,3 +10,9 @@ export async function expectNoBarriers(page: Page, where: string) {
   const { violations } = await new AxeBuilder({ page }).withTags(standards).analyze();
   expect(violations.map((x) => ({ where, rule: x.id, at: x.nodes.map((n) => `${n.target} ${n.any[0]?.message ?? ""}`) }))).toEqual([]);
 }
+
+/** Nobody should have to scroll sideways. */
+export async function expectToFit(page: Page, where: string) {
+  const excess = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(excess, `${where} is wider than the screen`).toBeLessThanOrEqual(0);
+}

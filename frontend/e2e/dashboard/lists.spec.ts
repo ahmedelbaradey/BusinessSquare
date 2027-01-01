@@ -1,27 +1,16 @@
 import { expect, test } from "@playwright/test";
-import { newCompany, newUser, signInAs } from "./people";
-import { create, signIn, unique, workIn } from "./session";
-
-async function newFloor(page: import("@playwright/test").Page) {
-  const organization = await create(page, "organizations", { code: unique("ORG"), nameAr: "شركة", nameEn: unique("Company") });
-  const nameEn = unique("Plaza");
-  const nameAr = `ساحة ${nameEn}`;
-  const details = { nameAr, nameEn, governorate: "Giza", city: "Giza", addressAr: "شارع", addressEn: "Street" };
-  const property = await create(page, "properties", { operatorOrganizationId: organization, code: unique("P"), details });
-  const building = await create(page, `properties/${property}/buildings`, { code: "B1", nameAr: "مبنى", nameEn: "Building" });
-  const floor = await create(page, `properties/${property}/buildings/${building}/floors`, { number: 1 });
-  return { organization, property, floor, nameEn, nameAr };
-}
+import { newCompany, newUser } from "../support/people";
+import { newProperty, newUnit } from "../support/portfolio";
+import { read, signIn, signInAs, unique } from "../support/session";
 
 test("units are searched, filtered and paged by the server, and the address remembers it", async ({ page }) => {
   await signIn(page);
-  const { property, floor } = await newFloor(page);
+  const property = await newProperty(page, (await newCompany(page)).id);
   const prefix = unique("PG");
-  const newUnit = (i: number) =>
-    create(page, "units", { floorId: floor, code: `${prefix}-${i}`, details: { type: i === 0 ? "MeetingRoom" : "DayOffice", areaSqm: 20 } });
-  for (let first = 0; first < 21; first += 7) await Promise.all(Array.from({ length: 7 }, (_, i) => newUnit(first + i)));
+  const addUnit = (i: number) => newUnit(page, property.floor, { code: `${prefix}-${i}`, type: i === 0 ? "MeetingRoom" : "DayOffice" });
+  for (let first = 0; first < 21; first += 7) await Promise.all(Array.from({ length: 7 }, (_, i) => addUnit(first + i)));
 
-  await page.goto(`/units?property=${property}`);
+  await page.goto(`/units?property=${property.id}`);
   await expect(page.getByText("Page 1 of 2, 21 in total")).toBeVisible();
   await page.getByRole("button", { name: "Next" }).click();
   await expect(page.locator("tbody tr")).toHaveCount(1);
@@ -58,11 +47,11 @@ test("a result opens even when it is clicked before the search has run", async (
 
 test("a stale edit and a refused delete are explained", async ({ page }) => {
   await signIn(page);
-  const { property, nameEn } = await newFloor(page);
+  const { id: property, nameEn } = await newProperty(page, (await newCompany(page)).id);
   await page.goto(`/properties/${property}/edit`);
   await page.getByLabel("City").fill("Dokki");
 
-  const current = (await (await page.request.get(`/api/v1/properties/${property}`)).json()).data;
+  const current = await read(page, `properties/${property}`);
   const { nameAr, governorate, addressAr, addressEn, version } = current;
   const details = { nameAr, nameEn, governorate, city: "Haram", addressAr, addressEn };
   const saved = await page.request.put(`/api/v1/properties/${property}`, { data: { details, isActive: true, version }, headers: { origin: new URL(page.url()).origin } });
@@ -81,7 +70,7 @@ test("a stale edit and a refused delete are explained", async ({ page }) => {
 
 test("the portal works in Arabic, right to left, and switches language in place", async ({ page }) => {
   await signIn(page, "ar");
-  const { property, nameAr, nameEn } = await newFloor(page);
+  const { id: property, nameAr, nameEn } = await newProperty(page, (await newCompany(page)).id);
   await page.goto(`/properties/${property}`);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("heading", { name: nameAr })).toBeVisible();
@@ -90,25 +79,6 @@ test("the portal works in Arabic, right to left, and switches language in place"
   await page.getByRole("button", { name: "English" }).click();
   await expect(page.getByRole("heading", { name: nameEn, exact: true })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
-});
-
-test("no page scrolls sideways on a phone", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  await signIn(page, "ar");
-  const { organization, property, floor } = await newFloor(page);
-  await workIn(page, organization, "ar");
-  const unit = await create(page, "units", { floorId: floor, code: unique("M"), details: { type: "DayOffice", areaSqm: 20 } });
-  const tenant = await create(page, "tenants", { servicingOrganizationId: organization, nameAr: "مستأجر", nameEn: unique("Tenant") });
-  const me = (await (await page.request.get("/api/v1/auth/me")).json()).data.id;
-  const role = (await (await page.request.get("/api/v1/roles")).json()).data.find((x: { name: string }) => x.name === "Finance").id;
-  const people = ["/users", "/users/new", `/users/${me}`, `/users/${me}/edit`, "/roles", "/roles/new", `/roles/${role}/edit`, "/tenants", "/tenants/new", `/tenants/${tenant}`, `/tenants/${tenant}/edit`, "/account"];
-  for (const path of [...people, "/", "/properties", "/units", "/owners", "/agreements", `/agreements?property=${property}`, "/organizations", `/properties/${property}`, `/units/${unit}`, `/units/${unit}/edit`, "/properties/new"]) {
-    await page.goto(path);
-    await expect(page.locator("h1")).toBeVisible();
-    await expect(page.locator(".spinner")).toHaveCount(0);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(overflow, path).toBeLessThanOrEqual(0);
-  }
 });
 
 test("on a phone the menu and the filters open from their buttons", async ({ page }) => {

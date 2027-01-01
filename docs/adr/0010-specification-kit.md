@@ -28,7 +28,7 @@ Values listed in the kit's `spec/open-values.csv` are asked for, never invented.
 - `packages/ui/src/tokens.css` is a copy of the kit's tokens. Styles use the tokens, not their own colors.
 - Fonts are served by the app itself, so no visitor's browser calls another company's server.
 - `sections.ts` gives each part of the dashboard one name, address and icon, for the menu, headings and breadcrumbs.
-- The browser tests check the main pages against WCAG 2.2 AA in both languages, on desktop and phone. A tool finds only part
+- The browser tests check every page against WCAG 2.2 AA in both languages, on desktop and phone. A tool finds only part
   of the barriers, so this does not replace a review by people.
 
 ## Where the dashboard differs from the prototype

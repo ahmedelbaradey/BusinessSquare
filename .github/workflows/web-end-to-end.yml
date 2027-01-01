@@ -1,0 +1,118 @@
+name: Web end to end
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # adds a "Run workflow" button to the Actions page
+    inputs:
+      website_url:
+        description: Address of a running test website. Leave both addresses empty to start everything just for this run.
+        required: false
+      dashboard_url:
+        description: Address of the dashboard that belongs to it.
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-end-to-end-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  NEXT_TELEMETRY_DISABLED: 1
+
+defaults:
+  run:
+    shell: bash
+    working-directory: frontend
+
+jobs:
+  tests:
+    name: ${{ matrix.name }}
+    if: ${{ !inputs.dashboard_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false # A problem in one browser says nothing about the others.
+      matrix:
+        include:
+          - { id: desktop-1, name: "Chrome, part 1 of 2", run: "--project=desktop --shard=1/2" }
+          - { id: desktop-2, name: "Chrome, part 2 of 2", run: "--project=desktop --shard=2/2" }
+          - { id: browsers, name: "Firefox, Safari and phones", run: "--project=firefox --project=safari --project=android --project=iphone", install: firefox webkit }
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci-only
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U ci" --health-interval 2s --health-retries 20
+    env:
+      ConnectionStrings__Default: Host=127.0.0.1;Port=5432;Database=ci;Username=ci;Password=ci-only
+      E2E_BROWSER: chrome # already on the runner
+      PLAYWRIGHT_BLOB_OUTPUT_NAME: ${{ matrix.id }}.zip
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-dotnet
+      - uses: ./.github/actions/setup-frontend
+      - name: Install the other browsers
+        if: matrix.install
+        run: pnpm exec playwright install --with-deps ${{ matrix.install }}
+      - name: Build the API, the website and the dashboard
+        run: pnpm build:e2e
+      - name: Browser tests
+        run: pnpm exec playwright test ${{ matrix.run }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: partial-report-${{ matrix.id }}
+          path: frontend/blob-report
+          retention-days: 1
+
+  given-servers:
+    name: Against the given servers
+    if: ${{ inputs.dashboard_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      E2E_BROWSER: chrome
+      E2E_DASHBOARD_URL: ${{ inputs.dashboard_url }}
+      E2E_WEBSITE_URL: ${{ inputs.website_url }}
+      E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+      E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+      PLAYWRIGHT_BLOB_OUTPUT_NAME: given-servers.zip
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-frontend
+      - name: Browser tests
+        run: pnpm exec playwright test --project=desktop
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: partial-report-given-servers
+          path: frontend/blob-report
+          retention-days: 1
+
+  report:
+    name: Report
+    needs: [tests, given-servers]
+    if: ${{ !cancelled() && (needs.tests.result != 'skipped' || needs.given-servers.result != 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-frontend
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: partial-report-*
+          path: frontend/partial-reports
+          merge-multiple: true
+      - name: Put the parts together
+        run: pnpm exec playwright merge-reports --reporter=html partial-reports
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web-end-to-end-report
+          path: frontend/playwright-report

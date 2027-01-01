@@ -31,6 +31,8 @@ pnpm dev                                # website http://localhost:3000, dashboa
 
 The first administrator's email and password are in `src/Hosts/BusinessSquare.Api/appsettings.Development.local.json`.
 
+A Linux server needs the `tzdata` package: days and appointments follow Egyptian time. Without it, pages with dates answer with an error.
+
 ## Test it
 
 ```powershell
@@ -40,12 +42,42 @@ dotnet test tests/BusinessSquare.EndToEndTests      # business journeys against 
 
 cd frontend
 pnpm type-check
-pnpm build
-pnpm test:e2e                                        # real browser, API and database; run both builds first
+pnpm test:web                                       # builds everything, then tests both web apps in every browser
 ```
 
-The browser tests use Microsoft Edge. Set `E2E_BROWSER=chrome` to use Chrome. They create a database of their own on the
-development server and drop it afterwards.
+### Web end to end
+
+`frontend/e2e` starts the API, the dashboard and the website with an empty database, and uses them as people do.
+
+| Folder | What it follows |
+|---|---|
+| `website` | Visitors: finding a space, asking for a viewing, the keyboard, an API that is away. In Chrome or Edge, Firefox, Safari, an Android phone and an iPhone |
+| `dashboard` | Employees: signing in, their records, requests, viewings, roles, and what happens when something fails |
+| `journeys` | One story across both apps, from a visitor to a tenant who has moved in |
+| `support` | What the tests share. Every unit of every test is made in `portfolio.ts` |
+
+`pages.spec.ts` opens every page of an app in both languages, wide and narrow, and looks for script errors, failed requests,
+barriers (WCAG 2.2 AA, as far as a tool can tell) and sideways scrolling. It reads the pages from the folders of the app, so a
+new page is included by itself. A page about a new kind of record fails until the test prepares one.
+
+```powershell
+pnpm exec playwright install firefox webkit         # once
+pnpm build:e2e                                      # after every change to the API or the web apps
+pnpm test:e2e                                       # everything in Edge; set E2E_BROWSER=chrome for Chrome
+pnpm test:e2e:all                                   # and the website in the other browsers
+pnpm test:e2e viewings --headed                     # one file, in a window you can watch
+pnpm exec playwright show-report                    # the last run, with pictures and a recording of what failed
+```
+
+The tests use ports 5190, 3190, 3290 and 3291, and drop their database afterwards. To run them against servers that are already
+running, set the addresses. They leave their records behind, so use test servers, never the real ones. Tests that need the
+stand-in for HubSpot or a server of their own are left out:
+
+```powershell
+$env:E2E_WEBSITE_URL = "https://staging.example.com"; $env:E2E_DASHBOARD_URL = "https://admin.staging.example.com"
+$env:E2E_ADMIN_EMAIL = "..."; $env:E2E_ADMIN_PASSWORD = "..."
+pnpm test:e2e
+```
 
 ### Security and edge cases
 
@@ -81,9 +113,16 @@ dotnet test tests/BusinessSquare.EndToEndTests --filter "Needs!=OwnServer"
 
 ### GitHub Actions
 
-`.github/workflows/ci.yml` runs all of the above on every push to `main`, or on demand with
-**Actions → CI → Run workflow**. `api-end-to-end.yml` does the same for the end-to-end journeys, and can also run them against
-a server you name (add `E2E_ADMIN_EMAIL` and `E2E_ADMIN_PASSWORD` as repository secrets). Each run keeps the Postman report, the API description and the test results as downloads.
+Three workflows run on every push to `main`, or on demand with **Actions → (name) → Run workflow**:
+
+| Workflow | What it runs | Downloads |
+|---|---|---|
+| `ci.yml` | Unit and integration tests, Postman, type-check and build | Test results, Postman report, API description |
+| `api-end-to-end.yml` | The journeys through the API | Test results |
+| `web-end-to-end.yml` | The browser tests, in three parts at the same time | `web-end-to-end-report`: open its `index.html` |
+
+The two end-to-end workflows can also run against servers you name. Add `E2E_ADMIN_EMAIL` and `E2E_ADMIN_PASSWORD` as
+repository secrets for that.
 
 ## Layout
 

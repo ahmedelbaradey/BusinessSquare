@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { signIn, useLanguage } from "./session";
-import { stack } from "./stack";
+import { signIn, useLanguage } from "../support/session";
+import { stack } from "../support/stack";
 
 test("a visitor is sent to sign-in and back to the page they wanted", async ({ page, context }) => {
   await useLanguage(context, "en");
@@ -28,7 +28,7 @@ test("tokens stay out of reach of page scripts", async ({ page, context }) => {
   const tokens = (await context.cookies()).filter((x) => x.name === "bs_access" || x.name === "bs_refresh");
   expect(tokens.map((x) => [x.httpOnly, x.sameSite])).toEqual([[true, "Lax"], [true, "Lax"]]);
   for (const path of ["sign-in", "refresh", "Refresh"])
-    expect((await page.request.post(`/api/v1/auth/${path}`, { data: {}, headers: { origin: stack.portalUrl } })).status()).toBe(404);
+    expect((await page.request.post(`/api/v1/auth/${path}`, { data: {}, headers: { origin: stack.dashboardUrl } })).status()).toBe(404);
 });
 
 test("another site cannot act for a signed-in user", async ({ page }) => {
@@ -55,7 +55,7 @@ test("a session ended elsewhere leads back to sign-in, not to an endless wait", 
   await signIn(page);
   const elsewhere = await browser.newContext();
   await elsewhere.addCookies(await context.cookies());
-  const ended = await elsewhere.request.post(`${stack.portalUrl}/api/session/sign-out`, { headers: { origin: stack.portalUrl } });
+  const ended = await elsewhere.request.post(`${stack.dashboardUrl}/api/session/sign-out`, { headers: { origin: stack.dashboardUrl } });
   expect(ended.status()).toBe(200);
   await elsewhere.close();
   await page.getByRole("link", { name: "Units" }).click();

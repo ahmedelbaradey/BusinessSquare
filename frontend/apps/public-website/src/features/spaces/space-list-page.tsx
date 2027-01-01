@@ -2,7 +2,6 @@ import type { Locale } from "@bs/localization";
 import { EmptyState } from "@bs/ui";
 import { LinkButton } from "@/shared/link-button";
 import { textFor } from "@/shared/text";
-import { ActiveFilters } from "./active-filters";
 import type { Filters } from "./filters";
 import { listCities } from "./list-cities";
 import { listSpaces } from "./list-spaces";
@@ -20,7 +19,6 @@ export async function SpaceListPage({ locale, filters }: { locale: Locale; filte
         <p role="status">{t("spaces.count", { count: spaces.totalCount })}</p>
       </header>
       <SpaceFilters filters={filters} cities={cities} />
-      <ActiveFilters locale={locale} filters={filters} />
       {spaces.items.length === 0 && (
         <EmptyState title={t("spaces.none")}>
           <LinkButton href={`/${locale}/spaces`}>{t("filter.clear")}</LinkButton>
